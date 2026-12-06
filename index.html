@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.7</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.8</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -385,6 +385,16 @@ function divPoint(cur){const c=CMD,w={x:cur.x,y:cur.y};
   if(c.step==='p1'){c.p1=w;c.step='p2';return}
   if(c.step==='p2'){if(Math.hypot(w.x-c.p1.x,w.y-c.p1.y)<1){flash('Punti troppo vicini');return}const a=(S.areas||[]).find(x=>x.id===c.aid);const nb=a&&splitArea(a,c.p1,w);
     if(!nb){flash('La linea non attraversa l\'area: riprova');c.p1=null;c.step='p1';return}c.copies++;flash(`Area divisa in due: ${aName(a)} e ${aName(nb)}. Tocca un'altra area o Fine`);c.aid=null;c.p1=null;c.step='pickA'}}
+/* v0.10.9.8 · Rendi parallelo (da SimplyCAD v21.8): il muro ruota sulla direzione del riferimento e tiene la lunghezza.
+   Perno: l'estremo collegato ad altri muri; se lo sono tutti e due (o nessuno), quello lontano dal tocco. I muri attaccati all'estremo che si muove seguono, o restano fermi se in Misura è scelto così */
+function makeParallel(rid,id,tap,perp){const r=edgeById(rid),e=edgeById(id),N=NM();if(!r||!e)return null;const RA=N[r.a],RB=N[r.b],A=N[e.a],B=N[e.b],R0=Math.hypot(RB.x-RA.x,RB.y-RA.y),L=Math.hypot(B.x-A.x,B.y-A.y);
+  if(R0<1||L<1){flash('Muro troppo corto');return null}let ux=(RB.x-RA.x)/R0,uy=(RB.y-RA.y)/R0;if(perp)[ux,uy]=[-uy,ux];if(ux*(B.x-A.x)+uy*(B.y-A.y)<0){ux=-ux;uy=-uy}
+  const deg=nid=>S.edges.filter(x=>x!==e&&(x.a===nid||x.b===nid)).length,ca=deg(e.a)>0,cb=deg(e.b)>0;
+  let piv;if(ca&&!cb)piv='a';else if(cb&&!ca)piv='b';else piv=Math.hypot(tap.x-A.x,tap.y-A.y)<Math.hypot(tap.x-B.x,tap.y-B.y)?'b':'a';
+  const mv=piv==='a'?'b':'a',P=piv==='a'?A:B,sg=piv==='a'?1:-1,Q={x:r1(P.x+sg*ux*L),y:r1(P.y+sg*uy*L)};
+  if(Math.hypot(Q.x-N[e[mv]].x,Q.y-N[e[mv]].y)<0.05){flash(`Già ${perp?'perpendicolare':'parallelo'}`);return null}
+  if(last.lenFree)detachEnd(e,mv);const M=NM()[e[mv]];M.x=Q.x;M.y=Q.y;
+  return `Muro reso ${perp?'perpendicolare':'parallelo'} (perno: estremo ${ca!==cb?'collegato':'lontano dal tocco'}). Tocca un altro muro con lo stesso riferimento, o Fine`}
 function addNode(x,y){const n={id:S.nid++,x,y};S.nodes.push(n);return n.id}
 function addEdge(a,b,kind){
   if(a===b)return null;
@@ -1654,6 +1664,7 @@ const CMDL=[
   {g:'Linee e muri',k:'spezza',ic:'⫶',n:'Spezza',d:'divide in un punto'},
   {g:'Linee e muri',k:'dividi',ic:'┼',n:'Dividi in parti',d:'parti uguali'},
   {g:'Linee e muri',k:'unisci',ic:'⟷',n:'Unisci',d:'tratti allineati in uno'},
+  {g:'Linee e muri',k:'paral',ic:'∥',n:'Rendi parallelo',d:'raddrizza un muro sulla direzione di un altro'},
   {g:'Linee e muri',k:'divarea',ic:'✂',n:'Dividi area',d:'tocca l\'area e traccia la linea: diventa due'},
   {g:'Linee e muri',k:'stacca',ic:'⛓',n:'Stacca',d:'il muro dagli altri: poi si muove da solo'},
   {g:'Selezione',k:'tutto',ic:'⬚',n:'Seleziona tutto',d:''},
@@ -1681,7 +1692,7 @@ function startCmd(k){
   tool='sel';const c=CMDL.find(x=>x.k===k);
   CMD={k,ic:c.ic,n:c.n,snap:JSON.stringify(S),undoLen:undo.length,step:null,keep:true,chain:false,copies:0};
   if(NEEDSEL.includes(k))CMD.step=(sel.size||selA.size)?firstStep(k):'sel';
-  else CMD.step={chiudi:'gap',offset:'pickE',taglia:'pickE',estendi:'pickE',angolo:'pickE1',smusso:'vals',spezza:'pickP',dividi:'pickE',unisci:'pickE',stacca:'pickE',divarea:'pickA'}[k];
+  else CMD.step={chiudi:'gap',offset:'pickE',taglia:'pickE',estendi:'pickE',angolo:'pickE1',smusso:'vals',spezza:'pickP',dividi:'pickE',unisci:'pickE',stacca:'pickE',divarea:'pickA',paral:'pickE'}[k];
   if(k==='specchia')CMD.keep=true;
   if(k==='scala'&&CMD.step!=='sel')CMD.step='base';
   showCbox();if(CMD.step==='vals')askVals();
@@ -1696,6 +1707,7 @@ function cmdText(){const c=CMD;if(c.k==='quota'||c.k==='mis')return qText(c);if(
   if(c.k==='chiudi'){const n=gapList().length;t=n?`${n} ${n===1?'estremo aperto':'estremi aperti'}: tocca un pallino rosso per chiuderlo, oppure «Chiudi tutti»`:'Nessun estremo aperto vicino a un altro muro (entro '+GAPD+' cm)'}
   if(c.k==='unisci')t='Tocca un tratto: si unisce ai tratti allineati collegati';
   if(c.k==='stacca')t='Tocca il muro o la linea da staccare dagli altri';
+  if(c.k==='paral')t=c.ref==null?'1/2 · Tocca il muro di riferimento':`2/2 · Tocca il muro da rendere ${c.perp?'perpendicolare':'parallelo'}, vicino all'estremo che deve muoversi`;
   if(c.k==='divarea')t=c.step==='pickA'?'Tocca dentro l\'area da dividere':c.step==='p1'?'Tocca il primo punto della linea di divisione (si aggancia a muri e spigoli)':'Tocca il secondo punto: l\'area si divide lungo la linea';
   if(c.k==='fig')t={rett:['Tocca il primo spigolo','Tocca lo spigolo opposto, oppure ⌨ misure'],pol:['Tocca il centro','Tocca un vertice, oppure ⌨ lati e raggio'],cer:['Tocca il centro','Tocca un punto della circonferenza, oppure ⌨ raggio'],
     semi:['Tocca un estremo del diametro','Tocca l\'altro estremo, oppure ⌨ diametro','Tocca da che parte va il semicerchio'],arco:['Tocca il punto di inizio','Tocca il punto di fine','Tocca un punto da cui passa l\'arco, oppure ⌨ freccia']}[c.ft][+c.step[1]-1];
@@ -1720,6 +1732,7 @@ function showCbox(){
   if(c.k==='pil')o+=pilCbox();
   if(c.k==='chiudi'&&gapList().length)o+=`<button class="b" id="cbAll">🧲 Chiudi tutti</button>`;
   if(c.k==='ruota'||c.k==='scala')o+=`<button class="b ${c.copy?'on':''}" id="cbCopy">Copia: ${c.copy?'sì':'no'}</button>`;
+  if(c.k==='paral')o+=`<button class="b ${c.perp?'':'on'}" id="cbPa">∥ Parallelo</button><button class="b ${c.perp?'on':''}" id="cbPe">⟂ Perpendicolare</button>`;
   if(c.k==='specchia')o+=`<button class="b ${c.keep?'on':''}" id="cbKeep">Tieni l'originale: ${c.keep?'sì':'no'}</button>`;
   if(c.k==='offset')o+=`<button class="b ${c.chain?'on':''}" id="cbChain">Tutta la figura: ${c.chain?'sì':'no'}</button><button class="b" id="cbKp">⌨ ${fmt(lastOff)} cm</button>`;
   if(c.k==='smusso'&&c.step!=='vals')o+=`<button class="b" id="cbKp">⌨ ${fmt(lastSm[0])} / ${fmt(lastSm[1])} cm</button>`;
@@ -1738,6 +1751,7 @@ function showCbox(){
   if($('cbSt'))$('cbSt').onclick=()=>pickOpt($('cbSt'),Object.entries(STN),c.st,v=>{c.st=v;showCbox()});
   if($('cbCopy'))$('cbCopy').onclick=()=>{c.copy=!c.copy;showCbox();render()};
   if($('cbKeep'))$('cbKeep').onclick=()=>{c.keep=!c.keep;showCbox();render()};
+  if($('cbPa'))$('cbPa').onclick=()=>{c.perp=false;showCbox();render()};if($('cbPe'))$('cbPe').onclick=()=>{c.perp=true;showCbox();render()};
   if($('cbChain'))$('cbChain').onclick=()=>{c.chain=!c.chain;showCbox();render()};
   if($('cbOrtho'))$('cbOrtho').onclick=()=>{setAng(ortho?15:90);showCbox()};
 }
@@ -1816,6 +1830,7 @@ function cmdPoint(cur,a){
       const wf=toW(a.sx,a.sy);
       if(c.k==='taglia'){pushUndo();if(trimEdge(id,wf)){c.copies++;changed()}else{undo.pop();flash('Nessun incrocio: niente da rifilare')}break}
       if(c.k==='estendi'){pushUndo();if(extendEdge(id,wf)){c.copies++;changed()}else{undo.pop();flash('Nessuna linea da raggiungere in quella direzione')}break}
+      if(c.k==='paral'){if(c.ref==null){c.ref=id;render();break}if(id===c.ref){flash('Tocca un altro muro');break}pushUndo();const r=makeParallel(c.ref,id,wf,c.perp);if(r){c.copies++;changed();const e=edgeById(id),N=NM();addMark((N[e.a].x+N[e.b].x)/2,(N[e.a].y+N[e.b].y)/2,c.perp?'⟂':'∥','#0f9d58');flash(r)}else undo.pop();break}
       if(c.k==='stacca'){sel=new Set([id]);const u0=undo.length;detachSel();if(undo.length>u0){c.copies++;const e=edgeById(id),N=NM();addMark((N[e.a].x+N[e.b].x)/2,(N[e.a].y+N[e.b].y)/2,'⛓','#0f9d58')}sel.clear();render();break}
       if(c.k==='unisci'){pushUndo();const n=joinEdges(chainOf(id));if(n){c.copies++;changed()}else{undo.pop();flash('Nessun tratto allineato collegato')}break}
       if(c.k==='misura'){endCmd(true);sel=new Set([id]);kpEdit(id);return}
@@ -2026,6 +2041,7 @@ function drawCmdPreview(){
       if(cursor){const p=pt(cursor);label(p.x,p.y-24,R0.info,'#0f9d58')}}}
   if(c.k==='spezza'&&cursor&&cursor.type==='edge')drawMark(cursor.x,cursor.y,'⫶','#0f9d58',1);
   if(c.k==='op'&&cursor){const gh=opGhost(cursor);if(gh&&!gh.bad)drawOp(gh,true);else if(gh&&gh.bad){const p=pt(cursor);label(p.x,p.y-26,gh.bad,'#d03030')}}
+  if(c.k==='paral'&&c.ref!=null){const e=edgeById(c.ref);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}}
   if(c.k==='offset'&&c.step==='side'){const e=edgeById(c.eid);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}}
   if((c.k==='angolo'||c.k==='smusso')&&c.e1){const e=edgeById(c.e1);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}}
   g.restore();
@@ -3527,7 +3543,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.7',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.8',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
