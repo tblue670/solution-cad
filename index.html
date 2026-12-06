@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.12</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.13</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -2914,11 +2914,22 @@ function elPoint(p){
 function elFinishPoly(){if(!EL.dp||!EL.dp.pts||EL.dp.pts.length<3){flash('Servono almeno 3 punti');return}const P2=EL.dp.pts;if(KP)kpClose();if(areaUV(P2)<1){flash('Forma troppo piccola');return}addWA(P2)}
 function elTool(t,mk){if(KP)kpClose();if(P&&P.mode==='wa')closePanel(true);EL.tool=EL.tool===t&&(EL.mk||null)===(mk||null)?'sel':t;EL.mk=EL.tool==='sel'?null:mk||null;EL.op=null;EL.dp=null;EL.sel=null;ecur=null;renderElev();updBar()}
 function waFit(w,R){const B=waBox(w),kx=(R.u1-R.u0)/((B.u1-B.u0)||1),ky=(R.v1-R.v0)/((B.v1-B.v0)||1);w.pts=w.pts.map(q=>({u:r1(R.u0+(q.u-B.u0)*kx),v:r1(R.v0+(q.v-B.v0)*ky)}))}
-function kpRectVals(f){if(!KP)return null;const c=KP.cmp||{a:0,b:f.L},v=KP.fields.map(x=>num(x.val)||0),R={u0:c.a+v[0],u1:c.b-v[1],v0:v[2],v1:f.H-v[3]};return(R.u1-R.u0>=1&&R.v1-R.v0>=1&&R.u0>=c.a-0.01&&R.v0>=0&&R.u1<=c.b+0.01&&R.v1<=f.H+0.01)?R:null}
-function campoName(f,c){const C=faceCampi(f),i=C.findIndex(x=>Math.abs(x.a-c.a)<0.01&&Math.abs(x.b-c.b)<0.01);return C.length>1?`campo ${i+1} di ${C.length} · ${fmt(r1(c.b-c.a))} cm`:`parete · ${fmt(r1(c.b-c.a))} cm`}
-function kpCampo(f){return{extra:()=>faceCampi(f).length>1?`<div class="seg"><button class="b" id="kpCmp" style="width:100%">⇔ ${campoName(f,KP.cmp)} ▾</button></div>`:'',
-  bind:()=>{const b=$('kpCmp');if(b)b.onclick=()=>slPick(b,faceCampi(f).map((c,i)=>({c,t:campoName(f,c),on:Math.abs(c.a-KP.cmp.a)<0.01})),it=>{KP.cmp=it.c;renderKp();renderElev()})}}}
-function kpRect(){const f=elFace();const C=faceCampi(f),c0=EL.cmp&&C.find(c=>Math.abs(c.a-EL.cmp.a)<0.01&&Math.abs(c.b-EL.cmp.b)<0.01);kpOpen({mode:'erect',cmp:c0||C.slice().sort((p,q)=>(q.b-q.a)-(p.b-p.a))[0],...kpCampo(f),title:(EL.mk==='nic'?'Nicchia':'Rettangolo')+' · distanze dai bordi (cm)',okLabel:'Crea',fields:[{label:'Sinistra',val:'0'},{label:'Destra',val:'0'},{label:'Terra',val:'0'},{label:'Soffitto',val:'0'}],
+function kpRectVals(f){if(!KP)return null;const c=KP.cmp||{a:0,b:f.L},F={};for(const x of KP.fields){const t=String(x.val==null?'':x.val).trim();F[x.label.split(' ')[0]]=t===''?null:num(t)}
+  /* v0.10.9.13 (Silvio): Larghezza e Altezza + distanze dai bordi della zona; ciò che è vuoto non conta */
+  const ax=(S0,d1,d2,a,b)=>{if(S0>0){const u0=d1!=null?a+d1:d2!=null?b-d2-S0:a;return[u0,u0+S0]}return[a+(d1||0),b-(d2||0)]};
+  const [u0,u1]=ax(F.Larghezza,F.Sinistra,F.Destra,c.a,c.b),[v0,v1]=ax(F.Altezza,F.Terra,F.Soffitto,0,f.H),R={u0:r1(u0),u1:r1(u1),v0:r1(v0),v1:r1(v1)};
+  return(R.u1-R.u0>=1&&R.v1-R.v0>=1&&R.u0>=c.a-0.01&&R.v0>=-0.01&&R.u1<=c.b+0.01&&R.v1<=f.H+0.01)?R:null}
+/* v0.10.9.13 (Silvio): zone = campi divisi anche ai lati di porte e finestre; nel ⌨ Sinistra/Destra si misurano dai bordi della zona */
+function zEnd(f,u){if(u<0.5)return'inizio parete';if(u>f.L-0.5)return'fine parete';const x=faceX(f).find(x=>Math.abs(x.a-u)<0.6||Math.abs(x.b-u)<0.6);if(x)return x.pil?'pilastro':'muro '+fmt(+x.e.th||r1(x.b-x.a));
+  const h=opRects(f,true).find(h=>Math.abs(h.a-u)<0.6||Math.abs(h.b-u)<0.6);return h?(OPT[h.op.ty]?OPT[h.op.ty].n.toLowerCase():'apertura'):fmt(r1(u))}
+function faceZones(f){const out=[],H=opRects(f,true);for(const c of faceCampi(f)){const cuts=[...new Set(H.flatMap(h=>[r1(h.a),r1(h.b)]).filter(x=>x>c.a+0.5&&x<c.b-0.5))].sort((a,b)=>a-b),P=[c.a,...cuts,c.b];
+  for(let i=0;i+1<P.length;i++){const a=P[i],b=P[i+1];if(b-a<1)continue;const op=H.find(h=>h.a<=a+0.5&&h.b>=b-0.5);out.push({a,b,z:1,op:!!op,n:op?`${OPT[op.op.ty]?OPT[op.op.ty].n.toLowerCase():'apertura'} (sopra e sotto) · ${fmt(r1(b-a))} cm`:`tra ${zEnd(f,a)} e ${zEnd(f,b)} · ${fmt(r1(b-a))} cm`})}}return out}
+function zoneList(f){const C=faceCampi(f),Z=faceZones(f),out=Z.slice();for(const c of C)if(!Z.some(z=>Math.abs(z.a-c.a)<0.01&&Math.abs(z.b-c.b)<0.01))out.push(c);return out}
+function zoneFor(f,u0,u1){return zoneList(f).filter(z=>z.a<=u0+0.01&&z.b>=u1-0.01).sort((p,q)=>(p.b-p.a)-(q.b-q.a))[0]||campoAt(f,(u0+u1)/2)}
+function campoName(f,c){if(c&&c.n)return c.n;const C=faceCampi(f),i=C.findIndex(x=>Math.abs(x.a-c.a)<0.01&&Math.abs(x.b-c.b)<0.01);return C.length>1?`campo ${i+1} di ${C.length} · ${fmt(r1(c.b-c.a))} cm`:`parete · ${fmt(r1(c.b-c.a))} cm`}
+function kpCampo(f){return{extra:()=>zoneList(f).length>1?`<div class="seg"><button class="b" id="kpCmp" style="width:100%">⇔ ${campoName(f,KP.cmp)} ▾</button></div>`:'',
+  bind:()=>{const b=$('kpCmp');if(b)b.onclick=()=>slPick(b,zoneList(f).map((c,i)=>({c,t:campoName(f,c),on:Math.abs(c.a-KP.cmp.a)<0.01&&Math.abs(c.b-KP.cmp.b)<0.01})),it=>{KP.cmp=it.c;if(EL)EL.cmp=it.c;renderKp();renderElev()})}}}
+function kpRect(){const f=elFace();const C=zoneList(f),c0=EL.cmp&&C.find(c=>Math.abs(c.a-EL.cmp.a)<0.01&&Math.abs(c.b-EL.cmp.b)<0.01);kpOpen({mode:'erect',cmp:c0||C.filter(c=>!c.op).sort((p,q)=>(q.b-q.a)-(p.b-p.a))[0]||C[0],...kpCampo(f),title:(EL.mk==='nic'?'Nicchia':'Rettangolo')+' · misure (cm) · vuoto = non conta',okLabel:'Crea',fields:[{label:'Larghezza',val:''},{label:'Altezza',val:''},{label:'Sinistra',val:''},{label:'Destra',val:''},{label:'Terra',val:''},{label:'Soffitto',val:''}],
   ok:()=>{const R=kpRectVals(f);if(!R){KP.msg='Misure non valide o fuori dalla parete';renderKp();return}kpClose();addWA(rectPts(R),EL.mk==='nic'?'nic':undefined)}})}
 function kpPoly(){kpOpen({mode:'fld',title:'Tratto successivo',okLabel:'Metti',fields:[{label:'Lunghezza cm',val:''},{label:'Angolo ° (vuoto = dritto)',val:''}],
   extra:()=>`<div class="seg">${[[0,'→'],[90,'↑'],[180,'←'],[270,'↓']].map(d=>`<button class="b" data-ekd="${d[0]}">${d[1]}</button>`).join('')}</div><div class="seg"><button class="b" id="kpEEnd">✓ Fine</button></div>`,
@@ -2929,7 +2940,7 @@ function kpPolyOk(deg){const L=num(KP.fields[0].val),Av=KP.fields[1].val,P2=EL.d
   const q=P2[P2.length-1],f=elFace();elPoint({u:Math.max(0,Math.min(f.L,r1(q.u+Math.cos(a)*L))),v:Math.max(0,Math.min(f.H,r1(q.v+Math.sin(a)*L)))});
   if(KP){KP.fields.forEach(x=>{x.val='';x.fresh=false});KP.act=0;renderKp()}}
 function kpWA(id,which){const w=(S.wa||[]).find(x=>x.id===id),f=w&&faceGeo(w.eid,w.side);if(!f)return;const B=waBox(w),bad=()=>{KP.msg='Non entra nella parete';renderKp()};
-  if(!which){const cw=campoAt(f,(B.u0+B.u1)/2);kpOpen({mode:'erect',cmp:cw,...kpCampo(f),title:'Distanze dai bordi (cm)',okLabel:'Applica',fields:[{label:'Sinistra',val:fmt(r1(B.u0-cw.a))},{label:'Destra',val:fmt(r1(cw.b-B.u1))},{label:'Terra',val:fmt(B.v0)},{label:'Soffitto',val:fmt(f.H-B.v1)}],
+  if(!which){const cw=zoneFor(f,B.u0,B.u1);kpOpen({mode:'erect',cmp:cw,...kpCampo(f),title:'Misure (cm) · vuoto = non conta',okLabel:'Applica',fields:[{label:'Larghezza',val:fmt(r1(B.u1-B.u0))},{label:'Altezza',val:fmt(r1(B.v1-B.v0))},{label:'Sinistra',val:fmt(r1(B.u0-cw.a))},{label:'Destra',val:''},{label:'Terra',val:fmt(B.v0)},{label:'Soffitto',val:''}],
     ok:()=>{const R=kpRectVals(f);if(!R)return bad();pushUndo();waFit(w,R);kpClose();changed()}});return}
   if(which==='s'){kpOpen({mode:'fld',title:'Larghezza e altezza (da in basso a sinistra)',okLabel:'Applica',fields:[{label:'Larghezza cm',val:fmt(B.u1-B.u0)},{label:'Altezza cm',val:fmt(B.v1-B.v0)}],
     ok:()=>{const a=num(KP.fields[0].val),b=num(KP.fields[1].val);if(!(a>=1&&b>=1)||B.u0+a>f.L+0.01||B.v0+b>f.H+0.01)return bad();pushUndo();waFit(w,{u0:B.u0,u1:B.u0+a,v0:B.v0,v1:B.v0+b});kpClose();changed()}});return}
@@ -3059,7 +3070,7 @@ function elBar0(){
   else{$('gEl').classList.add('show');const nm=faceName(f);$('hEl').textContent=`▥ ${nm==='esterno'?'Parete esterna':'Verso '+nm}`}
   setTimeout(barOvf,0)}
 $('eRect').onclick=()=>elTool('rect');$('eOp').onclick=()=>slPick($('eOp'),Object.entries(OPT).filter(([k,v])=>!v.hid).map(([k,v])=>({k,t:`${v.ic} ${v.n} · ${fmt(OPDEF[k].w)}×${fmt(OPDEF[k].h)}`,on:k===(last.oty||'bat')})),it=>elOpTool(it.k));$('eNic').onclick=()=>elTool('rect','nic');$('ePoly').onclick=()=>elTool('poly');
-$('eAll').onclick=()=>{const f=elFace();if(!f)return;const C=faceCampi(f);if(C.length<2){addWA(rectPts({u0:0,u1:f.L,v0:0,v1:f.H}));return}slPick($('eAll'),[...C.map(c=>({c,t:campoName(f,c)})),{c:{a:0,b:f.L},t:`Tutta la parete · ${fmt(r1(f.L))} cm (senza i muri)`}],it=>addWA(rectPts({u0:it.c.a,u1:it.c.b,v0:0,v1:f.H})))};
+$('eAll').onclick=()=>{const f=elFace();if(!f)return;const C=zoneList(f).filter(c=>!c.op);if(C.length<2){addWA(rectPts({u0:0,u1:f.L,v0:0,v1:f.H}));return}slPick($('eAll'),[...C.map(c=>({c,t:campoName(f,c)})),{c:{a:0,b:f.L},t:`Tutta la parete · ${fmt(r1(f.L))} cm (senza i muri)`}],it=>addWA(rectPts({u0:it.c.a,u1:it.c.b,v0:0,v1:f.H})))};
 $('eZoc').onclick=()=>{const f=elFace();if(f)addWA(rectPts({u0:0,u1:f.L,v0:0,v1:Math.min(f.H,last.zh||10)}),'zoc')};
 $('ePrev').onclick=()=>elStep(-1);$('eNext').onclick=()=>elStep(1);$('eClose').onclick=closeElev;$('eX').onclick=closeElev;$('eFit').onclick=()=>{elFit();renderElev()};
 $('eNo').onclick=()=>{if(KP)kpClose();EL.tool='sel';EL.dp=null;ecur=null;renderElev();updBar()};
@@ -3582,7 +3593,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.12',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.13',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
