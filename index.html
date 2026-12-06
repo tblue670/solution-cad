@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.1.1</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -247,7 +247,7 @@ input[type=range]{width:100%}
   <div class="mg">Pianta da ricalcare</div>
   <button class="b" id="bCalIn">🖼 Importa pianta <small>immagine, foto, PDF</small></button>
   <button class="b" id="bCalSet">🖼 Calco: scala e posizione</button>
-  <input type="file" id="calFile" accept="image/*,application/pdf,.pdf" style="display:none">
+  <input type="file" id="calFile" accept="image/*" style="display:none"><input type="file" id="calPdf" accept="application/pdf,.pdf" style="display:none">
   <div class="mg">Tablet e dito</div>
   <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>
   <button class="b" id="bScale">🖨 Scala di stampa <small id="bScaleT">1:100</small></button>
@@ -3372,7 +3372,8 @@ let DL=null;try{window.claude&&window.claude.use&&window.claude.use('downloads')
 let FH=null;const INFR=(()=>{try{return window.self!==window.top}catch(e){return true}})(),CANPK=!INFR&&!!window.showSaveFilePicker;
 /* ===== v0.10.9.1 · Calco: pianta importata (immagine o PDF) sul livello 0, messa in scala con due punti ===== */
 const CALIMG=new Map();let CALM=null;
-const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+const PDFJS_CDN='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/',PDFJS=/github\.io$/.test(location.hostname)?new URL('pdfjs/',location.href).href:PDFJS_CDN;
+async function pdfLib(){try{const l=await import(PDFJS+'pdf.min.mjs');l.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.mjs';return l}catch(e){if(PDFJS===PDFJS_CDN)throw e;const l=await import(PDFJS_CDN+'pdf.min.mjs');l.GlobalWorkerOptions.workerSrc=PDFJS_CDN+'pdf.worker.min.mjs';return l}}
 const idbCal=()=>new Promise((ok,ko)=>{const r=indexedDB.open('solutioncad_cal',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
 async function idbPut(k,v){try{const db=await idbCal();await new Promise(ok=>{const t=db.transaction('img','readwrite');t.objectStore('img').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}}
 async function idbGet(k){try{const db=await idbCal();return await new Promise(ok=>{const q=db.transaction('img').objectStore('img').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
@@ -3428,23 +3429,24 @@ function renderCalPanel(){if(!P||P.mode!=='cal')return;const c=calById(P.id);if(
   $('cLk').onclick=()=>{c.lock=!c.lock;upd();renderCalPanel()};$('cVis').onclick=()=>{if(ly){ly.vis=ly.vis?0:1;upd();renderCalPanel()}};
   $('cDel').onclick=()=>{pushUndo();S.cals=S.cals.filter(x=>x.id!==c.id);closePanel(true);changed();flash('Calco tolto (Annulla per riaverlo)')};
   $('pOk').onclick=()=>closePanel(true)}
-async function calFromFile(f){const isPdf=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name);let url,iw,ih;
+async function calFromFile(f){let isPdf=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name);try{const h=new Uint8Array(await f.slice(0,5).arrayBuffer());if(String.fromCharCode(...h)==='%PDF-')isPdf=true}catch(e){}let url,iw,ih;
   const toJpg=(src,w0,h0)=>{const k=Math.min(1,3000/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return{url:c.toDataURL('image/jpeg',0.85),iw:c.width,ih:c.height}};
-  try{if(isPdf){flash('Apro il PDF…');const lib=await import(PDFJS+'pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.mjs';const pdf=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+  try{if(isPdf){flash('Apro il PDF…');let lib;try{lib=await pdfLib()}catch(e){flash('Non riesco a scaricare il lettore PDF: serve la connessione la prima volta');return}const pdf=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
       let pn=1;if(pdf.numPages>1)pn=await new Promise(ok=>slPick($('mnFile'),Array.from({length:pdf.numPages},(_,i)=>({v:i+1,t:'Pagina '+(i+1)+' di '+pdf.numPages})),it=>ok(it.v)));
       const pg=await pdf.getPage(pn),v0=pg.getViewport({scale:1}),k=Math.min(4,3000/Math.max(v0.width,v0.height)),vp=pg.getViewport({scale:k}),cv2=document.createElement('canvas');cv2.width=Math.round(vp.width);cv2.height=Math.round(vp.height);
       const x2=cv2.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,cv2.width,cv2.height);await pg.render({canvasContext:x2,viewport:vp}).promise;({url,iw,ih}=toJpg(cv2,cv2.width,cv2.height))}
     else{const u0=URL.createObjectURL(f);const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u0});({url,iw,ih}=toJpg(im,im.naturalWidth,im.naturalHeight));URL.revokeObjectURL(u0)}}
-  catch(e){flash(isPdf?'Non riesco ad aprire il PDF (serve la connessione la prima volta)':'Immagine non leggibile');return}
+  catch(e){flash(isPdf?'Non riesco ad aprire il PDF: '+((e&&(e.name==='PasswordException'?'è protetto da password':e.message))||'errore sconosciuto'):'Immagine non leggibile: se è un PDF scegli File › Importa pianta › PDF');return}
   pushUndo();if(!S.cals)S.cals=[];lyList();const id='c'+Date.now().toString(36),r=$('plan').getBoundingClientRect(),a=toW(0,0),b=toW(r.width,r.height),W0=Math.max(200,(b.x-a.x)*0.7),c={id,name:f.name.replace(/\.[^.]+$/,''),x:(a.x+b.x)/2-W0/2,y:(a.y+b.y)/2-W0*ih/iw/2,w:W0,iw,ih,rot:0,op:0.5,lock:false};
   S.cals.push(c);calPut(id,url);save();changed();openCal(id);calStart('scale')}
-$('bCalIn').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));$('calFile').click()};
+$('bCalIn').onclick=()=>slPick($('mnFile'),[{v:'calFile',t:'🖼 Immagine o foto'},{v:'calPdf',t:'📄 PDF'}],it=>{document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));$(it.v).click()});
+$('calPdf').onchange=async()=>{const f=$('calPdf').files[0];$('calPdf').value='';if(f)await calFromFile(f)};
 $('calFile').onchange=async()=>{const f=$('calFile').files[0];$('calFile').value='';if(f)await calFromFile(f)};
 $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));const c=(S.cals||[]).at(-1);if(!c){flash('Nessun calco: prima File › Importa pianta');return}openCal(c.id)};
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.1.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
