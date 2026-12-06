@@ -37,7 +37,7 @@ html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-a
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #v3{position:relative;flex:1;min-width:0;border-left:1px solid var(--bd);background:var(--v3);touch-action:none}
 #v3 canvas{display:block}
-#v3 .tools{position:absolute;right:8px;top:8px;display:flex;gap:6px}
+#v3 .tools{position:absolute;right:8px;top:8px;display:flex;gap:6px}#v3 .lum3{display:flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--bd);border-radius:10px;padding:0 10px;font-size:17px;color:#d99a00}#v3 .lum3 input{width:110px;accent-color:#e0a800}
 .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;padding:20px;text-align:center}
 #panel{flex-direction:column;position:fixed;right:12px;top:66px;width:320px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);overflow:hidden;background:var(--surf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:30;display:none}
 #panel .hd{padding:8px 8px 8px 14px;font-weight:600;font-size:15px;border-bottom:1px solid var(--bd);cursor:move;touch-action:none;display:flex;align-items:center;gap:6px;flex:none}
@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.11</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.12</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -184,7 +184,7 @@ input[type=range]{width:100%}
 </div>
 <div id="main">
   <div id="plan"><canvas id="cv"></canvas><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div></div>
-  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3fit">⤢</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
+  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3fit">⤢</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
@@ -306,7 +306,6 @@ input[type=range]{width:100%}
   <button class="b" id="sQE">📐 Quote nuove: fine <small id="sQET"></small></button>
   <button class="b" id="sQm">📐 Quote <small id="sQmT"></small></button>
   <div class="mg">3D</div>
-  <div class="srow"><span>☀ Luminosità</span><input type="range" id="sLum" min="30" max="200" step="10"><small id="sLumT"></small></div>
   <button class="b" id="sCso">▧ Controsoffitti <small id="sCsoT"></small></button>
 </div>
 <div id="m3d" class="dd">
@@ -3478,8 +3477,7 @@ const wdmTxt=()=>{$('bWdm').textContent='Muri: '+WDMN[last.wdm||'pieno']};wdmTxt
 const CSON={sotto:'pieni da sotto, invisibili da sopra',trasp:'trasparenti',pieno:'sempre pieni'};
 function setUpd(){try{$('bFingT').textContent=FINGN[last.fing||'fix']}catch(e){}$('sSnapT').textContent=last.nosnap?'spento':'acceso';$('sTxHT').textContent=fmt(last.txmm||2.5)+' mm';
   const tc=TXCOL.find(c=>c[0]===(last.txcol||''));$('sTxCT').textContent=tc?tc[1]:'';const qc=TXCOL.find(c=>c[0]===(last.dimcol||''));$('sQCT').textContent=qc?qc[1]:'';
-  const qe=DIMEND.find(c=>c[0]===(last.dimend||'tick'));$('sQET').textContent=qe?qe[1]:'';$('sQmT').textContent=QMN[last.qm||'int'];
-  $('sLum').value=Math.round((last.lum||1)*100);$('sLumT').textContent=Math.round((last.lum||1)*100)+'%';$('sCsoT').textContent=CSON[last.cso||'sotto'];try{scaleLbl()}catch(e){}}
+  const qe=DIMEND.find(c=>c[0]===(last.dimend||'tick'));$('sQET').textContent=qe?qe[1]:'';$('sQmT').textContent=QMN[last.qm||'int'];$('sCsoT').textContent=CSON[last.cso||'sotto'];try{scaleLbl()}catch(e){}}
 $('bSet').onclick=e=>{e.stopPropagation();closeDD();setUpd();const d=$('mSet'),r=$('mnFile').getBoundingClientRect();d.classList.add('show');d.style.left=Math.max(6,Math.min(innerWidth-d.offsetWidth-6,r.left))+'px';d.style.top=(r.bottom+4)+'px'};
 const setAfter=()=>setTimeout(setUpd,0);
 $('sSnap').onclick=()=>{last.nosnap=!last.nosnap;save();updBar();render();if(EL)renderElev();setUpd()};
@@ -3488,9 +3486,11 @@ $('sTxC').onclick=()=>pickOpt($('sTxC'),TXCOL,last.txcol||'',v=>{last.txcol=v;sa
 $('sQC').onclick=()=>pickOpt($('sQC'),TXCOL,last.dimcol||'',v=>{last.dimcol=v;save();setUpd()});
 $('sQE').onclick=()=>pickOpt($('sQE'),DIMEND,last.dimend||'tick',v=>{last.dimend=v;save();setUpd()});
 $('sQm').onclick=()=>pickOpt($('sQm'),Object.entries(QMN).map(([k,v])=>[k,'Quote: '+v]),last.qm||'int',v=>{last.qm=v;try{qmTxt()}catch(e){}save();render();setUpd()});
-$('sLum').oninput=()=>{last.lum=Math.max(.3,Math.min(2,(+$('sLum').value||100)/100));$('sLumT').textContent=Math.round(last.lum*100)+'%';lum3d()};$('sLum').onchange=()=>save();
+/* luminosità: barra ☀ nella finestra del 3D, come in SimplyCAD; si salva nel progetto */
+function lumK(){const k=+S.l3;return k>0?Math.max(.3,Math.min(2.5,k)):1}
+$('lum3').oninput=()=>{S.l3=Math.max(.3,Math.min(2.5,(+$('lum3').value||100)/100));lum3d()};$('lum3').onchange=()=>{changed()};
 $('sCso').onclick=()=>pickOpt($('sCso'),Object.entries(CSON),last.cso||'sotto',v=>{last.cso=v;save();dirty3d=true;setUpd()});
-function lum3d(){if(!T||!T.sun)return;const k=last.lum||1;T.sun.intensity=1.6*k;if(T.hemi)T.hemi.intensity=1.1*k}
+function lum3d(){const k=lumK();if($('lum3')&&document.activeElement!==$('lum3'))$('lum3').value=Math.round(k*100);$('lum3').title='Luminosità del 3D · '+Math.round(k*100)+'%';if(!T||!T.sun)return;T.sun.intensity=1.6*k;if(T.hemi)T.hemi.intensity=1.1*k}
 const qmTxt=()=>{$('bQm').textContent='Quote: '+QMN[last.qm||'int']};qmTxt();$('bQm').onclick=()=>pickOpt($('bQm'),Object.entries(QMN).map(([k,v])=>[k,'Quote: '+v]),last.qm||'int',v=>{last.qm=v;qmTxt();save();render();flash('Quote '+QMN[last.qm])});
 $('bSkV').onclick=()=>{showSkins=!showSkins;$('bSkV').textContent='Skin visibili: '+(showSkins?'sì':'no');dirty3d=true;render()};
 $('bMkArea').onclick=makeAreaFromRoom;
@@ -3582,7 +3582,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.11',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.12',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -4008,7 +4008,7 @@ async function init3d(){
 }
 function resize3d(){if(!T)return;const r=$('v3').getBoundingClientRect();if(r.width<2)return;T.ren.setSize(r.width,r.height);T.cam.aspect=r.width/r.height;T.cam.updateProjectionMatrix()}
 function build3d(){
-  if(!T||!dirty3d)return;dirty3d=false;
+  if(!T||!dirty3d)return;dirty3d=false;lum3d();
   const{THREE,group}=T;
   for(const o of [...group.children]){group.remove(o);o.geometry&&o.geometry.dispose();if(o.material&&o.material.userData&&o.material.userData.tmp)o.material.dispose()}
   const polys=geom(),N=NM();
