@@ -15,7 +15,7 @@
 :root{--ink:#1d232b;--acc:#0b6bcb;--bd:#d5d9e0;--mut:#5d6773;--surf:#fff;--bg:#eef1f4;--plan:#f8f9fb;--v3:#dfe6ee;--soft:#eef5fd}
 body.dark{--ink:#e6e9ee;--acc:#3b8fe8;--bd:#3a434f;--mut:#9aa4b0;--surf:#1f252d;--bg:#11151a;--plan:#161b21;--v3:#1b2129;--soft:#1d3350}
 *{box-sizing:border-box}
-html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-user-select:none;user-select:none}
+html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}*{-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 #top,#bot{position:fixed;left:0;right:0;background:var(--surf);display:flex;align-items:center;gap:6px;padding:0 8px;z-index:10;overflow-x:auto;overflow-y:hidden;white-space:nowrap}
 #top{top:0;height:54px;border-bottom:1px solid var(--bd)}
 #bot{bottom:0;height:60px;border-top:1px solid var(--bd)}
@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.13</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.14</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -229,7 +229,7 @@ input[type=range]{width:100%}
   </div>
   <div class="grp" id="gElS">
     <span class="hint" id="hElS"></span>
-    <button class="b k big" id="eProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="eMis"><i>📏</i><span>Misure</span></button><button class="b k " id="eDup"><i>⧉</i><span>Duplica</span></button><button class="b k warn" id="eDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="eDesel"><i>✕</i><span>Deseleziona</span></button>
+    <button class="b k big" id="eProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="eMis"><i>📏</i><span>Misure</span></button><button class="b k " id="eDiv"><i>✂</i><span>Dividi</span></button><button class="b k " id="eDup"><i>⧉</i><span>Duplica</span></button><button class="b k warn" id="eDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="eDesel"><i>✕</i><span>Deseleziona</span></button>
   </div>
   <button class="ar" id="botAr" title="Altri comandi">›</button>
 </div>
@@ -299,6 +299,7 @@ input[type=range]{width:100%}
   <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>
   <button class="b" id="sSnap">⊙ Aggancio <small id="sSnapT"></small></button>
   <div class="mg">Testi, quote e stampa</div>
+  <button class="b" id="sMid">◦ Pallini a metà lato <small id="sMidT"></small></button>
   <button class="b" id="bScale">🖨 Scala di stampa <small id="bScaleT">1:100</small></button>
   <button class="b" id="sTxH">T Testi nuovi: altezza <small id="sTxHT"></small></button>
   <button class="b" id="sTxC">T Testi nuovi: colore <small id="sTxCT"></small></button>
@@ -632,6 +633,7 @@ function render(){
     if(a.type==='sol'){g.strokeStyle=TH.wallE;g.lineWidth=1.6;g.stroke();g.save();g.clip();g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=1;const bx=p.reduce((m,q)=>({x0:Math.min(m.x0,q.x),x1:Math.max(m.x1,q.x),y0:Math.min(m.y0,q.y),y1:Math.max(m.y1,q.y)}),{x0:1e9,x1:-1e9,y0:1e9,y1:-1e9});g.beginPath();for(let k=bx.x0-(bx.y1-bx.y0);k<bx.x1;k+=7){g.moveTo(k,bx.y1);g.lineTo(k+(bx.y1-bx.y0),bx.y0)}g.stroke();g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}
     if(a.type==='cso'||a.type==='sop'){g.setLineDash(a.type==='cso'?[8,5]:[3,4]);g.strokeStyle=hexA(a.color==='#f4f3ef'?'#8a94a0':a.color,.95);g.lineWidth=1.5;g.stroke();g.setLineDash([])}
     if(selA.has(a.id)){g.strokeStyle='#e8590c';g.lineWidth=3;g.stroke();
+      if(!a.fig&&selA.size===1)p.forEach((q,i)=>{const q2=p[(i+1)%p.length];g.fillStyle='rgba(232,89,12,.6)';g.beginPath();g.arc((q.x+q2.x)/2,(q.y+q2.y)/2,4.5,0,7);g.fill()});
       if(!a.fig)for(const q of p){g.fillStyle=TH.nodeF;g.strokeStyle='#e8590c';g.lineWidth=1.5;g.beginPath();g.arc(q.x,q.y,5,0,7);g.fill();g.stroke()}}
   }
   drawStairs();
@@ -1696,6 +1698,7 @@ function openMM(anchor){const m=$('mmenu');
 function selNodes(){const s=new Set();S.edges.forEach(e=>{if(sel.has(e.id)){s.add(e.a);s.add(e.b)}});return s}
 const NEEDSEL=['sposta','copia','ruota','specchia','scala','serie'];
 function startCmd(k){
+  if(k==='divarea'&&EL){elDivStart();return} /* v0.10.9.14 (Silvio): ogni comando vale anche nel prospetto */
   if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();$('menu').classList.remove('show');
   if(k==='tutto'){sel=new Set(S.edges.filter(e=>lyE('e',e)).map(e=>e.id));selA=new Set((S.areas||[]).filter(a=>lyE('a',a)).map(a=>a.id));tool='sel';dirty3d=true;render();updBar();return}
   if(k==='elimina'){if(sel.size)delSel();if(selA.size)delAreas();return}
@@ -2904,8 +2907,16 @@ function addWA(pts,type){if(!S.wa)S.wa=[];if(!S.wid)S.wid=1;pushUndo();type=type
   if(type==='nic'){w.pts=rectPts(waBox(w));Object.assign(w,{dp:last.ndp||15,thr:false,fin:true,ns:'new'})}
   S.wa.push(w);EL.sel=w.id;EL.tool='sel';EL.dp=null;ecur=null;changed();openWA(w.id);return w}
 function elPoint(p){
+  if(EL.tool==='div'){if(EL.sel==null){elDivPick(p);return}if(!EL.dp)EL.dp={pts:[]};EL.dp.pts.push(p);if(EL.dp.pts.length<2){renderElev();updBar();return}
+    const [A,B]=EL.dp.pts;EL.dp=null;const w=S.wa.find(x=>x.id===EL.sel);EL.tool='sel';
+    if(w){const P0=w.pts.map(q=>({x:q.u,y:q.v})),Ax={x:A.u,y:A.v},Bx={x:B.u,y:B.v};if(Math.hypot(Bx.x-Ax.x,Bx.y-Ax.y)<1){flash('I due punti coincidono');renderElev();updBar();return}
+      const P1=halfPoly(P0,Ax,Bx,1),P2=halfPoly(P0,Ax,Bx,-1);
+      if(P1.length<3||P2.length<3||Math.abs(shoe(P1))<10||Math.abs(shoe(P2))<10){flash('La linea non taglia l\'area');renderElev();updBar();return}
+      pushUndo();const nb=JSON.parse(JSON.stringify(w));nb.id=S.wid++;nb.name='';w.pts=P1.map(q=>({u:r1(q.x),v:r1(q.y)}));nb.pts=P2.map(q=>({u:r1(q.x),v:r1(q.y)}));
+      S.wa.splice(S.wa.indexOf(w)+1,0,nb);changed();flash('✂ Area divisa in due: tocca la parte da cambiare')}
+    renderElev();updBar();return}
   if(EL.tool==='op'){addOpE(p.u,null);return}
-  if(EL.tool==='rect'){const f0=elFace();if(!EL.dp||!EL.dp.a){const c=campoAt(f0,p.u);EL.cmp=c;EL.dp={a:{u:Math.max(c.a,Math.min(c.b,p.u)),v:p.v},c};renderElev();updBar();return}const a=EL.dp.a,cc=EL.dp.c||{a:0,b:f0.L};p={u:Math.max(cc.a,Math.min(cc.b,p.u)),v:p.v};EL.dp=null;
+  if(EL.tool==='rect'){const f0=elFace();if(!EL.dp||!EL.dp.a){const c=campoAt(f0,p.u);EL.dp={a:{u:Math.max(c.a,Math.min(c.b,p.u)),v:p.v},c};renderElev();updBar();return}const a=EL.dp.a,cc=EL.dp.c||{a:0,b:f0.L};p={u:Math.max(cc.a,Math.min(cc.b,p.u)),v:p.v};EL.dp=null;
     if(Math.abs(p.u-a.u)<1||Math.abs(p.v-a.v)<1){flash('Rettangolo troppo piccolo: tocca l\'angolo opposto');EL.dp={a};renderElev();return}
     addWA(rectPts({u0:Math.min(a.u,p.u),u1:Math.max(a.u,p.u),v0:Math.min(a.v,p.v),v1:Math.max(a.v,p.v)}),EL.mk==='nic'?'nic':undefined);return}
   if(!EL.dp||!EL.dp.pts)EL.dp={pts:[]};const P2=EL.dp.pts;
@@ -2919,6 +2930,13 @@ function kpRectVals(f){if(!KP)return null;const c=KP.cmp||{a:0,b:f.L},F={};for(c
   const ax=(S0,d1,d2,a,b)=>{if(S0>0){const u0=d1!=null?a+d1:d2!=null?b-d2-S0:a;return[u0,u0+S0]}return[a+(d1||0),b-(d2||0)]};
   const [u0,u1]=ax(F.Larghezza,F.Sinistra,F.Destra,c.a,c.b),[v0,v1]=ax(F.Altezza,F.Terra,F.Soffitto,0,f.H),R={u0:r1(u0),u1:r1(u1),v0:r1(v0),v1:r1(v1)};
   return(R.u1-R.u0>=1&&R.v1-R.v0>=1&&R.u0>=c.a-0.01&&R.v0>=-0.01&&R.u1<=c.b+0.01&&R.v1<=f.H+0.01)?R:null}
+/* v0.10.9.14 · come SimplyCAD moveSide: il lato i si sposta parallelo a sé stesso di dist (lungo la sua normale sinistra); i lati vicini si allungano o si accorciano */
+function moveSideXY(P0,i,dist){const P=P0.map(q=>({...q})),n=P.length,j=(i+1)%n,a=P[i],c=P[j],L=Math.hypot(c.x-a.x,c.y-a.y);if(L<1e-6)return P;
+  const d={x:(c.x-a.x)/L,y:(c.y-a.y)/L},nn={x:-d.y,y:d.x},p0={x:a.x+nn.x*dist,y:a.y+nn.y*dist};
+  const X=(q,e)=>{const den=d.x*e.y-d.y*e.x;if(Math.abs(den)<1e-9)return null;const t=((q.x-p0.x)*e.y-(q.y-p0.y)*e.x)/den;return{x:p0.x+d.x*t,y:p0.y+d.y*t}};
+  const pr=P[(i+n-1)%n],nx=P[(j+1)%n],na=X(pr,{x:a.x-pr.x,y:a.y-pr.y}),nc=X(c,{x:nx.x-c.x,y:nx.y-c.y});
+  P[i]={...a,x:na?na.x:a.x+nn.x*dist,y:na?na.y:a.y+nn.y*dist};P[j]={...c,x:nc?nc.x:c.x+nn.x*dist,y:nc?nc.y:c.y+nn.y*dist};return P}
+const sideDist=(P,i,dx,dy)=>{const a=P[i],c=P[(i+1)%P.length],L=Math.hypot(c.x-a.x,c.y-a.y)||1;return(dx*-(c.y-a.y)+dy*(c.x-a.x))/L};
 /* v0.10.9.13 (Silvio): zone = campi divisi anche ai lati di porte e finestre; nel ⌨ Sinistra/Destra si misurano dai bordi della zona */
 function zEnd(f,u){if(u<0.5)return'inizio parete';if(u>f.L-0.5)return'fine parete';const x=faceX(f).find(x=>Math.abs(x.a-u)<0.6||Math.abs(x.b-u)<0.6);if(x)return x.pil?'pilastro':'muro '+fmt(+x.e.th||r1(x.b-x.a));
   const h=opRects(f,true).find(h=>Math.abs(h.a-u)<0.6||Math.abs(h.b-u)<0.6);return h?(OPT[h.op.ty]?OPT[h.op.ty].n.toLowerCase():'apertura'):fmt(r1(u))}
@@ -2926,10 +2944,10 @@ function faceZones(f){const out=[],H=opRects(f,true);for(const c of faceCampi(f)
   for(let i=0;i+1<P.length;i++){const a=P[i],b=P[i+1];if(b-a<1)continue;const op=H.find(h=>h.a<=a+0.5&&h.b>=b-0.5);out.push({a,b,z:1,op:!!op,n:op?`${OPT[op.op.ty]?OPT[op.op.ty].n.toLowerCase():'apertura'} (sopra e sotto) · ${fmt(r1(b-a))} cm`:`tra ${zEnd(f,a)} e ${zEnd(f,b)} · ${fmt(r1(b-a))} cm`})}}return out}
 function zoneList(f){const C=faceCampi(f),Z=faceZones(f),out=Z.slice();for(const c of C)if(!Z.some(z=>Math.abs(z.a-c.a)<0.01&&Math.abs(z.b-c.b)<0.01))out.push(c);return out}
 function zoneFor(f,u0,u1){return zoneList(f).filter(z=>z.a<=u0+0.01&&z.b>=u1-0.01).sort((p,q)=>(p.b-p.a)-(q.b-q.a))[0]||campoAt(f,(u0+u1)/2)}
-function campoName(f,c){if(c&&c.n)return c.n;const C=faceCampi(f),i=C.findIndex(x=>Math.abs(x.a-c.a)<0.01&&Math.abs(x.b-c.b)<0.01);return C.length>1?`campo ${i+1} di ${C.length} · ${fmt(r1(c.b-c.a))} cm`:`parete · ${fmt(r1(c.b-c.a))} cm`}
+function campoName(f,c){if(c&&c.n)return c.n;if(faceCampi(f).length<2)return `tutta la parete · ${fmt(r1(c.b-c.a))} cm`;const C=faceCampi(f),i=C.findIndex(x=>Math.abs(x.a-c.a)<0.01&&Math.abs(x.b-c.b)<0.01);return C.length>1?`campo ${i+1} di ${C.length} · ${fmt(r1(c.b-c.a))} cm`:`parete · ${fmt(r1(c.b-c.a))} cm`}
 function kpCampo(f){return{extra:()=>zoneList(f).length>1?`<div class="seg"><button class="b" id="kpCmp" style="width:100%">⇔ ${campoName(f,KP.cmp)} ▾</button></div>`:'',
   bind:()=>{const b=$('kpCmp');if(b)b.onclick=()=>slPick(b,zoneList(f).map((c,i)=>({c,t:campoName(f,c),on:Math.abs(c.a-KP.cmp.a)<0.01&&Math.abs(c.b-KP.cmp.b)<0.01})),it=>{KP.cmp=it.c;if(EL)EL.cmp=it.c;renderKp();renderElev()})}}}
-function kpRect(){const f=elFace();const C=zoneList(f),c0=EL.cmp&&C.find(c=>Math.abs(c.a-EL.cmp.a)<0.01&&Math.abs(c.b-EL.cmp.b)<0.01);kpOpen({mode:'erect',cmp:c0||C.filter(c=>!c.op).sort((p,q)=>(q.b-q.a)-(p.b-p.a))[0]||C[0],...kpCampo(f),title:(EL.mk==='nic'?'Nicchia':'Rettangolo')+' · misure (cm) · vuoto = non conta',okLabel:'Crea',fields:[{label:'Larghezza',val:''},{label:'Altezza',val:''},{label:'Sinistra',val:''},{label:'Destra',val:''},{label:'Terra',val:''},{label:'Soffitto',val:''}],
+function kpRect(){const f=elFace();const C=zoneList(f),c0=EL.cmp&&C.find(c=>Math.abs(c.a-EL.cmp.a)<0.01&&Math.abs(c.b-EL.cmp.b)<0.01);const dz=EL.dp&&EL.dp.a?zoneFor(f,EL.dp.a.u,EL.dp.a.u):null;kpOpen({mode:'erect',cmp:dz||c0||C.filter(c=>c.z&&!c.op).sort((p,q)=>(q.b-q.a)-(p.b-p.a))[0]||C[0],...kpCampo(f),title:(EL.mk==='nic'?'Nicchia':'Rettangolo')+' · misure (cm) · vuoto = non conta',okLabel:'Crea',fields:[{label:'Larghezza',val:''},{label:'Altezza',val:''},{label:'Sinistra',val:''},{label:'Destra',val:''},{label:'Terra',val:''},{label:'Soffitto',val:''}],
   ok:()=>{const R=kpRectVals(f);if(!R){KP.msg='Misure non valide o fuori dalla parete';renderKp();return}kpClose();addWA(rectPts(R),EL.mk==='nic'?'nic':undefined)}})}
 function kpPoly(){kpOpen({mode:'fld',title:'Tratto successivo',okLabel:'Metti',fields:[{label:'Lunghezza cm',val:''},{label:'Angolo ° (vuoto = dritto)',val:''}],
   extra:()=>`<div class="seg">${[[0,'→'],[90,'↑'],[180,'←'],[270,'↓']].map(d=>`<button class="b" data-ekd="${d[0]}">${d[1]}</button>`).join('')}</div><div class="seg"><button class="b" id="kpEEnd">✓ Fine</button></div>`,
@@ -3063,7 +3081,7 @@ function elBar0(){
   $('tLine').classList.remove('on');$('tSel').classList.remove('on');
   const f=elFace();if(!f)return;
   if(EL.tool!=='sel'){$('gElD').classList.add('show');const n=EL.dp&&EL.dp.pts?EL.dp.pts.length:0;
-    $('hElD').textContent=EL.tool==='op'?`${OPT[EL.oty||'bat'].ic} ${OPT[EL.oty||'bat'].n} · tocca la parete dove metterla, oppure ⌨ Misure`:EL.tool==='rect'?(EL.mk==='nic'?(EL.dp&&EL.dp.a?'▣ Nicchia · tocca l\'angolo opposto':'▣ Nicchia o foro · tocca il primo angolo, oppure ⌨ Misure'):EL.dp&&EL.dp.a?'▭ Tocca l\'angolo opposto':'▭ Tocca il primo angolo, oppure ⌨ Misure'):(n?`⬠ ${n} punti · tocca il successivo, o il primo per chiudere`:'⬠ Tocca il primo punto');
+    $('hElD').textContent=EL.tool==='div'?(EL.sel==null?'✂ Tocca l\'area da dividere':n?'✂ Tocca il secondo punto: l\'area si divide lungo la linea':'✂ Tocca il primo punto della linea che divide l\'area'):EL.tool==='op'?`${OPT[EL.oty||'bat'].ic} ${OPT[EL.oty||'bat'].n} · tocca la parete dove metterla, oppure ⌨ Misure`:EL.tool==='rect'?(EL.mk==='nic'?(EL.dp&&EL.dp.a?'▣ Nicchia · tocca l\'angolo opposto':'▣ Nicchia o foro · tocca il primo angolo, oppure ⌨ Misure'):EL.dp&&EL.dp.a?'▭ Tocca l\'angolo opposto':'▭ Tocca il primo angolo, oppure ⌨ Misure'):(n?`⬠ ${n} punti · tocca il successivo, o il primo per chiudere`:'⬠ Tocca il primo punto');
     $('eEnd').style.display=$('eOrtho').style.display=EL.tool==='poly'?'':'none';$('eUp').style.display=EL.tool==='poly'||EL.tool==='rect'?'':'none';$('eOrtho').classList.toggle('on',ortho);$('eUp').disabled=EL.tool==='rect'?!(EL.dp&&EL.dp.a):!n;$('eKp').classList.toggle('on',!!KP)}
   else if(EL.op!=null&&(S.ops||[]).some(o=>o.id===EL.op)){const op=S.ops.find(o=>o.id===EL.op);$('gElS').classList.add('show');$('hElS').textContent=`${OPT[op.ty].ic} ${OPT[op.ty].n} · ${fmt(+op.w)} × ${fmt(+op.h)}${+op.sill?' · davanzale '+fmt(+op.sill):''} · ${STN[op.st]}`}
   else if(EL.sel!=null){const w=S.wa.find(x=>x.id===EL.sel);if(w){$('gElS').classList.add('show');const q=waQty(w,f);if(isNic(w)){const B=waBox(w);$('hElS').textContent=`${WIC.nic} ${w.name||(q.thr?'Foro passante':'Nicchia')} · ${fmt(B.u1-B.u0)} × ${fmt(B.v1-B.v0)}${q.thr?'':' · prof. '+fmt(q.d)} cm`}else $('hElS').textContent=`${WIC[w.type]} ${w.name||WTY[w.type]} · ${fm2(q.A)} m²${w.skin?' · '+w.skin.name:''}${w.type==='pit'&&q.A<0.005&&areaUV(w.pts)>1?' · coperta dal rivestimento':''}`}}
@@ -3081,13 +3099,17 @@ $('eProp').onclick=()=>EL.op!=null?openOp(EL.op):openWA(EL.sel);$('eMis').onclic
 $('eDesel').onclick=()=>{if(P&&(P.mode==='wa'||P.mode==='op'))closePanel(true);EL.sel=null;EL.op=null;renderElev();updBar()};
 /* ---------- puntatore sul prospetto ---------- */
 ecv.addEventListener('contextmenu',e=>e.preventDefault());
+/* v0.10.9.14 (Silvio): niente menu di Android (copia, condividi…) tenendo premuto, tranne nei campi di testo */
+document.addEventListener('contextmenu',e=>{if(!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()},{capture:true});document.addEventListener('selectstart',e=>{if(!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()});
 ecv.addEventListener('pointerdown',ev=>{
   ecv.setPointerCapture(ev.pointerId);lastPT=ev.pointerType;const sx=ev.offsetX,sy=ev.offsetY,touch=ev.pointerType!=='mouse';eptr.set(ev.pointerId,{x:sx,y:sy});
   if(eptr.size===2){if(eact&&eact.started)S=JSON.parse(undo.pop());eact=null;ecur=null;const[a,b]=[...eptr.values()];egest={d0:dist(a,b)||1,m0:mid(a,b),sc0:EV.sc,ox0:EV.ox,oy0:EV.oy};renderElev();return}
   if(eptr.size>2)return;
   if(ev.button===1||ev.button===2){eact={k:'pan',sx,sy,ox:EV.ox,oy:EV.oy};return}
   if(EL.tool!=='sel'){eact={k:'pt',touch};ecur=elSnap(sx,sy,touch);renderElev();return}
-  const lb=EL.sel!=null||EL.op!=null?elHits.find(b=>sx>=b.x-6&&sx<=b.x+b.w+6&&sy>=b.y-6&&sy<=b.y+b.h+6):null;if(lb){eact={k:'lbl',which:lb.k,sx,sy};const w0=EL.sel!=null&&(S.wa||[]).find(x=>x.id===EL.sel),q0=eW(sx,sy);if(w0&&pipUV(q0,w0.pts))eact.mv={k:'move',id:w0.id,touch,sx,sy,started:false,q0,p0:w0.pts.map(p=>({...p}))};return} /* v0.10.9.11: la scritta delle misure in mezzo all'area non blocca il trascinamento */
+  const lb=EL.sel!=null||EL.op!=null?elHits.find(b=>sx>=b.x-6&&sx<=b.x+b.w+6&&sy>=b.y-6&&sy<=b.y+b.h+6):null;if(lb){eact={k:'lbl',which:lb.k,sx,sy};const w0=EL.sel!=null&&(S.wa||[]).find(x=>x.id===EL.sel),q0=eW(sx,sy);if(w0&&pipUV(q0,w0.pts))eact.mv={k:'move',id:w0.id,touch,sx,sy,started:false,q0,p0:w0.pts.map(p=>({...p}))};
+    if(w0){if(isNic(w0))w0.pts=rectPts(waBox(w0));let bi=-1,bd=touch?26:11,mi=-1,bm=touch?24:10;w0.pts.forEach((q,i)=>{const p=eS(q.u,q.v),d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;bi=i}const q2=w0.pts[(i+1)%w0.pts.length],m=eS((q.u+q2.u)/2,(q.v+q2.v)/2),dm=Math.hypot(m.x-sx,m.y-sy);if(dm<bm){bm=dm;mi=i}});
+      if(bi>=0)eact.mv={k:'vtx',id:w0.id,i:bi,touch,sx,sy,started:false};else if(mi>=0)eact.mv={k:'mid',id:w0.id,i:mi,touch,sx,sy,started:false}}return} /* v0.10.9.14: la quota sopra il pallino non blocca il trascinamento */ /* v0.10.9.11: la scritta delle misure in mezzo all'area non blocca il trascinamento */
   if(EL.op!=null){const op=(S.ops||[]).find(o=>o.id===EL.op),f=elFace(),B=op&&f&&opFaceBox(op,f),q=eW(sx,sy);if(B&&q.u>=B.u0&&q.u<=B.u1&&q.v>=B.v0&&q.v<=B.v1){eact={k:'omove',id:op.id,touch,sx,sy,started:false,q0:q,B0:B};return}}
   const w=(S.wa||[]).find(x=>x.id===EL.sel);if(isNic(w))w.pts=rectPts(waBox(w));
   if(w){let bi=-1,bd=touch?26:11,mi=-1;w.pts.forEach((q,i)=>{const p=eS(q.u,q.v),d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;bi=i}});
@@ -3109,8 +3131,10 @@ ecv.addEventListener('pointermove',ev=>{
     const q=eW(sx,sy),gs=gsz(),B=a.B0,w=B.u1-B.u0,h=B.v1-B.v0;let u0=Math.round((B.u0+q.u-a.q0.u)/gs)*gs;u0=Math.max(0,Math.min(f.L-w,u0));
     for(const x of [0,f.L-w,...opRects(f,true).filter(h2=>h2.op.id!==op.id).flatMap(h2=>[h2.b,h2.a-w])])if(Math.abs(x-u0)<8/EV.sc){u0=x;break}
     opSetU0(op,f,r1(u0));if(opMovesV(op)){let s=Math.round((B.v0+q.v-a.q0.v)/gs)*gs;op.sill=r1(Math.max(0,Math.min(f.H-h,s)))}dirty3d=true;renderElev();return}
-  if(a.k==='vtx'||a.k==='mid'||a.k==='move'||a.k==='side'){if(!a.started&&Math.hypot(sx-a.sx,sy-a.sy)<5)return;const w=S.wa.find(x=>x.id===a.id),f=elFace();if(!w||!f)return;
-    if(!a.started){pushUndo();a.started=true;if(isNic(w)){const B=waBox(w);a.R0=B;if(a.k==='vtx')a.opp={...w.pts[(a.i+2)%4]};if(a.k==='mid')a.k='side'}else if(a.k==='mid'){const q=w.pts[a.i],q2=w.pts[(a.i+1)%w.pts.length];w.pts.splice(a.i+1,0,{u:(q.u+q2.u)/2,v:(q.v+q2.v)/2});a.i++;a.k='vtx'}}
+  if(a.k==='vtx'||a.k==='mid'||a.k==='mside'||a.k==='move'||a.k==='side'){if(!a.started&&Math.hypot(sx-a.sx,sy-a.sy)<5)return;const w=S.wa.find(x=>x.id===a.id),f=elFace();if(!w||!f)return;
+    if(!a.started){pushUndo();a.started=true;if(isNic(w)){const B=waBox(w);a.R0=B;if(a.k==='vtx')a.opp={...w.pts[(a.i+2)%4]};if(a.k==='mid')a.k='side'}else if(a.k==='mid'&&(last.mid||'move')==='move'){a.k='mside';a.P0=w.pts.map(q=>({x:q.u,y:q.v}));a.q0=eW(a.sx,a.sy)}else if(a.k==='mid'){const q=w.pts[a.i],q2=w.pts[(a.i+1)%w.pts.length];w.pts.splice(a.i+1,0,{u:(q.u+q2.u)/2,v:(q.v+q2.v)/2});a.i++;a.k='vtx'}}
+    if(a.k==='mside'){ecur=elSnap(sx,sy,a.touch,w.id);const dd=sideDist(a.P0,a.i,ecur.u-a.q0.u,ecur.v-a.q0.v);w.pts=moveSideXY(a.P0,a.i,Math.round(dd*10)/10).map(q=>({u:r1(Math.max(0,Math.min(f.L,q.x))),v:r1(Math.max(0,Math.min(f.H,q.y)))}))}
+    else
     if(a.k==='vtx'&&isNic(w)){ecur=elSnap(sx,sy,a.touch,w.id);const o=a.opp;w.pts=rectPts({u0:Math.min(o.u,ecur.u),u1:Math.max(o.u,ecur.u),v0:Math.min(o.v,ecur.v),v1:Math.max(o.v,ecur.v)})}
     else if(a.k==='side'){ecur=elSnap(sx,sy,a.touch,w.id);const R={...a.R0};if(a.i===0)R.v0=Math.min(ecur.v,R.v1-1);if(a.i===1)R.u1=Math.max(ecur.u,R.u0+1);if(a.i===2)R.v1=Math.max(ecur.v,R.v0+1);if(a.i===3)R.u0=Math.min(ecur.u,R.u1-1);w.pts=rectPts(R)}
     else if(a.k==='vtx'){ecur=elSnap(sx,sy,a.touch,w.id);w.pts[a.i]={u:ecur.u,v:ecur.v}}
@@ -3118,7 +3142,7 @@ ecv.addEventListener('pointermove',ev=>{
     dirty3d=true;renderElev()}});
 function eEnd(ev,cancel){eptr.delete(ev.pointerId);if(egest){if(eptr.size<2)egest=null;eact=null;return}if(!eact)return;const a=eact;eact=null;if(cancel){ecur=null;renderElev();return}
   if(a.k==='pt'){if(ecur)elPoint(ecur);if(a.touch)ecur=null;renderElev()}
-  else if(a.k==='vtx'||a.k==='mid'||a.k==='move'||a.k==='side'){if(a.started){ecur=null;const w=S.wa.find(x=>x.id===a.id);if(w&&areaUV(w.pts)<1){S=JSON.parse(undo.pop());flash('Forma troppo piccola')}changed()}else elTap(a.sx,a.sy)}
+  else if(a.k==='vtx'||a.k==='mid'||a.k==='mside'||a.k==='move'||a.k==='side'){if(a.started){ecur=null;const w=S.wa.find(x=>x.id===a.id);if(w&&areaUV(w.pts)<1){S=JSON.parse(undo.pop());flash('Forma troppo piccola')}changed()}else elTap(a.sx,a.sy)}
   else if(a.k==='tap'){if(!a.moved)elTap(a.sx,a.sy)}
   else if(a.k==='omove'){if(a.started)changed();else elTap(a.sx,a.sy)}
   else if(a.k==='lbl'){if(EL.op!=null)kpOpE(EL.op,a.which);else kpWA(EL.sel,a.which)}}
@@ -3130,6 +3154,11 @@ function elTap(sx,sy){const q=eW(sx,sy),f=elFace();if(!f)return;if(P&&P.mode==='
   const ol=opRects(f,true).filter(h=>q.u>=h.a&&q.u<=h.b&&q.v>=h.v0&&q.v<=h.v1).map(h=>({o:h.op.id}));
   const list=[...ol,...(S.wa||[]).filter(w=>w.eid===f.e.id&&w.side===f.side&&pipUV(q,w.pts)).sort((a,b)=>WORD.indexOf(b.type)-WORD.indexOf(a.type)).map(w=>({w:w.id}))];
   if(!list.length){EL.sel=null;EL.op=null}else{const i=list.findIndex(x=>(x.o!=null&&x.o===EL.op)||(x.w!=null&&x.w===EL.sel));const n=list[(i+1)%list.length];EL.op=n.o!=null?n.o:null;EL.sel=n.w!=null?n.w:null}renderElev();updBar()}
+/* v0.10.9.14: ✂ Dividi area anche nel prospetto: area selezionata (o tocca quella da dividere), poi due punti della linea */
+function elDivStart(){if(!EL)return;if(KP)kpClose();if(P&&P.mode==='wa')closePanel(true);const w=EL.sel!=null&&S.wa.find(x=>x.id===EL.sel);if(w&&isNic(w)){flash('Le nicchie non si dividono: ridimensionale');return}
+  EL.tool='div';EL.op=null;if(!w)EL.sel=null;EL.dp=null;ecur=null;renderElev();updBar()}
+function elDivPick(p){const f=elFace(),L=(S.wa||[]).filter(w=>w.eid===f.e.id&&w.side===f.side&&!isNic(w)&&pipUV(p,w.pts)).sort((a,b)=>areaUV(a.pts)-areaUV(b.pts));if(!L.length){flash('Tocca dentro un\'area');return}EL.sel=L[0].id;renderElev();updBar()}
+$('eDiv').onclick=()=>elDivStart();
 /* ---------- pianta nella finestrina ---------- */
 function renderMini(){if(!EL)return;const r=mcv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(r.width<2||r.height<2)return;
   const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(mcv.width!==W||mcv.height!==H){mcv.width=W;mcv.height=H}
@@ -3241,7 +3270,7 @@ cv.addEventListener('pointerdown',ev=>{
   cv.setPointerCapture(ev.pointerId);lastPT=ev.pointerType;
   const sx=ev.offsetX,sy=ev.offsetY,touch=ev.pointerType!=='mouse';
   ptr.set(ev.pointerId,{x:sx,y:sy});
-  if(ptr.size===2){if(act&&(act.k==='node'||act.k==='apt'||act.k==='amove'||act.k==='smove')&&act.started){S=JSON.parse(undo.pop())}act=null;cursor=null;
+  if(ptr.size===2){if(act&&(act.k==='node'||act.k==='apt'||act.k==='aside'||act.k==='amove'||act.k==='smove')&&act.started){S=JSON.parse(undo.pop())}act=null;cursor=null;
     const[a,b]=[...ptr.values()];gest={d0:dist(a,b)||1,m0:mid(a,b),sc0:V.sc,ox0:V.ox,oy0:V.oy};render();return}
   if(ptr.size>2)return;
   if(ev.button===1||ev.button===2){act={k:'pan',sx,sy,ox:V.ox,oy:V.oy};return}
@@ -3261,6 +3290,8 @@ cv.addEventListener('pointerdown',ev=>{
   if(selA.size===1){const a=S.areas.find(x=>selA.has(x.id));if(a){const P2=areaPoly(a);let bi=-1,bd=touch?28:12;
     {const w0=toW(sx,sy);if(pip(w0.x,w0.y,P2)){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of P2){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}bd=Math.min(bd,Math.min(x1-x0,y1-y0)*V.sc*0.2)}}P2.forEach((q,i)=>{const t=toS(q.x,q.y),d=Math.hypot(t.x-sx,t.y-sy);if(d<bd){bd=d;bi=i}});
     if(bi>=0&&!a.fig){act={k:'apt',id:a.id,i:bi,touch,started:false,sx,sy};return}
+    if(!a.fig){let mi=-1,bm=touch?22:9;P2.forEach((q,i)=>{const q2=P2[(i+1)%P2.length],t=toS((q.x+q2.x)/2,(q.y+q2.y)/2),d=Math.hypot(t.x-sx,t.y-sy);if(d<bm){bm=d;mi=i}});
+      if(mi>=0){act={k:'aside',id:a.id,i:mi,touch,started:false,sx,sy,w0:toW(sx,sy)};return}}
     {const w0=toW(sx,sy);if(pip(w0.x,w0.y,P2)){act={k:'amove',id:a.id,touch,started:false,sx,sy,w0};return}}}}
   act={k:'tap',sx,sy,ox:V.ox,oy:V.oy,moved:false,shift:ev.shiftKey,touch};
 });
@@ -3282,6 +3313,14 @@ cv.addEventListener('pointermove',ev=>{
     if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;
     if(!act.started){pushUndo();act.started=true}
     setCursor(sx,sy,act.touch,act.id,true);const n=NM()[act.id];n.x=cursor.x;n.y=cursor.y;dirty3d=true;render();
+  }
+  else if(act.k==='aside'){ /* v0.10.9.14: pallino a metà lato = sposta il lato parallelo (o aggiunge un vertice, da Impostazioni) */
+    if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;const a=S.areas.find(x=>x.id===act.id);if(!a)return;
+    if(!act.started){pushUndo();act.started=true;a.pts=areaPoly(a).map(q=>({x:q.x,y:q.y}));a.link=null;delete a.fig;act.P0=a.pts.map(q=>({...q}));
+      if((last.mid||'move')==='add'){const q=a.pts[act.i],q2=a.pts[(act.i+1)%a.pts.length];a.pts.splice(act.i+1,0,{x:(q.x+q2.x)/2,y:(q.y+q2.y)/2});act.k='apt';act.i++}}
+    if(act.k==='aside'){setCursor(sx,sy,act.touch,null,true);const dd=sideDist(act.P0,act.i,cursor.x-act.w0.x,cursor.y-act.w0.y);a.pts=moveSideXY(act.P0,act.i,Math.round(dd*10)/10).map(q=>({x:Math.round(q.x*10)/10,y:Math.round(q.y*10)/10}))}
+    else{setCursor(sx,sy,act.touch,null,true);a.pts[act.i]={x:Math.round(cursor.x*10)/10,y:Math.round(cursor.y*10)/10}}
+    dirty3d=true;render();
   }
   else if(act.k==='apt'){
     if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;
@@ -3327,7 +3366,7 @@ function endPtr(ev,cancel){
   else if(a.k==='pick'){const ar=S.areas.find(x=>x.id===pick.aid);
     if(ar){if(pick.k==='start'){ar.so={...(ar.so||{}),ox:Math.round(cursor.x*10)/10,oy:Math.round(cursor.y*10)/10}}else{const id=hitEdge(a.sx,a.sy,a.touch);if(id!=null){const so2={...(ar.so||{}),wall:id};delete so2.ox;delete so2.oy;ar.so=so2}}}
     pick=null;cursor=null;changed();if(P&&P.mode==='area')renderArea()}
-  else if(a.k==='apt'){if(a.started){cursor=null;changed()}else tapSelect(a.sx,a.sy,a.touch,false)}
+  else if(a.k==='apt'||a.k==='aside'){if(a.started){cursor=null;changed()}else tapSelect(a.sx,a.sy,a.touch,false)}
   else if(a.k==='smove'){if(a.started){cursor=null;const s0=(S.stairs||[]).find(x=>x.id===a.id);if(s0&&!last.nosnap&&stairAnchor(s0,15))flash('Scala agganciata allo spigolo del muro');changed()}else tapSelect(a.sx,a.sy,a.touch,false)}
   else if(a.k==='cpmove'){if(a.started){changed();if(P&&P.mode==='wa')renderWA();flash(`Controparete spostata di ${fmt(a.du||0)} cm lungo il muro`)}else tapSelect(a.sx,a.sy,a.touch,false)}
   else if(a.k==='amove'){if(a.started){cursor=null;changed();if(a.d)flash(`Spostata di ${fmt(a.d.dx)} · ${fmt(a.d.dy)} cm`)}else tapSelect(a.sx,a.sy,a.touch,false)}
@@ -3488,7 +3527,7 @@ const wdmTxt=()=>{$('bWdm').textContent='Muri: '+WDMN[last.wdm||'pieno']};wdmTxt
 const CSON={sotto:'pieni da sotto, invisibili da sopra',trasp:'trasparenti',pieno:'sempre pieni'};
 function setUpd(){try{$('bFingT').textContent=FINGN[last.fing||'fix']}catch(e){}$('sSnapT').textContent=last.nosnap?'spento':'acceso';$('sTxHT').textContent=fmt(last.txmm||2.5)+' mm';
   const tc=TXCOL.find(c=>c[0]===(last.txcol||''));$('sTxCT').textContent=tc?tc[1]:'';const qc=TXCOL.find(c=>c[0]===(last.dimcol||''));$('sQCT').textContent=qc?qc[1]:'';
-  const qe=DIMEND.find(c=>c[0]===(last.dimend||'tick'));$('sQET').textContent=qe?qe[1]:'';$('sQmT').textContent=QMN[last.qm||'int'];$('sCsoT').textContent=CSON[last.cso||'sotto'];try{scaleLbl()}catch(e){}}
+  const qe=DIMEND.find(c=>c[0]===(last.dimend||'tick'));$('sQET').textContent=qe?qe[1]:'';$('sQmT').textContent=QMN[last.qm||'int'];$('sCsoT').textContent=CSON[last.cso||'sotto'];try{$('sMidT').textContent=MIDN[last.mid||'move']}catch(e){}try{scaleLbl()}catch(e){}}
 $('bSet').onclick=e=>{e.stopPropagation();closeDD();setUpd();const d=$('mSet'),r=$('mnFile').getBoundingClientRect();d.classList.add('show');d.style.left=Math.max(6,Math.min(innerWidth-d.offsetWidth-6,r.left))+'px';d.style.top=(r.bottom+4)+'px'};
 const setAfter=()=>setTimeout(setUpd,0);
 $('sSnap').onclick=()=>{last.nosnap=!last.nosnap;save();updBar();render();if(EL)renderElev();setUpd()};
@@ -3500,6 +3539,7 @@ $('sQm').onclick=()=>pickOpt($('sQm'),Object.entries(QMN).map(([k,v])=>[k,'Quote
 /* luminosità: barra ☀ nella finestra del 3D, come in SimplyCAD; si salva nel progetto */
 function lumK(){const k=+S.l3;return k>0?Math.max(.3,Math.min(2.5,k)):1}
 $('lum3').oninput=()=>{S.l3=Math.max(.3,Math.min(2.5,(+$('lum3').value||100)/100));lum3d()};$('lum3').onchange=()=>{changed()};
+const MIDN={move:'spostano il lato',add:'aggiungono un vertice'};$('sMid').onclick=()=>pickOpt($('sMid'),Object.entries(MIDN),last.mid||'move',v=>{last.mid=v;save();setUpd()});
 $('sCso').onclick=()=>pickOpt($('sCso'),Object.entries(CSON),last.cso||'sotto',v=>{last.cso=v;save();dirty3d=true;setUpd()});
 function lum3d(){const k=lumK();if($('lum3')&&document.activeElement!==$('lum3'))$('lum3').value=Math.round(k*100);$('lum3').title='Luminosità del 3D · '+Math.round(k*100)+'%';if(!T||!T.sun)return;T.sun.intensity=1.6*k;if(T.hemi)T.hemi.intensity=1.1*k}
 const qmTxt=()=>{$('bQm').textContent='Quote: '+QMN[last.qm||'int']};qmTxt();$('bQm').onclick=()=>pickOpt($('bQm'),Object.entries(QMN).map(([k,v])=>[k,'Quote: '+v]),last.qm||'int',v=>{last.qm=v;qmTxt();save();render();flash('Quote '+QMN[last.qm])});
@@ -3593,7 +3633,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.13',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.14',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
