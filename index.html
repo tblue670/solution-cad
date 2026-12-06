@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.3</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -201,7 +201,7 @@ input[type=range]{width:100%}
   </div>
   <div class="grp" id="gSel">
     <span class="hint" id="hSel"></span>
-    <button class="b k big" id="bMod2"><i>⚒</i><span>Modifica</span></button><button class="b k big" id="bWhat"><i>❔</i><span>Tipo</span></button><button class="b k " id="bLen"><i>📏</i><span>Misura</span></button><button class="b k " id="bElev"><i>▥</i><span>Prospetto</span></button><button class="b k " id="bMkArea"><i>▦</i><span>Area</span></button><button class="b k " id="bWFin"><i>🎨</i><span>Finiture</span></button><button class="b k " id="bSwap"><i>⇄</i><span>Muri</span></button><button class="b k " id="bTrim" data-qc="taglia"><i>✂</i><span>Rifila</span></button><button class="b k alt" data-qc="estendi"><i>↦</i><span>Estendi</span></button><button class="b k alt" data-qc="angolo"><i>⌐</i><span>Angolo</span></button><button class="b k alt" data-qc="spezza"><i>⫶</i><span>Dividi in un punto</span></button><button class="b k alt" data-qc="dividi"><i>┼</i><span>Dividi in parti</span></button><button class="b k alt" id="bAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k alt" id="bChain"><i>⛓</i><span>Tutta la figura</span></button><button class="b k warn" id="bDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bDesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreS"><i>⋯</i><span>Altro</span></button>
+    <button class="b k big" id="bMod2"><i>⚒</i><span>Modifica</span></button><button class="b k big" id="bWhat"><i>❔</i><span>Tipo</span></button><button class="b k " id="bLen"><i>📏</i><span>Misura</span></button><button class="b k " id="bElev"><i>▥</i><span>Prospetto</span></button><button class="b k " id="bMkArea"><i>▦</i><span>Area</span></button><button class="b k " id="bWFin"><i>🎨</i><span>Finiture</span></button><button class="b k " id="bSwap"><i>⇄</i><span>Muri</span></button><button class="b k " id="bTrim" data-qc="taglia"><i>✂</i><span>Rifila</span></button><button class="b k alt" id="bDetach"><i>⛓</i><span>Stacca</span></button><button class="b k alt" data-qc="estendi"><i>↦</i><span>Estendi</span></button><button class="b k alt" data-qc="angolo"><i>⌐</i><span>Angolo</span></button><button class="b k alt" data-qc="spezza"><i>⫶</i><span>Dividi in un punto</span></button><button class="b k alt" data-qc="dividi"><i>┼</i><span>Dividi in parti</span></button><button class="b k alt" id="bAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k alt" id="bChain"><i>⛓</i><span>Tutta la figura</span></button><button class="b k warn" id="bDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bDesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreS"><i>⋯</i><span>Altro</span></button>
   </div>
   <div class="grp" id="gArea">
     <span class="hint" id="hArea"></span>
@@ -367,6 +367,12 @@ function doUndo(){if(EL&&EL.dp&&EL.dp.a){EL.dp=null;renderElev();updBar();return
 function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());sel.clear();changed()}
 function changed(){if(!S.areas)S.areas=[];if(selSt!=null&&!(S.stairs||[]).some(x=>x.id===selSt))selSt=null;fixOps();fixWA();if(!S.aid)S.aid=1;for(const id of [...sel])if(!edgeById(id))sel.delete(id);for(const id of [...selA])if(!S.areas.find(a=>a.id===id))selA.delete(id);dirty3d=true;save();render();updBar();if(EL)renderElev()}
 
+/* v0.10.9.3 · stacca un estremo dagli altri muri: nodo nuovo nello stesso punto (keep = muri che restano insieme) */
+function detachEnd(e,end,keep){const nid=e[end],oth=S.edges.filter(x=>x!==e&&!(keep&&keep.has(x.id))&&(x.a===nid||x.b===nid));if(!oth.length)return false;const n=NM()[nid],nn=addNode(n.x,n.y);
+  for(const x of S.edges)if((x===e||(keep&&keep.has(x.id)))&&x.id!==undefined){if(x.a===nid)x.a=nn;if(x.b===nid)x.b=nn}return true}
+function detachSel(){const ids=new Set([...sel].filter(id=>edgeById(id)));if(!ids.size)return;pushUndo();let k=0;const done=new Set();
+  for(const id of ids){const e=edgeById(id);for(const end of ['a','b']){const nid=e[end];if(done.has(nid))continue;done.add(nid);if(detachEnd(e,end,ids))k++}}
+  if(!k){undo.pop();flash('Già staccato: nessun altro muro attaccato ai suoi estremi');return}changed();flash(`Staccato (${k} ${k>1?'nodi':'nodo'}): ora si allunga e si sposta da solo`)}
 function addNode(x,y){const n={id:S.nid++,x,y};S.nodes.push(n);return n.id}
 function addEdge(a,b,kind){
   if(a===b)return null;
@@ -903,8 +909,8 @@ function kpEdit(eid){
   sel=new Set([eid]);editId=eid;
   kpOpen({mode:'edit',title:e.kind==='wall'?'Misura del muro':'Misura della linea',okLabel:'Applica',
     fields:[{label:e.kind==='wall'&&M0.f?`Lunghezza ${QMN[last.qm||'int'].replace('interne','interna').replace('esterne','esterna')} cm`:'Lunghezza cm',val:fmt(L)},{label:'Angolo °',val:fmt(Math.round(an*10)/10)}],
-    extra:()=>`<span class="hint" style="font-size:12px">Resta fermo</span><div class="seg">${[['a','Inizio A'],['c','Centro'],['b','Fine B']].map(q=>`<button class="b ${fixPt===q[0]?'on':''}" data-fx="${q[0]}">${q[1]}</button>`).join('')}</div>`,
-    bind:el=>el.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{fixPt=b.dataset.fx;renderKp()}),
+    extra:()=>`<span class="hint" style="font-size:12px">Resta fermo</span><div class="seg">${[['a','Inizio A'],['c','Centro'],['b','Fine B']].map(q=>`<button class="b ${fixPt===q[0]?'on':''}" data-fx="${q[0]}">${q[1]}</button>`).join('')}</div><span class="hint" style="font-size:12px">Gli altri muri attaccati</span><div class="seg"><button class="b ${last.lenFree?'':'on'}" data-lf="0">Seguono</button><button class="b ${last.lenFree?'on':''}" data-lf="1">Restano fermi</button></div>`,
+    bind:el=>{el.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{fixPt=b.dataset.fx;renderKp()});el.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{last.lenFree=b.dataset.lf==='1';save();renderKp()})},
     ok:()=>applyEdit(eid)});
   render();updBar();
 }
@@ -934,6 +940,7 @@ function applyEdit(eid){
   if(!(T0>0)||!(L>0)){KP.msg='Lunghezza non valida';KP.act=0;renderKp();return}
   if(isNaN(an)){KP.msg='Angolo non valido';KP.act=1;renderKp();return}
   pushUndo();
+  if(last.lenFree)for(const end of fixPt==='a'?['b']:fixPt==='b'?['a']:['a','b'])detachEnd(e,end);
   const N=NM(),A=N[e.a],B=N[e.b],a=-an*Math.PI/180,d={x:Math.cos(a),y:Math.sin(a)},r=v=>Math.round(v*10)/10;
   if(fixPt==='a'){B.x=r(A.x+d.x*L);B.y=r(A.y+d.y*L)}
   else if(fixPt==='b'){A.x=r(B.x-d.x*L);A.y=r(B.y-d.y*L)}
@@ -3350,7 +3357,7 @@ $('bKp').onclick=()=>{if(KP)kpClose();else kpDraw()};
 $('fKp').onclick=()=>{if(KP)kpClose();else kpDraw();render()};
 $('fUp').onclick=()=>{undoPoint();updBar()};$('bUp').onclick=()=>{undoPoint();updBar()};
 ['fKp','fUp'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
-$('bElev').onclick=()=>openElev();
+$('bElev').onclick=()=>openElev();$('bDetach').onclick=detachSel;
 $('dArea').onclick=()=>{setTool('line');areaIntent=true;updBar();flash('Disegna il contorno: chiuso il contorno scegli il tipo di area')};
 $('bClose').onclick=closeFig;$('fClose').onclick=()=>closeFig();$('fClose').addEventListener('pointerdown',e=>e.stopPropagation());
 for(const id of ['bSnap','eSnap'])$(id).onclick=()=>{last.nosnap=!last.nosnap;save();updBar();render();if(EL)renderElev();flash(last.nosnap?'Aggancio spento: il punto non si attacca a nodi, muri e oggetti (restano 90° e griglia). Attento: i muri vicini non si collegano':'Aggancio acceso')};
@@ -3465,7 +3472,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.3',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
