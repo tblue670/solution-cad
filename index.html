@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.6</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.7</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -2281,7 +2281,7 @@ function scDir(op,i){const n=+op.na||1,L=i>0&&scFx(op,i-1),Rr=i<n-1&&scFx(op,i+1
   const m=(n-1)/2;return n===1?(op.hinge?1:-1):i<m?-1:i>m?1:(op.hinge?1:-1)}
 function opName(op){if(op.ty!=='sc')return OPT[op.ty].n;const n=+op.na||1;let nf=0;for(let i=0;i<n;i++)if(scFx(op,i))nf++;
   return `Scorrevole ${n} ant${n>1?'e':'a'}${nf?` (${nf} fiss${nf>1?'e':'a'})`:''} ${SYS[op.sys]||SYS.tel}${op.mat==='l'?' · cieca':''}`}
-const scExtra=ty=>ty==='sc'?{na:OPDEF.sc.na||2,sys:OPDEF.sc.sys||'tel',fx:OPDEF.sc.fx||0,mat:OPDEF.sc.mat||'v'}:{};
+const scExtra=ty=>({...(ty==='sc'?{na:OPDEF.sc.na||2,sys:OPDEF.sc.sys||'tel',fx:OPDEF.sc.fx||0,mat:OPDEF.sc.mat||'v'}:{}),...(ty!=='vano'?{fin:(OPDEF[ty]||{}).fin||'bia'}:{}),...(ty==='bat'||ty==='dop'?{mod:OPDEF[ty].mod||'p2'}:{}),...(['f1','f2','pf'].includes(ty)?{ing:OPDEF[ty].ing||0}:{})});
 /* v0.10.8.7: galleria serramenti parametrici: voci pronte + quelle salvate da Silvio (★ Salva in galleria) */
 const GAL_KEY='solutioncad_opgal_v1';
 const GAL0=[['Porta interna 70×210','bat',70,210,0],['Porta interna 80×210','bat',80,210,0],['Porta interna 90×210','bat',90,210,0],['Porta 2 ante 120×210','dop',120,210,0],
@@ -2292,7 +2292,7 @@ const GAL0=[['Porta interna 70×210','bat',70,210,0],['Porta interna 80×210','b
   ['Vetrata fissa 200×240','sc',200,240,0,{na:1,sys:'tel',fx:1,mat:'v'}],['Vano libero 90×210','vano',90,210,0]].map(([n,ty,w,h,sill,x])=>({n,ty,w,h,sill,...(x||{})}));
 let GAL=[];try{GAL=JSON.parse(localStorage.getItem(GAL_KEY)||'[]')}catch(e){}
 const galSave=()=>{try{localStorage.setItem(GAL_KEY,JSON.stringify(GAL))}catch(e){}};
-function galUse(it){const D=OPDEF[it.ty];D.w=it.w;D.h=it.h;D.sill=it.sill||0;if(it.ty==='sc')for(const k of['na','sys','fx','mat'])if(it[k]!=null)D[k]=it[k];
+function galUse(it){const D=OPDEF[it.ty];D.w=it.w;D.h=it.h;D.sill=it.sill||0;for(const k of['na','sys','fx','mat','fin','mod','ing'])if(it[k]!=null)D[k]=it[k];
   try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}startOp(it.ty);flash('★ '+it.n+': tocca il muro')}
 /* v0.10.8.10: miniatura del serramento visto di fronte */
 function galSvg(it){const W=120,H=92,base=86,top=6,sc=Math.min((W-12)/Math.max(it.w,60),(base-top)/Math.max(270,(it.sill||0)+it.h)),w=it.w*sc,h=it.h*sc,x=(W-w)/2,y=base-(it.sill||0)*sc-h,f=Math.max(2,5*sc*1.6);
@@ -2320,7 +2320,7 @@ function galPick(btn){const mine=GAL.map(it=>({it,t:'★ '+it.n})),base=GAL0.map
   const wide=()=>{const L=$('sl2');L.style.width='310px';L.style.left=Math.max(6,Math.min(innerWidth-316,parseFloat(L.style.left)||6))+'px'};
   slPick(btn,items,x=>{if(x.del){slPick(btn,GAL.map((it,i)=>({i,t:'✕ '+it.n})),y=>{GAL.splice(y.i,1);galSave();flash('Tolto dalla galleria')});return}galUse(x.it)});wide()}
 function galAdd(op){const n0=`${opName(op)} ${fmt(+op.w)}×${fmt(+op.h)}${+op.sill?' h '+fmt(+op.sill):''}`;
-  if(GAL.some(g=>g.n===n0)){flash('Già nella galleria: '+n0);return}const it={n:n0,ty:op.ty,w:+op.w,h:+op.h,sill:+op.sill||0};if(op.ty==='sc')Object.assign(it,{na:op.na,sys:op.sys,fx:op.fx,mat:op.mat});
+  if(GAL.some(g=>g.n===n0)){flash('Già nella galleria: '+n0);return}const it={n:n0,ty:op.ty,w:+op.w,h:+op.h,sill:+op.sill||0};if(op.ty==='sc')Object.assign(it,{na:op.na,sys:op.sys,fx:op.fx,mat:op.mat});for(const k of['fin','mod','ing'])if(op[k]!=null)it[k]=op[k];
   GAL.unshift(it);galSave();flash('★ Salvato in galleria: '+n0)}
 /* v0.10.8.9: i pulsanti a più scelte aprono l'elenco di tutte le scelte (un tocco per scegliere) */
 function pickOpt(btn,opts,cur,set){slPick(btn,opts.map(([v,t])=>({v,t,on:v===cur})),it=>set(it.v))}
@@ -2431,6 +2431,7 @@ function renderOpPanel(){
     h+=`<span class="lbl">Posizione sul muro (distanze ${QMN[last.qm||'int']||''})</span><div class="row" style="align-items:center;gap:6px"><div><span class="lbl">${L[0].toUpperCase()} ${L[1]} cm</span><input class="num" data-pd="${L[0]}" inputmode="decimal" value="${fmt(L[2])}"></div>
       <input type="range" id="oPos" min="0" max="${Math.max(0,tot).toFixed(1)}" step="0.5" value="${L[2].toFixed(1)}" data-side="${L[0]}" style="flex:1;min-width:120px;touch-action:auto">
       <div><span class="lbl">${Rr[0].toUpperCase()} ${Rr[1]} cm</span><input class="num" data-pd="${Rr[0]}" inputmode="decimal" value="${fmt(Rr[2])}"></div></div>`}}
+  if(op.ty!=='vano'){const dr=op.ty==='bat'||op.ty==='dop',wn=['f1','f2','pf'].includes(op.ty);h+=`<span class="lbl">Aspetto (3D)</span><div class="seg wrap"><button class="b" id="oFin"><i style="width:14px;height:14px;border-radius:4px;background:#${(FINS[op.fin||'bia']||FINS.bia)[1].toString(16).padStart(6,'0')};border:1px solid #8888;display:inline-block;margin-right:6px"></i>${(FINS[op.fin||'bia']||FINS.bia)[0]} ▾</button>${dr?`<button class="b" id="oMod">▥ ${DMOD[op.mod||'p2']} ▾</button>`:''}${wn?`<button class="b ${op.ing?'on':''}" id="oIng">＃ Inglesine</button>`:''}</div>`}
   h+=`<div class="seg"><button class="b" id="oFlip">⇄ Verso</button><button class="b" id="oHinge">↔ ${op.ty==='sc'?'Lato':'Cerniera'}</button><button class="b" id="oGal">★ Salva in galleria</button></div><span class="hint" style="font-size:12px">Misure predefinite: si aggiornano col tastierino quando inserisci.</span>`;
   h+=`</div><div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   const el=$('panel');el.innerHTML=h;const upd=()=>{dirty3d=true;save();render();updBar();if(EL)renderElev()};
@@ -2445,6 +2446,10 @@ function renderOpPanel(){
   const posUpd=()=>{const m=opMeas(op);if(!m)return;el.querySelectorAll('[data-pd]').forEach(i=>{if(i!==document.activeElement)i.value=fmt(i.dataset.pd==='a'?m.dA:m.dB)});const r=$('oPos');if(r&&r!==document.activeElement)r.value=(r.dataset.side==='a'?m.dA:m.dB).toFixed(1)};
   {const r=$('oPos');if(r){r.oninput=()=>{if(opSetDist(op,r.dataset.side,+r.value)){upd();posUpd()}}}}
   el.querySelectorAll('[data-pd]').forEach(i=>{const go=()=>{const v=parseFloat(i.value.replace(',','.'));if(!(v>=0))return;if(opSetDist(op,i.dataset.pd,v)){upd();posUpd()}};i.addEventListener('input',go);i.addEventListener('change',go)});
+  const rem=(k,v)=>{op[k]=v;if(OPDEF[op.ty]){OPDEF[op.ty][k]=v;try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}}upd();renderOpPanel()};
+  if($('oFin'))$('oFin').onclick=()=>pickOpt($('oFin'),Object.entries(FINS).map(([k,v])=>[k,v[0]]),op.fin||'bia',v=>rem('fin',v));
+  if($('oMod'))$('oMod').onclick=()=>pickOpt($('oMod'),Object.entries(DMOD),op.mod||'p2',v=>rem('mod',v));
+  if($('oIng'))$('oIng').onclick=()=>rem('ing',op.ing?0:1);
   $('oFlip').onclick=()=>{op.side=-(op.side||1);upd()};$('oGal').onclick=()=>galAdd(op);$('oHinge').onclick=()=>{op.hinge=1-(op.hinge||0);upd()};
   $('pNo').onclick=()=>closePanel(false);$('pOk').onclick=()=>closePanel(true);dragPanel($('pHd'));
 }
@@ -2514,26 +2519,53 @@ function faceRects(Lf,H,holes){const xs=[...new Set([0,Lf,...holes.flatMap(h=>[M
     for(const h of hs){if(h.v0>v+0.05)out.push({a,b,v0:v,v1:h.v0});v=Math.max(v,h.v1)}if(H>v+0.05)out.push({a,b,v0:v,v1:H})}return out}
 function faceHoles(f,all){const holes=[];for(const n of nicRects(f))if(all||n.thr||n.w.fin===false)holes.push({a:n.a,b:n.b,v0:n.v0,v1:n.v1});for(const o of S.ops||[]){if(o.eid!==f.e.id||o.st==='close')continue;const G=opGeom(o);if(!G)continue;
   const L=f.L,uf={x:(f.B.x-f.A.x)/L,y:(f.B.y-f.A.y)/L},sc=(G.c.x-f.A.x)*uf.x+(G.c.y-f.A.y)*uf.y;holes.push({a:sc-G.w/2,b:sc+G.w/2,v0:+o.sill||0,v1:Math.min(f.e.h,(+o.sill||0)+(+o.h))})}return holes}
+const FINS={bia:['Bianco laccato',0xf1f0ea],gri:['Grigio perla',0xc9ccd0],rov:['Rovere',0xc49a6c],noc:['Noce',0x6f4b32],ant:['Antracite',0x3b3f45]};
+const DMOD={lis:'Liscia',p2:'2 pannelli',p4:'4 pannelli',vet:'Con vetro'};
+/* anta di porta: ld = verso della serratura (+1 a destra) */
+function doorLeaf(box,cx,lw,ld,y0,lh,z,mod,MF,MD,mG,mH){const th=4.4;
+  if(mod==='vet'){const st=Math.min(12,lw*0.16),br=22,tr=12,mr=12,ym=y0+lh*0.36;box(cx-lw/2+st/2,z,y0,st,lh,th,MF);box(cx+lw/2-st/2,z,y0,st,lh,th,MF);box(cx,z,y0,lw,br,th,MF);box(cx,z,y0+lh-tr,lw,tr,th,MF);box(cx,z,ym,lw,mr,th,MF);
+    box(cx,z,y0+br,lw-2*st,ym-y0-br,2.4,MD);box(cx,z,ym+mr,lw-2*st,y0+lh-tr-ym-mr,1,mG);
+    for(const zz of [z+2.6,z-2.6]){const gx=lw-2*st,gb=ym+mr,gy=y0+lh-tr-gb;box(cx-gx/2+0.7,zz,gb,1.4,gy,1.4,MD);box(cx+gx/2-0.7,zz,gb,1.4,gy,1.4,MD);box(cx,zz,gb,gx,1.4,1.4,MD);box(cx,zz,gb+gy-1.4,gx,1.4,1.4,MD)}}
+  else{box(cx,z,y0,lw-0.6,lh,th,MF);
+    if(mod==='p2'||mod==='p4'){const m=Math.min(12,lw*0.15),cols=mod==='p4'&&lw>55?2:1,cw=(lw-2*m-(cols-1)*10)/cols,rows=[[y0+12,y0+lh*0.42],[y0+lh*0.5,y0+lh-12]];
+      for(let c=0;c<cols;c++)for(const [a,b] of rows){const px=cx-lw/2+m+cw*(c+0.5)+c*10;for(const sg of [1,-1]){const zz=z+sg*(th/2+0.3);box(px,zz,a+2,cw-4,b-a-4,0.6,MD);
+        box(px-cw/2+0.8,zz+sg*0.3,a,1.6,b-a,1,MF);box(px+cw/2-0.8,zz+sg*0.3,a,1.6,b-a,1,MF);box(px,zz+sg*0.3,a,cw,1.6,1,MF);box(px,zz+sg*0.3,b-1.6,cw,1.6,1,MF)}}}}
+  const hx=cx+ld*(lw/2-7),hy=y0+Math.min(105,lh-20);for(const sg of [1,-1]){const zz=z+sg*(th/2+0.6);box(hx,zz,hy-3,5,6,1.2,mH);box(hx-ld*5,zz+sg*2.2,hy-0.9,12,1.8,1.8,mH);box(hx,zz+sg*1,hy-0.6,1.2,1.2,2.4,mH);box(hx,zz,hy-13,3.4,6,1,mH)}}
 function opMeshes(THREE,group){
   const mF=new THREE.MeshStandardMaterial({color:0xf4f4f2,roughness:.6}),mL=new THREE.MeshStandardMaterial({color:0xa77b52,roughness:.7}),mG=new THREE.MeshStandardMaterial({color:0x9ecbe8,roughness:.1,transparent:true,opacity:.35}),mR=new THREE.MeshStandardMaterial({color:0xd03030,transparent:true,opacity:.45});
-  [mF,mL,mG,mR].forEach(m=>m.userData.tmp=1);
+  const mH=new THREE.MeshStandardMaterial({color:0xd2d5da,metalness:.45,roughness:.3}),mS=new THREE.MeshStandardMaterial({color:0xe9e5dc,roughness:.35}),FMC={};
+  const finMat=(k,dk)=>{const key=k+dk;if(FMC[key])return FMC[key];const c=new THREE.Color((FINS[k]||FINS.bia)[1]);if(dk)c.multiplyScalar(k==='ant'||k==='noc'?0.72:0.86);const m=new THREE.MeshStandardMaterial({color:c,roughness:k==='bia'||k==='gri'?.45:.6});m.userData.tmp=1;return FMC[key]=m};
+  [mF,mL,mG,mR,mH,mS].forEach(m=>m.userData.tmp=1);
   for(const op of S.ops||[]){if(!lyV('op',op))continue;const G=opGeom(op);if(!G||!G.wall)continue;const t=G.dS+G.dO,mid=(G.dS-G.dO)/2,ang=-Math.atan2(G.u.y,G.u.x),y0=(+op.sill||0),hh=+op.h;
     const box=(al,ac,y,w,h,dp,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w/100,h/100,dp/100),mat);const q=lp(G,al,ac);m.position.set(q.x/100,(y+h/2)/100,q.y/100);m.rotation.y=ang;m.castShadow=true;group.add(m)};
     if(op.st==='close'){box(0,mid,y0,G.w,hh,t+0.4,mR);continue}
-    if(op.ty==='vano')continue;const fr=5,dp=Math.min(8,t);
-    box(-G.w/2+fr/2,mid,y0,fr,hh,dp,mF);box(G.w/2-fr/2,mid,y0,fr,hh,dp,mF);box(0,mid,y0+hh-fr,G.w,fr,dp,mF);
-    if(OPT[op.ty].g==='fin'&&op.ty!=='sc'){if(y0>0)box(0,mid,y0,G.w,fr,dp,mF);box(0,mid,y0+fr,G.w-2*fr,hh-2*fr,1,mG);if(op.ty!=='f1'&&!(op.ty==='pf'&&G.w<100))box(0,mid,y0+fr,fr*0.8,hh-2*fr,dp*0.8,mF)}
-    else if(op.ty==='sc'){const n=Math.max(1,+op.na||1),aw=G.w/n,s=op.side||1,mt=op.mat==='l'?mL:mG,face=s>0?G.dS:-G.dO;if(y0>0)box(0,mid,y0,G.w,fr,dp,mF);
+    if(op.ty==='vano')continue;const fr=5,dp=Math.min(8,t),fk=op.fin||(OPT[op.ty].g==='porta'?'bia':'bia'),MF=finMat(fk,0),MD=finMat(fk,1),s=op.side||1,zIn=s>0?G.dS:-G.dO,zOut=s>0?-G.dO:G.dS;
+    const door=OPT[op.ty].g==='porta'&&op.ty!=='scr'&&op.ty!=='sco',win=['f1','f2','pf'].includes(op.ty);
+    if(!door){box(-G.w/2+fr/2,mid,y0,fr,hh,dp,MF);box(G.w/2-fr/2,mid,y0,fr,hh,dp,MF);box(0,mid,y0+hh-fr,G.w,fr,dp,MF)}
+    if(op.ty==='sc'){const n=Math.max(1,+op.na||1),aw=G.w/n,s=op.side||1,mt=op.mat==='l'?MF:mG,face=s>0?G.dS:-G.dO;if(y0>0)box(0,mid,y0,G.w,fr,dp,MF);
       for(let i=0;i<n;i++){const cm=-G.w/2+aw*(i+0.5);
         if(op.sys==='est')box(cm,face+s*(3+(i%2)*4),y0,aw+(n>1?4:6),hh+2,3,mt);
-        else{const tr=mid+(n>1?(i%2?2:-2):0),yb=y0+(y0>0?fr:0);box(cm,tr,yb,aw+(n>1?2:-2*fr),hh-fr-(y0>0?fr:0),op.mat==='l'?3:1,mt);if(op.mat!=='l'){box(cm-aw/2+(i?0:fr),tr,yb,5,hh-fr-(y0>0?fr:0),3,mF);box(cm+aw/2-(i<n-1?0:fr),tr,yb,5,hh-fr-(y0>0?fr:0),3,mF)}}}}
-    else if(op.ty==='scr'){const s=op.side||1;box(0,(s>0?G.dS:-G.dO)+s*4,y0,G.w+6,hh+2,4,mL)}
-    else{if(y0>0)box(0,mid,y0,G.w,fr,dp,mF);box(0,mid,y0,G.w-2*fr,hh-fr,4,mL)}
+        else{const tr=mid+(n>1?(i%2?2:-2):0),yb=y0+(y0>0?fr:0);box(cm,tr,yb,aw+(n>1?2:-2*fr),hh-fr-(y0>0?fr:0),op.mat==='l'?3:1,mt);if(op.mat!=='l'){box(cm-aw/2+(i?0:fr),tr,yb,5,hh-fr-(y0>0?fr:0),3,MF);box(cm+aw/2-(i<n-1?0:fr),tr,yb,5,hh-fr-(y0>0?fr:0),3,MF)}}}}
+    else if(door){/* v0.10.9.7 · porta: telaio a imbotte, coprifili sulle due facce, ante a pannelli o con vetro, maniglie */
+      box(-G.w/2+fr/2,mid,y0,fr,hh,t+0.4,MF);box(G.w/2-fr/2,mid,y0,fr,hh,t+0.4,MF);box(0,mid,y0+hh-fr,G.w,fr,t+0.4,MF);
+      for(const z of [G.dS+0.6,-G.dO-0.6]){box(-G.w/2-2.5,z,y0,7,hh+6,1.2,MF);box(G.w/2+2.5,z,y0,7,hh+6,1.2,MF);box(0,z,y0+hh-1,G.w+12,7,1.2,MF)}
+      const lwT=G.w-2*fr,lh=hh-fr-0.6,L2=op.ty==='dop'?[[-lwT/4,lwT/2,1],[lwT/4,lwT/2,-1]]:[[0,lwT,op.hinge?-1:1]];
+      for(const [cx,lw,ld] of L2)doorLeaf(box,cx,lw,ld,y0,lh,mid,op.mod||'p2',MF,MD,mG,mH)}
+    else if(win){/* v0.10.9.7 · finestra: telaio, ante con profili, fermavetro, maniglia, inglesine, davanzale */
+      if(y0>0){box(0,mid,y0,G.w,fr,dp,MF);const zi=zIn+s*3;box(0,(mid+zi)/2,y0-0.1,G.w+8,3,Math.abs(zi-mid),mS);const zo=zOut-s*4;box(0,(mid+zo)/2,y0-4,G.w+8,4,Math.abs(zo-mid),mS)}
+      else{const zi=zIn+s*1,zo=zOut-s*2;box(0,(zi+zo)/2,y0-0.1,G.w,2,Math.abs(zi-zo),mS)}
+      const n=op.ty==='f1'||(op.ty==='pf'&&G.w<100)?1:2,yb=y0+(y0>0?fr:0),sh=hh-fr-(y0>0?fr:0),iw=G.w-2*fr,aw=iw/n,pr=6.5,zs=mid+s*0.6;
+      for(let i=0;i<n;i++){const cx=-iw/2+aw*(i+0.5);box(cx-aw/2+pr/2,zs,yb,pr,sh,6,MF);box(cx+aw/2-pr/2,zs,yb,pr,sh,6,MF);box(cx,zs,yb,aw,pr+(y0>0?0:4),6,MF);box(cx,zs,yb+sh-pr,aw,pr,6,MF);
+        const gx=aw-2*pr,gy=sh-2*pr-(y0>0?0:4),gb=yb+pr+(y0>0?0:4);box(cx,zs,gb,gx,gy,1,mG);
+        for(const zz of [zs+2.4,zs-2.4]){box(cx-gx/2+0.6,zz,gb,1.2,gy,1.2,MD);box(cx+gx/2-0.6,zz,gb,1.2,gy,1.2,MD);box(cx,zz,gb,gx,1.2,1.2,MD);box(cx,zz,gb+gy-1.2,gx,1.2,1.2,MD)}
+        if(op.ing){const nh=gy>150?3:2;for(const zz of [zs+2.2,zs-2.2]){box(cx,zz,gb,2.4,gy,1.4,MF);for(let k=1;k<=nh;k++)box(cx,zz,gb+gy*k/(nh+1)-1.2,gx,2.4,1.4,MF)}}
+        const hx=n===1?(op.hinge?-1:1)*(aw/2-pr/2):(i===0?aw/2-pr/2:null);if(hx!=null){const hy=Math.min(yb+sh/2,y0+(y0>0?sh/2:110)),zh=zs+s*4;box(cx+hx,zh,hy-1,4,6,1.2,mH);box(cx+hx,zh+s*1.5,hy-12,2,14,2,mH)}}}
+    else{if(y0>0)box(0,mid,y0,G.w,fr,dp,MF);box(0,mid,y0,G.w-2*fr,hh-fr,4,MF)}
   }
 }
 /* computo delle aperture */
 function opsQty(){const grp={},rows=[];let mNew=0,mClose=0,vNew=0;
-  for(const op of S.ops||[]){const G=opGeom(op);if(!G)continue;const k=`${opName(op)} ${fmt(G.w)}×${fmt(+op.h)}${+op.sill?` (davanzale ${fmt(+op.sill)})`:''} · ${STN[op.st]}`;grp[k]=(grp[k]||0)+1;
+  for(const op of S.ops||[]){const G=opGeom(op);if(!G)continue;const k=`${opName(op)} ${fmt(G.w)}×${fmt(+op.h)}${+op.sill?` (davanzale ${fmt(+op.sill)})`:''}${op.mod&&(op.ty==='bat'||op.ty==='dop')?' · anta '+DMOD[op.mod].toLowerCase():''}${op.fin&&FINS[op.fin]?' · '+FINS[op.fin][0].toLowerCase():''}${op.ing?' · inglesine':''} · ${STN[op.st]}`;grp[k]=(grp[k]||0)+1;
     const a=G.w*(+op.h)/10000;if(op.st==='new'){mNew+=a;vNew+=a*(G.e.kind==='wall'?G.e.th/100:0)}if(op.st==='close')mClose+=a}
   for(const[k,n]of Object.entries(grp))rows.push({d:k,q:n,u:'pz'});
   {const nc=(S.ops||[]).filter(o=>o.ty==='sc'&&o.sys==='sco'&&o.st!=='close').reduce((t,o)=>t+((+o.na||1)>1?2:1),0);if(nc)rows.push({d:'Controtelaio per scorrevole a scomparsa',q:nc,u:'pz'})}
@@ -3495,7 +3527,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.6',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.7',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
