@@ -126,8 +126,8 @@ input[type=range]{width:100%}
 #kp .hd{padding:9px 12px;font-weight:600;font-size:14px;border-bottom:1px solid var(--bd);cursor:move;display:flex;align-items:center}
 #kp .hd span{flex:1}
 #kp .x{border:0;background:none;font-size:18px;width:32px;height:28px;cursor:pointer;color:var(--mut)}
-#kp .flds{display:flex;gap:6px;padding:8px 10px 0}
-#kp .fld{flex:1;border:2px solid var(--bd);border-radius:9px;padding:4px 8px;cursor:pointer;background:var(--surf);color:var(--ink);text-align:left;font-family:inherit}
+#kp .flds{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0}
+#kp .fld{flex:1 1 88px;min-width:0;border:2px solid var(--bd);border-radius:9px;padding:4px 8px;cursor:pointer;background:var(--surf);color:var(--ink);text-align:left;font-family:inherit}
 #kp .fld.on{border-color:var(--acc);background:var(--soft)}
 #kp .fld small{display:block;font-size:11px;color:var(--mut)}
 #kp .fld b{display:block;font-size:20px;min-height:26px;font-variant-numeric:tabular-nums}
@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.4</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -2499,11 +2499,11 @@ function opMeshes(THREE,group){
     if(op.st==='close'){box(0,mid,y0,G.w,hh,t+0.4,mR);continue}
     if(op.ty==='vano')continue;const fr=5,dp=Math.min(8,t);
     box(-G.w/2+fr/2,mid,y0,fr,hh,dp,mF);box(G.w/2-fr/2,mid,y0,fr,hh,dp,mF);box(0,mid,y0+hh-fr,G.w,fr,dp,mF);
-    if(OPT[op.ty].g==='fin'){if(y0>0)box(0,mid,y0,G.w,fr,dp,mF);box(0,mid,y0+fr,G.w-2*fr,hh-2*fr,1,mG);if(op.ty!=='f1'&&!(op.ty==='pf'&&G.w<100))box(0,mid,y0+fr,fr*0.8,hh-2*fr,dp*0.8,mF)}
+    if(OPT[op.ty].g==='fin'&&op.ty!=='sc'){if(y0>0)box(0,mid,y0,G.w,fr,dp,mF);box(0,mid,y0+fr,G.w-2*fr,hh-2*fr,1,mG);if(op.ty!=='f1'&&!(op.ty==='pf'&&G.w<100))box(0,mid,y0+fr,fr*0.8,hh-2*fr,dp*0.8,mF)}
     else if(op.ty==='sc'){const n=Math.max(1,+op.na||1),aw=G.w/n,s=op.side||1,mt=op.mat==='l'?mL:mG,face=s>0?G.dS:-G.dO;if(y0>0)box(0,mid,y0,G.w,fr,dp,mF);
       for(let i=0;i<n;i++){const cm=-G.w/2+aw*(i+0.5);
         if(op.sys==='est')box(cm,face+s*(3+(i%2)*4),y0,aw+(n>1?4:6),hh+2,3,mt);
-        else{const tr=mid+(n>1?(i%2?2:-2):0),yb=y0+(y0>0?fr:0);box(cm,tr,yb,aw+(n>1?2:-2*fr),hh-fr-(y0>0?fr:0),op.mat==='l'?3:1,mt);if(op.mat!=='l'){box(cm-aw/2+(i?0:fr),tr,yb,3,hh-fr-(y0>0?fr:0),3,mF);box(cm+aw/2-(i<n-1?0:fr),tr,yb,3,hh-fr-(y0>0?fr:0),3,mF)}}}}
+        else{const tr=mid+(n>1?(i%2?2:-2):0),yb=y0+(y0>0?fr:0);box(cm,tr,yb,aw+(n>1?2:-2*fr),hh-fr-(y0>0?fr:0),op.mat==='l'?3:1,mt);if(op.mat!=='l'){box(cm-aw/2+(i?0:fr),tr,yb,5,hh-fr-(y0>0?fr:0),3,mF);box(cm+aw/2-(i<n-1?0:fr),tr,yb,5,hh-fr-(y0>0?fr:0),3,mF)}}}}
     else if(op.ty==='scr'){const s=op.side||1;box(0,(s>0?G.dS:-G.dO)+s*4,y0,G.w+6,hh+2,4,mL)}
     else{if(y0>0)box(0,mid,y0,G.w,fr,dp,mF);box(0,mid,y0,G.w-2*fr,hh-fr,4,mL)}
   }
@@ -3472,7 +3472,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
