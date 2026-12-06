@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.15</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.16</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -1423,7 +1423,7 @@ function finCanvas(f){
 }
 /* faccia di una piastrella o di una doga (senza fuga) */
 const TCACHE=new Map(),IMGS=new Map();
-function imgOf(url,cb){if(IMGS.has(url))return IMGS.get(url);const im=new Image();im.onload=()=>{TCACHE.clear();dirty3d=true;render();cb&&cb()};im.src=url;IMGS.set(url,im);return im}
+function imgOf(url,cb){if(IMGS.has(url))return IMGS.get(url);const im=new Image();im.onload=()=>{TCACHE.clear();try{for(const t of TXC.values())t.dispose();TXC.clear()}catch(e){}dirty3d=true;render();cb&&cb()}; /* v0.10.9.16: anche le texture del 3D si rifanno quando la foto della piastrella è pronta (prima restava il colore medio) */im.src=url;IMGS.set(url,im);return im}
 function tileCanvas(t,variant){
   const L=Math.max(+t.L||1,0.5),W=Math.max(+t.W||1,0.5),k=Math.min(4,256/Math.max(L,W)),w=Math.max(4,Math.round(L*k)),h=Math.max(4,Math.round(W*k));
   const key=[t.img?t.img.length+t.img.slice(-40):'',t.gen,t.col,w,h,variant||0].join('|');if(TCACHE.has(key))return TCACHE.get(key);
@@ -3636,7 +3636,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.15',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.16',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
