@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.5</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.6</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -373,6 +373,18 @@ function detachEnd(e,end,keep){const nid=e[end],oth=S.edges.filter(x=>x!==e&&!(k
 function detachSel(){const ids=new Set([...sel].filter(id=>edgeById(id)));if(!ids.size)return;pushUndo();let k=0;const done=new Set();
   for(const id of ids){const e=edgeById(id);for(const end of ['a','b']){const nid=e[end];if(done.has(nid))continue;done.add(nid);if(detachEnd(e,end,ids))k++}}
   if(!k){undo.pop();flash('Già staccato: nessun altro muro attaccato ai suoi estremi');return}changed();flash(`Staccato (${k} ${k>1?'nodi':'nodo'}): ora si allunga e si sposta da solo`)}
+/* v0.10.9.6 · Dividi area: la retta per due punti taglia l'area in due (pianta, 3D e computo seguono) */
+function halfPoly(P,A,B,sg){const out=[],side=q=>sg*((B.x-A.x)*(q.y-A.y)-(B.y-A.y)*(q.x-A.x));for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],sp=side(p),sq=side(q);
+  if(sp>=0)out.push({x:p.x,y:p.y});if((sp>=0)!==(sq>=0)){const t=sp/(sp-sq);out.push({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t})}}return out}
+function splitArea(a,A,B){const P=areaPoly(a);if(P.length<3)return null;const P1=halfPoly(P,A,B,1),P2=halfPoly(P,A,B,-1);
+  if(P1.length<3||P2.length<3||Math.abs(shoe(P1))<100||Math.abs(shoe(P2))<100)return null;
+  pushUndo();const nb=JSON.parse(JSON.stringify(a));nb.id=S.aid++;nb.name='';a.pts=P1.map(q=>({x:r1(q.x),y:r1(q.y)}));nb.pts=P2.map(q=>({x:r1(q.x),y:r1(q.y)}));a.link=null;nb.link=null;delete a.fig;delete nb.fig;
+  S.areas.splice(S.areas.indexOf(a)+1,0,nb);changed();return nb}
+function divPoint(cur){const c=CMD,w={x:cur.x,y:cur.y};
+  if(c.step==='pickA'){const L=areasAt(w).filter(a=>!isHole(a));if(!L.length){flash('Tocca dentro un\'area');return}const RM=rooms();c.aid=L.sort((p,q)=>Math.abs(shoe(areaPoly(p,RM)))-Math.abs(shoe(areaPoly(q,RM))))[0].id;c.step='p1';return}
+  if(c.step==='p1'){c.p1=w;c.step='p2';return}
+  if(c.step==='p2'){if(Math.hypot(w.x-c.p1.x,w.y-c.p1.y)<1){flash('Punti troppo vicini');return}const a=(S.areas||[]).find(x=>x.id===c.aid);const nb=a&&splitArea(a,c.p1,w);
+    if(!nb){flash('La linea non attraversa l\'area: riprova');c.p1=null;c.step='p1';return}c.copies++;flash(`Area divisa in due: ${aName(a)} e ${aName(nb)}. Tocca un'altra area o Fine`);c.aid=null;c.p1=null;c.step='pickA'}}
 function addNode(x,y){const n={id:S.nid++,x,y};S.nodes.push(n);return n.id}
 function addEdge(a,b,kind){
   if(a===b)return null;
@@ -1642,6 +1654,7 @@ const CMDL=[
   {g:'Linee e muri',k:'spezza',ic:'⫶',n:'Spezza',d:'divide in un punto'},
   {g:'Linee e muri',k:'dividi',ic:'┼',n:'Dividi in parti',d:'parti uguali'},
   {g:'Linee e muri',k:'unisci',ic:'⟷',n:'Unisci',d:'tratti allineati in uno'},
+  {g:'Linee e muri',k:'divarea',ic:'✂',n:'Dividi area',d:'tocca l\'area e traccia la linea: diventa due'},
   {g:'Linee e muri',k:'stacca',ic:'⛓',n:'Stacca',d:'il muro dagli altri: poi si muove da solo'},
   {g:'Selezione',k:'tutto',ic:'⬚',n:'Seleziona tutto',d:''},
   {g:'Selezione',k:'elimina',ic:'🗑',n:'Elimina',d:'gli elementi selezionati'}];
@@ -1668,7 +1681,7 @@ function startCmd(k){
   tool='sel';const c=CMDL.find(x=>x.k===k);
   CMD={k,ic:c.ic,n:c.n,snap:JSON.stringify(S),undoLen:undo.length,step:null,keep:true,chain:false,copies:0};
   if(NEEDSEL.includes(k))CMD.step=(sel.size||selA.size)?firstStep(k):'sel';
-  else CMD.step={chiudi:'gap',offset:'pickE',taglia:'pickE',estendi:'pickE',angolo:'pickE1',smusso:'vals',spezza:'pickP',dividi:'pickE',unisci:'pickE',stacca:'pickE'}[k];
+  else CMD.step={chiudi:'gap',offset:'pickE',taglia:'pickE',estendi:'pickE',angolo:'pickE1',smusso:'vals',spezza:'pickP',dividi:'pickE',unisci:'pickE',stacca:'pickE',divarea:'pickA'}[k];
   if(k==='specchia')CMD.keep=true;
   if(k==='scala'&&CMD.step!=='sel')CMD.step='base';
   showCbox();if(CMD.step==='vals')askVals();
@@ -1683,6 +1696,7 @@ function cmdText(){const c=CMD;if(c.k==='quota'||c.k==='mis')return qText(c);if(
   if(c.k==='chiudi'){const n=gapList().length;t=n?`${n} ${n===1?'estremo aperto':'estremi aperti'}: tocca un pallino rosso per chiuderlo, oppure «Chiudi tutti»`:'Nessun estremo aperto vicino a un altro muro (entro '+GAPD+' cm)'}
   if(c.k==='unisci')t='Tocca un tratto: si unisce ai tratti allineati collegati';
   if(c.k==='stacca')t='Tocca il muro o la linea da staccare dagli altri';
+  if(c.k==='divarea')t=c.step==='pickA'?'Tocca dentro l\'area da dividere':c.step==='p1'?'Tocca il primo punto della linea di divisione (si aggancia a muri e spigoli)':'Tocca il secondo punto: l\'area si divide lungo la linea';
   if(c.k==='fig')t={rett:['Tocca il primo spigolo','Tocca lo spigolo opposto, oppure ⌨ misure'],pol:['Tocca il centro','Tocca un vertice, oppure ⌨ lati e raggio'],cer:['Tocca il centro','Tocca un punto della circonferenza, oppure ⌨ raggio'],
     semi:['Tocca un estremo del diametro','Tocca l\'altro estremo, oppure ⌨ diametro','Tocca da che parte va il semicerchio'],arco:['Tocca il punto di inizio','Tocca il punto di fine','Tocca un punto da cui passa l\'arco, oppure ⌨ freccia']}[c.ft][+c.step[1]-1];
   if(c.k==='stair')t='Tocca dove mettere la scala: si aggancia allo spigolo di muro vicino. Poi tipo e misure nel pannello';
@@ -1781,6 +1795,7 @@ function cmdPoint(cur,a){
   if(c.k==='quota'||c.k==='mis'){if(cur)qPoint(cur,a);if(CMD){showCbox()}render();return}
   if(c.k==='txt'){if(cur)xPoint(cur);if(CMD){showCbox()}render();return}
   if(c.k==='pil'){if(cur)pilPlace(cur);render();return}
+  if(c.k==='divarea'){if(cur)divPoint(cur);if(CMD)showCbox();render();return}
   switch(c.step){
     case 'sel':tapSelect(a.sx,a.sy,a.touch,true);return;
     case 'base':c.base=w;if(c.k==='scala'){c.step='vals';askVals()}else{c.step='dest';if(c.k==='copia')c.src={e:new Set(sel),a:new Set(selA)}}break;
@@ -1992,6 +2007,8 @@ function drawCmdPreview(){
   if(tf)ghost(tf);
   if(c.k==='serie'&&KP&&KP.mode==='cmd'){const nc=Math.round(num(KP.fields[0].val))||1,nr=Math.round(num(KP.fields[1].val))||1,dx=num(KP.fields[2].val)||0,dy=num(KP.fields[3].val)||0;
     if(nc*nr<=400)for(let i=0;i<nc;i++)for(let j=0;j<nr;j++){if(!i&&!j)continue;ghost(p=>({x:p.x+i*dx,y:p.y+j*dy}))}}
+  if(c.k==='divarea'){const a=(S.areas||[]).find(x=>x.id===c.aid);if(a){const Q=areaPoly(a).map(pt);g.strokeStyle='#0f9d58';g.lineWidth=3;g.setLineDash([]);g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.stroke()}
+    if(c.p1&&cursor){const A=pt(c.p1),B=pt(cursor),d=Math.hypot(B.x-A.x,B.y-A.y)||1,k=4000/d;g.strokeStyle='#d03030';g.lineWidth=2;g.setLineDash([8,5]);g.beginPath();g.moveTo(A.x-(B.x-A.x)*k,A.y-(B.y-A.y)*k);g.lineTo(B.x+(B.x-A.x)*k,B.y+(B.y-A.y)*k);g.stroke();g.setLineDash([])}}
   if(c.k==='specchia'&&c.p1&&cursor){const A=pt(c.p1),B=pt(c.p2||cursor);g.strokeStyle='#7c3aed';g.lineWidth=1.5;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
   if((c.k==='sposta'||c.k==='copia')&&c.base&&cursor&&c.step==='dest'){const A=pt(c.base),B=pt(cursor);g.setLineDash([3,4]);g.lineWidth=1;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.setLineDash([]);
     label((A.x+B.x)/2,(A.y+B.y)/2-16,fmt(Math.hypot(cursor.x-c.base.x,cursor.y-c.base.y))+' cm','#0f9d58')}
@@ -3478,7 +3495,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.5',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.6',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
