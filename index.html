@@ -536,7 +536,7 @@ function hStroke(){g.save();g.strokeStyle=haloC();g.lineWidth=g.lineWidth+2.5;g.
 /* lettere A/B/C sui muri selezionati: dove va lo spessore rispetto alla linea disegnata */
 function drawABC(){if(!sel.size||(P&&P.mode!=='new'&&P.mode!=='edit'))return;if(P&&P.kind!=='wall'&&P.kind!=='wallarea')return;const N=NM();let n=0;
   for(const id of sel){const e=edgeById(id);if(!e||e.kind!=='wall'||n++>80)continue;const sA=aSide(e);if(!sA)continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L*V.sc<50)continue;
-    const nx=-(B.y-A.y)/L,ny=(B.x-A.x)/L,mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dP=e.al==='P'?e.th:e.al==='C'?e.th/2:0,dM=e.th-dP,o=13/V.sc;
+    const nx=-(B.y-A.y)/L,ny=(B.x-A.x)/L,mx=A.x+(B.x-A.x)*0.3,my=A.y+(B.y-A.y)*0.3,dP=e.al==='P'?e.th:e.al==='C'?e.th/2:0,dM=e.th-dP,o=13/V.sc;
     const badge=(x,y,t,on)=>{const p=toS(x,y);g.save();g.beginPath();g.arc(p.x,p.y,10,0,7);g.fillStyle=on?'#0b62c4':(dark?'#2a3340':'#fff');g.fill();g.lineWidth=1.5;g.strokeStyle='#0b62c4';g.stroke();g.fillStyle=on?'#fff':'#0b62c4';g.font='700 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,p.x,p.y+0.5);g.restore()};
     const ch=e.ch||'C',onA=ch==='in'||ch==='sx',onB=ch==='out'||ch==='dx';
     const sgA=sA==='P'?1:-1,dA=sA==='P'?dP:dM,dB=sA==='P'?dM:dP;
