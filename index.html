@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.9</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.10</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -3550,7 +3550,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.9',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.10',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -3965,7 +3965,7 @@ async function init3d(){
       mNew:new THREE.MeshStandardMaterial({color:0xe07a6e,roughness:0.9}),
       mSel:new THREE.MeshStandardMaterial({color:0xf4a261,roughness:0.8}),
       mEdge:new THREE.LineBasicMaterial({color:0x4a525e}),
-      mFloor:new THREE.MeshStandardMaterial({color:0xd8cfc2,roughness:0.95,side:THREE.DoubleSide}),mFloorSel:new THREE.MeshStandardMaterial({color:0xf4c79b,roughness:0.9,side:THREE.DoubleSide}),
+      mFloor:new THREE.MeshStandardMaterial({color:0xd8cfc2,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),mFloorSel:new THREE.MeshStandardMaterial({color:0xf4c79b,roughness:0.9,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),
       mLine:new THREE.LineBasicMaterial({color:0x0b6bcb}),mLineSel:new THREE.LineBasicMaterial({color:0xe8590c})};
     resize3d();theme3d();dirty3d=true;fit3d();
     ren.setAnimationLoop(()=>{if(viewMode==='plan')return;build3d();if(TOUR)tourStep();else ctl.update();ren.render(scene,cam)});
@@ -3984,13 +3984,13 @@ function build3d(){
     const HS=(S.areas||[]).filter(h=>isHole(h)&&holeRange(h)[0]<0.5&&holeRange(h)[1]>0).map(h=>pRing(areaPoly(h)));
     const M=HS.length?pcDiff([pRing(rm.net)],HS):[pRing(rm.net)];
     for(const pl of M){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));const geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);
-    const m=new THREE.Mesh(geo,on?T.mFloorSel:T.mFloor);m.position.y=0.02;m.receiveShadow=true;group.add(m)}}
+    const m=new THREE.Mesh(geo,on?T.mFloorSel:T.mFloor);m.position.y=0.003;m.receiveShadow=true;group.add(m)}} /* v0.10.9.10: pavimento a quota 0 (prima 2-3 cm coprivano zoccolini e fasce in basso) */
   {const RM=rooms();for(const a of S.areas||[]){if(!lyV('a',a))continue;const P2=areaPoly(a,RM);if(P2.length<3||isHole(a))continue;
     const shs=areaMP(a,RM).map(pl=>{const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));return sh});
     const col=selA.has(a.id)?0xf4a261:new THREE.Color(a.color);
     const mat=new THREE.MeshStandardMaterial({color:col,roughness:.85,side:THREE.DoubleSide,transparent:a.type==='cso',opacity:a.type==='cso'?.4:1,depthWrite:a.type!=='cso'});mat.userData.tmp=1;
     if(showSkins&&a.skin&&!selA.has(a.id)){try{const tx=areaTex(THREE,a,P2,a.skin);tx.map.repeat.set(tx.rep[0],tx.rep[1]);tx.map.offset.set(tx.off[0],tx.off[1]);mat.map=tx.map;mat.color.set(0xffffff);mat.roughness=a.skin.kind==='fin'?1-(+a.skin.glo||0)*0.008:.55;mat.needsUpdate=true}catch(err){}}
-    let y0=0.03,dep=0;
+    let y0=0.005,dep=0;if(['pav','lib'].includes(a.type)){mat.polygonOffset=true;mat.polygonOffsetFactor=-2;mat.polygonOffsetUnits=-2}
     const tot=a.layers.reduce((s,l)=>s+(l.fill?0:+l.th||0),0);
     if(a.type==='ria'){y0=0;dep=Math.max(+a.z,1)/100}
     else if(a.type==='sop'){dep=Math.max(tot,4)/100;y0=(+a.z)/100-dep}
