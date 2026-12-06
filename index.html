@@ -158,7 +158,7 @@ input[type=range]{width:100%}
 #tourUI{display:none;position:absolute;inset:0;pointer-events:none;z-index:3}#v3.tour .tools{display:none}
 #joy{position:absolute;left:24px;bottom:24px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(0,0,0,.25);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:var(--acc);opacity:.85;pointer-events:none}
-#tourX{position:absolute;left:50%;transform:translateX(-50%);top:10px;pointer-events:auto}
+#tourX{position:absolute;left:50%;transform:translateX(-50%);top:10px;pointer-events:auto}#tourHere{position:absolute;left:50%;transform:translateX(-50%);top:58px;pointer-events:auto}
 #tourUI .thint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#1d232b;background:rgba(255,255,255,.75);border-radius:8px;padding:4px 8px;max-width:60%}
 @media (max-width:1000px){#brTx,#brand small{display:none}}
 @media (max-width:860px){#top{gap:3px;padding-left:8px;padding-right:8px}#top>button{padding-left:7px;padding-right:7px}}
@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.14</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.15</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -184,7 +184,7 @@ input[type=range]{width:100%}
 </div>
 <div id="main">
   <div id="plan"><canvas id="cv"></canvas><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div></div>
-  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3fit">⤢</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
+  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3fit">⤢</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
@@ -316,6 +316,7 @@ input[type=range]{width:100%}
   <button class="b" id="v3d">3D <small>3</small></button>
   <button class="b" id="dElev">▥ Prospetto della parete <small>W</small></button>
   <button class="b" id="vTour">🚶 Tour <small>cammina nel 3D</small></button>
+  <button class="b" id="vTourS">📍 Partenza del tour <small id="vTourST"></small></button>
   <button class="b" id="bFit">⤢ Inquadra tutto <small>0</small></button>
   <div class="mg">Mostra</div>
   <button class="b" id="bWdm">Muri: pieni</button>
@@ -717,7 +718,7 @@ function render(){
   }
   if(tool==='line'&&canClose()){const s=toS(N[draw.start].x,N[draw.start].y),on=cursor&&cursor.mag;g.save();g.strokeStyle='#0f9d58';g.lineWidth=on?3:1.5;g.setLineDash(on?[]:[4,3]);g.beginPath();g.arc(s.x,s.y,on?17:13,0,7);g.stroke();g.setLineDash([]);
     g.font='15px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';hText('🧲',s.x+18,s.y-18);if(on)label(s.x,s.y-40,'chiudi la figura','#0f9d58');g.restore()}
-  drawABC();drawCalMarks();drawDims();drawTxts();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();
+  drawABC();drawCalMarks();drawDims();drawTxts();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();drawTourS();
   // anteprima del tastierino
   const pv=kpPreviewSeg();
   if(pv){
@@ -1717,7 +1718,7 @@ function startCmd(k){
 function firstStep(k){return k==='ruota'?'center':k==='specchia'?'p1':k==='serie'?'vals':'base'}
 const STEPTXT={sel:'Tocca gli elementi da modificare (anche dentro i locali), poi «Avanti ▶»',base:'Tocca il punto base',dest:'Tocca il punto di arrivo, oppure ⌨ scrivi distanza e angolo',center:'Tocca il centro di rotazione',ang:'Tocca la direzione, oppure ⌨ scrivi l\'angolo',p1:'Tocca il primo punto della linea di specchio',p2:'Tocca il secondo punto della linea di specchio',
   vals:'Scrivi i valori nel tastierino',pickE:'Tocca una linea o un muro',pickE1:'Tocca la prima linea, dal lato da tenere',pickE2:'Tocca la seconda linea, dal lato da tenere',side:'Tocca da che parte fare la parallela',pickP:'Tocca il punto dove spezzare (aggancio sulla linea)'};
-function cmdText(){const c=CMD;if(c.k==='quota'||c.k==='mis')return qText(c);if(c.k==='txt')return xText(c);if(c.k==='pil')return pilText();let t=STEPTXT[c.step]||'';
+function cmdText(){const c=CMD;if(c.k==='quota'||c.k==='mis')return qText(c);if(c.k==='txt')return xText(c);if(c.k==='pil')return pilText();if(c.k==='tours')return c.p?'📍 Tocca verso dove guarda l\'omino':'📍 Tocca dove parte l\'omino del tour';let t=STEPTXT[c.step]||'';
   if(c.k==='taglia')t='Tocca il pezzo di linea o di muro da togliere';
   if(c.k==='estendi')t='Tocca una linea vicino all\'estremo da allungare';
   if(c.k==='chiudi'){const n=gapList().length;t=n?`${n} ${n===1?'estremo aperto':'estremi aperti'}: tocca un pallino rosso per chiuderlo, oppure «Chiudi tutti»`:'Nessun estremo aperto vicino a un altro muro (entro '+GAPD+' cm)'}
@@ -1745,7 +1746,7 @@ function showCbox(){
     else if(c.ft==='semi'&&c.f[0]&&!c.f[1])o+=`<button class="b" id="cbKp">⌨ Diametro</button>`;
     else if(c.ft==='arco'&&c.f[1])o+=`<button class="b" id="cbKp">⌨ Freccia</button>`;}
   if(c.k==='quota'||c.k==='mis')o+=qCbox(c);
-  if(c.k==='pil')o+=pilCbox();
+  if(c.k==='pil')o+=pilCbox();if(c.k==='tours'&&S.tourS)o+=`<button class="b" id="cbTsA">✖ Torna automatica</button>`;
   if(c.k==='chiudi'&&gapList().length)o+=`<button class="b" id="cbAll">🧲 Chiudi tutti</button>`;
   if(c.k==='ruota'||c.k==='scala')o+=`<button class="b ${c.copy?'on':''}" id="cbCopy">Copia: ${c.copy?'sì':'no'}</button>`;
   if(c.k==='paral')o+=`<button class="b ${c.perp?'':'on'}" id="cbPa">∥ Parallelo</button><button class="b ${c.perp?'on':''}" id="cbPe">⟂ Perpendicolare</button>`;
@@ -1760,7 +1761,7 @@ function showCbox(){
   $('cbNo').onclick=()=>endCmd(false);$('cbOk').onclick=()=>{if(c.step==='sel'){if(!sel.size&&!selA.size){flash('Prima tocca qualcosa');return}c.step=firstStep(c.k);if(c.k==='scala')c.step='base';showCbox();if(c.step==='vals')askVals();render();return}endCmd(true)};
   if($('cbKp'))$('cbKp').onclick=()=>askVals();
   if(c.k==='quota')qBind(c,el);
-  if(c.k==='pil')pilBind(el);
+  if(c.k==='pil')pilBind(el);if($('cbTsA'))$('cbTsA').onclick=()=>{pushUndo();delete S.tourS;CMD=null;cursor=null;$('cbox').style.display='none';changed();flash('Partenza del tour automatica: dal locale più grande')};
   el.querySelectorAll('[data-cft]').forEach(b=>b.onclick=()=>{c.ft=b.dataset.cft;c.ic=FIGI[c.ft];c.n=FIGN[c.ft];c.f=[];c.step='f1';showCbox();render()});
   if($('cbAll'))$('cbAll').onclick=()=>{pushUndo();let n=0;for(let i=0;i<300;i++){const L=gapList();if(!L.length)break;if(!applyGap(L[0]))break;n++}if(n){c.copies+=n;changed();showCbox()}else undo.pop()};
   el.querySelectorAll('[data-cty]').forEach(b=>b.onclick=()=>{c.ty=b.dataset.cty;c.ic=OPT[c.ty].ic;c.n='Inserisci: '+OPT[c.ty].n;showCbox();render()});
@@ -1824,6 +1825,8 @@ function cmdPoint(cur,a){
   const c=CMD,w=cur?{x:cur.x,y:cur.y}:null;
   if(c.k==='quota'||c.k==='mis'){if(cur)qPoint(cur,a);if(CMD){showCbox()}render();return}
   if(c.k==='txt'){if(cur)xPoint(cur);if(CMD){showCbox()}render();return}
+  if(c.k==='tours'){if(!cur)return;if(!c.p){c.p={x:cur.x,y:cur.y};showCbox();render();return}const dx=cur.x-c.p.x,dy=cur.y-c.p.y;
+    pushUndo();S.tourS={x:r1(c.p.x),y:r1(c.p.y),yaw:Math.hypot(dx,dy)>1?Math.round(Math.atan2(-dx,-dy)*1000)/1000:0};CMD=null;cursor=null;$('cbox').style.display='none';changed();flash('📍 Il tour partirà da qui');render();updBar();return}
   if(c.k==='pil'){if(cur)pilPlace(cur);render();return}
   if(c.k==='divarea'){if(cur)divPoint(cur);if(CMD)showCbox();render();return}
   switch(c.step){
@@ -3421,7 +3424,7 @@ $('bFit').onclick=()=>{fit();fit3d()};$('b3fit').onclick=fit3d;
 $('bOrtho').onclick=()=>pickOpt($('bOrtho'),ANGN,angM(),setAng);
 /* menu a tendina: File, Disegna, Seleziona, Modifica, 3D */
 function closeDD(){document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));$('mmenu').classList.remove('show')}
-function updDD(){
+function updDD(){try{$('vTourST').textContent=S.tourS?'scelta':'automatica'}catch(e){}
   const nw=S.edges.some(e=>sel.has(e.id)&&e.kind==='wall'),rm=rooms().find(r=>r.edges.length===sel.size&&r.edges.every(id=>sel.has(id)));
   $('dWhat').disabled=!sel.size;$('dMkArea').disabled=!rm;$('dWFin').disabled=!nw;$('dChain').disabled=!sel.size;
   $('dDesel').disabled=$('dDel').disabled=!(sel.size||selA.size);$('dAdd').textContent='＋ Più elementi: '+(addMode?'sì':'no');
@@ -3633,7 +3636,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.14',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.15',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -3888,6 +3891,15 @@ function pilKp(){const d=pilDef(),F=d.f==='tondo'?[{label:'Diametro cm',val:Stri
     if(d.f==='tondo')o.D=v[0]>0?v[0]:d.D;else if(d.f==='quad'){o.L=o.W=v[0]>0?v[0]:d.L}else{o.L=v[0]>0?v[0]:d.L;o.W=v[1]>0?v[1]:d.W}last.pil=o;save();kpClose();showCbox();render()}})}
 function pilPlace(cur){const d=pilDef(),c={x:r1(cur.x),y:r1(cur.y)};const pts=d.f==='tondo'?circPts(c.x,c.y,d.D/2):[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>({x:r1(c.x+i*d.L/2),y:r1(c.y+j*(d.f==='quad'?d.L:d.W)/2)}));
   pushUndo();const a=newArea('sol',pts,null);a.h=d.h;a.z=0;a.mat=a.mat||last.smat||'ca';if(d.sp>0)a.sp=d.sp;CMD=null;cursor=null;$('cbox').style.display='none';sel.clear();selA=new Set([a.id]);changed();openArea(a.id)}
+/* v0.10.9.15 (Silvio, come SimplyCAD v23.0): l'omino del tour si mette dove si vuole */
+function startTourS(){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();if(CMD)endCmd(true);closeDD();if(viewMode==='3d')setView('split');tool='sel';
+  CMD={k:'tours',ic:'📍',n:'Partenza del tour',step:'ts',snap:JSON.stringify(S),undoLen:undo.length};showCbox();render();updBar()}
+function drawTourS(){const c=CMD&&CMD.k==='tours'?CMD:null,t=c&&c.p?{x:c.p.x,y:c.p.y,yaw:cursor?Math.atan2(-(cursor.x-c.p.x),-(cursor.y-c.p.y)):0}:S.tourS;if(!t)return;
+  const p=toS(t.x,t.y),fx=-Math.sin(t.yaw),fy=-Math.cos(t.yaw);g.save();g.strokeStyle='#0f9d58';g.fillStyle='rgba(15,157,88,.18)';g.lineWidth=2.5;g.beginPath();g.arc(p.x,p.y,16,0,7);g.fill();g.stroke();
+  const q=toS(t.x+fx*60,t.y+fy*60);g.beginPath();g.moveTo(p.x+fx*16,p.y+fy*16);g.lineTo(q.x,q.y);g.stroke();const a=Math.atan2(q.y-p.y,q.x-p.x);g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x-10*Math.cos(a-0.5),q.y-10*Math.sin(a-0.5));g.lineTo(q.x-10*Math.cos(a+0.5),q.y-10*Math.sin(a+0.5));g.closePath();g.fillStyle='#0f9d58';g.fill();
+  g.font='18px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('🚶',p.x,p.y+1);g.restore()}
+$('vTourS').onclick=()=>startTourS();
+$('tourHere').onclick=()=>{if(!TOUR)return;pushUndo();S.tourS={x:r1(TOUR.x),y:r1(TOUR.y),yaw:Math.round(TOUR.yaw*1000)/1000};changed();flash('📍 Il tour partirà da qui')};
 function drawPilPrev(){const c=CMD;if(!c||c.k!=='pil'||!cursor)return;const d=pilDef(),pts=d.f==='tondo'?circPts(cursor.x,cursor.y,d.D/2):[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>({x:cursor.x+i*d.L/2,y:cursor.y+j*(d.f==='quad'?d.L:d.W)/2}));
   g.save();g.strokeStyle='#0f9d58';g.lineWidth=2;g.setLineDash([6,4]);g.beginPath();pts.forEach((q,i)=>{const p=toS(q.x,q.y);i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});g.closePath();g.stroke();g.restore()}
 
@@ -4150,7 +4162,8 @@ let TOUR=null;const JV={x:0,y:0},KEYS=new Set();
 function startTour(){if(!T){flash('3D non disponibile');return}if(TOUR)return;if(EL)elStash('tour');if(CMD)endCmd(true);if(P)closePanel(true);closeDD();
   const prev=viewMode;if(viewMode==='plan')setView('3d');const RM=rooms().sort((a,b)=>b.area-a.area);let p;
   if(RM.length)p={x:RM[0].cx,y:RM[0].cy};else if(S.nodes.length){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n of S.nodes){x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)}p={x:(x0+x1)/2,y:(y0+y1)/2}}else p={x:0,y:0};
-  TOUR={prev,x:p.x,y:p.y,yaw:0,pitch:0,t:performance.now()};T.ctl.enabled=false;$('tourUI').style.display='block';$('v3').classList.add('tour');
+  let yaw0=0;if(S.tourS){p={x:S.tourS.x,y:S.tourS.y};yaw0=+S.tourS.yaw||0}
+  TOUR={prev,x:p.x,y:p.y,yaw:yaw0,pitch:0,t:performance.now()};T.ctl.enabled=false;$('tourUI').style.display='block';$('v3').classList.add('tour');
   flash('Tour: joystick per camminare, trascina per guardarti intorno')}
 function endTour(){if(!TOUR)return;const prev=TOUR.prev;TOUR=null;KEYS.clear();JV.x=JV.y=0;T.ctl.enabled=true;$('tourUI').style.display='none';$('v3').classList.remove('tour');if(prev==='plan')setView('plan');fit3d();if(ELB&&ELB.why==='tour')elBack()}
 function tourBlocked(x,y){const N=NM(),R=18;
