@@ -62,6 +62,13 @@ html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-a
 #cbox .cs{font-size:14px}#cbox .cs.warn{color:#b42318;font-weight:600}#cbox .co{display:flex;gap:6px;flex-wrap:wrap}#cbox .co .b{height:36px}#cbox .cb{display:flex;gap:8px}#cbox .cb .b{flex:1}
 #panel .bd>*,#lib .bd>*{flex-shrink:0}
 details.sec{border:1px solid var(--bd);border-radius:10px;padding:6px 10px}details.sec>summary{font-size:13px;font-weight:600;cursor:pointer;padding:4px 0}details.sec[open]>summary{margin-bottom:8px}details.sec>div{display:flex;flex-direction:column;gap:8px}
+#galW{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center}#galW.show{display:flex}
+#galW .gw{background:var(--surf);color:var(--ink);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 40px);display:flex;flex-direction:column}
+#galW .gh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--bd);font-weight:700}#galW .gh span{flex:1}
+#galW .gb{overflow:auto;padding:10px 12px 14px}#galW .gs{font-size:12px;color:var(--mut);font-weight:600;margin:6px 2px}
+#galW .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+#galW .gc{position:relative;border:1px solid var(--bd);border-radius:10px;background:var(--surf);color:var(--ink);padding:6px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit;font-size:12px;line-height:1.2;text-align:center}
+#galW .gc:active,#galW .gc:hover{border-color:var(--acc)}#galW .gc svg{width:100%;height:92px}#galW .gx{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:7px;border:1px solid var(--bd);background:var(--surf);color:#d03030;padding:0;cursor:pointer}
 #lib{flex-direction:column;position:fixed;left:12px;top:66px;width:340px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);overflow:hidden;background:var(--surf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:35;display:none}
 #lib .hd{padding:8px 8px 8px 14px;font-weight:600;font-size:15px;border-bottom:1px solid var(--bd);cursor:move;touch-action:none;display:flex;align-items:center;gap:6px;flex:none}
 #lib .hd>span{flex:1}
@@ -160,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 8.9.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 8.10</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -179,6 +186,7 @@ input[type=range]{width:100%}
   <div id="plan"><canvas id="cv"></canvas><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div></div>
   <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3fit">⤢</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
+<div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
 <div id="elB"><button class="b" id="elBk">◀ Torna al prospetto</button><button class="b" id="elBx" title="Non tornare">✕</button></div>
 <div id="elev"><div id="ewrap"><canvas id="ecv"></canvas><div id="etitle"></div><div class="etools"><button class="b" id="eFit" title="Adatta">⤢</button><button class="b" id="eX" title="Chiudi il prospetto">✕</button></div></div>
@@ -2248,6 +2256,27 @@ let GAL=[];try{GAL=JSON.parse(localStorage.getItem(GAL_KEY)||'[]')}catch(e){}
 const galSave=()=>{try{localStorage.setItem(GAL_KEY,JSON.stringify(GAL))}catch(e){}};
 function galUse(it){const D=OPDEF[it.ty];D.w=it.w;D.h=it.h;D.sill=it.sill||0;if(it.ty==='sc')for(const k of['na','sys','fx','mat'])if(it[k]!=null)D[k]=it[k];
   try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}startOp(it.ty);flash('★ '+it.n+': tocca il muro')}
+/* v0.10.8.10: miniatura del serramento visto di fronte */
+function galSvg(it){const W=120,H=92,base=86,top=6,sc=Math.min((W-12)/Math.max(it.w,60),(base-top)/Math.max(270,(it.sill||0)+it.h)),w=it.w*sc,h=it.h*sc,x=(W-w)/2,y=base-(it.sill||0)*sc-h,f=Math.max(2,5*sc*1.6);
+  const ink='currentColor',gl='rgba(110,170,215,.45)',wd='#c89a6a';let o=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="${top}" width="${W-4}" height="${base-top}" fill="none" stroke="${ink}" stroke-opacity=".18"/><line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="${ink}" stroke-width="1.5"/>`;
+  const leaf=(x0,x1,hinge,fill)=>{o+=`<rect x="${x0+f}" y="${y+f}" width="${Math.max(1,x1-x0-2*f)}" height="${Math.max(1,h-f-(it.sill?f:0))}" fill="${fill}" stroke="${ink}" stroke-width=".8"/>`;const hx=hinge?x1-f:x0+f,ox=hinge?x0+f:x1-f;o+=`<polyline points="${ox},${y+f} ${hx},${y+h/2} ${ox},${y+h-(it.sill?f:0)}" fill="none" stroke="${ink}" stroke-width=".8" stroke-dasharray="3 2"/>`};
+  if(it.ty==='vano'){o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${ink}" stroke-dasharray="4 3"/></svg>`;return o}
+  o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+  if(it.ty==='bat')leaf(x,x+w,0,wd+'55');else if(it.ty==='dop'){leaf(x,x+w/2,0,wd+'55');leaf(x+w/2,x+w,1,wd+'55')}
+  else if(it.ty==='f1')leaf(x,x+w,0,gl);else if(it.ty==='f2'||it.ty==='pf'){leaf(x,x+w/2,0,gl);leaf(x+w/2,x+w,1,gl)}
+  else if(it.ty==='sc'){const n=Math.max(1,it.na||1),aw=w/n,fill=it.mat==='l'?wd+'66':gl,op={...it,na:n};
+    o+=`<rect x="${x+f}" y="${y+f}" width="${w-2*f}" height="${h-f-(it.sill?f:0)}" fill="${fill}" stroke="${ink}" stroke-width=".8"/>`;
+    for(let i=1;i<n;i++)o+=`<line x1="${x+i*aw}" y1="${y+f}" x2="${x+i*aw}" y2="${y+h-(it.sill?f:0)}" stroke="${ink}" stroke-width="1.2"/>`;
+    for(let i=0;i<n;i++){if(scFx(op,i))continue;const d=scDir(op,i),cm=x+aw*(i+0.5),ln=Math.min(aw*0.55,26),ym=y+h/2;o+=`<path d="M${cm-d*ln/2},${ym}H${cm+d*ln/2}M${cm+d*ln/2-d*5},${ym-3.5}L${cm+d*ln/2},${ym}L${cm+d*ln/2-d*5},${ym+3.5}" fill="none" stroke="${ink}" stroke-width="1.3"/>`}
+    if(it.sys==='sco')o+=`<rect x="${n===1?x+w:x+w}" y="${y}" width="${Math.min(w,(W-x-w)-2)}" height="${h}" fill="none" stroke="${ink}" stroke-dasharray="3 2" stroke-width=".7"/>`}
+  return o+'</svg>'}
+function galOpen(){const card=(it,i,mine)=>`<button class="gc" data-g="${mine?'m':'b'}${i}">${galSvg(it)}<span>${esc(it.n)}</span>${mine?`<span class="gx" data-gx="${i}">✕</span>`:''}</button>`;
+  let h='';if(GAL.length)h+=`<div class="gs">★ I tuoi serramenti</div><div class="gg">${GAL.map((it,i)=>card(it,i,true)).join('')}</div>`;
+  h+=`<div class="gs">Pronti</div><div class="gg">${GAL0.map((it,i)=>card(it,i,false)).join('')}</div><div class="gs" style="font-weight:400">Per aggiungere i tuoi: seleziona una porta o finestra › ☰ Proprietà › ★ Salva in galleria.</div>`;
+  const B=$('galB');B.innerHTML=h;$('galW').classList.add('show');
+  B.querySelectorAll('[data-gx]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();GAL.splice(+x.dataset.gx,1);galSave();galOpen();flash('Tolto dalla galleria')});
+  B.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const k=b.dataset.g,it=(k[0]==='m'?GAL:GAL0)[+k.slice(1)];$('galW').classList.remove('show');if(it)galUse(it)})}
+$('galX').onclick=()=>$('galW').classList.remove('show');$('galW').addEventListener('pointerdown',e=>{if(e.target.id==='galW')$('galW').classList.remove('show')});
 function galPick(btn){const mine=GAL.map(it=>({it,t:'★ '+it.n})),base=GAL0.map(it=>({it,t:OPT[it.ty].ic+' '+it.n}));
   const items=[...mine,...base];if(GAL.length)items.push({del:1,t:'✕ Togli un serramento salvato…'});
   const wide=()=>{const L=$('sl2');L.style.width='310px';L.style.left=Math.max(6,Math.min(innerWidth-316,parseFloat(L.style.left)||6))+'px'};
@@ -3225,7 +3254,7 @@ document.querySelectorAll('.dd .b').forEach(b=>b.addEventListener('click',()=>se
 $('dLine').onclick=()=>setTool('line');
 document.querySelectorAll('[data-fig]').forEach(b=>b.onclick=()=>{b.closest('.dd').classList.remove('show');startFig(b.dataset.fig)});
 $('dStair').onclick=()=>startStair();$('dPil').onclick=()=>startPil();
-$('dDoor').onclick=()=>startOp('bat');$('dGal').onclick=()=>galPick($('mnDis'));$('dWin').onclick=()=>startOp('f1');$('dVano').onclick=()=>startOp('vano');
+$('dDoor').onclick=()=>startOp('bat');$('dGal').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));galOpen()};$('dWin').onclick=()=>startOp('f1');$('dVano').onclick=()=>startOp('vano');
 /* ✥ Sposta col tastierino (v0.10.6.1): porte e finestre lungo il muro, aree e scale in orizzontale e in verticale */
 function kpMove(){if(P)closePanel(true);
   if(selOp!=null){const op=S.ops.find(o=>o.id===selOp);if(!op)return;kpOpen({mode:'mv',title:'Sposta lungo il muro',okLabel:'Sposta',fields:[{label:(()=>{const G0=opGeom(op),ar=G0?opArr(G0):{a:'A',b:'B'};return `Spostamento cm (+ verso B ${ar.b}, − verso A ${ar.a})`})(),val:''}],ok:()=>{const v=num(KP.fields[0].val);const G=opGeom(op);if(isNaN(v)||!G){KP.msg='Scrivi lo spostamento';renderKp();return}
@@ -3327,7 +3356,7 @@ let DL=null;try{window.claude&&window.claude.use&&window.claude.use('downloads')
 /* v0.10.7.4 · salvataggio: «Salva con nome» apre la finestra del sistema (cartella, Google Drive su Android/Chromebook o Drive per desktop su PC/Mac);
    «Salva» riscrive lo stesso file; dove il browser non lo permette (pagina dentro Claude, Safari, Firefox) si usa Condividi o lo scaricamento */
 let FH=null;const INFR=(()=>{try{return window.self!==window.top}catch(e){return true}})(),CANPK=!INFR&&!!window.showSaveFilePicker;
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.8.9.1',S},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.8.10',S},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
