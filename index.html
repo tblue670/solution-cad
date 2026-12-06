@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.16</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.17</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -184,7 +184,7 @@ input[type=range]{width:100%}
 </div>
 <div id="main">
   <div id="plan"><canvas id="cv"></canvas><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div></div>
-  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3fit">⤢</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
+  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3fit">⤢</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
@@ -266,8 +266,9 @@ input[type=range]{width:100%}
   <button class="b" id="dTxt">A Testo <small>una riga: titoli, etichette</small></button>
   <button class="b" id="dNote">¶ Nota <small>più righe nel riquadro</small></button>
   <button class="b" id="dLead">↗ Richiamo <small>freccia e testo</small></button>
-  <div class="mg">Pilastri e scale</div>
+  <div class="mg">Pilastri, scale e luci</div>
   <button class="b" id="dPil">■ Pilastro <small>tondo, quadrato, rettangolare · pieno o cavo</small></button>
+  <button class="b" id="dLuce">💡 Punto luce <small>potenza e colore · si accende nel 3D con 🌙 Notte</small></button>
   <button class="b" id="dStair">𝄜 Scala <small>8 tipi, verifiche</small></button>
   <div class="mg">Aperture</div>
   <button class="b" id="dDoor">🚪 Porta <small>P</small></button>
@@ -370,6 +371,8 @@ let undo=[],redo=[];
 let draw=null;                       // {start,cur,newEdges}
 let cursor=null;
 let P=null;                          // pannello «Cosa sono?»
+const LWS=[3,5,7,10,12,15,20,30];let selL=null;const LMAX=16,LSH=8,LLM=110; /* LLM: lumen per watt di un LED */
+const LK=[[2700,'2700 K calda',0xffc58a],[3000,'3000 K calda chiara',0xffd6a8],[4000,'4000 K naturale',0xfff0dc],[6500,'6500 K fredda',0xe8f0ff]];
 let dirty3d=true;
 let selA=new Set();
 
@@ -718,7 +721,7 @@ function render(){
   }
   if(tool==='line'&&canClose()){const s=toS(N[draw.start].x,N[draw.start].y),on=cursor&&cursor.mag;g.save();g.strokeStyle='#0f9d58';g.lineWidth=on?3:1.5;g.setLineDash(on?[]:[4,3]);g.beginPath();g.arc(s.x,s.y,on?17:13,0,7);g.stroke();g.setLineDash([]);
     g.font='15px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';hText('🧲',s.x+18,s.y-18);if(on)label(s.x,s.y-40,'chiudi la figura','#0f9d58');g.restore()}
-  drawABC();drawCalMarks();drawDims();drawTxts();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();drawTourS();
+  drawABC();drawCalMarks();drawDims();drawLights();drawTxts();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();drawLPrev();drawTourS();
   // anteprima del tastierino
   const pv=kpPreviewSeg();
   if(pv){
@@ -1072,6 +1075,7 @@ function closePanel(ok){
   if(!P)return;
   if(P.mode==='wa'&&selCp!=null){selCp=null;setTimeout(render,0)}
   if(P.mode==='txt'){closeTxt();return}
+  if(P.mode==='luce'){closeLight();return}
   if(P.mode==='cal'){CALM=null;P=null;$('panel').style.display='none';save();render();return}
   if(P.mode==='comp'||P.mode==='lay'||P.mode==='dim'){if(P.mode==='dim'){selDim=null;setTimeout(render,0)}P=null;$('panel').style.display='none';return}
   if(P.mode==='stair'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
@@ -1718,7 +1722,7 @@ function startCmd(k){
 function firstStep(k){return k==='ruota'?'center':k==='specchia'?'p1':k==='serie'?'vals':'base'}
 const STEPTXT={sel:'Tocca gli elementi da modificare (anche dentro i locali), poi «Avanti ▶»',base:'Tocca il punto base',dest:'Tocca il punto di arrivo, oppure ⌨ scrivi distanza e angolo',center:'Tocca il centro di rotazione',ang:'Tocca la direzione, oppure ⌨ scrivi l\'angolo',p1:'Tocca il primo punto della linea di specchio',p2:'Tocca il secondo punto della linea di specchio',
   vals:'Scrivi i valori nel tastierino',pickE:'Tocca una linea o un muro',pickE1:'Tocca la prima linea, dal lato da tenere',pickE2:'Tocca la seconda linea, dal lato da tenere',side:'Tocca da che parte fare la parallela',pickP:'Tocca il punto dove spezzare (aggancio sulla linea)'};
-function cmdText(){const c=CMD;if(c.k==='quota'||c.k==='mis')return qText(c);if(c.k==='txt')return xText(c);if(c.k==='pil')return pilText();if(c.k==='tours')return c.p?'📍 Tocca verso dove guarda l\'omino':'📍 Tocca dove parte l\'omino del tour';let t=STEPTXT[c.step]||'';
+function cmdText(){const c=CMD;if(c.k==='quota'||c.k==='mis')return qText(c);if(c.k==='txt')return xText(c);if(c.k==='pil')return pilText();if(c.k==='luce')return lText();if(c.k==='tours')return c.p?'📍 Tocca verso dove guarda l\'omino':'📍 Tocca dove parte l\'omino del tour';let t=STEPTXT[c.step]||'';
   if(c.k==='taglia')t='Tocca il pezzo di linea o di muro da togliere';
   if(c.k==='estendi')t='Tocca una linea vicino all\'estremo da allungare';
   if(c.k==='chiudi'){const n=gapList().length;t=n?`${n} ${n===1?'estremo aperto':'estremi aperti'}: tocca un pallino rosso per chiuderlo, oppure «Chiudi tutti»`:'Nessun estremo aperto vicino a un altro muro (entro '+GAPD+' cm)'}
@@ -1746,7 +1750,7 @@ function showCbox(){
     else if(c.ft==='semi'&&c.f[0]&&!c.f[1])o+=`<button class="b" id="cbKp">⌨ Diametro</button>`;
     else if(c.ft==='arco'&&c.f[1])o+=`<button class="b" id="cbKp">⌨ Freccia</button>`;}
   if(c.k==='quota'||c.k==='mis')o+=qCbox(c);
-  if(c.k==='pil')o+=pilCbox();if(c.k==='tours'&&S.tourS)o+=`<button class="b" id="cbTsA">✖ Torna automatica</button>`;
+  if(c.k==='pil')o+=pilCbox();if(c.k==='luce')o+=lCbox();if(c.k==='tours'&&S.tourS)o+=`<button class="b" id="cbTsA">✖ Torna automatica</button>`;
   if(c.k==='chiudi'&&gapList().length)o+=`<button class="b" id="cbAll">🧲 Chiudi tutti</button>`;
   if(c.k==='ruota'||c.k==='scala')o+=`<button class="b ${c.copy?'on':''}" id="cbCopy">Copia: ${c.copy?'sì':'no'}</button>`;
   if(c.k==='paral')o+=`<button class="b ${c.perp?'':'on'}" id="cbPa">∥ Parallelo</button><button class="b ${c.perp?'on':''}" id="cbPe">⟂ Perpendicolare</button>`;
@@ -1761,7 +1765,7 @@ function showCbox(){
   $('cbNo').onclick=()=>endCmd(false);$('cbOk').onclick=()=>{if(c.step==='sel'){if(!sel.size&&!selA.size){flash('Prima tocca qualcosa');return}c.step=firstStep(c.k);if(c.k==='scala')c.step='base';showCbox();if(c.step==='vals')askVals();render();return}endCmd(true)};
   if($('cbKp'))$('cbKp').onclick=()=>askVals();
   if(c.k==='quota')qBind(c,el);
-  if(c.k==='pil')pilBind(el);if($('cbTsA'))$('cbTsA').onclick=()=>{pushUndo();delete S.tourS;CMD=null;cursor=null;$('cbox').style.display='none';changed();flash('Partenza del tour automatica: dal locale più grande')};
+  if(c.k==='pil')pilBind(el);if(c.k==='luce')lBind(el);if($('cbTsA'))$('cbTsA').onclick=()=>{pushUndo();delete S.tourS;CMD=null;cursor=null;$('cbox').style.display='none';changed();flash('Partenza del tour automatica: dal locale più grande')};
   el.querySelectorAll('[data-cft]').forEach(b=>b.onclick=()=>{c.ft=b.dataset.cft;c.ic=FIGI[c.ft];c.n=FIGN[c.ft];c.f=[];c.step='f1';showCbox();render()});
   if($('cbAll'))$('cbAll').onclick=()=>{pushUndo();let n=0;for(let i=0;i<300;i++){const L=gapList();if(!L.length)break;if(!applyGap(L[0]))break;n++}if(n){c.copies+=n;changed();showCbox()}else undo.pop()};
   el.querySelectorAll('[data-cty]').forEach(b=>b.onclick=()=>{c.ty=b.dataset.cty;c.ic=OPT[c.ty].ic;c.n='Inserisci: '+OPT[c.ty].n;showCbox();render()});
@@ -1828,6 +1832,7 @@ function cmdPoint(cur,a){
   if(c.k==='tours'){if(!cur)return;if(!c.p){c.p={x:cur.x,y:cur.y};showCbox();render();return}const dx=cur.x-c.p.x,dy=cur.y-c.p.y;
     pushUndo();S.tourS={x:r1(c.p.x),y:r1(c.p.y),yaw:Math.hypot(dx,dy)>1?Math.round(Math.atan2(-dx,-dy)*1000)/1000:0};CMD=null;cursor=null;$('cbox').style.display='none';changed();flash('📍 Il tour partirà da qui');render();updBar();return}
   if(c.k==='pil'){if(cur)pilPlace(cur);render();return}
+  if(c.k==='luce'){if(cur)lPlace(cur);if(CMD)showCbox();render();return}
   if(c.k==='divarea'){if(cur)divPoint(cur);if(CMD)showCbox();render();return}
   switch(c.step){
     case 'sel':tapSelect(a.sx,a.sy,a.touch,true);return;
@@ -3377,6 +3382,7 @@ function endPtr(ev,cancel){
 let addMode=false;let pick=null;
 let CYC=null;
 function tapSelect(sx,sy,touch,shift){if(KP&&editId)kpClose();
+  {const hadL=selL;selL=null;if(!shift&&!addMode){const lq=lightAt(sx,sy);if(lq){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;selL=lq.id;render();updBar();openLight(lq.id);return}}if(hadL!=null&&P&&P.mode==='luce')closePanel(true)}
   {const hadX=selTxt;selTxt=null;if(!shift&&!addMode){const tq=txtAt(sx,sy);if(tq){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=tq.id;render();updBar();openTxt(tq.id);return}}if(hadX!=null&&P&&P.mode==='txt')closePanel(true)}
   {const hadD=selDim;selDim=null;if(!shift&&!addMode){const dq=dimAt(sx,sy);if(dq){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=dq.id;render();updBar();openDim(dq.id);return}}if(hadD!=null&&P&&P.mode==='dim')closePanel(true)}
   selOp=null;const hadSt=selSt;selSt=null;const hadCp=selCp;selCp=null;
@@ -3437,7 +3443,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.dd')&&!e.targ
 document.querySelectorAll('.dd .b').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(b.id==='bNew'&&b.textContent!=='Nuovo')return;if(b.closest('#mSet'))return;if(b.id==='bSet')return;document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'))},0)));
 $('dLine').onclick=()=>setTool('line');
 document.querySelectorAll('[data-fig]').forEach(b=>b.onclick=()=>{b.closest('.dd').classList.remove('show');startFig(b.dataset.fig)});
-$('dStair').onclick=()=>startStair();$('dPil').onclick=()=>startPil();
+$('dStair').onclick=()=>startStair();$('dPil').onclick=()=>startPil();$('dLuce').onclick=()=>startLuce();
 $('dDoor').onclick=()=>startOp('bat');$('dGal').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));galOpen()};$('dWin').onclick=()=>startOp('f1');$('dVano').onclick=()=>startOp('vano');
 /* ✥ Sposta col tastierino (v0.10.6.1): porte e finestre lungo il muro, aree e scale in orizzontale e in verticale */
 function kpMove(){if(P)closePanel(true);
@@ -3541,10 +3547,16 @@ $('sQE').onclick=()=>pickOpt($('sQE'),DIMEND,last.dimend||'tick',v=>{last.dimend
 $('sQm').onclick=()=>pickOpt($('sQm'),Object.entries(QMN).map(([k,v])=>[k,'Quote: '+v]),last.qm||'int',v=>{last.qm=v;try{qmTxt()}catch(e){}save();render();setUpd()});
 /* luminosità: barra ☀ nella finestra del 3D, come in SimplyCAD; si salva nel progetto */
 function lumK(){const k=+S.l3;return k>0?Math.max(.3,Math.min(2.5,k)):1}
+/* v0.10.9.17: 🌙 Notte / ☀ Giorno nella finestra del 3D (salvato nel progetto, S.l3m) */
+function dn3d(){const nt=S.l3m==='n',b=$('b3dn');if(b){b.textContent=nt?'☀ Giorno':'🌙 Notte';b.classList.toggle('on',nt);b.title=nt?'Torna alla luce del giorno':'Notte: si accendono i punti luce'}
+  if(!T||!T0)return;const{THREE}=T;T.ren.toneMapping=nt?THREE.ACESFilmicToneMapping:THREE.NoToneMapping;
+  if(nt){T0.scene.background=new THREE.Color(0x0a0a18);T0.floor.material.color.set(0x14151c);T0.grid.visible=false}else{T0.scene.background=new THREE.Color(dark?0x1b2129:0xdfe6ee);T0.floor.material.color.set(dark?0x252c35:0xeef1f4);T0.grid.visible=true}
+  T.mCeil.emissive.setRGB(0,0,0);if(!nt)T.mCeil.emissive.setScalar(0.3*lumK())}
+$('b3dn').onclick=()=>{if(S.l3m==='n')delete S.l3m;else{S.l3m='n';if(!(S.lights||[]).length)flash('Nessun punto luce: mettili da Inserisci › 💡 Punto luce')}dirty3d=true;changed();lum3d()};
 $('lum3').oninput=()=>{S.l3=Math.max(.3,Math.min(2.5,(+$('lum3').value||100)/100));lum3d()};$('lum3').onchange=()=>{changed()};
 const MIDN={move:'spostano il lato',add:'aggiungono un vertice'};$('sMid').onclick=()=>pickOpt($('sMid'),Object.entries(MIDN),last.mid||'move',v=>{last.mid=v;save();setUpd()});
 $('sCso').onclick=()=>pickOpt($('sCso'),Object.entries(CSON),last.cso||'sotto',v=>{last.cso=v;save();dirty3d=true;setUpd()});
-function lum3d(){const k=lumK();if($('lum3')&&document.activeElement!==$('lum3'))$('lum3').value=Math.round(k*100);$('lum3').title='Luminosità del 3D · '+Math.round(k*100)+'%';if(!T||!T.sun)return;T.sun.intensity=1.6*k;if(T.hemi)T.hemi.intensity=1.1*k}
+function lum3d(){dn3d();const k=lumK();if($('lum3')&&document.activeElement!==$('lum3'))$('lum3').value=Math.round(k*100);$('lum3').title='Luminosità del 3D · '+Math.round(k*100)+'%';if(!T||!T.sun)return;const nt=S.l3m==='n';T.sun.intensity=nt?0:1.6*k;if(T.hemi)T.hemi.intensity=nt?0.06*k:1.1*k;T.ren.toneMappingExposure=nt?1.1*k:1;if(T.ren.shadowMap){T.ren.shadowMap.needsUpdate=true}}
 const qmTxt=()=>{$('bQm').textContent='Quote: '+QMN[last.qm||'int']};qmTxt();$('bQm').onclick=()=>pickOpt($('bQm'),Object.entries(QMN).map(([k,v])=>[k,'Quote: '+v]),last.qm||'int',v=>{last.qm=v;qmTxt();save();render();flash('Quote '+QMN[last.qm])});
 $('bSkV').onclick=()=>{showSkins=!showSkins;$('bSkV').textContent='Skin visibili: '+(showSkins?'sì':'no');dirty3d=true;render()};
 $('bMkArea').onclick=makeAreaFromRoom;
@@ -3636,7 +3648,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.16',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.17',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -3900,6 +3912,44 @@ function drawTourS(){const c=CMD&&CMD.k==='tours'?CMD:null,t=c&&c.p?{x:c.p.x,y:c
   g.font='18px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('🚶',p.x,p.y+1);g.restore()}
 $('vTourS').onclick=()=>startTourS();
 $('tourHere').onclick=()=>{if(!TOUR)return;pushUndo();S.tourS={x:r1(TOUR.x),y:r1(TOUR.y),yaw:Math.round(TOUR.yaw*1000)/1000};changed();flash('📍 Il tour partirà da qui')};
+/* ---------- v0.10.9.17 · 💡 punti luce (come SimplyCAD): in pianta, livello Arredi e oggetti ---------- */
+function lCol(k){return (LK.find(x=>x[0]===+k)||LK[1])[2]}
+function lDef(){return{w:+last.lw||10,k:+last.lk||3000}}
+function roomH(rm){let m=0;for(const id of rm.edges){const e=edgeById(id);if(e&&e.kind==='wall')m=Math.max(m,+e.h||0)}return m||ceilH()}
+function lRoomH(p){let best=null;for(const rm of rooms())if(pip(p.x,p.y,rm.net)&&(!best||rm.area<best.area))best=rm;return best?roomH(best):ceilH()}
+function lZ(l){return +l.h>0?+l.h:lRoomH(l)-8}
+function newLight(p){if(!S.lights)S.lights=[];if(!S.lid)S.lid=1;const d=lDef(),l={id:S.lid++,x:r1(p.x),y:r1(p.y),w:d.w,k:d.k};S.lights.push(l);return l}
+function startLuce(mv){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();if(CMD)endCmd(true);tool='sel';$('mDis').classList.remove('show');
+  CMD={k:'luce',mv:mv||null,ic:'💡',n:mv?'Sposta: punto luce':'Inserisci: punto luce',step:'lp',snap:JSON.stringify(S),undoLen:undo.length,copies:0};showCbox();render();updBar()}
+function lText(){if(CMD.mv)return 'Tocca il nuovo punto';const d=lDef();return `Tocca dove va il punto luce · ${d.w} W · ${d.k} K · puoi metterne più di uno, poi Fine`}
+function lCbox(){if(CMD.mv)return '';const d=lDef();return `<button class="b" id="cbLW">⚡ ${d.w} W</button><button class="b" id="cbLK">🌡 ${d.k} K</button>`}
+function lBind(el){if($('cbLW'))$('cbLW').onclick=()=>pickOpt($('cbLW'),LWS.map(w=>[w,w+' W (LED, circa '+w*LLM+' lumen)']),lDef().w,v=>{last.lw=v;save();showCbox()});
+  if($('cbLK'))$('cbLK').onclick=()=>pickOpt($('cbLK'),LK.map(x=>[x[0],x[1]]),lDef().k,v=>{last.lk=v;save();showCbox()})}
+function lPlace(cur){const c=CMD;if(c.mv){const l=(S.lights||[]).find(x=>x.id===c.mv);if(l){pushUndo();l.x=r1(cur.x);l.y=r1(cur.y)}CMD=null;cursor=null;$('cbox').style.display='none';selL=l?l.id:null;changed();if(l)openLight(l.id);return}
+  pushUndo();newLight(cur);c.copies++;changed()}
+function lightAt(sx,sy){for(const l of [...(S.lights||[])].reverse()){if(!lyE('f',l))continue;const p=toS(l.x,l.y);if(Math.hypot(sx-p.x,sy-p.y)<16)return l}return null}
+function lSym(p,col,dash){const r=Math.max(8,Math.min(16,10*V.sc));g.save();g.strokeStyle=col;g.lineWidth=2;if(dash)g.setLineDash([4,3]);g.fillStyle=dash?'transparent':'rgba(255,214,0,.35)';g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill();g.stroke();
+  const d=r*0.7;g.beginPath();g.moveTo(p.x-d,p.y-d);g.lineTo(p.x+d,p.y+d);g.moveTo(p.x+d,p.y-d);g.lineTo(p.x-d,p.y+d);g.stroke();g.restore()}
+function drawLights(){for(const l of S.lights||[]){if(!lyV('f',l))continue;lSym(toS(l.x,l.y),selL===l.id?'#e8590c':(dark?'#ffd34d':'#b07d00'))}}
+function drawLPrev(){if(!CMD||CMD.k!=='luce'||!cursor)return;lSym(toS(cursor.x,cursor.y),'#0f9d58',true)}
+function openLight(id){const l=(S.lights||[]).find(x=>x.id===id);if(!l)return;const keep=P&&P.mode==='luce'&&P.id===id?P.snap0:null;if(P&&P.mode!=='luce')closePanel(true);P={mode:'luce',id,snap0:keep||JSON.stringify(S)};
+  const Hr=lRoomH(l),sof=!(+l.h>0);
+  $('panel').innerHTML=`<div class="hd" id="pHd">💡 Punto luce</div><div class="bd">
+    <span class="lbl">Potenza (LED) · circa ${(+l.w||10)*LLM} lumen</span><div class="seg wrap">${LWS.map(w=>`<button class="b ${+l.w===w?'on':''}" data-lw="${w}">${w} W</button>`).join('')}<input id="lW" type="number" inputmode="decimal" min="1" value="${+l.w||10}" style="width:70px;height:36px"> W</div>
+    <span class="lbl">Colore della luce</span><div class="seg wrap">${LK.map(([k,n,c])=>`<button class="b ${+l.k===k?'on':''}" data-lk="${k}" style="gap:6px"><i style="width:14px;height:14px;border-radius:50%;background:#${c.toString(16).padStart(6,'0')};border:1px solid #8888;display:inline-block"></i>${n}</button>`).join('')}</div>
+    <span class="lbl">Altezza da terra</span><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button class="b ${sof?'on':''}" id="lSof">A soffitto (${fmt(Hr)} cm)</button><input id="lH" type="number" inputmode="decimal" placeholder="cm" value="${sof?'':fmt(+l.h)}" style="width:80px;height:36px"> cm <small>per applique e lampade basse</small></div>
+    <small style="opacity:.75">Nel 3D la luce si accende con 🌙 Notte. Le nuove luci useranno queste scelte.</small></div>
+    <div class="ft"><button class="b warn" id="lDel">🗑</button><button class="b" id="lMv">✥ Sposta</button><button class="b on" id="pOk">OK</button></div>`;
+  $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;save();render();openLight(id)};
+  $('panel').querySelectorAll('[data-lw]').forEach(b=>b.onclick=()=>{l.w=+b.dataset.lw;last.lw=l.w;re()});
+  $('lW').onchange=()=>{const v=num($('lW').value);if(v>0){l.w=v;last.lw=v;re()}};
+  $('panel').querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{l.k=+b.dataset.lk;last.lk=l.k;re()});
+  $('lSof').onclick=()=>{delete l.h;re()};
+  $('lH').onchange=()=>{const v=num($('lH').value);if(v>0)l.h=v;else delete l.h;re()};
+  $('lDel').onclick=()=>{S.lights=S.lights.filter(x=>x.id!==id);selL=null;closePanel(true)};
+  $('lMv').onclick=()=>{closePanel(true);startLuce(l.id)};
+  $('pOk').onclick=()=>closePanel(true)}
+function closeLight(){const now=JSON.stringify(S);if(P.snap0&&P.snap0!==now){undo.push(P.snap0);redo=[]}P=null;$('panel').style.display='none';changed()}
 function drawPilPrev(){const c=CMD;if(!c||c.k!=='pil'||!cursor)return;const d=pilDef(),pts=d.f==='tondo'?circPts(cursor.x,cursor.y,d.D/2):[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>({x:cursor.x+i*d.L/2,y:cursor.y+j*(d.f==='quad'?d.L:d.W)/2}));
   g.save();g.strokeStyle='#0f9d58';g.lineWidth=2;g.setLineDash([6,4]);g.beginPath();pts.forEach((q,i)=>{const p=toS(q.x,q.y);i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});g.closePath();g.stroke();g.restore()}
 
@@ -4038,7 +4088,7 @@ let slPick=null;
   addEventListener('resize',close);document.addEventListener('scroll',e=>{if(cur&&!L.contains(e.target))close()},true)}
 /* ---------- 3D ---------- */
 let T=null,T0=null;
-function theme3d(){if(!T0||!T)return;const{THREE}=T;T0.scene.background=new THREE.Color(dark?0x1b2129:0xdfe6ee);T0.floor.material.color.set(dark?0x252c35:0xeef1f4);T0.scene.remove(T0.grid);T0.grid=new THREE.GridHelper(200,200,dark?0x3a434f:0xc3ccd6,dark?0x2c333c:0xd7dde4);T0.grid.position.y=0.002;T0.scene.add(T0.grid);T.mEdge.color.set(dark?0x111418:0x4a525e)}
+function theme3d(){if(!T0||!T)return;const{THREE}=T;T0.scene.background=new THREE.Color(dark?0x1b2129:0xdfe6ee);T0.floor.material.color.set(dark?0x252c35:0xeef1f4);T0.scene.remove(T0.grid);T0.grid=new THREE.GridHelper(200,200,dark?0x3a434f:0xc3ccd6,dark?0x2c333c:0xd7dde4);T0.grid.position.y=0.002;T0.scene.add(T0.grid);T.mEdge.color.set(dark?0x111418:0x4a525e);dn3d()}
 async function init3d(){
   try{
     const THREE=await import('three');const{OrbitControls}=await import('three/addons/controls/OrbitControls.js');
@@ -4061,6 +4111,7 @@ async function init3d(){
       mSel:new THREE.MeshStandardMaterial({color:0xf4a261,roughness:0.8}),
       mEdge:new THREE.LineBasicMaterial({color:0x4a525e}),
       mFloor:new THREE.MeshStandardMaterial({color:0xd8cfc2,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),mFloorSel:new THREE.MeshStandardMaterial({color:0xf4c79b,roughness:0.9,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),
+      mCeil:new THREE.MeshStandardMaterial({color:0xf3f2ee,roughness:0.95,side:THREE.BackSide,emissive:0x7a7977}),
       mLine:new THREE.LineBasicMaterial({color:0x0b6bcb}),mLineSel:new THREE.LineBasicMaterial({color:0xe8590c})};
     resize3d();theme3d();lum3d();dirty3d=true;fit3d();
     ren.setAnimationLoop(()=>{if(viewMode==='plan')return;build3d();if(TOUR)tourStep();else ctl.update();ren.render(scene,cam)});
@@ -4084,12 +4135,16 @@ function build3d(){
     const HS=(S.areas||[]).filter(h=>isHole(h)&&holeRange(h)[0]<0.5&&holeRange(h)[1]>0).map(h=>pRing(areaPoly(h)));
     const M=HS.length?pcDiff([pRing(rm.net)],HS):[pRing(rm.net)];
     for(const pl of M){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));const geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);
-    const m=new THREE.Mesh(geo,on?T.mFloorSel:T.mFloor);m.position.y=0.003;m.receiveShadow=true;group.add(m)}} /* v0.10.9.10: pavimento a quota 0 (prima 2-3 cm coprivano zoccolini e fasce in basso) */
+    const m=new THREE.Mesh(geo,on?T.mFloorSel:T.mFloor);m.position.y=0.003;m.receiveShadow=true;group.add(m)}
+    /* v0.10.9.17: soffitto del locale all'altezza dei suoi muri; si vede solo da sotto (dall'alto resta aperto) */
+    {const Hc=roomH(rm),HC=(S.areas||[]).filter(h=>isHole(h)&&holeRange(h)[0]<Hc&&holeRange(h)[1]>=Hc-0.5).map(h=>pRing(areaPoly(h)));const MC=HC.length?pcDiff([pRing(rm.net)],HC):[pRing(rm.net)];
+      for(const pl of MC){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));const geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);
+        const m=new THREE.Mesh(geo,T.mCeil);m.position.y=Hc/100;m.receiveShadow=true;group.add(m)}}} /* v0.10.9.10: pavimento a quota 0 (prima 2-3 cm coprivano zoccolini e fasce in basso) */
   {const RM=rooms();for(const a of S.areas||[]){if(!lyV('a',a))continue;const P2=areaPoly(a,RM);if(P2.length<3||isHole(a))continue;
     const shs=areaMP(a,RM).map(pl=>{const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));return sh});
     const col=selA.has(a.id)?0xf4a261:new THREE.Color(a.color);
     const csoM=last.cso||'sotto',tr=a.type==='cso'&&csoM==='trasp';
-    const mat=new THREE.MeshStandardMaterial({color:col,roughness:.85,side:a.type==='cso'&&csoM==='sotto'?THREE.BackSide:THREE.DoubleSide,transparent:tr,opacity:tr?.4:1,depthWrite:!tr});mat.userData.tmp=1;if(a.type==='cso'&&!tr)mat.emissive=new THREE.Color(col).multiplyScalar(.55); /* da sotto il sole non arriva: senza questo il colore sembrerebbe scurissimo */
+    const mat=new THREE.MeshStandardMaterial({color:col,roughness:.85,side:a.type==='cso'&&csoM==='sotto'?THREE.BackSide:THREE.DoubleSide,transparent:tr,opacity:tr?.4:1,depthWrite:!tr});mat.userData.tmp=1;if(a.type==='cso'&&!tr)mat.emissive=new THREE.Color(col).multiplyScalar(S.l3m==='n'?.02:.55); /* da sotto il sole non arriva: senza questo il colore sembrerebbe scurissimo */
     if(showSkins&&a.skin&&!selA.has(a.id)){try{const tx=areaTex(THREE,a,P2,a.skin);tx.map.repeat.set(tx.rep[0],tx.rep[1]);tx.map.offset.set(tx.off[0],tx.off[1]);mat.map=tx.map;mat.color.set(0xffffff);mat.roughness=a.skin.kind==='fin'?1-(+a.skin.glo||0)*0.008:.55;mat.needsUpdate=true}catch(err){}}
     let y0=0.005,dep=0;if(['pav','lib'].includes(a.type)){mat.polygonOffset=true;mat.polygonOffsetFactor=-2;mat.polygonOffsetUnits=-2}
     const tot=a.layers.reduce((s,l)=>s+(l.fill?0:+l.th||0),0);
@@ -4146,7 +4201,15 @@ function build3d(){
   }
   /* v0.10.9.11 (Silvio): i muri che si toccano sono un blocco unico: gli spigoli si disegnano sul contorno dell'unione, non sui singoli pezzi */
   for(const [mk,P] of WBLK){const L=wallBlockEdges(P);if(L.length){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(L,3));group.add(new THREE.LineSegments(g2,T.mEdge))}}
+  lights3d();
 }
+/* v0.10.9.17 · punti luce nel 3D: la lampadina si vede sempre, la luce si accende con 🌙 Notte (come SimplyCAD) */
+function lights3d(){const{THREE,group}=T,night=S.l3m==='n';let n=0;
+  for(const l of S.lights||[]){if(!lyV('f',l))continue;const z=lZ(l)/100,col=lCol(l.k);
+    const bm=new THREE.MeshBasicMaterial({color:night?col:0xfff6e0});bm.userData.tmp=1;const b=new THREE.Mesh(new THREE.SphereGeometry(0.035,16,10),bm);b.position.set(l.x/100,z,l.y/100);group.add(b);
+    if(!night||n>=LMAX)continue;n++;const pl=new THREE.PointLight(col,1,0,2);pl.power=(+l.w||10)*LLM*0.06;pl.position.set(l.x/100,z-0.06,l.y/100);
+    if(n<=LSH){pl.castShadow=true;pl.shadow.mapSize.set(512,512);pl.shadow.bias=-0.003;pl.shadow.camera.near=0.05;pl.shadow.camera.far=30}group.add(pl)}
+  if(T.ren){T.ren.shadowMap.autoUpdate=!night;T.ren.shadowMap.needsUpdate=true}}
 function wallBlockEdges(P){const ys=[...new Set(P.flatMap(p=>[p.y0,p.y1]).map(v=>Math.round(v*10)/10))].sort((a,b)=>a-b),hz=[],vt=[],rq=v=>Math.round(v*100)/100;
   for(let i=0;i+1<ys.length;i++){const ya=ys[i],yb=ys[i+1];if(yb-ya<0.05)continue;
     const G=P.filter(p=>p.y0<=ya+0.05&&p.y1>=yb-0.05).flatMap(p=>p.mp).map(pl=>pl.map(R=>R.map(([x,y])=>[rq(x),rq(y)])));if(!G.length)continue;
