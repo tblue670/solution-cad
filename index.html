@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.4.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.5</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -1127,7 +1127,9 @@ const ceilH=()=>{let m=0;for(const e of S.edges)if(e.kind==='wall')m=Math.max(m,
 function areaCuts(a,RM){const out=[];if(isHole(a))return out;const[z0,z1]=aRange(a),P=areaPoly(a,RM);if(P.length<3)return out;const Aa=Math.abs(shoe(P));
   for(const h of S.areas||[]){if(h===a)continue;const Q=areaPoly(h,RM);if(Q.length<3)continue;
     if(isHole(h)){const[h0,h1]=holeRange(h);if(h0<z1-0.01&&h1>z0+0.01)out.push({h,Q,k:'foro'})}
-    else if(a.type==='cso'&&h.type==='cso'&&Math.abs((+h.z||0)-(+a.z||0))>0.5&&Math.abs(shoe(Q))<Aa)out.push({h,Q,k:'isola'})}
+    else if(a.type==='cso'&&h.type==='cso'&&Math.abs((+h.z||0)-(+a.z||0))>0.5&&Math.abs(shoe(Q))<Aa)out.push({h,Q,k:'isola'})
+    /* v0.10.9.5 · stesso tipo e stessa quota: l'area messa dopo copre quella sotto (es. pavimento diverso in una parte del locale) */
+    else if(h.type===a.type&&a.type!=='sol'&&h.id>a.id&&Math.abs((+h.z||0)-(+a.z||0))<=0.5)out.push({h,Q,k:'copre'})}
   if(a.type==='sol'&&+a.sp>0){const Q=offPoly(P,+a.sp);if(Q)out.push({h:null,Q,k:'cavo'})} /* v0.10.8.3: pilastro cavo / anello */
   return out}
 function areaMP(a,RM){const P=areaPoly(a,RM);if(P.length<3)return[];const cs=areaCuts(a,RM);return cs.length?pcDiff([pRing(P)],cs.map(c=>pRing(c.Q))):[pRing(P)]}
@@ -1140,7 +1142,7 @@ function areaQty(a,RM){
     rows.push({d:`Foro (− sottrai, ${HDM[a.dm||'self']}${a.dm==='q'?` ${fmt(h0)}…${fmt(h1)} cm`:''})${hit.length?' in: '+hit.join(', '):' · non attraversa nulla'}`,q:A,u:'m²'});
     rows.push({d:'  bordo del foro',q:per,u:'ml'});return{A,per,rows}}
   {const cs=areaCuts(a,RM);if(cs.length){const M=pcDiff([pRing(P)],cs.map(c=>pRing(c.Q)));A=mpArea(M)/10000;per=mpPer(M)/100;
-    if(a.type==='cso'){const Hc=ceilH();for(const c of cs){const pl=c.Q.reduce((s2,q,i)=>s2+Math.hypot(c.Q[(i+1)%c.Q.length].x-q.x,c.Q[(i+1)%c.Q.length].y-q.y),0)/100;
+    if(a.type==='cso'){const Hc=ceilH();for(const c of cs){if(c.k==='copre')continue;const pl=c.Q.reduce((s2,q,i)=>s2+Math.hypot(c.Q[(i+1)%c.Q.length].x-q.x,c.Q[(i+1)%c.Q.length].y-q.y),0)/100;
       const hv=c.k==='isola'?Math.abs((+c.h.z||0)-(+a.z||0)):Math.max(0,Hc-(+a.z||0));if(hv>0.5)rows.push({d:`Veletta ${c.k==='isola'?'dell\'isola '+aName(c.h):'sul bordo del foro '+aName(c.h)} · h ${fmt(r1(hv))} cm`,q:pl*hv/100,u:'m²'})}}}}
   if(a.type==='sol'){const h=+a.h||0,V=A*h/100,mt=a.mat||'ca';
     rows.push({d:`${mt==='ca'?'Calcestruzzo armato':SMAT[mt]} · pilastro/solido h ${fmt(h)} cm`,q:V,u:'m³'});
@@ -3476,7 +3478,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.4.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.5',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
