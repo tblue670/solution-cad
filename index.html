@@ -229,7 +229,7 @@ body.dark #svCard{border-color:#3a434f}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.27</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.27.1</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -3804,7 +3804,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.27',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.27.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -4808,6 +4808,14 @@ document.addEventListener('click',e=>{const m=$('svMenu');if(m&&m.classList.cont
 /* avvio: sul telefono si apre il Rilievo; il pulsante «📱 Rilievo» riporta qui dal CAD */
 $('bSv').onclick=()=>{$('menu').classList.remove('show');svEnter()};
 setTimeout(()=>{let w=false;try{w=sessionStorage.getItem('scad_sv')==='1'}catch(_){}if(w||svPhone())svEnter();else svPhoneBtn()},0);
+
+/* v0.10.9.27.1 · app installata: controlla da sola se sul sito c'è una versione nuova e propone di aggiornare */
+{const MYV=(pjTxt.toString().match(/ver:'([^']+)'/)||[])[1];
+  const chk=()=>{if(location.protocol!=='https:'||top!==self||$('updB'))return;fetch('./index.html',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const v=(t.match(/ver:'([0-9.]+)'/)||[])[1];
+    if(!v||v===MYV)return;const b=document.createElement('button');b.id='updB';b.className='b';b.textContent=`Nuova versione ${v}: tocca per aggiornare`;
+    b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:54px;z-index:90;background:#2e9e63;color:#fff;border:none;border-radius:6px;padding:0 16px;height:40px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3)';
+    b.onclick=()=>{try{save()}catch(_){}location.reload()};document.body.appendChild(b)}).catch(()=>{})};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});addEventListener('focus',chk);setInterval(chk,5*60*1000);setTimeout(chk,4000)}
 </script>
 </body>
 </html>
