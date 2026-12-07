@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.21</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.22</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -373,6 +373,7 @@ let cursor=null;
 let P=null;                          // pannello «Cosa sono?»
 const LWS=[3,5,7,10,12,15,20,30];let selL=null;const LPOOL=8,LLM=110; /* LLM: lumen per watt di un LED */
 const LK=[[2700,'2700 K calda',0xffc58a],[3000,'3000 K calda chiara',0xffd6a8],[4000,'4000 K naturale',0xfff0dc],[6500,'6500 K fredda',0xe8f0ff]];
+const EDG3=false; /* v0.10.9.22 (Silvio): nel 3D niente righe nere sugli spigoli */
 let dirty3d=true;
 let selA=new Set();
 
@@ -3682,7 +3683,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.21',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.22',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -4190,14 +4191,14 @@ function build3d(){
     else if(a.type==='sol'){dep=Math.max(+a.h||0,1)/100;y0=(+a.z||0)/100}
     for(const sh of shs){let geo;if(dep>0){geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2)}else{geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2)}
     const m=new THREE.Mesh(geo,mat);m.position.y=y0;m.castShadow=dep>0;m.receiveShadow=true;group.add(m);
-    if(dep>0||a.type==='cso'){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.copy(m.position);group.add(ed)}}
+    if(EDG3&&(dep>0||a.type==='cso')){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.copy(m.position);group.add(ed)}}
     if(a.type==='cso'){const Hc=ceilH();for(const c of areaCuts(a,RM)){const hv=c.k==='isola'?(+c.h.z||0)-(+a.z||0):Hc-(+a.z||0);if(Math.abs(hv)<0.5)continue; /* veletta */
       const y1=(+a.z)/100,y2=y1+hv/100,Q=c.Q;for(let k=0;k<Q.length;k++){const p0=Q[k],p1=Q[(k+1)%Q.length],L=Math.hypot(p1.x-p0.x,p1.y-p0.y);if(L<1)continue;
         const gm=new THREE.PlaneGeometry(L/100,Math.abs(hv)/100);const vm=new THREE.Mesh(gm,mat.side===THREE.BackSide?(mat._v||(mat._v=Object.assign(mat.clone(),{side:THREE.DoubleSide}))):mat);vm.position.set((p0.x+p1.x)/200,(y1+y2)/2,(p0.y+p1.y)/200);vm.rotation.y=-Math.atan2(p1.y-p0.y,p1.x-p0.x);group.add(vm)}}}
   }}
   for(const s0 of S.stairs||[]){if(!lyV('st',s0))continue;const on=selSt===s0.id,mat=new THREE.MeshStandardMaterial({color:on?0xf4a261:({ca:0xc9c6bf,leg:0xb08458,acc:0x8d96a0})[s0.mat||'ca'],roughness:.8});mat.userData.tmp=1;
     for(const so of stairSolids(s0)){const dep=Math.max(0.5,so.h1-so.h0)/100;const sh=new THREE.Shape(so.pts.map(q=>new THREE.Vector2(q.x/100,-q.y/100)));const geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);
-      const m=new THREE.Mesh(geo,mat);m.position.y=so.h0/100;m.castShadow=true;m.receiveShadow=true;group.add(m);const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.copy(m.position);group.add(ed)}}
+      const m=new THREE.Mesh(geo,mat);m.position.y=so.h0/100;m.castShadow=true;m.receiveShadow=true;group.add(m);if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.copy(m.position);group.add(ed)}}}
   if(showSkins)for(const f of wallFaces()){const sk=(f.e.fin||{})[f.side];if(!sk)continue;
     const o=0.25,ax=(f.A.x+f.n.x*o)/100,az=(f.A.y+f.n.y*o)/100,bx=(f.B.x+f.n.x*o)/100,bz=(f.B.y+f.n.y*o)/100,H=f.e.h/100,Lm=f.L/100;
     let map,uw=1,uh=1;if(sk.kind==='fin'){map=areaTex(THREE,{},[],sk).map}else{map=wallTileTex(THREE,sk);uw=map.userData.uw;uh=map.userData.uh}
@@ -4236,7 +4237,7 @@ function build3d(){
       group.add(new THREE.Line(geo,sel.has(e.id)?T.mLineSel:T.mLine))}
   }
   /* v0.10.9.11 (Silvio): i muri che si toccano sono un blocco unico: gli spigoli si disegnano sul contorno dell'unione, non sui singoli pezzi */
-  for(const [mk,P] of WBLK){const L=wallBlockEdges(P);if(L.length){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(L,3));group.add(new THREE.LineSegments(g2,T.mEdge))}}
+  if(EDG3)for(const [mk,P] of WBLK){const L=wallBlockEdges(P);if(L.length){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(L,3));group.add(new THREE.LineSegments(g2,T.mEdge))}}
   lights3d();merge3d();T.need=1;T.ren.shadowMap.needsUpdate=true;
 }
 /* v0.10.9.17 · punti luce nel 3D: la lampadina si vede sempre, la luce si accende con 🌙 Notte (come SimplyCAD) */
