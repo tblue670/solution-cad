@@ -236,7 +236,7 @@ body.dark #svCard{border-color:#3a434f}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.29</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.29.1</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -3568,7 +3568,7 @@ function boxSelect(a){const p=toW(a.sx,a.sy),q=toW(a.ex,a.ey),R={x0:Math.min(p.x
 /* ===== v0.10.9.29 · Riconosci muri (Silvio: quasi tutti i PDF hanno il muro a doppia linea).
    Coppie di linee parallele a distanza tra min e max (8-60 cm) → muro in asse con spessore = distanza; con tre linee (muro + intonaco) si allarga alla linea esterna;
    estremi allungati fino all'asse dell'altro muro (angoli e T); anteprima con elenco per spessore e tocco che esclude; poi muri sul livello Muri e linee usate tolte. ===== */
-let RW=null;
+let RW=null;const rwBk=t=>t<=15?Math.round(t):Math.round(t/5)*5;/* elenco: tramezzi al cm, muri grossi a gruppi di 5 cm (nei rilievi vecchi ogni muro ha il suo spessore) */
 function rwSegs(ids){const N=NM(),raw=[];
   for(const e of S.edges){if(!ids.has(e.id)||e.kind==='wall'||!lyE('e',e))continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L<1)continue;
     let ang=Math.atan2(B.y-A.y,B.x-A.x);if(ang<0)ang+=Math.PI;if(ang>Math.PI-0.01)ang-=Math.PI;raw.push({ang,A,B,ids:[e.id]})}
@@ -3581,17 +3581,24 @@ function rwSegs(ids){const N=NM(),raw=[];
   out.forEach((s,i)=>{s.i=i;s.free=[[s.t0,s.t1]]});return out}
 const rwCut=(F,a,b)=>F.flatMap(([x,y])=>{const r=[];if(a>x)r.push([x,Math.min(y,a)]);if(b<y)r.push([Math.max(x,b),y]);return r.filter(([p,q])=>q-p>0.01)});
 const rwAnd=(F,G)=>{const r=[];for(const[a,b]of F)for(const[c,d]of G){const x=Math.max(a,c),y=Math.min(b,d);if(y-x>0.01)r.push([x,y])}return r};
-function rwFind(ids,dmin,dmax){const sg=rwSegs(ids),C=[];
-  for(let i=0;i<sg.length;i++)for(let j=i+1;j<sg.length;j++){const a=sg[i],b=sg[j];if(b.ang-a.ang>0.02)break;const d=Math.abs(b.off-a.off);if(d<dmin||d>dmax)continue;
-    const t0=Math.max(a.t0,b.t0),t1=Math.min(a.t1,b.t1);if(t1-t0<5)continue;C.push({a,b,d,t0,t1})}
+function rwFind(ids,dmin,dmax){const sg=rwSegs(ids),C=[],AT=0.055;/* fino a ~3°: nei rilievi di edifici vecchi le due facce del muro non sono parallele */
+  const fr=(a,p)=>({t:a.ux*p.x+a.uy*p.y,o:-a.uy*p.x+a.ux*p.y}),W0=(a,t,o)=>({x:a.ux*t-a.uy*o,y:a.uy*t+a.ux*o}),PB=(b,t)=>W0(b,t,b.off);
+  for(let i=0;i<sg.length;i++)for(let j=i+1;j<sg.length;j++){const a=sg[i],b=sg[j];if(b.ang-a.ang>AT)break;
+    const q0=fr(a,PB(b,b.t0)),q1=fr(a,PB(b,b.t1));if(Math.abs(q1.t-q0.t)<1e-6)continue;const ob=t=>q0.o+(q1.o-q0.o)*(t-q0.t)/(q1.t-q0.t);
+    const t0=Math.max(a.t0,Math.min(q0.t,q1.t)),t1=Math.min(a.t1,Math.max(q0.t,q1.t));if(t1-t0<5)continue;
+    const d0=Math.abs(ob(t0)-a.off),d1=Math.abs(ob(t1)-a.off);if(Math.min(d0,d1)<dmin||Math.max(d0,d1)>dmax)continue;C.push({a,b,d:(d0+d1)/2,t0,t1,ob})}
   C.sort((p,q)=>p.d-q.d);const W=[];
-  for(const c of C){const pcs=rwAnd(rwAnd(c.a.free,c.b.free),[[c.t0,c.t1]]);
-    for(const[t0,t1]of pcs){if(t1-t0<5)continue;c.a.free=rwCut(c.a.free,t0,t1);c.b.free=rwCut(c.b.free,t0,t1);
-      const lo=c.a.off<c.b.off?c.a:c.b,hi=lo===c.a?c.b:c.a;W.push({ux:c.a.ux,uy:c.a.uy,lo:lo.off,hi:hi.off,t0,t1,sa:lo,sb:hi,on:true})}}
+  for(const c of C){const {a,b}=c,tb=t=>fr(b,W0(a,t,c.ob(t))).t,bt=t=>{/* t di b → t di a */const p=PB(b,t);return fr(a,p).t};
+    const Fb=b.free.map(([x,y])=>{const u=bt(x),v=bt(y);return[Math.min(u,v),Math.max(u,v)]});
+    const pcs=rwAnd(rwAnd(a.free,Fb),[[c.t0,c.t1]]);
+    for(const[t0,t1]of pcs){if(t1-t0<5)continue;a.free=rwCut(a.free,t0,t1);const u0=tb(t0),u1=tb(t1);b.free=rwCut(b.free,Math.min(u0,u1),Math.max(u0,u1));
+      const m0=W0(a,t0,(a.off+c.ob(t0))/2),m1=W0(a,t1,(a.off+c.ob(t1))/2),L=Math.hypot(m1.x-m0.x,m1.y-m0.y)||1;
+      W.push({p0:m0,p1:m1,ux:(m1.x-m0.x)/L,uy:(m1.y-m0.y)/L,th:(Math.abs(c.ob(t0)-a.off)+Math.abs(c.ob(t1)-a.off))/2,t0,t1,sa:a,sb:b,ra:[t0,t1],rb:[Math.min(u0,u1),Math.max(u0,u1)],on:true})}}
   /* muro disegnato con tre linee (muro + intonaco): si allarga alla linea parallela libera appena fuori (fino a 6 cm) */
-  for(const w of W)for(const s of sg){if(s===w.sa||s===w.sb||Math.abs(s.ux*w.uy-s.uy*w.ux)>0.02)continue;const dl=w.lo-s.off,dh=s.off-w.hi;const side=dl>0.3&&dl<=6?'lo':dh>0.3&&dh<=6?'hi':null;if(!side)continue;
-    const f=rwAnd(s.free,[[w.t0,w.t1]]).reduce((m,[p,q])=>m+q-p,0);if(f<(w.t1-w.t0)*0.8)continue;s.free=rwCut(s.free,w.t0,w.t1);if(side==='lo'){w.lo=s.off;w.sx=s}else{w.hi=s.off;w.sx=s}}
-  for(const w of W){w.th=Math.round((w.hi-w.lo)*2)/2;const o=(w.lo+w.hi)/2,P=t=>({x:w.ux*t-w.uy*o,y:w.uy*t+w.ux*o});w.p0=P(w.t0);w.p1=P(w.t1)}
+  for(const w of W)for(const s of sg){if(s===w.sa||s===w.sb||Math.abs(s.ux*w.uy-s.uy*w.ux)>AT)continue;const m={x:(w.p0.x+w.p1.x)/2,y:(w.p0.y+w.p1.y)/2},q=fr(s,m),ds=s.off-q.o,ex=Math.abs(ds)-w.th/2;
+    if(ex<=0.3||ex>6)continue;const a0=fr(s,w.p0).t,a1=fr(s,w.p1).t,lo=Math.min(a0,a1),hi=Math.max(a0,a1);const f=rwAnd(s.free,[[lo,hi]]).reduce((k,[p,q2])=>k+q2-p,0);if(f<(hi-lo)*0.8)continue;
+    s.free=rwCut(s.free,lo,hi);w.sx=s;w.rx=[lo,hi];const sh=ex/2*Math.sign(ds),nx=-s.uy*sh,ny=s.ux*sh;w.p0={x:w.p0.x+nx,y:w.p0.y+ny};w.p1={x:w.p1.x+nx,y:w.p1.y+ny};w.th+=ex}
+  for(const w of W)w.th=Math.round(w.th*2)/2;
   /* angoli e T: ogni estremo si allunga (o accorcia) fino all'asse di un muro non parallelo vicino */
   const ends=[];W.forEach(w=>{ends.push([w,'p0',-1],[w,'p1',1])});const E0=W.map(w=>({p0:{...w.p0},p1:{...w.p1}}));
   for(const [w,k,sg2]of ends){const Q=E0[W.indexOf(w)][k],vx=w.ux*sg2,vy=w.uy*sg2;let best=null,bs=1e9;
@@ -3604,21 +3611,21 @@ function rwFind(ids,dmin,dmax){const sg=rwSegs(ids),C=[];
 function rwStart(){let ids=new Set([...sel].filter(id=>{const e=edgeById(id);return e&&e.kind!=='wall'}));
   if(!ids.size)ids=new Set(S.edges.filter(e=>e.imp&&lyE('e',e)).map(e=>e.id));
   if(!ids.size){flash('Seleziona le linee dei muri (riquadro) o importa un PDF: Riconosci muri lavora sulle linee');return}
-  RW={ids,dmin:last.rwMin||8,dmax:last.rwMax||60,off:new Set()};rwCalc();sel.clear();selA.clear();if(P)closePanel(true);P={mode:'rw'};renderRwPanel();$('panel').style.display='flex';render()}
+  RW={ids,dmin:last.rwMin||8,dmax:last.rwMax||80,off:new Set()};rwCalc();sel.clear();selA.clear();if(P)closePanel(true);P={mode:'rw'};renderRwPanel();$('panel').style.display='flex';render()}
 function rwCalc(){const r=rwFind(RW.ids,RW.dmin,RW.dmax);RW.W=r.W;RW.left=r.left;RW.sg=r.sg}
 function rwDraw(){if(!RW||!RW.W)return;g.save();g.lineWidth=2;g.strokeStyle='#e03131';
   for(const s of RW.left)for(const[p,q]of s.free){const o=s.off,A=toS(s.ux*p-s.uy*o,s.uy*p+s.ux*o),B=toS(s.ux*q-s.uy*o,s.uy*q+s.ux*o);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
   g.font='600 11px system-ui';g.textAlign='center';g.textBaseline='middle';
-  for(const w of RW.W){const on=w.on&&!RW.off.has(w.th),nx=-w.uy*w.th/2,ny=w.ux*w.th/2,Q=[[w.p0,1],[w.p1,1],[w.p1,-1],[w.p0,-1]].map(([p,s])=>toS(p.x+nx*s,p.y+ny*s));
+  for(const w of RW.W){const on=w.on&&!RW.off.has(rwBk(w.th)),nx=-w.uy*w.th/2,ny=w.ux*w.th/2,Q=[[w.p0,1],[w.p1,1],[w.p1,-1],[w.p0,-1]].map(([p,s])=>toS(p.x+nx*s,p.y+ny*s));
     g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fillStyle=on?'rgba(47,158,68,.38)':'rgba(150,150,150,.15)';g.fill();g.setLineDash(on?[]:[4,3]);g.strokeStyle=on?'#2f9e44':'#999';g.lineWidth=1.2;g.stroke();g.setLineDash([]);
     const L=Math.hypot(w.p1.x-w.p0.x,w.p1.y-w.p0.y)*V.sc;if(L>40&&V.sc*w.th>6){const m=toS((w.p0.x+w.p1.x)/2,(w.p0.y+w.p1.y)/2);g.fillStyle=on?'#1b5e20':'#777';g.fillText(fmt(w.th),m.x,m.y)}}
   g.restore()}
 function rwAt(w0){let best=null,bd=1e9;for(const w of RW.W){const pr=proj(w0.x,w0.y,w.p0,w.p1),d=pr.d-w.th/2;if(d<Math.max(4,10/V.sc)&&d<bd){bd=d;best=w}}return best}
 function rwTap(sx,sy){const w=rwAt(toW(sx,sy));if(!w)return;w.on=!w.on;render();renderRwPanel();flash(w.on?`Muro ${fmt(w.th)} cm rimesso`:`Muro ${fmt(w.th)} cm escluso`)}
-function renderRwPanel(){if(!P||P.mode!=='rw'||!RW)return;const cls=new Map();for(const w of RW.W){const c=cls.get(w.th)||{n:0,on:0};c.n++;if(w.on)c.on++;cls.set(w.th,c)}
-  const n=RW.W.filter(w=>w.on&&!RW.off.has(w.th)).length;
+function renderRwPanel(){if(!P||P.mode!=='rw'||!RW)return;const cls=new Map();for(const w of RW.W){const k=rwBk(w.th),c=cls.get(k)||{n:0,on:0};c.n++;if(w.on)c.on++;cls.set(k,c)}
+  const n=RW.W.filter(w=>w.on&&!RW.off.has(rwBk(w.th))).length;
   let h=`<div class="hd" id="pHd">▥ Riconosci muri</div><div class="bd"><div class="hint" style="font-size:12.5px">In verde i muri trovati (spessore scritto sopra), in rosso le linee rimaste senza coppia. Tocca un muro per escluderlo o rimetterlo, o togli uno spessore intero.</div>
-    <span class="lbl">Spessori trovati</span><div class="seg wrap">${[...cls].sort((a,b)=>b[0]-a[0]).map(([t,c])=>`<button class="b ${RW.off.has(t)?'':'on'}" data-rt="${t}">${fmt(t)} cm · ${c.on}${c.on<c.n?'/'+c.n:''}</button>`).join('')||'<span class="hint">Nessuna coppia di linee parallele</span>'}</div>
+    <span class="lbl">Spessori trovati</span><div class="seg wrap">${[...cls].sort((a,b)=>b[0]-a[0]).map(([t,c])=>`<button class="b ${RW.off.has(t)?'':'on'}" data-rt="${t}">${t>15?'~':''}${fmt(t)} cm · ${c.on}${c.on<c.n?'/'+c.n:''}</button>`).join('')||'<span class="hint">Nessuna coppia di linee parallele</span>'}</div>
     <div class="row"><div><span class="lbl">Spessore min cm</span><input class="num" id="rwMin" inputmode="decimal" value="${fmt(RW.dmin)}"></div><div><span class="lbl">max cm</span><input class="num" id="rwMax" inputmode="decimal" value="${fmt(RW.dmax)}"></div></div>
     <span class="hint" style="font-size:12px">Il disegno deve essere già in scala. Linee rosse rimaste: ${RW.left.length}. I muri vanno sul livello Muri; le linee usate spariscono dal Calco (Annulla le rimette).</span></div>
     <div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk" ${n?'':'disabled'}>Crea ${n} muri</button></div>`;
@@ -3626,9 +3633,9 @@ function renderRwPanel(){if(!P||P.mode!=='rw'||!RW)return;const cls=new Map();fo
   el.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{const t=+b.dataset.rt;RW.off.has(t)?RW.off.delete(t):RW.off.add(t);render();renderRwPanel()});
   const rng=()=>{const a=num($('rwMin').value),b=num($('rwMax').value);if(a>0&&b>a){RW.dmin=a;RW.dmax=b;last.rwMin=a;last.rwMax=b;rwCalc();render();renderRwPanel()}};$('rwMin').onchange=rng;$('rwMax').onchange=rng;
   $('pNo').onclick=()=>closePanel(false);$('pOk').onclick=()=>rwApply()}
-function rwApply(){const W=RW.W.filter(w=>w.on&&!RW.off.has(w.th));if(!W.length)return;pushUndo();
+function rwApply(){const W=RW.W.filter(w=>w.on&&!RW.off.has(rwBk(w.th)));if(!W.length)return;pushUndo();
   /* linee usate: tolte se coperte per almeno l'80% dai muri tenuti */
-  const cov=new Map();for(const w of W)for(const s of [w.sa,w.sb,w.sx])if(s)cov.set(s,(cov.get(s)||0)+(w.t1-w.t0));
+  const cov=new Map();for(const w of W)for(const [s,r] of [[w.sa,w.ra],[w.sb,w.rb],[w.sx,w.rx]])if(s&&r)cov.set(s,(cov.get(s)||0)+(r[1]-r[0]));
   const drop=new Set();for(const [s,c]of cov)if(c>=(s.t1-s.t0)*0.8)s.ids.forEach(id=>drop.add(id));
   S.edges=S.edges.filter(e=>!drop.has(e.id));cleanOrphans();
   const nn=[],node=p=>{const q=nn.find(n=>Math.hypot(n.x-p.x,n.y-p.y)<1);if(q)return q.id;const id=addNode(r1(p.x),r1(p.y));const n=S.nodes[S.nodes.length-1];nn.push(n);return id};
@@ -3915,7 +3922,8 @@ setTimeout(calLoadAll,300);
    Ogni linea del PDF porta spessore e colore: si scelgono i gruppi (tocco su una linea campione o elenco), poi diventano linee bloccate e agganciabili;
    con Tipo › Muri (o altro Tipo) passano al loro livello. Scala da 1:N o da 2 punti. ===== */
 async function vecParse(lib,page){const opList=await page.getOperatorList(),OPS=lib.OPS,items=[];
-  let G={ctm:[1,0,0,1,0,0],lw:1,sc:[0,0,0],fc:[0,0,0]};const stack=[],path=[];
+  /* v0.10.9.29.1: rotazione della pagina (/Rotate) come la vede l'utente, y verso l'alto */
+  const vt=page.getViewport({scale:1}).transform;let G={ctm:[vt[0],-vt[1],vt[2],-vt[3],vt[4],-vt[5]],lw:1,sc:[0,0,0],fc:[0,0,0]};const stack=[],path=[];
   const mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
   const ap=(x,y)=>{const m=G.ctm;return[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]]};const rgb=a=>[a[0]|0,a[1]|0,a[2]|0];const cpG=()=>({...G,ctm:G.ctm.slice(),sc:G.sc.slice(),fc:G.fc.slice()});
   let cur=null,sub=null;
@@ -3953,7 +3961,8 @@ function vecGroups(items){const groups=new Map();let x0=1e9,y0=1e9,x1=-1e9,y1=-1
   /* scelta iniziale (come SimplyCAD): il tratto più spesso fra i gruppi con lunghezza significativa e le campiture scure; se gli spessori sono tutti uguali, tutti i tratti */
   const big=list.filter(g=>!g.fill&&g.len>=tot*0.03),ws=big.map(g=>g.w).sort((a,b)=>a-b);
   if(ws.length>1&&ws[ws.length-1]>=ws[0]*1.3){const wm=ws[ws.length-1];big.forEach(g=>{if(g.w>=wm*0.85)g.on=true})}else list.forEach(g=>{if(!g.fill)g.on=true});
-  list.forEach(g=>{const lum=g.col[0]*0.3+g.col[1]*0.59+g.col[2]*0.11;if(g.fill&&lum<140&&g.len>=tot*0.02)g.on=true});
+  /* campiture scure solo se non c'è un tratto chiaramente più spesso (nei PDF da CAD le scritte sono campiture e sporcano i muri) */
+  if(!list.some(g=>g.on&&!g.fill))list.forEach(g=>{const lum=g.col[0]*0.3+g.col[1]*0.59+g.col[2]*0.11;if(g.fill&&lum<140&&g.len>=tot*0.02)g.on=true});
   list.sort((a,b)=>(a.fill-b.fill)||(b.w-a.w)||(b.len-a.len));
   return{items,groups:list,box:{x0,y0,x1,y1},nseg}}
 function vecColName(c){const[r,g,b]=c,mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<25)return mx<60?'nero':mx<200?'grigio':'bianco';
@@ -4037,7 +4046,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.29',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.29.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
