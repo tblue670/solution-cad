@@ -229,7 +229,7 @@ body.dark #svCard{border-color:#3a434f}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.26</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.27</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -841,7 +841,7 @@ function render(){
     x=Math.max(4,Math.min(r.width-154,x));$('fClose').style.display=canClose()?'':'none';y=Math.max(4,Math.min(r.height-50,y));
     fb.style.left=x+'px';fb.style.top=y+'px';fb.style.display='flex';
   }else fb.style.display='none';
-  drawMarks();
+  drawMarks();drawHov();
   if(!S.edges.length&&!draw){g.fillStyle=TH.empty;g.font='15px system-ui,sans-serif';g.textAlign='center';hText(tool==='line'?'Tocca per mettere il primo punto · oppure premi «Esempio»':'Premi ✎ Linea per disegnare',r.width/2,40)}
 }
 
@@ -3235,7 +3235,7 @@ ecv.addEventListener('pointerdown',ev=>{
   ecv.setPointerCapture(ev.pointerId);lastPT=ev.pointerType;const sx=ev.offsetX,sy=ev.offsetY,touch=ev.pointerType!=='mouse';eptr.set(ev.pointerId,{x:sx,y:sy});
   if(eptr.size===2){if(eact&&eact.started)S=JSON.parse(undo.pop());eact=null;ecur=null;const[a,b]=[...eptr.values()];egest={d0:dist(a,b)||1,m0:mid(a,b),sc0:EV.sc,ox0:EV.ox,oy0:EV.oy};renderElev();return}
   if(eptr.size>2)return;
-  if(ev.button===1||ev.button===2){eact={k:'pan',sx,sy,ox:EV.ox,oy:EV.oy};return}
+  if(ev.button===1||ev.button===2){eact={k:'pan',b:ev.button,sx,sy,ox:EV.ox,oy:EV.oy};return}
   if(EL.tool!=='sel'){eact={k:'pt',touch};ecur=elSnap(sx,sy,touch);renderElev();return}
   const lb=EL.sel!=null||EL.op!=null?elHits.find(b=>sx>=b.x-6&&sx<=b.x+b.w+6&&sy>=b.y-6&&sy<=b.y+b.h+6):null;if(lb){eact={k:'lbl',which:lb.k,sx,sy};const w0=EL.sel!=null&&(S.wa||[]).find(x=>x.id===EL.sel),q0=eW(sx,sy);if(w0&&pipUV(q0,w0.pts))eact.mv={k:'move',id:w0.id,touch,sx,sy,started:false,q0,p0:w0.pts.map(p=>({...p}))};
     if(w0){if(isNic(w0))w0.pts=rectPts(waBox(w0));let bi=-1,bd=touch?26:11,mi=-1,bm=touch?24:10;w0.pts.forEach((q,i)=>{const p=eS(q.u,q.v),d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;bi=i}const q2=w0.pts[(i+1)%w0.pts.length],m=eS((q.u+q2.u)/2,(q.v+q2.v)/2),dm=Math.hypot(m.x-sx,m.y-sy);if(dm<bm){bm=dm;mi=i}});
@@ -3254,7 +3254,7 @@ ecv.addEventListener('pointermove',ev=>{
   if(!eact){if(ev.pointerType==='mouse'&&EL&&EL.tool!=='sel'){ecur=elSnap(sx,sy,false);renderElev()}return}
   const a=eact;
   if(a.k==='lbl'&&a.mv&&Math.hypot(sx-a.sx,sy-a.sy)>7){eact=a.mv;return}
-  if(a.k==='pan'){EV.ox=a.ox+sx-a.sx;EV.oy=a.oy+sy-a.sy;renderElev();return}
+  if(a.k==='pan'){if(Math.hypot(sx-a.sx,sy-a.sy)>5)a.mv=1;if(a.b!==2||a.mv){EV.ox=a.ox+sx-a.sx;EV.oy=a.oy+sy-a.sy;renderElev()}return}
   if(a.k==='pt'){ecur=elSnap(sx,sy,a.touch);renderElev();return}
   if(a.k==='tap'){if(!a.moved&&Math.hypot(sx-a.sx,sy-a.sy)>7)a.moved=true;if(a.moved){EV.ox=a.ox+sx-a.sx;EV.oy=a.oy+sy-a.sy;renderElev()}return}
   if(a.k==='omove'){if(!a.started&&Math.hypot(sx-a.sx,sy-a.sy)<5)return;const op=(S.ops||[]).find(o=>o.id===a.id),f=elFace();if(!op||!f)return;if(!a.started){pushUndo();a.started=true}
@@ -3270,7 +3270,11 @@ ecv.addEventListener('pointermove',ev=>{
     else if(a.k==='vtx'){ecur=elSnap(sx,sy,a.touch,w.id);w.pts[a.i]={u:ecur.u,v:ecur.v}}
     else{const q=eW(sx,sy),B=waBox(a.p0);let du=Math.round(q.u-a.q0.u),dv=Math.round(q.v-a.q0.v);du=Math.max(-B.u0,Math.min(f.L-B.u1,du));dv=Math.max(-B.v0,Math.min(f.H-B.v1,dv));w.pts=a.p0.map(p=>({u:r1(p.u+du),v:r1(p.v+dv)}))}
     dirty3d=true;renderElev()}});
-function eEnd(ev,cancel){eptr.delete(ev.pointerId);if(egest){if(eptr.size<2)egest=null;eact=null;return}if(!eact)return;const a=eact;eact=null;if(cancel){ecur=null;renderElev();return}
+function eSecondary(sx,sy){if(KP){kpKey('OK');return}if(P){closePanel(true);return}
+  if(EL.tool==='poly'&&EL.dp&&EL.dp.pts&&EL.dp.pts.length){elFinishPoly();return}
+  if(EL.tool!=='sel'||EL.dp){EL.tool='sel';EL.dp=null;ecur=null;renderElev();updBar();return}
+  elTap(sx,sy)}
+function eEnd(ev,cancel){eptr.delete(ev.pointerId);if(egest){if(eptr.size<2)egest=null;eact=null;return}if(!eact)return;const a=eact;eact=null;if(a.k==='pan'){if(a.b===2&&!a.mv&&!cancel)eSecondary(a.sx,a.sy);return}if(cancel){ecur=null;renderElev();return}
   if(a.k==='pt'){if(ecur)elPoint(ecur);if(a.touch)ecur=null;renderElev()}
   else if(a.k==='vtx'||a.k==='mid'||a.k==='mside'||a.k==='move'||a.k==='side'){if(a.started){ecur=null;const w=S.wa.find(x=>x.id===a.id);if(w&&areaUV(w.pts)<1){S=JSON.parse(undo.pop());flash('Forma troppo piccola')}changed()}else elTap(a.sx,a.sy)}
   else if(a.k==='tap'){if(!a.moved)elTap(a.sx,a.sy)}
@@ -3278,7 +3282,7 @@ function eEnd(ev,cancel){eptr.delete(ev.pointerId);if(egest){if(eptr.size<2)eges
   else if(a.k==='lbl'){if(EL.op!=null)kpOpE(EL.op,a.which);else kpWA(EL.sel,a.which)}}
 ecv.addEventListener('pointerup',e=>eEnd(e,false));ecv.addEventListener('pointercancel',e=>eEnd(e,true));
 ecv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!eact&&EL&&EL.tool!=='sel'){ecur=null;renderElev()}});
-ecv.addEventListener('dblclick',()=>{if(EL&&EL.tool==='poly')elFinishPoly()});
+
 ecv.addEventListener('wheel',ev=>{ev.preventDefault();const f=Math.exp(-ev.deltaY*0.0015),w={x:(ev.offsetX-EV.ox)/EV.sc,y:(ev.offsetY-EV.oy)/EV.sc};EV.sc=Math.max(0.05,Math.min(20,EV.sc*f));EV.ox=ev.offsetX-w.x*EV.sc;EV.oy=ev.offsetY-w.y*EV.sc;renderElev()},{passive:false});
 function elTap(sx,sy){const q=eW(sx,sy),f=elFace();if(!f)return;if(P&&P.mode==='wa')closePanel(true);
   const ol=opRects(f,true).filter(h=>q.u>=h.a&&q.u<=h.b&&q.v>=h.v0&&q.v<=h.v1).map(h=>({o:h.op.id}));
@@ -3403,7 +3407,7 @@ cv.addEventListener('pointerdown',ev=>{
   if(ptr.size===2){if(act&&(act.k==='node'||act.k==='apt'||act.k==='aside'||act.k==='amove'||act.k==='smove')&&act.started){S=JSON.parse(undo.pop())}act=null;cursor=null;
     const[a,b]=[...ptr.values()];gest={d0:dist(a,b)||1,m0:mid(a,b),sc0:V.sc,ox0:V.ox,oy0:V.oy};render();return}
   if(ptr.size>2)return;
-  if(ev.button===1||ev.button===2){act={k:'pan',sx,sy,ox:V.ox,oy:V.oy};return}
+  if(ev.button===1||ev.button===2){act={k:'pan',b:ev.button,sx,sy,ox:V.ox,oy:V.oy};HOV=null;return}
   if(CALM){act={k:'calpt',sx,sy,ox:V.ox,oy:V.oy};return}
   if(P&&P.mode==='cal'){const c=calById(P.id),w=toW(sx,sy);if(c&&!c.lock&&calHit(c,w)){act={k:'caldrag',w0:w,x0:c.x,y0:c.y,snap:JSON.stringify(S),moved:false};return}}
   if(CMD&&cmdWants()){const pt=!['sel','pickE','pickE1','pickE2'].includes(CMD.step);act={k:'cmd',touch,sx,sy,pt,ox:V.ox,oy:V.oy,moved:false};if(!pt)CMD.hov={x:sx,y:sy};if(pt)cmdCursor(sx,sy,touch);render();return}
@@ -3430,10 +3434,11 @@ cv.addEventListener('pointermove',ev=>{
   if(ptr.has(ev.pointerId))ptr.set(ev.pointerId,{x:sx,y:sy});
   if(gest&&ptr.size>=2){const[a,b]=[...ptr.values()],m=mid(a,b);V.sc=Math.max(0.02,Math.min(20,gest.sc0*dist(a,b)/gest.d0));
     const w={x:(gest.m0.x-gest.ox0)/gest.sc0,y:(gest.m0.y-gest.oy0)/gest.sc0};V.ox=m.x-w.x*V.sc;V.oy=m.y-w.y*V.sc;render();return}
+  if(!act&&ev.pointerType==='mouse')hoverAt(sx,sy);
   if(!act){if(ev.pointerType==='mouse'&&CMD&&cmdWants()&&['pickE','pickE1','pickE2'].includes(CMD.step)){CMD.hov={x:sx,y:sy};render();return}if(ev.pointerType==='mouse'&&CMD&&cmdWants()&&!['sel','pickE','pickE1','pickE2'].includes(CMD.step)){cmdCursor(sx,sy,false);render();return}if(ev.pointerType==='mouse'&&tool==='line'){setCursor(sx,sy,false);render()}return}
   if(act.k==='calpt'&&Math.hypot(sx-act.sx,sy-act.sy)>8)act.k='pan';
   if(act.k==='caldrag'){const c=calById(P&&P.id),w=toW(sx,sy);if(c){c.x=act.x0+w.x-act.w0.x;c.y=act.y0+w.y-act.w0.y;act.moved=true;render()}return}
-  if(act.k==='pan'){V.ox=act.ox+sx-act.sx;V.oy=act.oy+sy-act.sy;render()}
+  if(act.k==='pan'){if(Math.hypot(sx-act.sx,sy-act.sy)>5)act.mv=1;if(act.b!==2||act.mv){V.ox=act.ox+sx-act.sx;V.oy=act.oy+sy-act.sy;cv.style.cursor='grabbing';render()}}
   else if(act.k==='line'){setCursor(sx,sy,act.touch);render()}
   else if(act.k==='pick'){setCursor(sx,sy,act.touch,null,true);render()}
   else if(act.k==='opdrag'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;const op=S.ops.find(o=>o.id===act.id),G=op&&opGeom(op);if(!G)return;
@@ -3477,6 +3482,7 @@ function endPtr(ev,cancel){
   ptr.delete(ev.pointerId);
   if(gest){if(ptr.size<2)gest=null;act=null;return}
   if(!act)return;const a=act;act=null;
+  if(a.k==='pan'){cv.style.cursor='';if(a.b===2&&!a.mv&&!cancel)secondary(a.sx,a.sy);return}
   if(cancel){cursor=null;render();return}
   if(a.k==='calpt'){calTap(toW(a.sx,a.sy),a.sx,a.sy);return}
   if(a.k==='caldrag'){if(a.moved){undo.push(a.snap);redo=[];save();renderCalPanel()}return}
@@ -3501,6 +3507,28 @@ function endPtr(ev,cancel){
   else if(a.k==='cpmove'){if(a.started){changed();if(P&&P.mode==='wa')renderWA();flash(`Controparete spostata di ${fmt(a.du||0)} cm lungo il muro`)}else tapSelect(a.sx,a.sy,a.touch,false)}
   else if(a.k==='amove'){if(a.started){cursor=null;changed();if(a.d)flash(`Spostata di ${fmt(a.d.dx)} · ${fmt(a.d.dy)} cm`)}else tapSelect(a.sx,a.sy,a.touch,false)}
 }
+
+/* v0.10.9.27 · mouse come SimplyCAD: tasto destro = Fine / seleziona / deseleziona; elemento sotto il mouse evidenziato; doppio clic = proprietà */
+let HOV=null;
+function hitAny(sx,sy){const w=toW(sx,sy);if(lightAt(sx,sy))return 'l';if(txtAt(sx,sy))return 't';if(dimAt(sx,sy))return 'd';if(opAt(w,9/V.sc)!=null)return 'o';if(stairAt(w))return 's';const e=hitEdge(sx,sy,false);return e!=null?'e':null}
+function deselAll(){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;selL=null;if(P)closePanel(true);dirty3d=true;render();updBar()}
+function secondary(sx,sy){
+  if(KP){kpKey('OK');return}
+  if(P&&P.mode!=='cal'){closePanel(true);return}
+  if(CMD){$('cbOk').click();return}
+  if(tool==='line'&&draw){finishChain(true);render();updBar();return}
+  const h=hitAny(sx,sy);
+  if(tool!=='sel'){setTool('sel');if(h)tapSelect(sx,sy,false,false);else flash('Strumento terminato');return}
+  if(h)tapSelect(sx,sy,false,false);else deselAll()}
+function hoverAt(sx,sy){let h=null;
+  if(tool==='sel'&&!CMD&&!pick){const e=hitEdge(sx,sy,false);if(e!=null)h={k:'e',id:e};else{const o=opAt(toW(sx,sy),9/V.sc);if(o!=null)h={k:'o',id:o}}}
+  cv.style.cursor=tool==='line'||(CMD&&cmdWants()&&!['sel','pickE','pickE1','pickE2'].includes(CMD.step))?'crosshair':h?(sel.has(h.id)&&h.k==='e'?'move':'pointer'):'';
+  const k=h?h.k+h.id:'',k0=HOV?HOV.k+HOV.id:'';HOV=h;if(k!==k0)render()}
+function drawHov(){if(!HOV||lastPT!=='mouse')return;const N=NM();g.save();g.strokeStyle='rgba(47,111,214,.45)';g.lineCap='round';
+  if(HOV.k==='e'){const e=edgeById(HOV.id);if(e&&!sel.has(e.id)&&N[e.a]&&N[e.b]){const A=toS(N[e.a].x,N[e.a].y),B=toS(N[e.b].x,N[e.b].y);g.lineWidth=Math.max(6,(+e.th||10)*V.sc+4);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}}
+  else if(HOV.k==='o'){const o=(S.ops||[]).find(x=>x.id===HOV.id),e=o&&edgeById(o.eid);if(e&&N[e.a]&&N[e.b]){const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,u={x:(B.x-A.x)/L,y:(B.y-A.y)/L},p=toS(A.x+u.x*(o.d-o.w/2),A.y+u.y*(o.d-o.w/2)),q=toS(A.x+u.x*(o.d+o.w/2),A.y+u.y*(o.d+o.w/2));g.lineWidth=Math.max(8,(+e.th||10)*V.sc+6);g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}
+  g.restore()}
+cv.addEventListener('pointerleave',()=>{if(HOV){HOV=null;render()}});
 let addMode=false;let pick=null;
 let CYC=null;
 function tapSelect(sx,sy,touch,shift){if(KP&&editId)kpClose();
@@ -3539,7 +3567,7 @@ function tapSelect(sx,sy,touch,shift){if(KP&&editId)kpClose();
 cv.addEventListener('pointerup',e=>endPtr(e,false));
 cv.addEventListener('pointercancel',e=>endPtr(e,true));
 cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!act&&tool==='line'){cursor=null;render()}});
-cv.addEventListener('dblclick',()=>{if(tool==='line'&&draw)finishChain(true)});
+cv.addEventListener('dblclick',e=>{if(lastPT!=='mouse'||tool!=='sel'||CMD)return;const r=cv.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,id=hitEdge(sx,sy,false);if(id!=null){if(!sel.has(id)||sel.size!==1){sel.clear();selA.clear();sel.add(id);updBar()}const b=$('bMod2')||$('bMod');if(b)b.click();return}const w=toW(sx,sy),o=opAt(w,9/V.sc);if(o!=null&&typeof openOp==='function'){openOp(o);return}const a=typeof areaAtW==='function'?areaAtW(w):null;if(a&&typeof openArea==='function')openArea(a.id)});
 cv.addEventListener('wheel',ev=>{ev.preventDefault();const f=Math.exp(-ev.deltaY*0.0015),w=toW(ev.offsetX,ev.offsetY);
   V.sc=Math.max(0.02,Math.min(20,V.sc*f));V.ox=ev.offsetX-w.x*V.sc;V.oy=ev.offsetY-w.y*V.sc;
   if(tool==='line'&&!act)setCursor(ev.offsetX,ev.offsetY,false);render()},{passive:false});
@@ -3776,7 +3804,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.26',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.27',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -4190,6 +4218,7 @@ document.addEventListener('keydown',e=>{
     if(!(tool==='line'&&draw)){const vw={'1':'plan','2':'split','3':'3d'}[e.key];if(vw){setView(vw);return}if(e.key==='0'){fit();fit3d();return}}}
   if(e.key==='Escape'){if(P)closePanel(false);else if(draw)finishChain(true);else{sel.clear();selSt=null;dirty3d=true;render();updBar()}}
   else if(e.key==='Enter'&&P)closePanel(true);
+  else if(e.key==='Enter'&&tool==='line'&&draw){finishChain(true);render();updBar()}
   else if(e.key==='Delete'||e.key==='Backspace'){if(selSt!=null)delStair();else if(selOp!=null)delOp();else if(selA.size&&!sel.size)delAreas();else delSel()}
   else if(e.key==='l'||e.key==='L')setTool('line');
   else if(e.key==='s'||e.key==='S')setTool('sel');
