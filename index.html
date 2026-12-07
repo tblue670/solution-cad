@@ -236,7 +236,7 @@ body.dark #svCard{border-color:#3a434f}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.32.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.32.2</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -2108,12 +2108,17 @@ function chainOf(id){const adj=adjOf(S.edges),seen=new Set([id]),st=[id];while(s
 function joinEdges(ids){
   let n=0;for(let guard=0;guard<500;guard++){const N=NM(),adj=adjOf(S.edges);let done=false;
     for(const nid in adj){const L=adj[nid];if(L.length!==2)continue;const[e1,e2]=L;if(!ids.has(e1.id)||!ids.has(e2.id)||e1.kind!==e2.kind)continue;
-      if(e1.kind==='wall'&&(e1.th!==e2.th||e1.h!==e2.h))continue;
+      if(e1.kind==='wall'&&(Math.abs(e1.th-e2.th)>1||e1.h!==e2.h))continue;
+      if((S.wa||[]).some(w=>w.eid===e1.id||w.eid===e2.id))continue;/* aree del prospetto legate al tratto: non si unisce per non perderle */
       const o1=e1.a==nid?e1.b:e1.a,o2=e2.a==nid?e2.b:e2.a,P=N[nid],Q1=N[o1],Q2=N[o2];
       const c=((P.x-Q1.x)*(Q2.y-P.y)-(P.y-Q1.y)*(Q2.x-P.x))/((Math.hypot(P.x-Q1.x,P.y-Q1.y)*Math.hypot(Q2.x-P.x,Q2.y-P.y))||1);if(Math.abs(c)>0.009)continue;
       addMark(P.x,P.y,'⟷','#0f9d58');const fwd1=e1.b==nid;const ne=cloneEdge(e1,o1,o2);if(!fwd1)flipSide(ne);
       if(e1.kind==='wall'){const fwd2=e2.a==nid;const al2=fwd2?e2.al:(e2.al==='P'?'M':e2.al==='M'?'P':'C');if(al2!==ne.al)continue}
-      S.edges=S.edges.filter(x=>x.id!==e1.id&&x.id!==e2.id);S.nodes=S.nodes.filter(m=>m.id!=nid);ids.add(ne.id);sel.delete(e1.id);sel.delete(e2.id);n++;done=true;break}
+      /* v0.10.9.32.2: porte e finestre passano sul tratto unito, nella stessa posizione */
+      const mv=(S.ops||[]).filter(o=>o.eid===e1.id||o.eid===e2.id).map(o=>({o,G:opGeom(o)})).filter(x=>x.G);
+      {const L1=Math.hypot(Q1.x-P.x,Q1.y-P.y),L2=Math.hypot(Q2.x-P.x,Q2.y-P.y);if(e1.kind==='wall'&&L2>L1)ne.th=e2.th}
+      S.edges=S.edges.filter(x=>x.id!==e1.id&&x.id!==e2.id);S.nodes=S.nodes.filter(m=>m.id!=nid);ids.add(ne.id);
+      {const A=N[ne.a];for(const{o,G}of mv){o.eid=ne.id;o.d=Math.round(Math.hypot(G.c.x-A.x,G.c.y-A.y)*10)/10}}sel.delete(e1.id);sel.delete(e2.id);n++;done=true;break}
     if(!done)break}
   return n;
 }
@@ -2586,7 +2591,7 @@ function renderOpPanel(){
   const upd=()=>{if(OG.length){for(const k of new Set([...Object.keys(op),...Object.keys(prev)])){if(k==='id'||k==='eid'||k==='d')continue;if(JSON.stringify(op[k])===JSON.stringify(prev[k]))continue;
       for(const o of OG){if(k==='side'){o.side=-(o.side||1);continue}if(k==='hinge'){o.hinge=1-(o.hinge||0);continue}if(k==='w'){const G=opGeom(o);if(G&&op.w>G.L)continue}if(op[k]===undefined)delete o[k];else o[k]=JSON.parse(JSON.stringify(op[k]))}}prev=JSON.parse(JSON.stringify(op))}
     dirty3d=true;save();render();updBar();if(EL)renderElev()};
-  el.querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{/* v0.10.9.32.1 (Silvio): da finestra a porta e viceversa l'altezza prende quella di base del nuovo tipo, la larghezza resta */const opK=t=>OPT[t]&&OPT[t].g==='fin'&&t!=='pf'?'f':'p',k0=opK(op.ty);op.ty=b.dataset.ot;if(opK(op.ty)!==k0&&OPDEF[op.ty])op.h=OPDEF[op.ty].h;if(op.ty==='sc'&&op.na==null)Object.assign(op,scExtra('sc'));if(OPT[op.ty].g==='fin'&&op.ty!=='pf'&&!+op.sill)op.sill=OPDEF[op.ty].sill;if(op.ty==='pf'||OPT[op.ty].g!=='fin')op.sill=0;upd();renderOpPanel()});
+  el.querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{/* v0.10.9.32.2 (Silvio): da finestra a porta e viceversa l'altezza prende quella di base del nuovo tipo, la larghezza resta */const opK=t=>OPT[t]&&OPT[t].g==='fin'&&t!=='pf'?'f':'p',k0=opK(op.ty);op.ty=b.dataset.ot;if(opK(op.ty)!==k0&&OPDEF[op.ty])op.h=OPDEF[op.ty].h;if(op.ty==='sc'&&op.na==null)Object.assign(op,scExtra('sc'));if(OPT[op.ty].g==='fin'&&op.ty!=='pf'&&!+op.sill)op.sill=OPDEF[op.ty].sill;if(op.ty==='pf'||OPT[op.ty].g!=='fin')op.sill=0;upd();renderOpPanel()});
   el.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{op.st=b.dataset.os;upd();renderOpPanel()});
   el.querySelectorAll('[data-oap]').forEach(b=>b.onclick=()=>{op.ap=b.dataset.oap;if(op.ap==='bat')delete op.ap;OPDEF[op.ty].ap=op.ap||'bat';try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}upd();renderOpPanel()});
   const scKeep=()=>{for(const k of['na','sys','fx','mat'])OPDEF.sc[k]=op[k];try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}};
@@ -3629,7 +3634,7 @@ function rwOpen(W,AX){AX=AX||[];const C=[],segX=(A,B,C2,D)=>{const d=(B.x-A.x)*(
   for(const c of C){const ka=W.indexOf(c.a)+c.ea,kb=W.indexOf(c.b)+c.eb;if(used.has(ka)||used.has(kb))continue;const dup=O.some(o=>!o.dup&&rwOvl(o,c));used.add(ka);used.add(kb);
     const th=(c.a.th+c.b.th)/2,gl=rwGlass(c.A,c.B,th,AX);O.push({dup,a:c.a,b:c.b,A:c.A,B:c.B,w:Math.round(c.g),th,gl,c:{x:(c.A.x+c.B.x)/2,y:(c.A.y+c.B.y)/2},k:AX.length?(gl>=2?'fin':'por'):th>=22?'fin':'por'})}
   return O}
-/* v0.10.9.32.1 · finestre dalle linee sottili: nel varco, linee parallele al muro dentro lo spessore che coprono quasi tutto il varco = vetro/telaio.
+/* v0.10.9.32.2 · finestre dalle linee sottili: nel varco, linee parallele al muro dentro lo spessore che coprono quasi tutto il varco = vetro/telaio.
    Le linee sottili non importate sono tenute nel calco (v.aux). Due o più linee a distanze diverse = finestra, altrimenti porta. */
 function rwAux(ids){const vs=new Set();for(const id of ids){const e=edgeById(id);if(e&&e.imp)vs.add(e.imp)}const A=[];
   for(const v of S.vims||[])if(vs.has(v.id)&&v.aux)for(let i=0;i<v.aux.length;i+=4)A.push(v.aux.slice(i,i+4));
@@ -3643,7 +3648,7 @@ function rwGlass(A,B,th,AX){const L=Math.hypot(B.x-A.x,B.y-A.y);if(!AX.length||L
 function rwOvl(o,c){const L=Math.hypot(o.B.x-o.A.x,o.B.y-o.A.y)||1,ux=(o.B.x-o.A.x)/L,uy=(o.B.y-o.A.y)/L,vx=c.B.x-c.A.x,vy=c.B.y-c.A.y,l=Math.hypot(vx,vy)||1;
   if(Math.abs(ux*vy-uy*vx)/l>0.2)return false;const pr=p=>[(p.x-o.A.x)*ux+(p.y-o.A.y)*uy,-(p.x-o.A.x)*uy+(p.y-o.A.y)*ux],a=pr(c.A),b=pr(c.B);
   if(Math.abs((a[1]+b[1])/2)>Math.max(o.th,c.a.th,c.b.th))return false;const ov=Math.min(L,Math.max(a[0],b[0]))-Math.max(0,Math.min(a[0],b[0]));return ov>0.3*Math.min(L,l)}
-/* v0.10.9.32.1 · varchi fra muri NON allineati: una linea sottile che va da un muro a un altro (soglia, vetro) chiude il varco.
+/* v0.10.9.32.2 · varchi fra muri NON allineati: una linea sottile che va da un muro a un altro (soglia, vetro) chiude il varco.
    Due o più linee parallele fra gli stessi muri = finestra, una = porta. Il tratto nuovo va dall'asse di un muro all'asse dell'altro. */
 function rwBridge(W,AX,O){const near=(P)=>{let b=null,bd=1e9;for(const w of W){const pr=proj(P.x,P.y,w.p0,w.p1),L=Math.hypot(w.p1.x-w.p0.x,w.p1.y-w.p0.y),tt=pr.t*L,
       out=Math.max(0,-tt,tt-L),d=Math.max(0,pr.d-w.th/2);const dd=Math.hypot(out,d);if(dd<=2.5&&dd<bd){bd=dd;b=w}}return b},
@@ -3670,7 +3675,7 @@ function rwBridge(W,AX,O){const near=(P)=>{let b=null,bd=1e9;for(const w of W){c
       if(R.some(o=>rwOvl(o,{A:PA,B:PB,a:wa,b:wb}))||O.some(o=>!o.dup&&rwOvl(o,{A:PA,B:PB,a:wa,b:wb})))continue;
       R.push({a:wa,b:wb,A:PA,B:PB,w,th,gl:offs.length,br:1,c:{x:(A.x+B.x)/2,y:(A.y+B.y)/2},k:offs.length>=2?'fin':'por'})}}
   return R}
-/* v0.10.9.32.1 · estremi liberi: un muro che si ferma a pochi cm da un altro (spessori diversi, incroci non perfetti) viene portato sull'asse dell'altro e collegato */
+/* v0.10.9.32.2 · estremi liberi: un muro che si ferma a pochi cm da un altro (spessori diversi, incroci non perfetti) viene portato sull'asse dell'altro e collegato */
 function rwJoin(ne){for(let pass=0;pass<2;pass++){const N=NM(),deg={};for(const e of ne){if(!S.edges.includes(e))continue;deg[e.a]=(deg[e.a]||0)+1;deg[e.b]=(deg[e.b]||0)+1}
   for(const id in deg){if(deg[id]!==1)continue;const n=N[id];if(!n)continue;const en=ne.find(e=>S.edges.includes(e)&&(e.a==id||e.b==id));if(!en)continue;const o=N[en.a==id?en.b:en.a],Ln=Math.hypot(n.x-o.x,n.y-o.y);if(Ln<1)continue;
     const dx=(n.x-o.x)/Ln,dy=(n.y-o.y)/Ln;let best=null;
@@ -3729,11 +3734,14 @@ function rwApply(){const W=RW.W.filter(w=>w.on&&!RW.off.has(rwBk(w.th)));if(!W.l
   /* T: un estremo che cade sull'asse di un altro muro nuovo lo spezza */
   for(const n of nn){const N=NM();for(const e of [...ne]){if(e.a===n.id||e.b===n.id)continue;const A=N[e.a],B=N[e.b],pr=proj(n.x,n.y,A,B);if(pr.d<1&&pr.t>0.001&&pr.t<0.999){const t=splitEdge(e,n.x,n.y);mergeNodes(n.id,t);ne.push(S.edges[S.edges.length-1]);break}}}
   rwJoin(ne);
+  {/* nodi a meno di 2 cm: uno solo (se no l'unione dei tratti salta gli incroci) */const ids=new Set();for(const e of ne)if(S.edges.includes(e)){ids.add(e.a);ids.add(e.b)}const L=S.nodes.filter(n=>ids.has(n.id));
+    for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.dead||b.dead)continue;if(Math.hypot(a.x-b.x,a.y-b.y)<2){mergeNodes(a.id,b.id);b.dead=1}}for(const n of L)delete n.dead;ne.splice(0,ne.length,...ne.filter(e=>S.edges.includes(e)))}
   if(!S.ops)S.ops=[];if(!S.oid)S.oid=1;let nop=0;{const N=NM();for(const o of OP){if(o.dup)continue;const e=ne.find(x=>S.edges.includes(x)&&N[x.a]&&N[x.b]&&(()=>{const pr=proj(o.c.x,o.c.y,N[x.a],N[x.b]);return pr.d<1&&pr.t>0&&pr.t<1})());if(!e)continue;
     const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y),d=Math.hypot(o.c.x-A.x,o.c.y-A.y),ty=rwOpTy(o);S.ops.push({id:S.oid++,eid:e.id,...OPDEF[ty],ty,st:'es',side:1,hinge:0,d:Math.round(d*10)/10,w:Math.min(o.w,Math.floor(L))});nop++}}
+  {const ids=new Set(S.edges.filter(e=>ne.includes(e)).map(e=>e.id)),before=new Set(S.edges.map(e=>e.id));joinEdges(ids);for(const e of S.edges)if(!before.has(e.id))ne.push(e)}/* v0.10.9.32.2 (Silvio): un muro con la porta resta UN muro, non tre pezzi */
   const k=ne.length;RW=null;P=null;$('panel').style.display='none';sel=new Set(S.edges.filter(e=>ne.includes(e)).map(e=>e.id));tool='sel';changed();
   flash(`Creati ${W.length} muri${nop?' e '+nop+' aperture':''} dalle doppie linee (${drop.size} linee tolte dal Calco). Controlla e correggi con Tipo`)}
-/* ===== v0.10.9.32.1 · Seleziona uguali (Silvio: tocco una finestra e prendo tutte quelle uguali, come 🟰 di SimplyCAD),
+/* ===== v0.10.9.32.2 · Seleziona uguali (Silvio: tocco una finestra e prendo tutte quelle uguali, come 🟰 di SimplyCAD),
    modifica di tutte insieme dalla scheda, abaco porte e finestre, zona in 3D (riquadro → il 3D mostra solo quella parte). ===== */
 let selOps=new Set(),BOXR=null,ZONE3=null;
 const opGrp=()=>selOp!=null&&selOps.size>1&&selOps.has(selOp)?(S.ops||[]).filter(o=>selOps.has(o.id)):(S.ops||[]).filter(o=>o.id===selOp);
@@ -4189,7 +4197,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.32.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.32.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
