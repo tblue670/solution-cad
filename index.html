@@ -229,7 +229,7 @@ body.dark #svCard{border-color:#3a434f}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.25.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.25.2</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -3776,7 +3776,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.25.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.25.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -4639,7 +4639,14 @@ function svOpenWall(e){const s=svS(),i=svW().sort((a,b)=>a.id-b.id).indexOf(e),n
   $('svCard').querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{$('svDir').value=b.dataset.sd;$('svCard').querySelectorAll('[data-sd]').forEach(x=>x.classList.toggle('on',x===b))});
   $('svCx').onclick=()=>svCloseCard();$('svOk').onclick=()=>svWallOk(e);$('svL').onkeydown=k=>{if(k.key==='Enter')svWallOk(e)}}
 function svWallOk(e){const L=svNum($('svL').value),d=parseFloat(String($('svDir').value).replace(',','.')),t=svNum($('svT').value);
-  if($('svL').value.trim()&&!(L>0)){svMsg('Misura non valida');return}svRec0();e.L=L>0?L:null;if(isFinite(d))e.dir=svNorm(d);e.t=t>0?t:null;if(!e.t)delete e.t;svSave();svNextTodo(false)}
+  if($('svL').value.trim()&&!(L>0)){svMsg('Misura non valida');return}svRec0();e.L=L>0?L:null;if(isFinite(d))e.dir=svNorm(d);e.t=t>0?t:null;if(!e.t)delete e.t;svToScale();svSave();svNextTodo(false)}
+
+/* come SimplyCAD (v28.4): dopo ogni misura o direzione lo schizzo si ridisegna in scala; ogni stanza resta dove l'hai disegnata */
+function svToScale(){let R;try{R=svReconstruct()}catch(_){return}if(!R)return;const s=svS(),k=1/(svRatio()/100);if(!isFinite(k)||k<=0)return;
+  const par=new Map(s.n.map(n=>[n.id,n.id])),fd=i=>{while(par.get(i)!==i)i=par.get(i);return i};svW().forEach(e=>par.set(fd(e.a),fd(e.b)));
+  const G=new Map();s.n.forEach(n=>{if(!R.pos.has(n.id))return;const r=fd(n.id);if(!G.has(r))G.set(r,[]);G.get(r).push(n)});
+  G.forEach(list=>{let ox=0,oy=0,nx=0,ny=0;list.forEach(n=>{const p=R.pos.get(n.id);ox+=n.x;oy+=n.y;nx+=p.x*k;ny+=p.y*k});ox/=list.length;oy/=list.length;nx/=list.length;ny/=list.length;
+    list.forEach(n=>{const p=R.pos.get(n.id);n.x=p.x*k-nx+ox;n.y=p.y*k-ny+oy})})}
 function svNextTodo(manual){const w=svTodoW()[0];if(w){svOpenWall(w);return}const o=svS().o.find(o=>o.todo);if(o){svOpenOp(o);return}svCloseCard();if(manual)svMsg('Tutte le misure sono scritte: «Fine rilievo» ricostruisce la pianta')}
 function svOpenOp(o){const e=svE(o.e);SV.card={k:'op',id:o.id};const isP=o.k==='p';
   svCardShow(`<div class="svh">${isP?'Porta':'Finestra'} sul muro ${svW().sort((a,b)=>a.id-b.id).indexOf(e)+1}</div>
@@ -4657,7 +4664,7 @@ function svOpenDiag(list){SV.card={k:'diag'};const s=svS(),idx=new Map(s.n.map((
   ${list.map(d=>`<label>Diagonale ${svLet(idx.get(d.a))}–${svLet(idx.get(d.b))} (cm)<input data-dg="${d.id}" inputmode="decimal" value="${d.L>0?svF(d.L):''}" placeholder="facoltativa"></label>`).join('')}
   <div class="row"><button class="b" id="svCx">${SV.finishing?'Salta':'Chiudi'}</button><button class="b on" id="svOk">OK</button></div>`);
   $('svCx').onclick=()=>{const f=SV.finishing;svCloseCard();if(f){SV.skipD=true;svFinish()}};
-  $('svOk').onclick=()=>{svRec0();$('svCard').querySelectorAll('[data-dg]').forEach(inp=>{const d=s.d.find(x=>x.id===+inp.dataset.dg),v=svNum(inp.value);if(d)d.L=v>0?v:null});svSave();const f=SV.finishing;svCloseCard();if(f){SV.skipD=true;svFinish()}};
+  $('svOk').onclick=()=>{svRec0();$('svCard').querySelectorAll('[data-dg]').forEach(inp=>{const d=s.d.find(x=>x.id===+inp.dataset.dg),v=svNum(inp.value);if(d)d.L=v>0?v:null});svToScale();svSave();const f=SV.finishing;svCloseCard();if(f){SV.skipD=true;svFinish()}};
   SV.cv&&svDraw()}
 /* ---------- fine rilievo: dalla ricostruzione al progetto ---------- */
 function svFinish(){const s=svS();if(!svW().length){svMsg('Disegna prima i muri');SV.finishing=false;return}SV.from=null;
