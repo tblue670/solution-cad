@@ -217,7 +217,7 @@ details.sec{border-radius:4px}
 #svMenu .svset{display:block;font-size:12px;color:var(--mut,#6b7380);padding:4px 8px}#svMenu .svset input{width:100%;box-sizing:border-box;height:36px;font-size:16px;margin-top:2px;border:1px solid var(--bd,#cfd4db);border-radius:4px;padding:0 8px}
 #svBack{position:fixed;right:8px;top:58px;z-index:40;height:44px;background:#2e9e63;color:#fff;border:none;border-radius:6px;padding:0 14px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 #svHint.svm{top:auto;bottom:76px;color:#fff;background:rgba(31,35,40,.88);border-radius:6px;padding:6px 10px;left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 24px)}
-@media (max-width:600px){#svTit{display:none}#svTop{gap:0}#svTop .b{padding:0 7px;font-size:13px}#svBot .b{min-width:0;flex:1 1 0;font-size:11px;padding:0 2px}#svBot .b span{white-space:nowrap}}
+@media (max-width:600px){#svTit{display:none}#svTop .svl{display:none}#svView{margin-left:auto}#svTop{gap:0}#svTop .b{padding:0 7px;font-size:13px}#svBot .b{min-width:0;flex:1 1 0;font-size:11px;padding:0 2px}#svBot .b span{white-space:nowrap}}
 body.dark #menu,body.dark .dd{border-color:#3a434f}
 body.dark .dd .b:hover,body.dark #menu .b:hover{background:#2c343f;color:var(--ink)}
 body.dark .dd .b.on{background:#24364f;color:#dbe7f7}
@@ -229,7 +229,7 @@ body.dark #svCard{border-color:#3a434f}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.25.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.25.3</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -3776,7 +3776,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.25.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.25.3',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -4531,8 +4531,8 @@ function svRec(){const s=svS(),k=JSON.stringify([s.n,s.e,s.d,s.t]);if(k!==SV.rk)
 
 /* ---------- interfaccia ---------- */
 function svBuild(){if($('sv'))return;const d=document.createElement('div');d.id='sv';d.innerHTML=`
-<div id="svTop"><button class="b" id="svExit" title="Torna al CAD">◀ CAD</button><button class="b" id="svUndo" title="Annulla">↶</button><button class="b" id="svRedo" title="Ripeti">↷</button>
-<span id="svTit">Rilievo</span><button class="b" id="svView">Schizzo</button><button class="b big" id="svFin">✓ Fine rilievo</button><button class="b" id="svMenuB" title="Menu">⋯</button></div>
+<div id="svTop"><button class="b" id="svExit" title="Torna al CAD">◀<span class="svl"> CAD</span></button><button class="b" id="svUndo" title="Annulla">↶</button><button class="b" id="svRedo" title="Ripeti">↷</button>
+<span id="svTit">Rilievo</span><button class="b" id="svView">Schizzo</button><button class="b big" id="svFin">✓ Fine<span class="svl"> rilievo</span></button><button class="b" id="svMenuB" title="Menu">⋯</button></div>
 <canvas id="svCv"></canvas><div id="svHint"></div><div id="svCard"></div><div id="svMenu" class="dd"></div>
 <div id="svBot"><button class="b k" data-t="wall"><i>✎</i><span>Muri</span></button><button class="b k" data-t="p"><i>🚪</i><span>Porta</span></button><button class="b k" data-t="f"><i>🪟</i><span>Finestra</span></button><button class="b k" data-t="sel"><i>➤</i><span>Misura</span></button><button class="b k" id="svTodo"><i>📏</i><span>Mancano</span></button><button class="b k" id="svStop"><i>✓</i><span>Fine tratto</span></button><button class="b k" id="svDel"><i>🗑</i><span>Elimina</span></button></div>`;
   document.body.appendChild(d);SV.cv=$('svCv');SV.g=SV.cv.getContext('2d');
@@ -4595,7 +4595,7 @@ function svDraw(){if(!SV.on)return;const g=SV.g,cv=SV.cv,W=cv.clientWidth,H=cv.c
   /* punti */
   s.n.forEach(n=>{const p=svToS(P(n.id));g.fillStyle=SV.from===n.id?'#2e9e63':(dark?'#e8ebef':'#1f2328');g.beginPath();g.arc(p.x,p.y,SV.from===n.id?7:4,0,7);g.fill()});
   if(SV.from!=null&&SV.hov){const A=svToS(P(SV.from));g.setLineDash([4,4]);g.strokeStyle='#2e9e63';g.lineWidth=2;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(SV.hov.x,SV.hov.y);g.stroke();g.setLineDash([])}
-  if(!s.n.length){g.fillStyle=dark?'#8f97a3':'#6b7380';g.font='15px system-ui,sans-serif';g.textAlign='center';g.fillText('Disegna la stanza a mano: tocca gli angoli uno dopo l\'altro',W/2,H/2-10);g.fillText('poi tocca ogni muro e scrivi la misura (interna, muro-muro)',W/2,H/2+14)}}
+  if(!s.n.length){g.fillStyle=dark?'#8f97a3':'#6b7380';g.font='15px system-ui,sans-serif';g.textAlign='center';const L=[];('Disegna la stanza a mano: tocca gli angoli uno dopo l\'altro, poi tocca ogni muro e scrivi la misura (interna, muro-muro)').split(' ').forEach(w=>{const c=L.length?L[L.length-1]+' '+w:w;if(L.length&&g.measureText(c).width>W-40)L.push(w);else if(L.length)L[L.length-1]=c;else L.push(w)});L.forEach((t,i)=>g.fillText(t,W/2,H/2+(i-(L.length-1)/2)*21))}}
 function svLbl(g,t,x,y,col,on){g.font=(on?'700 ':'600 ')+'13px system-ui,sans-serif';const w=g.measureText(t).width+10;g.fillStyle=on?col:'rgba(255,255,255,.92)';g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.roundRect(x-w/2,y-10,w,20,4);g.fill();g.stroke();g.fillStyle=on?'#fff':col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+.5)}
 function svOpT(o,e){if(o.d!=null&&e.L>0){const f=(o.d+o.w/2)/e.L;return Math.max(.04,Math.min(.96,o.ref==='b'?1-f:f))}return o.t}
 /* ---------- tocchi ---------- */
