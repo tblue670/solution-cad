@@ -167,7 +167,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.19.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.20</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -2314,25 +2314,27 @@ function renderStair(){const s=(S.stairs||[]).find(x=>x.id===P.id);if(!s){closeP
 const OPT={bat:{n:'Porta a battente',g:'porta',ic:'🚪'},dop:{n:'Porta a due ante',g:'porta',ic:'🚪'},scr:{n:'Porta scorrevole esterna',g:'porta',ic:'🚪',hid:1},sco:{n:'Porta a scomparsa',g:'porta',ic:'🚪',hid:1},
   f1:{n:'Finestra 1 anta',g:'fin',ic:'🪟'},f2:{n:'Finestra 2 ante',g:'fin',ic:'🪟'},pf:{n:'Portafinestra',g:'fin',ic:'🪟'},sc:{n:'Scorrevole',g:'fin',ic:'⇆'},vano:{n:'Vano libero',g:'vano',ic:'▭'}};
 /* v0.10.8.6: scorrevole unico per porte e finestre: ante 1-4 (mobili o fisse), sistema nel telaio / esterna / a scomparsa, anta vetro o cieca */
+/* v0.10.9.20: apertura delle finestre (regola unica per 1 anta, 2 ante e portafinestra): battente, a ribalta (vasistas), anta-ribalta */
+const WIN3=['f1','f2','pf'],APN={bat:'Battente',rib:'A ribalta',ar:'Anta-ribalta'};
 const SYS={tel:'nel telaio',est:'esterna sul muro',sco:'a scomparsa'},SCMAT={v:'vetro',l:'cieca'};
 const scFx=(op,i)=>!!((+op.fx||0)&(1<<i));
 function scDir(op,i){const n=+op.na||1,L=i>0&&scFx(op,i-1),Rr=i<n-1&&scFx(op,i+1);
   if(op.sys==='tel'){if(n===1)return op.hinge?-1:1;if(L&&!Rr)return -1;if(Rr&&!L)return 1;const m=(n-1)/2;return i<m?1:i>m?-1:(op.hinge?-1:1)}
   const m=(n-1)/2;return n===1?(op.hinge?1:-1):i<m?-1:i>m?1:(op.hinge?1:-1)}
-function opName(op){if(op.ty!=='sc')return OPT[op.ty].n;const n=+op.na||1;let nf=0;for(let i=0;i<n;i++)if(scFx(op,i))nf++;
+function opName(op){if(op.ty!=='sc')return OPT[op.ty].n+(WIN3.includes(op.ty)&&op.ap&&op.ap!=='bat'?' '+APN[op.ap].toLowerCase():'');const n=+op.na||1;let nf=0;for(let i=0;i<n;i++)if(scFx(op,i))nf++;
   return `Scorrevole ${n} ant${n>1?'e':'a'}${nf?` (${nf} fiss${nf>1?'e':'a'})`:''} ${SYS[op.sys]||SYS.tel}${op.mat==='l'?' · cieca':''}`}
-const scExtra=ty=>({...(ty==='sc'?{na:OPDEF.sc.na||2,sys:OPDEF.sc.sys||'tel',fx:OPDEF.sc.fx||0,mat:OPDEF.sc.mat||'v'}:{}),...(ty!=='vano'?{fin:(OPDEF[ty]||{}).fin||'bia'}:{}),...(ty==='bat'||ty==='dop'?{mod:OPDEF[ty].mod||'p2'}:{}),...(['f1','f2','pf'].includes(ty)?{ing:OPDEF[ty].ing||0}:{})});
+const scExtra=ty=>({...(ty==='sc'?{na:OPDEF.sc.na||2,sys:OPDEF.sc.sys||'tel',fx:OPDEF.sc.fx||0,mat:OPDEF.sc.mat||'v'}:{}),...(ty!=='vano'?{fin:(OPDEF[ty]||{}).fin||'bia'}:{}),...(ty==='bat'||ty==='dop'?{mod:OPDEF[ty].mod||'p2'}:{}),...(['f1','f2','pf'].includes(ty)?{ing:OPDEF[ty].ing||0,ap:OPDEF[ty].ap||'bat'}:{})});
 /* v0.10.8.7: galleria serramenti parametrici: voci pronte + quelle salvate da Silvio (★ Salva in galleria) */
 const GAL_KEY='solutioncad_opgal_v1';
 const GAL0=[['Porta interna 70×210','bat',70,210,0],['Porta interna 80×210','bat',80,210,0],['Porta interna 90×210','bat',90,210,0],['Porta 2 ante 120×210','dop',120,210,0],
   ['Porta a scomparsa 80×210','sc',80,210,0,{na:1,sys:'sco',fx:0,mat:'l'}],['Porta scorrevole esterna 90×210','sc',90,210,0,{na:1,sys:'est',fx:0,mat:'l'}],
-  ['Finestra 1 anta 60×120 h 100','f1',60,120,100],['Finestra 1 anta 80×140 h 90','f1',80,140,90],['Finestra 2 ante 120×140 h 90','f2',120,140,90],['Finestra 2 ante 140×150 h 90','f2',140,150,90],
+  ['Finestra 1 anta 60×120 h 100','f1',60,120,100],['Finestra 1 anta 80×140 h 90','f1',80,140,90],['Finestra 2 ante 120×140 h 90','f2',120,140,90],['Finestra 2 ante 140×150 h 90','f2',140,150,90],['Vasistas a ribalta 60×60 h 160','f1',60,60,160,{ap:'rib'}],['Finestra anta-ribalta 80×140 h 90','f1',80,140,90,{ap:'ar'}],['Finestra 2 ante anta-ribalta 120×140 h 90','f2',120,140,90,{ap:'ar'}],
   ['Portafinestra 2 ante 120×240','pf',120,240,0],['Scorrevole 2 ante 180×220','sc',180,220,0,{na:2,sys:'tel',fx:1,mat:'v'}],
   ['Finestra scorrevole 2 ante 160×140 h 90','sc',160,140,90,{na:2,sys:'tel',fx:0,mat:'v'}],['Alzante scorrevole 4 ante 360×240','sc',360,240,0,{na:4,sys:'tel',fx:6,mat:'v'}],
   ['Vetrata fissa 200×240','sc',200,240,0,{na:1,sys:'tel',fx:1,mat:'v'}],['Vano libero 90×210','vano',90,210,0]].map(([n,ty,w,h,sill,x])=>({n,ty,w,h,sill,...(x||{})}));
 let GAL=[];try{GAL=JSON.parse(localStorage.getItem(GAL_KEY)||'[]')}catch(e){}
 const galSave=()=>{try{localStorage.setItem(GAL_KEY,JSON.stringify(GAL))}catch(e){}};
-function galUse(it){const D=OPDEF[it.ty];D.w=it.w;D.h=it.h;D.sill=it.sill||0;for(const k of['na','sys','fx','mat','fin','mod','ing'])if(it[k]!=null)D[k]=it[k];
+function galUse(it){const D=OPDEF[it.ty];D.w=it.w;D.h=it.h;D.sill=it.sill||0;for(const k of['na','sys','fx','mat','fin','mod','ing','ap'])if(it[k]!=null)D[k]=it[k];
   try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}startOp(it.ty);flash('★ '+it.n+': tocca il muro')}
 /* v0.10.8.10: miniatura del serramento visto di fronte */
 function galSvg(it){const W=120,H=92,base=86,top=6,sc=Math.min((W-12)/Math.max(it.w,60),(base-top)/Math.max(270,(it.sill||0)+it.h)),w=it.w*sc,h=it.h*sc,x=(W-w)/2,y=base-(it.sill||0)*sc-h,f=Math.max(2,5*sc*1.6);
@@ -2424,7 +2426,9 @@ function drawOp(op,ghost){
       break}
     case 'sco':{g.setLineDash([5,3]);const a0=op.hinge?hw:-hw-w,a1=op.hinge?hw+w:-hw;quad(a0,a1,-1.5,1.5);hStroke();g.setLineDash([]);break}
     case 'f1':case 'f2':case 'pf':{const gl=(G.dS-G.dO)/2;g.beginPath();for(const ac of[gl-1.5,gl+1.5]){const p0=P(-hw,ac),p1=P(hw,ac);g.moveTo(p0.x,p0.y);g.lineTo(p1.x,p1.y)}hStroke();
-      if(op.ty==='f1'||(op.ty==='pf'&&w<100))arc(hj,oj,w,true);else{arc(-hw,0,hw,true);arc(hw,0,hw,true)}break}
+      const ap=op.ap||'bat';if(ap!=='rib'){if(op.ty==='f1'||(op.ty==='pf'&&w<100))arc(hj,oj,w,true);else{arc(-hw,0,hw,true);arc(hw,0,hw,true)}}
+      if(ap!=='bat'){const t=Math.max(6,Math.min(15,(+op.h||100)*0.1)),q=[P(-hw,face),P(-hw,face+s*t),P(hw,face+s*t),P(hw,face)];g.setLineDash([2,3]);g.beginPath();q.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));hStroke();g.setLineDash([])} /* ribalta: la parte alta dell'anta che entra */
+      break}
     default:{g.setLineDash([3,4]);const a=P(-hw,-G.dO),b=P(hw,G.dS);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);hStroke();g.setLineDash([])}
   }
   if(selOp===op.id&&!ghost){quad(-hw-2,hw+2,-G.dO-2,G.dS+2);g.strokeStyle='#e8590c';g.lineWidth=2.5;hStroke()}
@@ -2471,12 +2475,13 @@ function renderOpPanel(){
     h+=`<span class="lbl">Posizione sul muro (distanze ${QMN[last.qm||'int']||''})</span><div class="row" style="align-items:center;gap:6px"><div><span class="lbl">${L[0].toUpperCase()} ${L[1]} cm</span><input class="num" data-pd="${L[0]}" inputmode="decimal" value="${fmt(L[2])}"></div>
       <input type="range" id="oPos" min="0" max="${Math.max(0,tot).toFixed(1)}" step="0.5" value="${L[2].toFixed(1)}" data-side="${L[0]}" style="flex:1;min-width:120px;touch-action:auto">
       <div><span class="lbl">${Rr[0].toUpperCase()} ${Rr[1]} cm</span><input class="num" data-pd="${Rr[0]}" inputmode="decimal" value="${fmt(Rr[2])}"></div></div>`}}
-  if(op.ty!=='vano'){const dr=op.ty==='bat'||op.ty==='dop',wn=['f1','f2','pf'].includes(op.ty);h+=`<span class="lbl">Aspetto (3D)</span><div class="seg wrap"><button class="b" id="oFin"><i style="width:14px;height:14px;border-radius:4px;background:#${(FINS[op.fin||'bia']||FINS.bia)[1].toString(16).padStart(6,'0')};border:1px solid #8888;display:inline-block;margin-right:6px"></i>${(FINS[op.fin||'bia']||FINS.bia)[0]} ▾</button>${dr?`<button class="b" id="oMod">▥ ${DMOD[op.mod||'p2']} ▾</button>`:''}${wn?`<button class="b ${op.ing?'on':''}" id="oIng">＃ Inglesine</button>`:''}</div>`}
+  if(op.ty!=='vano'){const dr=op.ty==='bat'||op.ty==='dop',wn=['f1','f2','pf'].includes(op.ty);h+=`<span class="lbl">Aspetto (3D)</span><div class="seg wrap"><button class="b" id="oFin"><i style="width:14px;height:14px;border-radius:4px;background:#${(FINS[op.fin||'bia']||FINS.bia)[1].toString(16).padStart(6,'0')};border:1px solid #8888;display:inline-block;margin-right:6px"></i>${(FINS[op.fin||'bia']||FINS.bia)[0]} ▾</button>${dr?`<button class="b" id="oMod">▥ ${DMOD[op.mod||'p2']} ▾</button>`:''}${wn?`<button class="b ${op.ing?'on':''}" id="oIng">＃ Inglesine</button>`:''}</div>${wn?`<span class="lbl">Apertura</span><div class="seg wrap">${Object.entries(APN).map(([k,v])=>`<button class="b ${(op.ap||'bat')===k?'on':''}" data-oap="${k}">${v}</button>`).join('')}</div>`:''}`}
   h+=`<div class="seg"><button class="b" id="oFlip">⇄ Verso</button><button class="b" id="oHinge">↔ ${op.ty==='sc'?'Lato':'Cerniera'}</button><button class="b" id="oGal">★ Salva in galleria</button></div><span class="hint" style="font-size:12px">Misure predefinite: si aggiornano col tastierino quando inserisci.</span>`;
   h+=`</div><div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   const el=$('panel');el.innerHTML=h;const upd=()=>{dirty3d=true;save();render();updBar();if(EL)renderElev()};
   el.querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{op.ty=b.dataset.ot;if(op.ty==='sc'&&op.na==null)Object.assign(op,scExtra('sc'));if(OPT[op.ty].g==='fin'&&op.ty!=='pf'&&!+op.sill)op.sill=OPDEF[op.ty].sill;if(op.ty==='pf'||OPT[op.ty].g!=='fin')op.sill=0;upd();renderOpPanel()});
   el.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{op.st=b.dataset.os;upd();renderOpPanel()});
+  el.querySelectorAll('[data-oap]').forEach(b=>b.onclick=()=>{op.ap=b.dataset.oap;if(op.ap==='bat')delete op.ap;OPDEF[op.ty].ap=op.ap||'bat';try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}upd();renderOpPanel()});
   const scKeep=()=>{for(const k of['na','sys','fx','mat'])OPDEF.sc[k]=op[k];try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}};
   el.querySelectorAll('[data-sna]').forEach(b=>b.onclick=()=>{op.na=+b.dataset.sna;op.fx=(+op.fx||0)&((1<<op.na)-1);scKeep();upd();renderOpPanel()});
   el.querySelectorAll('[data-sfx]').forEach(b=>b.onclick=()=>{op.fx=(+op.fx||0)^(1<<+b.dataset.sfx);scKeep();upd();renderOpPanel()});
@@ -2599,6 +2604,7 @@ function opMeshes(THREE,group){
         const gx=aw-2*pr,gy=sh-2*pr-(y0>0?0:4),gb=yb+pr+(y0>0?0:4);box(cx,zs,gb,gx,gy,1,mG);
         for(const zz of [zs+2.4,zs-2.4]){box(cx-gx/2+0.6,zz,gb,1.2,gy,1.2,MD);box(cx+gx/2-0.6,zz,gb,1.2,gy,1.2,MD);box(cx,zz,gb,gx,1.2,1.2,MD);box(cx,zz,gb+gy-1.2,gx,1.2,1.2,MD)}
         if(op.ing){const nh=gy>150?3:2;for(const zz of [zs+2.2,zs-2.2]){box(cx,zz,gb,2.4,gy,1.4,MF);for(let k=1;k<=nh;k++)box(cx,zz,gb+gy*k/(nh+1)-1.2,gx,2.4,1.4,MF)}}
+        if((op.ap||'bat')==='rib'){const zh=zs+s*4,hy=yb+sh-pr/2;box(cx,zh,hy-3,6,4,1.2,mH);box(cx,zh+s*1.5,hy-4,14,2,2,mH);continue}
         const hx=n===1?(op.hinge?-1:1)*(aw/2-pr/2):(i===0?aw/2-pr/2:null);if(hx!=null){const hy=Math.min(yb+sh/2,y0+(y0>0?sh/2:110)),zh=zs+s*4;box(cx+hx,zh,hy-1,4,6,1.2,mH);box(cx+hx,zh+s*1.5,hy-12,2,14,2,mH)}}}
     else{if(y0>0)box(0,mid,y0,G.w,fr,dp,MF);box(0,mid,y0,G.w-2*fr,hh-fr,4,MF)}
   }
@@ -2850,7 +2856,10 @@ function drawElev(f,r,dpr){
         g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.moveTo(b.x-d*9,b.y-5);g.lineTo(b.x,b.y);g.lineTo(b.x-d*9,b.y+5);g.lineWidth=1.5;g.stroke();g.lineWidth=1}
       continue}
     const hj=(o.hinge?1:0)^(o.side<0?1:0)?h.b-fr:h.a+fr,oj=hj===h.a+fr?h.b-fr:h.a+fr,vm=(h.v0+h.v1)/2;g.setLineDash([5,4]);g.beginPath();
-    if(o.ty==='bat'||o.ty==='f1'||(o.ty==='pf'&&h.b-h.a<100)){const p1=E(oj,h.v1-fr),p2=E(hj,vm),p3=E(oj,iq[0].v);g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.lineTo(p3.x,p3.y)}
+    const ap=WIN3.includes(o.ty)?o.ap||'bat':'bat',one=o.ty==='bat'||o.ty==='f1'||(o.ty==='pf'&&h.b-h.a<100);
+    if(ap!=='bat'){const mm=(h.a+h.b)/2,[la,lb]=one?[h.a+fr,h.b-fr]:(hj===h.b-fr?[mm,h.b-fr]:[h.a+fr,mm]),q1=E(la,h.v1-fr),q2=E((la+lb)/2,iq[0].v),q3=E(lb,h.v1-fr);g.moveTo(q1.x,q1.y);g.lineTo(q2.x,q2.y);g.lineTo(q3.x,q3.y)} /* ribalta: punta in basso, dove sta la cerniera */
+    if(ap==='rib'){if(!one){const mm=(h.a+h.b)/2,pm=E(mm,h.v1-fr),pn=E(mm,iq[0].v);g.moveTo(pm.x,pm.y);g.lineTo(pn.x,pn.y)}}
+    else if(o.ty==='bat'||o.ty==='f1'||(o.ty==='pf'&&h.b-h.a<100)){const p1=E(oj,h.v1-fr),p2=E(hj,vm),p3=E(oj,iq[0].v);g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.lineTo(p3.x,p3.y)}
     else if(o.ty==='dop'||o.ty==='f2'||o.ty==='pf'){const mm=(h.a+h.b)/2;for(const[x0,x1]of[[mm,h.a+fr],[mm,h.b-fr]]){const p1=E(x0,h.v1-fr),p2=E(x1,vm),p3=E(x0,iq[0].v);g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.lineTo(p3.x,p3.y)}const pm=E(mm,h.v1-fr),pn=E(mm,iq[0].v);g.moveTo(pm.x,pm.y);g.lineTo(pn.x,pn.y)}
     else{const p1=E(h.a+fr+10,vm),p2=E(h.b-fr-10,vm);g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y)}
     g.stroke();g.setLineDash([])}
@@ -3650,7 +3659,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.19.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.20',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
