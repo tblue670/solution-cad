@@ -238,6 +238,7 @@ body.vo #top>*:not(.vo-k){display:none!important}body.vo #top>.vo-only{display:i
 body.vo #main{bottom:0}body.vo #v3 .lum3{display:none}
 body.vo #bot,body.vo #fab,body.vo #svBack{display:none!important}
 #sz{display:none;position:relative;flex:1;min-width:0;flex-direction:column;border-left:1px solid var(--bd);background:var(--plan)}
+body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top:2px solid var(--bd)}
 #sz .szh{display:flex;align-items:center;gap:4px;padding:4px 6px;border-bottom:1px solid var(--bd);flex-wrap:wrap}#sz .szh .b{min-height:34px;padding:0 9px}#sz .sp{flex:1}
 #sz canvas{flex:1;min-height:0;width:100%;touch-action:none}#sz .szf{padding:5px 8px;font-size:12px;border-top:1px solid var(--bd);opacity:.9}
 </style>
@@ -3448,7 +3449,7 @@ function updBar(){setTimeout(panelFollow,0);if($('bScaleT'))$('bScaleT').textCon
     $('bSwap').querySelector('span').textContent=nw?'In linee':'In muri';$('bLen').style.display=sel.size===1?'':'none';$('bElev').style.display=nw?'':'none'}
   elBar();
 }
-function setView(m){if(T)T.need=1;if(SZ.open&&$('sz')){SZ.open=false;SZ.id=null;SZ.prev=null;$('sz').style.display='none'}
+function setView(m){if(T)T.need=1;if(SZ.open&&$('sz')){SZ.open=false;SZ.id=null;SZ.prev=null;$('sz').style.display='none';document.body.classList.remove('sz-col')}
   if(EL)elStash('view');
   if(m==='plan'&&TOUR)endTour();
   viewMode=m;$('plan').style.display=m==='3d'?'none':'block';$('v3').style.display=m==='plan'?'none':'block';
@@ -4276,7 +4277,7 @@ function szGeo(sec){const p1=sec.p1,p2=sec.p2,L=Math.hypot(p2.x-p1.x,p2.y-p1.y);
     if(S.floors)flWith(f,run);else run()}
   const vrun=views.map(r=>{const a0=H(Math.max(0,r.s0-ds/2)),b0=H(Math.min(L,r.s1+ds/2)),a=Math.min(a0,b0),b=Math.max(a0,b0),z1=r.z0+(+r.e.h||r.wt);
     return{a,b,z0:r.z0,z1,ops:r.ops.map(o=>({a:Math.max(a,Math.min(o.sa,o.sb)),b:Math.min(b,Math.max(o.sa,o.sb)),zb:o.zb,zt:Math.min(z1,o.zt),door:o.door})).filter(o=>o.b-o.a>2)}}).filter(r=>r.b-r.a>2);
-  const xs=walls.flatMap(c=>[c.h0,c.h1]).concat(rooms.flatMap(c=>[c.a,c.b]),slabs.flatMap(c=>[c.a,c.b]),roofsC.flatMap(r=>[r[0].h,r[r.length-1].h]));
+  const xs=walls.flatMap(c=>[c.h0,c.h1]).concat(vrun.flatMap(c=>[c.a,c.b]),rooms.flatMap(c=>[c.a,c.b]),slabs.flatMap(c=>[c.a,c.b]),roofsC.flatMap(r=>[r[0].h,r[r.length-1].h]));
   const zs=walls.map(c=>c.z1).concat(slabs.map(c=>c.z1),roofsC.flatMap(r=>r.map(q=>q.zt)));
   return{L,H,ux,uy,side,walls,rooms,slabs,ceils,views:vrun,steps,roofs:roofsC,fl,x0:xs.length?Math.min(...xs):0,x1:xs.length?Math.max(...xs):L,z0:Math.min(0,fl[0].elev||0),z1:zs.length?Math.max(...zs):300}}
 function rooms_(){return rooms()}
@@ -4303,13 +4304,13 @@ function szEl(){let P2=$('sz');if(P2)return P2;P2=document.createElement('div');
   cv2.addEventListener('wheel',e=>{e.preventDefault();if(!SZ.view)return;const q=loc(e);szZoom(q.x,q.y,e.deltaY<0?1.15:1/1.15);szRender()},{passive:false});
   return P2}
 function szZoom(mx,my,k){const s=Math.max(0.05,Math.min(40,SZ.view.s*k));k=s/SZ.view.s;SZ.view.ox=mx-(mx-SZ.view.ox)*k;SZ.view.oy=my-(my-SZ.view.oy)*k;SZ.view.s=s}
-function szLayout(){const P2=szEl();if(!SZ.open){P2.style.display='none';if(SZ.prev){const v=SZ.prev;SZ.prev=null;setView(v)}document.body.classList.remove('sz-full');requestAnimationFrame(()=>{render();resize3d()});return}
-  if(SZ.prev==null)SZ.prev=viewMode;$('v3').style.display='none';$('plan').style.display=SZ.full?'none':'block';P2.style.display='flex';requestAnimationFrame(()=>{render();szRender()})}
-function szOpen(id){const s=szList().find(x=>x.id===id);if(!s)return;if(EL)closeElev();if(TOUR)endTour();SZ.open=true;SZ.id=id;SZ.view=null;SZ.meas=null;szEl();$('szMeas').classList.remove('on');szLayout();szFoot()}
+function szLayout(){const P2=szEl();if(!SZ.open){P2.style.display='none';document.body.classList.remove('sz-col');if(SZ.prev){const v=SZ.prev;SZ.prev=null;setView(v)}document.body.classList.remove('sz-full');requestAnimationFrame(()=>{render();resize3d()});return}
+  if(SZ.prev==null)SZ.prev=viewMode;document.body.classList.toggle('sz-col',innerHeight>innerWidth);$('v3').style.display='none';$('plan').style.display=SZ.full?'none':'block';P2.style.display='flex';requestAnimationFrame(()=>{render();szRender()})}
+function szOpen(id){const s=szList().find(x=>x.id===id);if(!s)return;if(EL)closeElev();if(TOUR)endTour();const was=SZ.open;SZ.open=true;SZ.id=id;SZ.view=null;SZ.meas=null;szEl();$('szMeas').classList.remove('on');szLayout();szFoot();if(!was)requestAnimationFrame(()=>requestAnimationFrame(()=>fit()))}
 function szClose(){SZ.open=false;SZ.id=null;SZ.meas=null;szLayout()}
 function szFoot(){const F=$('szF');if(!F)return;const m=SZ.meas;
-  if(m){const A=m.a,B=m.b;F.innerHTML=A&&B?`<b style="color:#0e7490">📏 orizzontale ${fmt(r1(Math.abs(B.u-A.u)))} · verticale ${fmt(r1(Math.abs(B.z-A.z)))} · distanza ${fmt(r1(Math.hypot(B.u-A.u,B.z-A.z)))} cm</b> · tocca per ricominciare`:`<b>📏 Misura</b>: tocca il ${!A?'primo':'secondo'} punto (si aggancia a spigoli, aperture, solai e livelli)`;return}
-  F.textContent='Trascina per spostare · due dita o rotella per lo zoom · ⇄ Gira per guardare dall\'altra parte · in pianta tocca la lettera per riaprirla'}
+  F.style.display=m?'':'none';if(m){const A=m.a,B=m.b;F.innerHTML=A&&B?`<b style="color:#0e7490">📏 orizzontale ${fmt(r1(Math.abs(B.u-A.u)))} · verticale ${fmt(r1(Math.abs(B.z-A.z)))} · distanza ${fmt(r1(Math.hypot(B.u-A.u,B.z-A.z)))} cm</b> · tocca per ricominciare`:`<b>📏 Misura</b>: tocca il ${!A?'primo':'secondo'} punto (si aggancia a spigoli, aperture, solai e livelli)`;return}
+  F.textContent='';F.style.display='none'}
 const SZC=()=>dark?{bg:'#1b1e23',ink:'#e5e7eb',cut:'#9aa3b0',slab:'#7d8796',hatch:'rgba(0,0,0,.45)',view:'#7b8594',glass:'#60a5fa',dim:'#fbbf24',room:'#e5e7eb',ground:'rgba(120,130,145,.35)',roof:'#a0634f',cso:'#c4b5fd'}
   :{bg:'#ffffff',ink:'#1f2328',cut:'#c9ced6',slab:'#aab2bd',hatch:'rgba(40,48,60,.5)',view:'#8a94a0',glass:'#2b7bd6',dim:'#0b62c4',room:'#33393f',ground:'rgba(120,110,95,.25)',roof:'#c08a76',cso:'#8b5cf6'};
 function szFit(G,W,Hh){const ml=175,mr=80,mt=36,mb=70,w=Math.max(1,G.x1-G.x0),h=Math.max(1,G.z1-G.z0),s=Math.max(0.05,Math.min((W-ml-mr)/w,(Hh-mt-mb)/h));
@@ -4793,7 +4794,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.15',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.15.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -5212,8 +5213,8 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='l'||e.key==='L')setTool('line');
   else if(e.key==='s'||e.key==='S')setTool('sel');
 });
-addEventListener('resize',()=>{render();resize3d();barOvf();if(EL)layoutElev(false);if(SZ.open)szRender()});
-document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse')return;
+addEventListener('resize',()=>{render();resize3d();barOvf();if(EL)layoutElev(false);if(SZ.open){document.body.classList.toggle('sz-col',innerHeight>innerWidth);requestAnimationFrame(()=>{render();SZ.view=null;szRender()})}});
+document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return; /* v0.10.15.1: i campi di testo (nome del piano, cartiglio) usano la tastiera normale */
   e.preventDefault();i.blur();const lbl=(i.previousElementSibling&&i.previousElementSibling.textContent)||'Valore';
   kpOpen({mode:'fld',title:lbl,okLabel:'OK',fields:[{label:lbl,val:i.value}],ok:()=>{i.value=KP.fields[0].val;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));kpClose()}})},true);
 
