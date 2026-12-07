@@ -203,7 +203,7 @@ details.sec{border-radius:4px}
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.24</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.24.1</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -406,7 +406,7 @@ const SKIP=/^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|CANVAS|svg|TITLE)$/;
 function fix(t){const p=t.parentNode;if(!p||SKIP.test(p.nodeName)||(p.classList&&p.classList.contains('icg'))||p.closest&&p.closest('svg'))return;
  const v=t.nodeValue;if(!v)return;const m=v.match(/^(\s*)([\u2190-\u2BFF]|[\uD83C-\uD83E][\uDC00-\uDFFF])(\uFE0F?)/);if(!m)return;const d=ICN[m[2]];if(!d)return;
  const f=document.createDocumentFragment();if(m[1])f.appendChild(document.createTextNode(m[1]));
- const h=document.createElement('span');h.className='icg';h.textContent=m[2]+m[3];f.appendChild(h);
+ const h=document.createElement('ic-g');h.className='icg';h.textContent=m[2]+m[3];f.appendChild(h);
  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','ic');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('aria-hidden','true');sv.innerHTML=d;f.appendChild(sv);
  const r=v.slice(m[0].length);if(r)f.appendChild(document.createTextNode(r.charAt(0)===' '?'\u00a0'+r.slice(1):r));p.replaceChild(f,t)}
 function walk(n){if(n.nodeType===3)return fix(n);if(n.nodeType!==1||SKIP.test(n.nodeName))return;const w=document.createTreeWalker(n,4);const a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(fix)}
@@ -3748,7 +3748,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.24',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.24.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
