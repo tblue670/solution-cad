@@ -218,11 +218,18 @@ details.sec{border-radius:4px}
 #svBack{position:fixed;right:8px;top:58px;z-index:40;height:44px;background:#2e9e63;color:#fff;border:none;border-radius:6px;padding:0 14px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 #svHint.svm{top:auto;bottom:76px;color:#fff;background:rgba(31,35,40,.88);border-radius:6px;padding:6px 10px;left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 24px)}
 @media (max-width:600px){#svTit{display:none}#svTop{gap:0}#svTop .b{padding:0 7px;font-size:13px}#svBot .b{min-width:0;flex:1 1 0;font-size:11px;padding:0 2px}#svBot .b span{white-space:nowrap}}
+body.dark #menu,body.dark .dd{border-color:#3a434f}
+body.dark .dd .b:hover,body.dark #menu .b:hover{background:#2c343f;color:var(--ink)}
+body.dark .dd .b.on{background:#24364f;color:#dbe7f7}
+body.dark .dd .mg,body.dark #menu .mg{border-top-color:#2c333d}
+body.dark #panel{border-color:#3a434f}body.dark #panel .ft{background:#1a1f26}
+body.dark #cbox{border-color:#3a434f;border-top-color:#2e9e63}
+body.dark #svCard{border-color:#3a434f}
 </style>
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.25</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10 · rel. 9.25.1</small></span>
   <button class="b mn" data-dd="menu" id="mnFile">File</button>
   <button class="b mn" data-dd="mDis" id="mnDis">Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">Modifica</button>
@@ -3769,7 +3776,7 @@ $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.cla
 setTimeout(calLoadAll,300);
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.25',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.9.25.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
