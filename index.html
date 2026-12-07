@@ -240,9 +240,9 @@ body.vo #bot,body.vo #fab,body.vo #svBack{display:none!important}
 </style><style>
 #sb{position:fixed;left:0;right:0;bottom:60px;height:34px;background:#24282e;border-top:1px solid #1b1e23;display:flex;align-items:center;gap:4px;padding:0 8px;z-index:9;color:#aeb5bf;font-size:12px;white-space:nowrap;overflow:hidden}
 #sb .b{height:28px;min-width:30px;font-size:12.5px;color:#d7dbe0;background:transparent;border:1px solid #444a53;border-radius:4px;padding:0 9px}#sb .b:hover{background:#3a4048}#sb .b.on{background:#3d4652;color:#fff}
-#sb .sp{flex:1;min-width:4px}#sbSc{color:#8f97a3;margin-right:8px}#zm{display:flex;align-items:center;gap:4px}#zPc{min-width:54px;text-align:center;color:#d7dbe0}
+#sb .sp{flex:1;min-width:4px}#sbSc{color:#8f97a3;margin-right:8px}#zm{display:flex;align-items:center;gap:4px}#zPc{min-width:58px;text-align:center}
 @media (max-width:560px){#sbSc,#zm .zl{display:none}}
-#main{bottom:94px}#elev{bottom:94px}#bhint{bottom:100px}#cbox{bottom:104px}#kp{bottom:106px}body.vo #bhint{bottom:40px}#top #tLine,#top #tSel{border:1px solid #444a53}
+#main{bottom:94px}#elev{bottom:94px}#panel,#lib{max-height:calc(100dvh - 176px)}body.lay-a #panel,body.lay-a #lib{max-height:calc(100dvh - 140px)}#bhint{bottom:100px}#cbox{bottom:104px}#kp{bottom:106px}body.vo #bhint{bottom:40px}#top #tLine,#top #tSel{border:1px solid #444a53}
 body.vo #bLay,body.vo #sbSc{display:none!important}body.vo #main{bottom:34px}body.vo #sb{bottom:0}
 #lt{position:fixed;left:0;top:48px;bottom:94px;width:64px;background:#2f343b;border-right:1px solid #1b1e23;display:none;flex-direction:column;align-items:center;padding-top:6px;gap:4px;z-index:9;overflow-y:auto}
 body.lay-bc #lt{display:flex}body.lay-bc #main,body.lay-bc #elev{left:64px}body.lay-bc #lib{left:76px}body.lay-bc #bhint{left:74px}
@@ -280,7 +280,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <button class="b" id="bFull" title="Schermo intero">⛶</button>
   <input type="file" id="file" accept=".json,application/json">
 </div>
-<div id="sb"><button class="b vo-k" id="bFloor" title="Piani dell'edificio">🏢 <span id="bFloorT">Piano terra</span> ▾</button><button class="b" id="bLay" title="Livelli: visibili, congelati, sposta">☰ Livelli</button><span class="sp"></span><span id="sbSc" title="Scala di stampa (File › Impostazioni)"></span><span id="zm"><button class="b" id="zOut" title="Rimpicciolisci">−</button><span id="zPc" title="Scala sullo schermo (circa)"></span><button class="b" id="zIn" title="Ingrandisci">+</button><button class="b" id="zFit" title="Inquadra tutto (0)">⤢ <span class="zl">Inquadra</span></button></span></div>
+<div id="sb"><button class="b vo-k" id="bFloor" title="Piani dell'edificio">🏢 <span id="bFloorT">Piano terra</span> ▾</button><button class="b" id="bLay" title="Livelli: visibili, congelati, sposta">☰ Livelli</button><span class="sp"></span><span id="sbSc" title="Scala di stampa (File › Impostazioni)"></span><span id="zm"><button class="b" id="zOut" title="Rimpicciolisci">−</button><button class="b" id="zPc" title="Scala sullo schermo: tocca per sceglierla"></button><button class="b" id="zIn" title="Ingrandisci">+</button><button class="b" id="zFit" title="Inquadra tutto (0)">⤢ <span class="zl">Inquadra</span></button></span></div>
 <div id="lt"></div>
 <div id="main">
   <div id="plan"><canvas id="cv"></canvas><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div></div>
@@ -734,7 +734,9 @@ function drawABC(){if(!sel.size||(P&&P.mode!=='new'&&P.mode!=='edit'))return;if(
     const sgA=sA==='P'?1:-1,dA=sA==='P'?dP:dM,dB=sA==='P'?dM:dP;
     badge(mx+nx*sgA*(dA+o),my+ny*sgA*(dA+o),'A',onA);badge(mx-nx*sgA*(dB+o),my-ny*sgA*(dB+o),'B',onB);
     if(ch==='C'||e.al==='C'){const t=22/V.sc;badge(mx+(B.x-A.x)/L*t,my+(B.y-A.y)/L*t,'C',true)}}}
-function sbUpd(){const z=$('zPc');if(!z||PRT)return;const n=1/(V.sc*0.02646),nice=n>=10?Math.round(n/5)*5:Math.round(n*10)/10;z.textContent='1:'+(nice>=1?nice:fmt(nice));const c=$('sbSc');if(c)c.textContent='Stampa 1:'+prScale()}
+const CMPX=()=>+last.cmpx>0?+last.cmpx:0.02646;/* cm reali per pixel dello schermo (taratura) */
+function sbUpd(){const z=$('zPc');if(!z||PRT)return;const n=1/(V.sc*CMPX()),nice=n>=10?Math.round(n/5)*5:Math.round(n*10)/10;z.textContent='1:'+(nice>=1?nice:fmt(nice));const c=$('sbSc');if(c)c.textContent='Stampa 1:'+prScale()}
+function zoomTo(N){zoomBy(1/(N*CMPX())/V.sc)}
 function zoomBy(k){const r=$('plan').getBoundingClientRect(),cx=r.width/2,cy=r.height/2,w=toW(cx,cy);V.sc=Math.max(0.02,Math.min(20,V.sc*k));V.ox=cx-w.x*V.sc;V.oy=cy-w.y*V.sc;render()}
 function render(){try{sbUpd()}catch(_){}
   const r=PRT?{width:PRT.w,height:PRT.h}:$('plan').getBoundingClientRect(),dpr=window.devicePixelRatio||1;
@@ -1220,6 +1222,7 @@ function closePanel(ok){
   if(P.mode==='rw'){RW=null;P=null;$('panel').style.display='none';render();return}
   if(P.mode==='vim'){CALM=null;P=null;$('panel').style.display='none';save();render();return}
   if(P.mode==='cal'){CALM=null;P=null;$('panel').style.display='none';save();render();return}
+  if(P.mode==='zsc'){P=null;$('panel').style.display='none';return}
   if(P.mode==='comp'||P.mode==='lay'||P.mode==='dim'){if(P.mode==='dim'){selDim=null;setTimeout(render,0)}P=null;$('panel').style.display='none';return}
   if(P.mode==='stair'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
   if(P.mode==='op'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
@@ -4589,7 +4592,23 @@ function dn3d(){if(T)T.need=1;const nt=S.l3m==='n',b=$('b3dn');if(b){b.textConte
 $('vDN').onclick=()=>{$('b3dn').click();if(viewMode==='plan')setView('split')};
 $('b3dn').onclick=()=>{if(S.l3m==='n')delete S.l3m;else{S.l3m='n';if(!(S.lights||[]).length)flash('Nessun punto luce: mettili da Inserisci › 💡 Punto luce')}dirty3d=true;changed();lum3d()};
 $('lum3').oninput=()=>{S.l3=Math.max(.3,Math.min(2.5,(+$('lum3').value||100)/100));lum3d()};$('lum3').onchange=()=>{changed()};
-/* v0.10.15.3 · disposizione dei comandi (Impostazioni, scelta di Silvio): C riga di stato (base), BC strumenti a sinistra + riga di stato, A una riga compatta */
+/* v0.10.15.4 · scala sullo schermo scelta a mano (richiesta di Silvio) + taratura con il righello */
+function zscPanel(){if(P&&P.mode==='zsc'){closePanel(true);return}if(P)closePanel(true);P={mode:'zsc'};const el=$('panel'),L=Math.round(10/CMPX());
+  el.innerHTML=`<div class="hd" id="pHd">Scala sullo schermo<button class="x" id="zsX">✕</button></div><div class="bd">
+    <div class="row" style="flex-wrap:wrap;gap:6px">${[20,50,100,200,500].map(n=>`<button class="b" data-zs="${n}">1:${n}</button>`).join('')}</div>
+    <span class="lbl">Altra scala · 1 :</span><input class="num" id="zsN" inputmode="decimal" value="${Math.round(1/(V.sc*CMPX()))}">
+    <span class="lbl" style="margin-top:10px">Taratura dello schermo</span>
+    <div class="hint" style="font-size:12px">Appoggia un righello sulla barra: deve misurare 10 cm. Se misura diverso, scrivi quanto misura e la scala sullo schermo diventa giusta.</div>
+    <div style="height:14px;width:${L}px;max-width:100%;border:2px solid var(--ink);border-top:0;margin:8px 0 4px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--ink) calc(10% - 1px) 10%)"></div>
+    <div class="row"><div><span class="lbl">La barra misura (cm)</span><input class="num" id="zsR" inputmode="decimal" value="10"></div></div></div>
+    <div class="ft"><button class="b" id="zsZ">Taratura di base</button><button class="b on" id="zsOk">✔ Fine</button></div>`;
+  el.style.display='flex';dragPanel($('pHd'));
+  el.querySelectorAll('[data-zs]').forEach(b=>b.onclick=()=>{zoomTo(+b.dataset.zs);$('zsN').value=b.dataset.zs});
+  $('zsN').onchange=()=>{const n=num($('zsN').value);if(n>0)zoomTo(n)};
+  $('zsR').onchange=()=>{const m=num($('zsR').value);if(m>0&&m<100){const N=1/(V.sc*CMPX());last.cmpx=m/L;save();zoomTo(N);flash('Schermo tarato: la scala ora è quella vera');P=null;zscPanel()}};
+  $('zsZ').onclick=()=>{const N=1/(V.sc*CMPX());delete last.cmpx;save();zoomTo(N);P=null;zscPanel()};
+  $('zsOk').onclick=()=>closePanel(true);$('zsX').onclick=()=>closePanel(true)}
+/* v0.10.15.4 · disposizione dei comandi (Impostazioni, scelta di Silvio): C riga di stato (base), BC strumenti a sinistra + riga di stato, A una riga compatta */
 const UIN={c:'riga di stato in basso',bc:'strumenti a sinistra e riga di stato',a:'una riga compatta'};
 function uiLay(){const v=UIN[last.ui]?last.ui:'c',B=document.body,tl=$('tLine'),ts=$('tSel'),fl=$('bFloor'),ly=$('bLay'),sb=$('sb'),lt=$('lt'),vis=$('mnVis');
   B.classList.toggle('lay-bc',v==='bc');B.classList.toggle('lay-a',v==='a');
@@ -4824,7 +4843,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.15.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.15.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -5170,7 +5189,7 @@ function openLay(){if(P&&P.mode!=='lay')closePanel(true);P={mode:'lay'};lyList()
   if($('lyGo'))$('lyGo').onclick=()=>{const dx=+String($('lyDx').value).replace(',','.')||0,dy=+String($('lyDy').value).replace(',','.')||0,id=LYMV;LYMV=null;lyMove(id,dx,dy);flash(`Livello «${L(id).name}» spostato di ${fmt(dx)} · ${fmt(dy)} cm`);upd()};
   $('lyNew').onclick=()=>{let k=1;while(S.lay.some(l=>l.id==='L'+k))k++;pushUndo();S.lay.push({id:'L'+k,name:'Livello '+k,fix:0,vis:1,frz:0});upd()}}
 {const bs=document.querySelector('#brand small');$('menu').insertAdjacentHTML('afterbegin',`<div class="mg" style="opacity:.7">Solution CAD · ${bs?bs.textContent:''}</div>`)}
-$('zIn').onclick=()=>zoomBy(1.25);$('zOut').onclick=()=>zoomBy(0.8);$('zFit').onclick=()=>{fit();render()};$('bLay').onclick=()=>{if(P&&P.mode==='lay'){closePanel(true);return}openLay()};$('qLen').onclick=()=>{$('mQ').classList.remove('show');startCmd('misura')};
+$('zPc').onclick=()=>zscPanel();$('zIn').onclick=()=>zoomBy(1.25);$('zOut').onclick=()=>zoomBy(0.8);$('zFit').onclick=()=>{fit();render()};$('bLay').onclick=()=>{if(P&&P.mode==='lay'){closePanel(true);return}openLay()};$('qLen').onclick=()=>{$('mQ').classList.remove('show');startCmd('misura')};
 $('dTxt').onclick=()=>startTxt('t');$('dNote').onclick=()=>startTxt('n');$('dLead').onclick=()=>startTxt('r');
 function scaleLbl(){$('bScaleT').textContent='1:'+prScale()}$('bScale').onclick=()=>pickOpt($('bScale'),SCALE_L.map(v=>[v,'Scala di stampa 1:'+v]),prScale(),v=>{pushUndo();S.scala=v;changed();scaleLbl();flash(`Scala di stampa 1:${S.scala}: testi alti ${fmt(2.5*S.scala/10)} cm veri (2,5 mm sul foglio)`)});$('dQuota').onclick=()=>{$('mQ').classList.remove('show');startQuota('quota')};$('dMis').onclick=()=>{$('mQ').classList.remove('show');startQuota('mis')};
 function scReport(r){const sk=Object.entries(r.skip).map(([k,v])=>`${k} ${v}`).join(', ');if(P)closePanel(true);P={mode:'comp',snap:JSON.stringify(S)};
@@ -5244,7 +5263,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='s'||e.key==='S')setTool('sel');
 });
 addEventListener('resize',()=>{render();resize3d();barOvf();if(EL)layoutElev(false);if(SZ.open){document.body.classList.toggle('sz-col',innerHeight>innerWidth);requestAnimationFrame(()=>{render();SZ.view=null;szRender()})}});
-document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return; /* v0.10.15.3: i campi di testo (nome del piano, cartiglio) usano la tastiera normale */
+document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return; /* v0.10.15.4: i campi di testo (nome del piano, cartiglio) usano la tastiera normale */
   e.preventDefault();i.blur();const lbl=(i.previousElementSibling&&i.previousElementSibling.textContent)||'Valore';
   kpOpen({mode:'fld',title:lbl,okLabel:'OK',fields:[{label:lbl,val:i.value}],ok:()=>{i.value=KP.fields[0].val;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));kpClose()}})},true);
 
