@@ -207,6 +207,20 @@ input[type=range]{width:100%}
 #bot .b.k{flex-direction:column;height:52px;min-width:54px;padding:3px 7px 2px;gap:0;font-size:11px;line-height:1.15}
 #bot .b.k i{font-style:normal;font-size:19px;line-height:23px}#bot .b.k span{white-space:nowrap}#bot .b.k.big span{font-weight:700}
 #bot .hint{display:none}#bot .b.alt{display:none}
+#gFix{display:none}body.bar-m #gFix{display:flex}body.bar-m #bot{justify-content:center}body.bar-m #top #bUndo,body.bar-m #top #bRedo{display:none!important}
+#pal{position:fixed;z-index:31;display:none;background:#2a2e35;border:1px solid #56606d;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.38);padding:2px 4px 4px;touch-action:none;color:#e8ebef}
+body.bar-m #pal.has{display:block}
+#pal .ph{display:flex;align-items:center;gap:2px;height:26px;cursor:grab;touch-action:none}#pal .grip{flex:1;text-align:center;font-size:18px;letter-spacing:2px;color:#aeb5bf;line-height:26px;min-width:30px}
+#pal .ph .b{height:24px;min-width:26px;padding:0 4px;background:transparent;border:1px solid transparent;color:#cfd5dc;font-size:13px;border-radius:5px}
+#pal .pc{display:flex;gap:2px;align-items:flex-start}
+#pal .grp.show{display:flex;gap:2px;flex-wrap:wrap;max-width:min(560px,calc(100vw - 24px))}
+#pal.vert .pc,#pal.vert .grp.show{flex-direction:column;flex-wrap:wrap;max-height:calc(100dvh - 220px);max-width:none;align-content:flex-start}
+#pal .hint,#pal .sep,#pal .ar,#pal .b.alt{display:none!important}body:not(.bar-f) #pal .b.k.sec{display:none!important}
+#pal .b.k{flex-direction:column;height:50px;min-width:54px;padding:3px 6px 2px;gap:0;font-size:11px;line-height:1.15;background:transparent;border:1px solid transparent;color:#e8ebef;border-radius:6px;display:flex;align-items:center;justify-content:center}
+#pal .b.k i{font-style:normal;font-size:19px;line-height:23px}#pal .b.k.big span{font-weight:700}#pal .b.k.on{background:#3d4652;border-color:#56606d;color:#fff;box-shadow:inset 0 -2px 0 var(--acc)}#pal .b.k.warn{color:#ff8a80}#pal .b.k:disabled{opacity:.4}
+#pal .b.k i svg.ic{width:21px;height:21px;vertical-align:middle;stroke-width:1.6}
+#pal #palDot{display:none}
+#pal.min{padding:0;border-radius:50%;border-width:2px;border-color:var(--acc)}#pal.min .ph,#pal.min .pc{display:none}#pal.min #palDot{display:flex;width:46px;height:46px;border-radius:50%;border:none;background:#2a2e35;color:#fff;font-size:20px;align-items:center;justify-content:center;cursor:pointer}
 #bhint{position:fixed;left:10px;bottom:66px;z-index:9;background:var(--surf);border:1px solid var(--bd);border-radius:9px;padding:3px 10px;font-size:12px;color:var(--mut);max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.08);display:none}
 #tourUI{display:none;position:absolute;inset:0;pointer-events:none;z-index:3}#v3.tour .tools{display:none}
 #joy{position:absolute;left:24px;bottom:24px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(0,0,0,.25);pointer-events:auto;touch-action:none}
@@ -323,7 +337,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.27</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.28</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -359,6 +373,11 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 
 <div id="bot">
   <button class="ar arl" id="botArL" title="Torna indietro">‹</button>
+  <div class="grp" id="gFix">
+    <button class="b k big" id="xLine" title="Disegna (L)"><i>✎</i><span>Disegna</span></button><button class="b k big" id="xSel" title="Seleziona (S)"><i>↖</i><span>Seleziona</span></button><span class="sep"></span>
+    <button class="b k" id="xUndo" title="Annulla (Ctrl+Z)"><i>↶</i><span>Annulla</span></button><button class="b k" id="xRedo" title="Rifai (Ctrl+Y)"><i>↷</i><span>Rifai</span></button><span class="sep"></span>
+    <button class="b k" id="xKp" title="Scrivi lunghezza e angolo"><i>⌨</i><span>Misura</span></button><button class="b k warn" id="xDel" title="Elimina"><i>🗑</i><span>Elimina</span></button><button class="b k" id="xFit" title="Inquadra tutto"><i>⤢</i><span>Inquadra</span></button>
+  </div>
   <div class="grp" id="gLine">
     <span class="hint" id="hLine">Tocca il primo punto</span>
     <button class="b k big" id="bKp"><i>⌨</i><span>Misura</span></button><button class="b k " id="bUp"><i>↶</i><span>Punto</span></button><span class="sep"></span>
@@ -399,6 +418,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <button class="ar" id="botAr" title="Altri comandi">›</button>
 </div>
 <div id="bhint"></div>
+<div id="pal"><div class="ph" id="palH"><span class="grip" title="Trascina per spostare">⠿</span><button class="b" id="palRot" title="Gira: in orizzontale / in verticale">⇄</button><button class="b" id="palX" title="Riduci a pallino">✕</button></div><div class="pc" id="palC"></div><button id="palDot" title="Apri i comandi">⠿</button></div>
 <div id="mAlt" class="dd"></div>
 <div id="bsh"><div class="sh-h"><span id="bshT">Altri comandi</span><button class="b" id="bshX">✕</button></div><div id="bshG"></div></div>
 
@@ -478,6 +498,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>
   <button class="b" id="sSnap">⊙ Aggancio <small id="sSnapT"></small></button>
   <button class="b" id="sRul">📐 Guide colorate e punto medio <small id="sRulT"></small></button>
+  <button class="b" id="sLsm">⌨ Misura dopo il tratto <small id="sLsmT"></small></button>
   <button class="b" id="sTop">☰ Barra in alto <small id="sTopT"></small></button>
   <button class="b" id="sUi">▦ Disposizione comandi <small id="sUiT"></small></button>
   <button class="b" id="sBar">▭ Comandi della selezione <small id="sBarT"></small></button>
@@ -1097,7 +1118,8 @@ function lsEdge(){if(!LSTR||!draw||draw.cur==null)return null;const e=edgeById(L
 function lsOpen(){LSTR=null;if(!draw||!draw.newEdges.length||tool!=='line')return lsHide();const eid=draw.newEdges[draw.newEdges.length-1],e=edgeById(eid);if(!e||(e.a!==draw.cur&&e.b!==draw.cur))return lsHide();LSTR={eid,txt:''};lsRender()}
 function lsHide(){LSTR=null;const el=$('lstrip');if(el)el.style.display='none'}
 function lsLen(e){const N=NM(),A=N[e.a],B=N[e.b];return A&&B?Math.hypot(B.x-A.x,B.y-A.y):0}
-function lsRender(){const el=$('lstrip'),e=lsEdge();if(!el)return;if(!e||KP){el.style.display='none';if(!e)LSTR=null;return}
+const LSMN={strip:'striscia accanto al tratto',kp:'tastierino (⌨ Misura)'};
+function lsRender(){const el=$('lstrip'),e=lsEdge();if(!el)return;if(!e||KP||last.lsm==='kp'){el.style.display='none';if(!e)LSTR=null;return}
   el.innerHTML=`<div class="r"><div class="d">${LSTR.txt?LSTR.txt+' <i>cm</i>':'<i>'+fmt(Math.round(lsLen(e)*10)/10)+' cm</i>'}</div><button data-lk="⌫" title="Cancella">⌫</button><button class="ok" data-lk="OK" title="Applica la misura al tratto">✓</button><button data-lk="X" title="Chiudi la striscia">✕</button></div><div class="r">${'1234567890'.split('').map(k=>`<button data-lk="${k}">${k}</button>`).join('')}<button data-lk=",">,</button></div>`;
   el.querySelectorAll('[data-lk]').forEach(b=>{b.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation()};b.onclick=ev=>{ev.stopPropagation();lsKey(b.dataset.lk)}});
   el.style.display='block';lsPlace()}
@@ -1197,12 +1219,14 @@ function kpKey(k){
     if(f.val.replace(/[-,]/g,'').length>=7)return;f.val+=k}
   renderKp();
 }
-function kpDraw(){
+function kpDraw(nw){
+  const ce=!nw&&last.lsm==='kp'&&LSTR?lsEdge():null;
+  if(ce){kpCorr(ce.id);return}
   kpAimA=(cursor&&draw&&draw.cur&&NM()[draw.cur]&&!cursor.touch)?Math.atan2(cursor.y-NM()[draw.cur].y,cursor.x-NM()[draw.cur].x):null;
   kpOpen({mode:'draw',title:'Tratto successivo',okLabel:'Metti',
     fields:[{label:'Lunghezza cm',val:''},{label:'Angolo ° (vuoto = dritto)',val:''}],
-    extra:()=>`<div class="seg">${[[0,'→'],[90,'↑'],[180,'←'],[270,'↓']].map(d=>`<button class="b" data-kd="${d[0]}" title="Metti in questa direzione">${d[1]}</button>`).join('')}</div><div class="seg"><button class="b" id="kpUp">↶ Ultimo punto</button><button class="b" id="kpClose" ${canClose()?'':'disabled'}>🧲 Chiudi</button><button class="b" id="kpEnd">✓ Fine</button></div>`,
-    bind:el=>{el.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>kpDrawOk(+b.dataset.kd));$('kpUp').onclick=()=>{undoPoint();if(KP)renderKp();updBar()};$('kpEnd').onclick=()=>finishChain(true);$('kpClose').onclick=closeFig},
+    extra:()=>`${last.lsm==='kp'&&draw&&draw.newEdges.length?'<div class="seg"><button class="b" id="kpToC">✎ Ultimo tratto</button><button class="b on">＋ Tratto nuovo</button></div>':''}<div class="seg">${[[0,'→'],[90,'↑'],[180,'←'],[270,'↓']].map(d=>`<button class="b" data-kd="${d[0]}" title="Metti in questa direzione">${d[1]}</button>`).join('')}</div><div class="seg"><button class="b" id="kpUp">↶ Ultimo punto</button><button class="b" id="kpClose" ${canClose()?'':'disabled'}>🧲 Chiudi</button><button class="b" id="kpEnd">✓ Fine</button></div>`,
+    bind:el=>{if($('kpToC'))$('kpToC').onclick=()=>{const e=edgeById(draw.newEdges[draw.newEdges.length-1]);if(e&&(e.a===draw.cur||e.b===draw.cur))kpCorr(e.id)};el.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>kpDrawOk(+b.dataset.kd));$('kpUp').onclick=()=>{undoPoint();if(KP)renderKp();updBar()};$('kpEnd').onclick=()=>finishChain(true);$('kpClose').onclick=closeFig},
     ok:()=>kpDrawOk(null)});
 }
 function kpDrawOk(deg){
@@ -1214,6 +1238,16 @@ function kpDrawOk(deg){
   if(!KP)return;
   KP.fields.forEach(f=>{f.val='';f.fresh=false});KP.act=0;renderKp();updBar();
 }
+/* v0.10.28 · tastierino: correggi l'ultimo tratto disegnato (stessa direzione, o angolo scritto) */
+function kpCorr(eid){const e=edgeById(eid);if(!e||!draw)return;const N=NM(),o=N[e.a===draw.cur?e.b:e.a],c=N[draw.cur],L0=Math.hypot(c.x-o.x,c.y-o.y);
+  kpOpen({mode:'draw',title:'Ultimo tratto · lunghezza giusta',okLabel:'Applica',fields:[{label:'Lunghezza cm',val:fmt(Math.round(L0*10)/10)},{label:'Angolo ° (vuoto = com\'è)',val:''}],
+    extra:()=>`<div class="seg"><button class="b on">✎ Ultimo tratto</button><button class="b" id="kpToN">＋ Tratto nuovo</button></div>`,
+    bind:el=>{$('kpToN').onclick=()=>kpDraw(true)},
+    ok:()=>{const L=num(KP.fields[0].val),Av=KP.fields[1].val;if(!(L>0)){KP.msg='Scrivi la lunghezza';renderKp();return}
+      if(draw.cur===draw.start||!draw.own.includes(draw.cur)){KP.msg='Questo punto è attaccato a un altro: non si sposta';renderKp();return}
+      const a=(Av!==''&&!isNaN(num(Av)))?-num(Av)*Math.PI/180:Math.atan2(c.y-o.y,c.x-o.x);
+      draw.hist.push({s:JSON.stringify(S),start:draw.start,cur:draw.cur,ne:[...draw.newEdges],own:[...draw.own]});
+      c.x=r1(o.x+Math.cos(a)*L);c.y=r1(o.y+Math.sin(a)*L);kpClose();cursor=null;changed();updBar();flash(`Tratto di ${fmt(L)} cm · tocca il punto successivo`)}})}
 let fixPt='a';
 /* ---------- v0.10.4: misure interne ----------
    last.qm: 'int' = facce verso i locali (di base), 'est' = facce verso l'esterno, 'lin' = linea di disegno (nodi) */
@@ -3629,7 +3663,7 @@ let PFB=false;function panelFollow(){if(!P||PFB||!['op','stair','area'].includes
   if(selOp!=null){if(P.mode!=='op'||P.id!==selOp)openOp(selOp)}
   else if(selSt!=null){if(P.mode!=='stair'||P.id!==selSt)openStair(selSt)}
   else if(selA.size===1&&!sel.size){const id=[...selA][0];if(P.mode!=='area'||P.id!==id)openArea(id)}}finally{PFB=false}}
-function updBar(){setTimeout(panelFollow,0);if($('bScaleT'))$('bScaleT').textContent='1:'+(+S.scala||100);
+function updBar(){try{$('xLine').classList.toggle('on',EL?(EL.tool==='poly'||EL.tool==='rect'):tool==='line');$('xSel').classList.toggle('on',EL?EL.tool==='sel':tool==='sel')}catch(e){}setTimeout(panelFollow,0);if($('bScaleT'))$('bScaleT').textContent='1:'+(+S.scala||100);
   $('tLine').classList.toggle('on',tool==='line');$('tSel').classList.toggle('on',tool==='sel');setTimeout(barOvf,0);
   $('bOrtho').classList.toggle('on',angM()>0);$('bRul').classList.toggle('on',rulOn());$('bOrtho').querySelector('span').textContent=angM()?angM()+'°':'Libero';
   $('bUndo').disabled=!undo.length;$('bRedo').disabled=!redo.length;
@@ -3658,7 +3692,7 @@ function updBar(){setTimeout(panelFollow,0);if($('bScaleT'))$('bScaleT').textCon
     $('bMkArea').style.display=rm?'':'none';$('bWFin').style.display=nw?'':'none';
     $('bAdd').classList.toggle('on',addMode);
     $('bSwap').querySelector('span').textContent=nw?'In linee':'In muri';$('bLen').style.display=sel.size===1?'':'none';$('bElev').style.display=nw?'':'none'}
-  elBar();if($('bsh')&&$('bsh').classList.contains('show')){const g=$($('bsh').dataset.g);if(!g||!g.classList.contains('show'))bshClose()}setTimeout(pillPlace,0);
+  elBar();if($('bsh')&&$('bsh').classList.contains('show')){const g=$($('bsh').dataset.g);if(!g||!g.classList.contains('show'))bshClose()}setTimeout(pillPlace,0);setTimeout(palUpd,0);
 }
 function setView(m){if(T)T.need=1;if(SZ.open&&$('sz')){SZ.open=false;SZ.id=null;SZ.prev=null;$('sz').style.display='none';document.body.classList.remove('sz-col')}
   if(EL)elStash('view');
@@ -5699,11 +5733,36 @@ $('bClose').onclick=closeFig;$('fClose').onclick=()=>closeFig();$('fClose').addE
 for(const id of ['bSnap','eSnap'])$(id).onclick=()=>{last.nosnap=!last.nosnap;save();updBar();render();if(EL)renderElev();flash(last.nosnap?'Aggancio spento: il punto non si attacca a nodi, muri e oggetti (restano 90° e griglia). Attento: i muri vicini non si collegano':'Aggancio acceso')};
 const GRIDS=[1,5,10,25,50,0];for(const id of ['bGrid','eGrid'])$(id).onclick=()=>pickOpt($(id),GRIDS.map(v=>[v,v?'# Passo '+v+' cm':'Griglia spenta']),last.grid==null?1:last.grid,v=>{last.grid=v;save();updBar();render();if(EL)renderElev();flash(last.grid===0?'Griglia spenta: il punto va dove lo porti (al millimetro), restano gli agganci a nodi e muri':last.grid>1?`Aggancio alla griglia ogni ${last.grid} cm (le misure scritte restano esatte)`:'Griglia di 1 cm')});
 /* v0.10.20.1 · comandi della selezione (Impostazioni, scelta di Silvio): c = barra corta + griglia Altro (base), p = barretta vicino alla selezione, f = barra completa */
-const BARN={c:'barra corta in basso',p:'barretta vicino alla selezione',f:'barra completa'};
+const BARN={m:'barra fissa + palette mobile',c:'barra unica corta',p:'barretta vicino alla selezione',f:'barra unica completa'};
 const BPRIM={gSel:['bMod2','bWhat','bLen','bDel','bDesel'],gArea:['bAProp','bAMv','bMod3','bADel','bADesel'],gOp:['bOProp','bOMv','bOFlip','bOHinge','bODel','bODesel']};
 const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bLen','bOMis','bSwap','bTrim','bDetach','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bAAdd','bAdd']]];
 for(const g in BPRIM){const G=$(g);G.classList.add('pill');G.querySelectorAll('.b.k').forEach(b=>{if(!BPRIM[g].includes(b.id)&&!b.classList.contains('more')&&!b.classList.contains('alt'))b.classList.add('sec')})}
-function barMode(){const v=BARN[last.bar]?last.bar:'c';const B=document.body;B.classList.toggle('bar-f',v==='f');B.classList.toggle('bar-p',v==='p');return v}
+function barMode(){if(!last.barM28){last.barM28=1;last.bar='m';save()}const v=BARN[last.bar]?last.bar:'m';const B=document.body;B.classList.toggle('bar-f',v==='f');B.classList.toggle('bar-p',v==='p');B.classList.toggle('bar-m',v==='m');palDock(v==='m');return v}
+/* v0.10.28 · Silvio: comandi base fissi in basso, comandi del momento in una palette che sposti tu (non segue la selezione) */
+const PALG=['gLine','gSel','gArea','gSt','gOp','gNone','gEl','gElD','gElS'];
+function palDock(on){const C=$('palC'),B=$('bot'),ar=$('botAr');if(!C||!B)return;for(const id of PALG){const g=$(id);if(!g)continue;if(on&&g.parentNode!==C)C.appendChild(g);else if(!on&&g.parentNode!==B)B.insertBefore(g,ar)}palUpd()}
+function palKey(){return innerHeight>=innerWidth?'v':'h'}
+function palDef(){return palKey()==='h'?{x:9999,y:130,vert:true}:{x:6,y:58,vert:true}}
+function palUpd(){const P=$('pal');if(!P)return;const on=document.body.classList.contains('bar-m');const vis=on&&[...P.querySelectorAll('.grp.show .b.k')].some(b=>b.style.display!=='none'&&getComputedStyle(b).display!=='none');P.classList.toggle('has',vis);if(!vis)return;
+  const st=(last.palP||{})[palKey()]||palDef();P.classList.toggle('vert',!!st.vert);P.classList.toggle('min',!!last.palMin);palClamp(st)}
+function palClamp(st){const P=$('pal'),w=P.offsetWidth,h=P.offsetHeight,yB=($('sb').getBoundingClientRect().top||innerHeight-94)-4;let x=Math.max(2,Math.min(innerWidth-w-2,st.x)),y=Math.max(50,Math.min(yB-h,st.y));P.style.left=x+'px';P.style.top=y+'px'}
+function palSave(p){last.palP=last.palP||{};last.palP[palKey()]=Object.assign({},(last.palP[palKey()]||palDef()),p);save()}
+{let D=null;const H=$('palH');
+  H.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const P=$('pal');D={id:e.pointerId,dx:e.clientX-P.offsetLeft,dy:e.clientY-P.offsetTop};H.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation()});
+  H.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;palClamp({x:e.clientX-D.dx,y:e.clientY-D.dy})});
+  const up=e=>{if(!D)return;try{H.releasePointerCapture(D.id)}catch(_){}D=null;const P=$('pal');palSave({x:P.offsetLeft,y:P.offsetTop})};H.addEventListener('pointerup',up);H.addEventListener('pointercancel',up);
+  $('pal').addEventListener('pointerdown',e=>e.stopPropagation());
+  /* tasti della palette sul rilascio del dito: dopo un trascinamento il primo click a volte non arriva */
+  const tapB=(id,fn)=>{const b=$(id);b.addEventListener('pointerdown',e=>{b._d=e.pointerId;e.stopPropagation()});b.addEventListener('pointerup',e=>{if(b._d===e.pointerId){b._d=null;fn()}});b.addEventListener('pointercancel',()=>{b._d=null})};
+  tapB('palRot',()=>{const k=palKey(),st=(last.palP||{})[k]||palDef();palSave({vert:!st.vert});palUpd()});
+  tapB('palX',()=>{last.palMin=true;save();palUpd()});tapB('palDot',()=>{last.palMin=false;save();palUpd()});
+  addEventListener('resize',()=>setTimeout(palUpd,50))}
+$('xLine').onclick=()=>{if(EL){$('ePoly').click();return}setTool('line')};
+$('xSel').onclick=()=>{if(EL){if(KP)kpClose();if(EL.tool!=='sel')elTool(EL.tool,EL.mk);return}setTool('sel')};
+$('xUndo').onclick=()=>doUndo();$('xRedo').onclick=()=>doRedo();
+$('xKp').onclick=()=>{if(EL){if(EL.tool==='sel'){flash('Scegli prima cosa disegnare sulla parete: ▭ Rettangolo o ⬠ Per punti');return}$('eKp').click();return}if(tool!=='line')setTool('line');if(KP)kpClose();else kpDraw()};
+$('xDel').onclick=()=>{const b=[...document.querySelectorAll('#pal .grp.show .b.warn, #bot .grp.show .b.warn')].find(x=>x.id!=='xDel'&&x.offsetParent&&/Elimina|🗑/.test(x.textContent));if(b){b.click();return}if(EL){flash('Tocca prima cosa eliminare');return}startCmd('elimina')};
+$('xFit').onclick=()=>{if(EL){$('eFit').click();return}fit();render()};
 function bshOpen(btn){const sh=$('bsh');if(sh.classList.contains('show')&&sh.dataset.g===btn.closest('.grp').id){bshClose();return}closeDD();const G=btn.closest('.grp'),full=barMode()==='f';
   const bs=[...G.querySelectorAll('.b.k')].filter(b=>!b.classList.contains('more')&&(b.classList.contains('alt')||(!full&&b.classList.contains('sec')))&&b.style.display!=='none');
   sh.dataset.g=G.id;$('bshT').textContent=(($(G.querySelector('.hint')?G.querySelector('.hint').id:'x')||{}).textContent||'Altri comandi')+' · altri comandi';const box=$('bshG');box.innerHTML='';
@@ -5736,11 +5795,12 @@ $('bSkLib').onclick=()=>{openLib(null)};
 const wdmTxt=()=>{$('bWdm').textContent='Muri: '+WDMN[last.wdm||'pieno']};wdmTxt();$('bWdm').onclick=()=>pickOpt($('bWdm'),Object.entries(WDMN).map(([k,v])=>[k,'Muri: '+v]),last.wdm||'pieno',v=>{last.wdm=v;wdmTxt();save();render();flash('Muri: '+WDMN[last.wdm])});
 /* v0.10.9.11 · ⚙ Impostazioni (Silvio): le scelte generali in un posto solo */
 const CSON={sotto:'pieni da sotto, invisibili da sopra',trasp:'trasparenti',pieno:'sempre pieni'};
-function setUpd(){try{$('bFingT').textContent=FINGN[last.fing||'fix']}catch(e){}$('sSnapT').textContent=last.nosnap?'spento':'acceso';$('sRulT').textContent=rulOn()?'accese':'spente';$('sTxHT').textContent=fmt(last.txmm||2.5)+' mm';
+function setUpd(){try{$('bFingT').textContent=FINGN[last.fing||'fix']}catch(e){}$('sSnapT').textContent=last.nosnap?'spento':'acceso';$('sRulT').textContent=rulOn()?'accese':'spente';$('sLsmT').textContent=LSMN[last.lsm==='kp'?'kp':'strip'];$('sTxHT').textContent=fmt(last.txmm||2.5)+' mm';
   const tc=TXCOL.find(c=>c[0]===(last.txcol||''));$('sTxCT').textContent=tc?tc[1]:'';const qc=TXCOL.find(c=>c[0]===(last.dimcol||''));$('sQCT').textContent=qc?qc[1]:'';
   const qe=DIMEND.find(c=>c[0]===(last.dimend||'tick'));$('sQET').textContent=qe?qe[1]:'';$('sQmT').textContent=QMN[last.qm||'int'];$('sCsoT').textContent=CSON[last.cso||'sotto'];try{$('sMidT').textContent=MIDN[last.mid||'move']}catch(e){}try{$('sTopT').textContent=TOPN[topMode()]}catch(e){}try{$('sBarT').textContent=BARN[barMode()]}catch(e){}try{$('sUiT').textContent=UIN[UIN[last.ui]?last.ui:'c']}catch(e){}try{scaleLbl()}catch(e){}}
 $('bSet').onclick=e=>{e.stopPropagation();const d=$('mSet'),was=d.classList.contains('show');closeDD();if(was)return;setUpd();const r=$('bSet').getBoundingClientRect();d.classList.add('show');d.style.left=Math.max(6,Math.min(innerWidth-d.offsetWidth-6,r.right-d.offsetWidth))+'px';d.style.top=(r.bottom+4)+'px'};
 const setAfter=()=>setTimeout(setUpd,0);
+$('sLsm').onclick=()=>pickOpt($('sLsm'),Object.entries(LSMN),last.lsm==='kp'?'kp':'strip',v=>{last.lsm=v;save();lsHide();render();setUpd()});
 $('sRul').onclick=()=>{last.ruler=!rulOn();save();updBar();render();setUpd()};
 $('sSnap').onclick=()=>{last.nosnap=!last.nosnap;save();updBar();render();if(EL)renderElev();setUpd()};
 $('sTxH').onclick=()=>pickOpt($('sTxH'),[1.8,2.5,3.5,5,7].map(v=>[v,fmt(v)+' mm sul foglio']),+last.txmm||2.5,v=>{last.txmm=v;save();setUpd()});
@@ -5786,6 +5846,7 @@ const TOPN={mix:'Matita e Seleziona solo icona',txt:'tutto con le scritte',ic:'s
 function topMode(){const v=TOPN[last.top]?last.top:'mix',B=document.body;B.classList.toggle('top-mix',v==='mix');B.classList.toggle('top-ic',v==='ic');return v}
 $('sTop').onclick=()=>pickOpt($('sTop'),Object.entries(TOPN),topMode(),v=>{last.top=v;save();topMode();barOvf();setUpd()});
 setTimeout(()=>{topMode();barMode();updBar()},0);$('sBar').onclick=()=>pickOpt($('sBar'),Object.entries(BARN),barMode(),v=>{last.bar=v;save();barMode();bshClose();updBar();render();setUpd()});
+$('sBar').innerHTML='▭ Barra dei comandi <small id="sBarT"></small>';
 setTimeout(uiLay,0);$('sUi').onclick=()=>pickOpt($('sUi'),Object.entries(UIN),UIN[last.ui]?last.ui:'c',v=>{last.ui=v;save();uiLay();setUpd()});
 const MIDN={move:'spostano il lato',add:'aggiungono un vertice'};$('sMid').onclick=()=>pickOpt($('sMid'),Object.entries(MIDN),last.mid||'move',v=>{last.mid=v;save();setUpd()});
 $('sCso').onclick=()=>pickOpt($('sCso'),Object.entries(CSON),last.cso||'sotto',v=>{last.cso=v;save();dirty3d=true;setUpd()});
@@ -6015,7 +6076,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.27',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.28',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6411,7 +6472,7 @@ document.addEventListener('keydown',e=>{
     if(k==='Tab'){KP.act=(KP.act+1)%KP.fields.length;renderKp();e.preventDefault();return}
     if(k==='Escape'){kpClose();e.preventDefault();return}}
   if((e.key==='Backspace')&&tool==='line'&&draw){e.preventDefault();undoPoint();updBar();return}
-  if(LSTR&&!KP&&tool==='line'&&draw){const k=e.key;
+  if(LSTR&&!KP&&tool==='line'&&draw&&last.lsm!=='kp'){const k=e.key;
     if(/^[0-9]$/.test(k)){lsKey(k);e.preventDefault();return}
     if(k===','||k==='.'){lsKey(',');e.preventDefault();return}
     if(k==='Backspace'&&LSTR.txt){lsKey('⌫');e.preventDefault();return}
