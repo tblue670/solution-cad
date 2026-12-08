@@ -317,7 +317,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.25.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.26</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -356,7 +356,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <div class="grp" id="gLine">
     <span class="hint" id="hLine">Tocca il primo punto</span>
     <button class="b k big" id="bKp"><i>⌨</i><span>Misura</span></button><button class="b k " id="bUp"><i>↶</i><span>Punto</span></button><span class="sep"></span>
-    <button class="b k " id="bOrtho"><i>⊾</i><span>90°</span></button><button class="b k " id="bRul" title="Righello automatico: righe parallele o a squadra con i muri vicini, anche storti"><i>📐</i><span>Righello</span></button><button class="b k " id="bGrid"><i>#</i><span>1 cm</span></button><button class="b k on" id="bSnap"><i>⊙</i><span>Aggancio</span></button><button class="b k " id="bClose"><i>🧲</i><span>Chiudi</span></button><button class="b k big" id="bEnd"><i>✓</i><span>Fine</span></button>
+    <button class="b k " id="bOrtho"><i>⊾</i><span>90°</span></button><button class="b k " id="bRul" title="Guide: rosso parallela, verde a squadra, azzurro allineato a un punto, ◆ punto medio (anche muri storti)"><i>📐</i><span>Guide</span></button><button class="b k " id="bGrid"><i>#</i><span>1 cm</span></button><button class="b k on" id="bSnap"><i>⊙</i><span>Aggancio</span></button><button class="b k " id="bClose"><i>🧲</i><span>Chiudi</span></button><button class="b k big" id="bEnd"><i>✓</i><span>Fine</span></button>
   </div>
   <div class="grp" id="gSel">
     <span class="hint" id="hSel"></span>
@@ -471,7 +471,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <div class="mg">Tablet e dito</div>
   <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>
   <button class="b" id="sSnap">⊙ Aggancio <small id="sSnapT"></small></button>
-  <button class="b" id="sRul">📐 Righello automatico <small id="sRulT"></small></button>
+  <button class="b" id="sRul">📐 Guide colorate e punto medio <small id="sRulT"></small></button>
   <button class="b" id="sTop">☰ Barra in alto <small id="sTopT"></small></button>
   <button class="b" id="sUi">▦ Disposizione comandi <small id="sUiT"></small></button>
   <button class="b" id="sBar">▭ Comandi della selezione <small id="sBarT"></small></button>
@@ -970,41 +970,62 @@ function render0(){try{sbUpd()}catch(_){}
 
 /* ---------- aggancio ---------- */
 /* v0.10.20.1 · righello automatico (idea di Silvio, come il polar tracking di AutoCAD): la riga si aggancia parallela o a squadra con i muri vicini, anche storti */
-let RULG=null;
+let RULG=null,ALG=null;
+const rulOn=()=>last.ruler!==false,GCOL={par:'#dc2626',sq:'#16a34a',al:'#0891b2',mid:'#0891b2'};
+function alnFind(px,py,c,dir,excl,VN,tol){const N=NM(),tA=9/V.sc,R2=2500/V.sc,dirs=[0,Math.PI/2];if(RULG){dirs.push(RULG.a,RULG.a+Math.PI/2)}
+  const cand=[];
+  for(const n of S.nodes){if(n.id===excl||!VN.has(n.id)||(c&&n.id===c.id))continue;const dn=Math.hypot(n.x-px,n.y-py);if(dn>R2||dn<tol)continue;
+    for(const th of dirs){const u={x:Math.cos(th),y:Math.sin(th)},dd=Math.abs((px-n.x)*u.y-(py-n.y)*u.x);if(dd>=tA)continue;
+      if(dir&&Math.abs(dir.x*u.y-dir.y*u.x)<0.25)continue;cand.push({n,u,dd,s:dd+dn*1e-4})}}
+  if(!cand.length)return null;cand.sort((a,b)=>a.s-b.s);const A=cand[0];
+  if(dir){const q=inter(c,dir,A.n,A.u);return q?{x:q.x,y:q.y,L:[{n:A.n.id}]}:null}
+  const B=cand.find(b=>b.n.id!==A.n.id&&Math.abs(b.u.x*A.u.y-b.u.y*A.u.x)>0.25);
+  if(B){const q=inter(A.n,A.u,B.n,B.u);if(q&&Math.hypot(q.x-px,q.y-py)<tA*1.5)return{x:q.x,y:q.y,L:[{n:A.n.id},{n:B.n.id}]}}
+  const s=(px-A.n.x)*A.u.x+(py-A.n.y)*A.u.y;return{x:A.n.x+A.u.x*s,y:A.n.y+A.u.y*s,L:[{n:A.n.id}]}}
+function guideTag(x,y,t,col){g.save();g.font='600 11px system-ui,sans-serif';const w=g.measureText(t).width+10;g.fillStyle=col;g.globalAlpha=.92;g.beginPath();g.roundRect(x,y-9,w,18,5);g.fill();g.globalAlpha=1;g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';g.fillText(t,x+5,y+.5);g.restore()}
+function drawGuides(){if(!cursor||!(tool==='line'||cursor.drag))return;const N=NM(),p=toS(cursor.x,cursor.y);let ty=p.y+30;
+  if(ALG&&cursor.type==='aln'){g.save();g.strokeStyle=GCOL.al;g.lineWidth=1.5;g.setLineDash([3,4]);for(const l of ALG.L){const n=N[l.n];if(!n)continue;const a=toS(n.x,n.y);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(p.x,p.y);g.stroke();g.setLineDash([]);g.fillStyle=GCOL.al;g.beginPath();g.arc(a.x,a.y,4,0,7);g.fill();g.setLineDash([3,4])}g.restore();guideTag(p.x+14,ty,'allineato',GCOL.al);ty+=20}
+  if(cursor.type==='mid'){g.save();g.fillStyle=GCOL.mid;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(p.x,p.y-8);g.lineTo(p.x+8,p.y);g.lineTo(p.x,p.y+8);g.lineTo(p.x-8,p.y);g.closePath();g.fill();g.stroke();g.restore();guideTag(p.x+14,ty,'punto medio',GCOL.mid)}
+}
 function rulAng(c,a,wx,wy){const N=NM(),R=260/V.sc,tol=0.055;let best=null;
   for(const e of S.edges){if(!lyV('e',e))continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;const ea=Math.atan2(B.y-A.y,B.x-A.x);
     const ax=(A.x+B.x)/2,ay=(A.y+B.y)/2,pr=proj(wx,wy,A,B),pc=proj(c.x,c.y,A,B),d=Math.min(pr.d,pc.d);if(d>R)continue;
-    const m=((ea%(Math.PI/2))+Math.PI/2)%(Math.PI/2);if(m<0.004||m>Math.PI/2-0.004)continue;/* muri dritti: ci pensa già il blocco angoli */
-    for(let k=0;k<4;k++){const ca=ea+k*Math.PI/2;let df=((a-ca)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;df=Math.abs(df);if(df<tol&&(!best||df+d*1e-5<best.s))best={a:ca,e:e.id,s:df+d*1e-5}}}
+    for(let k=0;k<4;k++){const ca=ea+k*Math.PI/2;let df=((a-ca)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;df=Math.abs(df);if(df<tol&&(!best||df+d*1e-5<best.s))best={a:ca,e:e.id,k:k%2,s:df+d*1e-5}}}
   return best}
-function drawRuler(){if(!RULG||tool!=='line'||!draw||!draw.cur)return;const N=NM(),c=RULG.c,L=4000/V.sc,p1=toS(c.x-Math.cos(RULG.a)*L,c.y-Math.sin(RULG.a)*L),p2=toS(c.x+Math.cos(RULG.a)*L,c.y+Math.sin(RULG.a)*L);
-  g.save();g.strokeStyle='#d9480f';g.lineWidth=1;g.setLineDash([8,5]);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();
+function drawRuler(){drawGuides();if(!RULG||tool!=='line'||!draw||!draw.cur)return;const N=NM(),c=RULG.c,L=4000/V.sc,p1=toS(c.x-Math.cos(RULG.a)*L,c.y-Math.sin(RULG.a)*L),p2=toS(c.x+Math.cos(RULG.a)*L,c.y+Math.sin(RULG.a)*L),GC=RULG.k?GCOL.sq:GCOL.par;
+  if(cursor){const pc=toS(cursor.x,cursor.y);guideTag(pc.x+14,pc.y-30,RULG.k?'⊥ a squadra':'∥ parallela',GC)}
+  g.save();g.strokeStyle=GC;g.lineWidth=1;g.setLineDash([8,5]);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();
   const e=S.edges.find(x=>x.id===RULG.ref);if(e&&N[e.a]&&N[e.b]){const a=toS(N[e.a].x,N[e.a].y),b=toS(N[e.b].x,N[e.b].y);g.setLineDash([]);g.lineWidth=4;g.globalAlpha=.35;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}g.restore()}
 function snap(wx,wy,excl){
-  const tol=16/V.sc,N=NM(),NS=!!last.nosnap;RULG=null;
+  const tol=16/V.sc,N=NM(),NS=!!last.nosnap;RULG=null;ALG=null;
   if(!NS&&draw&&draw.newEdges.length>=2&&N[draw.start]&&draw.cur!==draw.start){const s0=N[draw.start];if(Math.hypot(s0.x-wx,s0.y-wy)<30/V.sc)return{x:s0.x,y:s0.y,type:'node',id:s0.id,mag:true}}
   let best=null,bd=tol;
   const VN=new Set();for(const e of S.edges)if(lyV('e',e)){VN.add(e.a);VN.add(e.b)}
   for(const n of NS?[]:S.nodes){if(n.id===excl||(!VN.has(n.id)&&S.edges.some(e=>e.a===n.id||e.b===n.id)))continue;const d=Math.hypot(n.x-wx,n.y-wy);if(d<bd){bd=d;best=n}}
   if(best)return{x:best.x,y:best.y,type:'node',id:best.id};
+  /* v0.10.26 · punto medio dei muri e delle linee (anche storti) */
+  if(!NS&&rulOn()){let bm=null,bmd=tol;for(const e of S.edges){if(!lyV('e',e)||e.a===excl||e.b===excl)continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,d=Math.hypot(mx-wx,my-wy);if(d<bmd){bmd=d;bm={x:mx,y:my,type:'mid',id:e.id}}}if(bm)return bm}
   let px=wx,py=wy,ang=false,c=null,dir=null;
   if(draw&&draw.cur&&N[draw.cur]){
     c=N[draw.cur];const dx=wx-c.x,dy=wy-c.y;let L=Math.hypot(dx,dy);
     if(L>0){let a=Math.atan2(dy,dx);const am=angM(),st=am===90?Math.PI/2:am===45?Math.PI/4:Math.PI/12,ar=Math.round(a/st)*st;
-      const ru=last.ruler&&!NS?rulAng(c,a,wx,wy):null;
-      if(ru){a=ru.a;ang=true;RULG={c,a,ref:ru.e}}else if(am===90||am===45||(am===15&&!NS&&Math.abs(ar-a)<0.07)){a=ar;ang=true}
+      const ru=rulOn()&&!NS?rulAng(c,a,wx,wy):null;
+      if(ru){a=ru.a;ang=true;RULG={c,a,ref:ru.e,k:ru.k}}else if(am===90||am===45||(am===15&&!NS&&Math.abs(ar-a)<0.07)){a=ar;ang=true}
       {const gs=gsz();L=Math.round(L/gs)*gs}dir={x:Math.cos(a),y:Math.sin(a)};px=c.x+dir.x*L;py=c.y+dir.y*L}
   }
+  /* v0.10.26 · guida azzurra: il punto si ferma allineato a uno spigolo esistente (in orizzontale, in verticale o lungo il muro di riferimento) */
+  let aln=false;
+  if(!NS&&rulOn()){const al=alnFind(px,py,c,dir,excl,VN,tol);if(al){px=al.x;py=al.y;aln=true;ALG=al}}
   let be=null,bp=null;bd=tol;
   for(const e of NS?[]:S.edges){if(e.a===excl||e.b===excl||!lyV('e',e))continue;if(draw&&(e.a===draw.cur||e.b===draw.cur)&&ang)continue;
     const pr=proj(px,py,N[e.a],N[e.b]);if(pr.t>0.002&&pr.t<0.998&&pr.d<bd){bd=pr.d;be=e;bp=pr}}
-  if(be){
+  if(be){ALG=null;
     if(ang&&c){const A=N[be.a],B=N[be.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1;const q=inter(c,dir,A,{x:(B.x-A.x)/L,y:(B.y-A.y)/L});
       if(q){const pr=proj(q.x,q.y,A,B);if(pr.t>0.002&&pr.t<0.998)return{x:q.x,y:q.y,type:'edge',id:be.id}}}
     return{x:bp.x,y:bp.y,type:'edge',id:be.id};
   }
-  if(!ang){const gs=gsz();px=Math.round(px/gs)*gs;py=Math.round(py/gs)*gs}
-  return{x:px,y:py,type:ang?'ang':'free'};
+  if(!ang&&!aln){const gs=gsz();px=Math.round(px/gs)*gs;py=Math.round(py/gs)*gs}
+  return{x:px,y:py,type:aln?'aln':ang?'ang':'free'};
 }
 const OFF=70; // cursore fisso (vecchio modo)
 /* v0.10.6.2 · cursore dinamico come SimplyCAD: al tocco sta sotto il dito, trascinando si stacca
@@ -2348,7 +2369,7 @@ function cmdCursor(sx,sy,touch){
   if(CMD&&CMD.k==='txt'){const c0=fpos(sx,sy,touch),w=toW(c0.x,c0.y);cursor={...(CMD.tk==='r'&&CMD.step==='x1'?dimSnap(w):{x:w.x,y:w.y,type:'free'}),touch,fx:sx,fy:sy,drag:true};return}
   if(CMD&&(CMD.k==='quota'||CMD.k==='mis')){const c0=fpos(sx,sy,touch),w=toW(c0.x,c0.y);cursor={...(CMD.step==='qoff'?{x:w.x,y:w.y,type:'free'}:dimSnap(w)),touch,fx:sx,fy:sy,drag:true};return}
   setCursor(sx,sy,touch,null,true);const c=CMD,B=c&&(c.step==='dest'?c.base:c.step==='ang'?c.center:c.step==='p2'?c.p1:(c.k==='fig'&&c.step==='f2'&&c.ft!=='rett')?c.f[0]:null);
-  if(B&&cursor.type!=='node'&&cursor.type!=='edge'){const dx=cursor.x-B.x,dy=cursor.y-B.y,L=Math.hypot(dx,dy);if(L>0){let a=Math.atan2(dy,dx);const am=angM(),st=am===90?Math.PI/2:am===45?Math.PI/4:Math.PI/12,ar=Math.round(a/st)*st;if(am===90||am===45||(am===15&&!last.nosnap&&Math.abs(ar-a)<0.07))a=ar;const Lr=Math.round(L);cursor.x=B.x+Math.cos(a)*Lr;cursor.y=B.y+Math.sin(a)*Lr;cursor.type='ang'}}
+  if(B&&cursor.type!=='node'&&cursor.type!=='edge'&&cursor.type!=='mid'){const dx=cursor.x-B.x,dy=cursor.y-B.y,L=Math.hypot(dx,dy);if(L>0){let a=Math.atan2(dy,dx);const am=angM(),st=am===90?Math.PI/2:am===45?Math.PI/4:Math.PI/12,ar=Math.round(a/st)*st;if(am===90||am===45||(am===15&&!last.nosnap&&Math.abs(ar-a)<0.07))a=ar;const Lr=Math.round(L);cursor.x=B.x+Math.cos(a)*Lr;cursor.y=B.y+Math.sin(a)*Lr;cursor.type='ang'}}
 }
 
 /* ---------- scale (v0.10.6) · motore portato da SimplyCAD v34.17 (8 tipologie, verifiche Blondel / DM 236/89) ----------
@@ -3186,7 +3207,9 @@ function drawElev0(f,r,dpr){
   if(ecur&&(EL.tool!=='sel'||(eact&&eact.started))){const p=E(ecur.u,ecur.v);
     if(ecur.touch){g.strokeStyle='rgba(11,107,203,.35)';g.lineWidth=1;g.beginPath();g.moveTo(ecur.fx,ecur.fy);g.lineTo(p.x,p.y);g.stroke();g.beginPath();g.arc(ecur.fx,ecur.fy,18,0,7);g.stroke()}
     g.strokeStyle=dark?'#cfe3ff':'#0b3f7a';g.lineWidth=1;g.beginPath();g.moveTo(p.x-14,p.y);g.lineTo(p.x+14,p.y);g.moveTo(p.x,p.y-14);g.lineTo(p.x,p.y+14);g.stroke();
-    if(ecur.type==='node'){g.strokeStyle='#16a34a';g.lineWidth=2;g.strokeRect(p.x-7,p.y-7,14,14)}else if(ecur.type==='edge'){g.strokeStyle='#16a34a';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,6,0,7);g.stroke()}
+    if(ecur.gu!=null||ecur.gv!=null){const a=E(0,0),b=E(f.L,f.H);g.save();g.strokeStyle=GCOL.al;g.lineWidth=1.2;g.setLineDash([3,4]);g.beginPath();if(ecur.gu!=null){const x=E(ecur.gu,0).x;g.moveTo(x,Math.min(a.y,b.y));g.lineTo(x,Math.max(a.y,b.y))}if(ecur.gv!=null){const y=E(0,ecur.gv).y;g.moveTo(Math.min(a.x,b.x),y);g.lineTo(Math.max(a.x,b.x),y)}g.stroke();g.restore()}
+    if(ecur.type==='mid'){g.save();g.fillStyle=GCOL.mid;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(p.x,p.y-8);g.lineTo(p.x+8,p.y);g.lineTo(p.x,p.y+8);g.lineTo(p.x-8,p.y);g.closePath();g.fill();g.stroke();g.restore();guideTag(p.x+14,p.y+30,'punto medio',GCOL.mid)}
+    else if(ecur.type==='node'){g.strokeStyle='#16a34a';g.lineWidth=2;g.strokeRect(p.x-7,p.y-7,14,14)}else if(ecur.type==='edge'){g.strokeStyle='#16a34a';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,6,0,7);g.stroke()}
     if(EL.tool!=='sel'&&EL.tool!=='mis'&&!(EL.dp&&(EL.dp.a||EL.dp.pts)))label(p.x,p.y-26,`${fmt(ecur.u)} · h ${fmt(ecur.v)}`,'#0b6bcb')}
   if(!PRT&&!was.length&&EL.tool==='sel'&&!EL.sel){g.fillStyle=TH.empty;g.font='14px system-ui,sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText('Disegna sulla parete: ▭ Rettangolo, ⬠ Per punti, ▤ Tutto, ▁ Zoccolino o ▣ Nicchia',r.width/2,r.height-14)}
 }
@@ -3204,16 +3227,20 @@ function drawElMis(f,E,label){const M=EL.dp&&EL.dp.m||[],A=M[0]||ecur;if(!A)retu
 /* aggancio sulla parete: spigoli, porte e finestre, altre aree; poi i bordi; poi il centimetro */
 function elSnap(sx,sy,touch,skipW){const f=elFace(),c0=fpos(sx,sy,touch),w=eW(c0.x,c0.y),tol=(touch?16:12)/EV.sc,hs=opRects(f,true);
   const pts=[{u:0,v:0},{u:f.L,v:0},{u:0,v:f.H},{u:f.L,v:f.H}];for(const h of hs)pts.push({u:h.a,v:h.v0},{u:h.b,v:h.v0},{u:h.a,v:h.v1},{u:h.b,v:h.v1});
+  const GU=rulOn()&&!last.nosnap,mids=GU?[{u:f.L/2,v:0,m:1},{u:f.L/2,v:f.H,m:1},{u:0,v:f.H/2,m:1},{u:f.L,v:f.H/2,m:1},...hs.flatMap(h=>[{u:(h.a+h.b)/2,v:h.v0,m:1},{u:(h.a+h.b)/2,v:h.v1,m:1},{u:h.a,v:(h.v0+h.v1)/2,m:1},{u:h.b,v:(h.v0+h.v1)/2,m:1}])]:[];
   const others=(S.wa||[]).filter(o=>o.eid===f.e.id&&o.side===f.side&&o.id!==skipW);for(const o of others)pts.push(...o.pts);for(const x of faceX(f))pts.push({u:x.a,v:x.v0},{u:x.b,v:x.v0},{u:x.a,v:x.v1},{u:x.b,v:x.v1});for(const n of nicRects(f))if(!n.own)pts.push({u:n.a,v:n.v0},{u:n.b,v:n.v0},{u:n.a,v:n.v1},{u:n.b,v:n.v1});if(EL.dp&&EL.dp.pts)pts.push(...EL.dp.pts);if(EL.dp&&EL.dp.a)pts.push(EL.dp.a);
-  let best=null,bd=tol;for(const q of last.nosnap?[]:pts){const d=Math.hypot(q.u-w.u,q.v-w.v);if(d<bd){bd=d;best=q}}
-  const out=(u,v,type)=>({u:r1(Math.max(0,Math.min(f.L,u))),v:r1(Math.max(0,Math.min(f.H,v))),type,touch,fx:sx,fy:sy});
-  if(best)return out(best.u,best.v,'node');
+  for(const o of others){const P=o.pts;if(GU)for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];mids.push({u:(a.u+b.u)/2,v:(a.v+b.v)/2,m:1})}}
+  let best=null,bd=tol;for(const q of last.nosnap?[]:pts.concat(mids)){const d=Math.hypot(q.u-w.u,q.v-w.v);if(d<bd){bd=d;best=q}}
+  const out=(u,v,type,gu,gv)=>({u:r1(Math.max(0,Math.min(f.L,u))),v:r1(Math.max(0,Math.min(f.H,v))),type,touch,fx:sx,fy:sy,gu,gv});
+  if(best)return out(best.u,best.v,best.m?'mid':'node');
   let u=w.u,v=w.v,type='free',fu=false,fv=false;const lp=EL.dp&&EL.dp.pts&&EL.dp.pts.length?EL.dp.pts[EL.dp.pts.length-1]:null;
   if(lp&&ortho){if(Math.abs(u-lp.u)<Math.abs(v-lp.v)){u=lp.u;fu=true}else{v=lp.v;fv=true}type='ang'}
   const us=[0,f.L,...hs.flatMap(h=>[h.a,h.b]),...others.flatMap(o=>o.pts.map(q=>q.u))],vs=[0,f.H,...hs.flatMap(h=>[h.v0,h.v1]),...others.flatMap(o=>o.pts.map(q=>q.v))];
-  if(!fu){let b2=null,d2=tol;for(const x of last.nosnap?[]:us){const d=Math.abs(x-u);if(d<d2){d2=d;b2=x}}if(b2!=null){u=b2;type='edge'}else u=Math.round(u/gsz())*gsz()}
-  if(!fv){let b2=null,d2=tol;for(const x of last.nosnap?[]:vs){const d=Math.abs(x-v);if(d<d2){d2=d;b2=x}}if(b2!=null){v=b2;type='edge'}else v=Math.round(v/gsz())*gsz()}
-  return out(u,v,type)}
+  let gu=null,gv=null;if(GU)for(const q of mids){us.push(q.u);vs.push(q.v)}
+  if(!fu){let b2=null,d2=tol;for(const x of last.nosnap?[]:us){const d=Math.abs(x-u);if(d<d2){d2=d;b2=x}}if(b2!=null){u=b2;type='edge';gu=b2}else u=Math.round(u/gsz())*gsz()}
+  if(!fv){let b2=null,d2=tol;for(const x of last.nosnap?[]:vs){const d=Math.abs(x-v);if(d<d2){d2=d;b2=x}}if(b2!=null){v=b2;type='edge';gv=b2}else v=Math.round(v/gsz())*gsz()}
+  if(lp&&ortho&&GU){if(fu)gu=lp.u;if(fv)gv=lp.v}
+  return out(u,v,type,GU?gu:null,GU?gv:null)}
 /* ---------- creazione e modifica delle aree sulla parete ---------- */
 function addWA(pts,type){if(!S.wa)S.wa=[];if(!S.wid)S.wid=1;pushUndo();type=type||last.wty||'pit';const f=elFace(),ls=(last.wsk||{})[type];
   const w={id:S.wid++,eid:f.e.id,side:f.side,pts:pts.map(q=>({u:r1(q.u),v:r1(q.v)})),type,name:'',color:WDEFC[type],skin:ls&&type!=='nic'?JSON.parse(JSON.stringify(ls)):null,dir:'h',st:'bl',th:WDEFTH[type],vpp:false};
@@ -3566,7 +3593,7 @@ let PFB=false;function panelFollow(){if(!P||PFB||!['op','stair','area'].includes
   else if(selA.size===1&&!sel.size){const id=[...selA][0];if(P.mode!=='area'||P.id!==id)openArea(id)}}finally{PFB=false}}
 function updBar(){setTimeout(panelFollow,0);if($('bScaleT'))$('bScaleT').textContent='1:'+(+S.scala||100);
   $('tLine').classList.toggle('on',tool==='line');$('tSel').classList.toggle('on',tool==='sel');setTimeout(barOvf,0);
-  $('bOrtho').classList.toggle('on',angM()>0);$('bRul').classList.toggle('on',!!last.ruler);$('bOrtho').querySelector('span').textContent=angM()?angM()+'°':'Libero';
+  $('bOrtho').classList.toggle('on',angM()>0);$('bRul').classList.toggle('on',rulOn());$('bOrtho').querySelector('span').textContent=angM()?angM()+'°':'Libero';
   $('bUndo').disabled=!undo.length;$('bRedo').disabled=!redo.length;
   ['vPlan','vSplit','v3d'].forEach(id=>$(id).classList.toggle('on',{vPlan:'plan',vSplit:'split',v3d:'3d'}[id]===viewMode));
   const showA=tool==='sel'&&selA.size>0&&!sel.size;
@@ -4933,7 +4960,7 @@ bSkV:{s:'skin visibili texture finiture',p:['3D › Skin visibili: sì/no. Spent
 /* ---------- Impostazioni ---------- */
 bFing:{s:'cursore dito mirino sopra',p:['⚙ › ☝ Cursore: fisso sopra il dito (consigliato), dinamico (in prova) o spento.']},
 sSnap:{s:'aggancio snap calamita nodi',p:['⚙ › ⊙ Aggancio, o il pulsante ⊙ nella barra del disegno: spento (rosso) il punto non si attacca a nodi e muri.']},
-sRul:{s:'righello parallela squadra polar tracking',p:['⚙ › 📐 Righello automatico (anche nella barra del disegno): mentre disegni la linea si mette parallela o a squadra con i muri storti vicini.']},
+sRul:{s:'righello guide parallela squadra allineato punto medio polar tracking',p:['📐 Guide (barra del disegno, o ⚙): mentre disegni la linea diventa ROSSA quando è parallela a un muro vicino (anche storto, anche da PDF) e VERDE quando è a squadra; il muro di riferimento si illumina dello stesso colore.','Linea tratteggiata AZZURRA: il punto si ferma allineato a uno spigolo esistente (in orizzontale, in verticale o lungo il muro di riferimento).','◆ azzurro: punto medio di un muro o di una linea. Nel prospetto: punti medi della parete, di porte, finestre e aree, con le guide azzurre.','Le guide sono accese di base: si spengono col pulsante 📐 Guide.']},
 sTop:{s:'barra in alto icone scritte',p:['⚙ › ☰ Barra in alto: icone e scritte, solo icone, o Matita/Seleziona solo icona.']},
 sUi:{s:'disposizione comandi riga di stato strumenti a sinistra',p:['⚙ › ▦ Disposizione comandi: riga di stato in basso, strumenti a sinistra, oppure una riga compatta.']},
 sBar:{s:'barra selezione comandi barretta altro',p:['⚙ › ▭ Comandi della selezione: barra corta con «Altro», barretta vicino al dito, o barra completa.']},
@@ -5543,7 +5570,7 @@ $('bUndo').onclick=doUndo;$('bRedo').onclick=doRedo;
 $('elBk').onclick=elBack;$('elBx').onclick=()=>{ELB=null;showElB()};$('vPlan').onclick=()=>setView('plan');$('vSplit').onclick=()=>setView('split');$('v3d').onclick=()=>setView('3d');
 $('bFit').onclick=()=>{fit();fit3d()};$('b3fit').onclick=()=>{zoneOff();fit3d()};$('b3zone').onclick=()=>{zoneOff();fit3d()};$('b3X').onclick=()=>{if(ZONE3)zoneOff();setView('plan')};$('bOSim').onclick=()=>simOp($('bOSim'));$('bSim').onclick=()=>simSel($('bSim'));$('bASim').onclick=()=>simArea($('bASim'));$('bOZ3').onclick=$('bZ3').onclick=$('bAZ3').onclick=zone3d;
 $('bOrtho').onclick=()=>pickOpt($('bOrtho'),ANGN,angM(),setAng);
-$('bRul').onclick=()=>{last.ruler=!last.ruler;save();updBar();render();flash(last.ruler?'Righello automatico acceso: le righe si allineano ai muri vicini':'Righello automatico spento')};
+$('bRul').onclick=()=>{last.ruler=!rulOn();save();updBar();render();flash(rulOn()?'Guide accese: rosso parallela, verde a squadra, azzurro allineato, ◆ punto medio':'Guide spente')};
 /* menu a tendina: File, Disegna, Seleziona, Modifica, 3D */
 function closeDD(){document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));$('mmenu').classList.remove('show')}
 /* v0.10.9.23 (Silvio): menu Vista con un interruttore per ogni livello (accende/spegne lo stesso livello del pannello Livelli) */
@@ -5671,12 +5698,12 @@ $('bSkLib').onclick=()=>{openLib(null)};
 const wdmTxt=()=>{$('bWdm').textContent='Muri: '+WDMN[last.wdm||'pieno']};wdmTxt();$('bWdm').onclick=()=>pickOpt($('bWdm'),Object.entries(WDMN).map(([k,v])=>[k,'Muri: '+v]),last.wdm||'pieno',v=>{last.wdm=v;wdmTxt();save();render();flash('Muri: '+WDMN[last.wdm])});
 /* v0.10.9.11 · ⚙ Impostazioni (Silvio): le scelte generali in un posto solo */
 const CSON={sotto:'pieni da sotto, invisibili da sopra',trasp:'trasparenti',pieno:'sempre pieni'};
-function setUpd(){try{$('bFingT').textContent=FINGN[last.fing||'fix']}catch(e){}$('sSnapT').textContent=last.nosnap?'spento':'acceso';$('sRulT').textContent=last.ruler?'acceso':'spento';$('sTxHT').textContent=fmt(last.txmm||2.5)+' mm';
+function setUpd(){try{$('bFingT').textContent=FINGN[last.fing||'fix']}catch(e){}$('sSnapT').textContent=last.nosnap?'spento':'acceso';$('sRulT').textContent=rulOn()?'accese':'spente';$('sTxHT').textContent=fmt(last.txmm||2.5)+' mm';
   const tc=TXCOL.find(c=>c[0]===(last.txcol||''));$('sTxCT').textContent=tc?tc[1]:'';const qc=TXCOL.find(c=>c[0]===(last.dimcol||''));$('sQCT').textContent=qc?qc[1]:'';
   const qe=DIMEND.find(c=>c[0]===(last.dimend||'tick'));$('sQET').textContent=qe?qe[1]:'';$('sQmT').textContent=QMN[last.qm||'int'];$('sCsoT').textContent=CSON[last.cso||'sotto'];try{$('sMidT').textContent=MIDN[last.mid||'move']}catch(e){}try{$('sTopT').textContent=TOPN[topMode()]}catch(e){}try{$('sBarT').textContent=BARN[barMode()]}catch(e){}try{$('sUiT').textContent=UIN[UIN[last.ui]?last.ui:'c']}catch(e){}try{scaleLbl()}catch(e){}}
 $('bSet').onclick=e=>{e.stopPropagation();const d=$('mSet'),was=d.classList.contains('show');closeDD();if(was)return;setUpd();const r=$('bSet').getBoundingClientRect();d.classList.add('show');d.style.left=Math.max(6,Math.min(innerWidth-d.offsetWidth-6,r.right-d.offsetWidth))+'px';d.style.top=(r.bottom+4)+'px'};
 const setAfter=()=>setTimeout(setUpd,0);
-$('sRul').onclick=()=>{last.ruler=!last.ruler;save();updBar();render();setUpd()};
+$('sRul').onclick=()=>{last.ruler=!rulOn();save();updBar();render();setUpd()};
 $('sSnap').onclick=()=>{last.nosnap=!last.nosnap;save();updBar();render();if(EL)renderElev();setUpd()};
 $('sTxH').onclick=()=>pickOpt($('sTxH'),[1.8,2.5,3.5,5,7].map(v=>[v,fmt(v)+' mm sul foglio']),+last.txmm||2.5,v=>{last.txmm=v;save();setUpd()});
 $('sTxC').onclick=()=>pickOpt($('sTxC'),TXCOL,last.txcol||'',v=>{last.txcol=v;save();setUpd()});
@@ -5950,7 +5977,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.25.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.26',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
