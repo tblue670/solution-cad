@@ -359,7 +359,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.31</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.31.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -667,10 +667,11 @@ function cgComp(eid){const E=new Set([eid]),Nd=new Set();let grow=true;const e0=
   while(grow){grow=false;for(const e of S.edges){if(E.has(e.id))continue;if(Nd.has(e.a)||Nd.has(e.b)){E.add(e.id);Nd.add(e.a);Nd.add(e.b);grow=true}}}return{E,Nd}}
 function cgAsk(c,id,wf){const e1=edgeById(c.ref),e2=edgeById(id);if(!e1||!e2)return;if(cgComp(e1.id).Nd.has(e2.a)){flash('Sono già la stessa stanza o già collegate');return}
   c.e2=id;c.p2=wf;const T0=Math.max(+e1.th||0,+e2.th||0)||30;
-  kpOpen({mode:'fld',title:'Collega stanze',okLabel:'Collega',fields:[{label:'Spessore muro in comune cm',val:fmt(T0)},{label:'Distanza tra gli spigoli cm (0 = allineati)',val:'0'}],
-    ok:()=>{const T=num(KP.fields[0].val),D=num(KP.fields[1].val||'0');if(!(T>=3&&T<=150)){KP.msg='Spessore da 3 a 150 cm';renderKp();return}if(!isFinite(D)){KP.msg='Distanza non valida';renderKp();return}
-      kpClose();pushUndo();const r=cgDo(c.ref,c.p1,c.e2,c.p2,T,D);if(r){c.copies=(c.copies||0)+1;changed();flash(r)}else undo.pop();c.ref=null;c.e2=null;render()}})}
-function cgDo(id1,p1,id2,p2,T,D){const e1=edgeById(id1),e2=edgeById(id2);if(!e1||!e2)return null;
+  const dr=c.o1!=null&&c.o2!=null;
+  kpOpen({mode:'fld',title:dr?'Collega stanze sulla porta':'Collega stanze',okLabel:'Collega',fields:dr?[{label:'Spessore muro in comune cm',val:fmt(T0)}]:[{label:'Spessore muro in comune cm',val:fmt(T0)},{label:'Distanza tra gli spigoli cm (0 = allineati)',val:'0'}],
+    ok:()=>{const T=num(KP.fields[0].val),D=dr?0:num(KP.fields[1].val||'0');if(!(T>=3&&T<=150)){KP.msg='Spessore da 3 a 150 cm';renderKp();return}if(!isFinite(D)){KP.msg='Distanza non valida';renderKp();return}
+      kpClose();pushUndo();const r=cgDo(c.ref,c.p1,c.e2,c.p2,T,D,dr?c.o1:null,dr?c.o2:null);if(r){c.copies=(c.copies||0)+1;changed();flash(r)}else undo.pop();c.ref=null;c.e2=null;c.o1=null;c.o2=null;render()}})}
+function cgDo(id1,p1,id2,p2,T,D,oA,oB){const e1=edgeById(id1),e2=edgeById(id2);if(!e1||!e2)return null;
   const CA=cgComp(id1),CB=cgComp(id2),N=NM(),cen=C=>{let x=0,y=0,k=0;for(const i of C.Nd){const n=N[i];if(n){x+=n.x;y+=n.y;k++}}return{x:x/k,y:y/k}};
   const nrm=e=>{const M=NM(),A=M[e.a],B=M[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1;return{A,u:{x:(B.x-A.x)/L,y:(B.y-A.y)/L},n:{x:-(B.y-A.y)/L,y:(B.x-A.x)/L}}};
   const side=(e,C)=>{const g=nrm(e),c=cen(C);return((c.x-g.A.x)*g.n.x+(c.y-g.A.y)*g.n.y)>0?1:-1};
@@ -691,6 +692,9 @@ function cgDo(id1,p1,id2,p2,T,D){const e1=edgeById(id1),e2=edgeById(id2);if(!e1|
   const F2=faceGeo(id2,s2>0?'P':'M');if(!F2){flash('Muro non valido');return null}const [c2]=near(F2,pp2);
   const L1=Math.hypot(c1o.x-c1.x,c1o.y-c1.y)||1,t1={x:(c1o.x-c1.x)/L1,y:(c1o.y-c1.y)/L1},tg={x:c1.x+o1.x*T+t1.x*D,y:c1.y+o1.y*T+t1.y*D},dx=tg.x-c2.x,dy=tg.y-c2.y;
   moveAll(q=>({x:r1(q.x+dx),y:r1(q.y+dy)}));
+  /* porta con porta: scorre lungo il muro finché le due porte coincidono */
+  if(oA!=null&&oB!=null){const P1=(S.ops||[]).find(o=>o.id===oA),P2=(S.ops||[]).find(o=>o.id===oB),G1=P1&&opGeom(P1),G2=P2&&opGeom(P2);
+    if(G1&&G2){const k=(G1.c.x-G2.c.x)*t1.x+(G1.c.y-G2.c.y)*t1.y;moveAll(q=>({x:r1(q.x+t1.x*k),y:r1(q.y+t1.y*k)}));tg.x+=t1.x*k;tg.y+=t1.y*k}}
   /* 3) i due muri sull'asse comune, spessore T, misure interne invariate */
   const M=NM(),ax=(e,ci,o)=>{const A=M[e.a],k=T/2-((A.x-ci.x)*o.x+(A.y-ci.y)*o.y);for(const i of [e.a,e.b]){const n=S.nodes.find(x=>x.id===i);n.x=r1(n.x+o.x*k);n.y=r1(n.y+o.y*k)}e.th=T;e.al='C'};
   ax(e1,c1,o1);ax(e2,{x:tg.x,y:tg.y},{x:-o1.x,y:-o1.y});
@@ -698,7 +702,7 @@ function cgDo(id1,p1,id2,p2,T,D){const e1=edgeById(id1),e2=edgeById(id2);if(!e1|
   const was=!!(e1.sv||e2.sv),pre=new Set(S.edges.filter(e=>e.sv).map(e=>e.id));e1.sv=1;e2.sv=1;svWeld();if(!was)S.edges.forEach(e=>{if(e.sv&&!pre.has(e.id))delete e.sv});
   for(const o of S.ops||[]){const G=opGeom(o);if(G){o.x=G.c.x;o.y=G.c.y;o.ux=G.u.x;o.uy=G.u.y}}
   if(typeof relinkAreas==='function')try{relinkAreas()}catch(_){}
-  return `Stanze collegate: muro in comune da ${fmt(T)} cm${D?' · spigoli a '+fmt(D)+' cm':''} · ↶ Annulla per tornare indietro`}
+  return `Stanze collegate${oA!=null?' sulla porta':''}: muro in comune da ${fmt(T)} cm${D?' · spigoli a '+fmt(D)+' cm':''} · ↶ Annulla per tornare indietro`}
 function makeParallel(rid,id,tap,perp){const r=edgeById(rid),e=edgeById(id),N=NM();if(!r||!e)return null;const RA=N[r.a],RB=N[r.b],A=N[e.a],B=N[e.b],R0=Math.hypot(RB.x-RA.x,RB.y-RA.y),L=Math.hypot(B.x-A.x,B.y-A.y);
   if(R0<1||L<1){flash('Muro troppo corto');return null}let ux=(RB.x-RA.x)/R0,uy=(RB.y-RA.y)/R0;if(perp)[ux,uy]=[-uy,ux];if(ux*(B.x-A.x)+uy*(B.y-A.y)<0){ux=-ux;uy=-uy}
   const deg=nid=>S.edges.filter(x=>x!==e&&(x.a===nid||x.b===nid)).length,ca=deg(e.a)>0,cb=deg(e.b)>0;
@@ -2192,7 +2196,7 @@ function cmdText(){const c=CMD;if(c.k==='quota'||c.k==='mis')return qText(c);if(
   if(c.k==='chiudi'){const n=gapList().length;t=n?`${n} ${n===1?'estremo aperto':'estremi aperti'}: tocca un pallino rosso per chiuderlo, oppure «Chiudi tutti»`:'Nessun estremo aperto vicino a un altro muro (entro '+GAPD+' cm)'}
   if(c.k==='unisci')t='Tocca un tratto: si unisce ai tratti allineati collegati';
   if(c.k==='stacca')t='Tocca il muro o la linea da staccare dagli altri';
-  if(c.k==='collega')t=c.ref==null?'1/2 · Tocca il muro della stanza che resta ferma':'2/2 · Tocca il muro dell\'altra stanza, vicino allo spigolo da allineare';
+  if(c.k==='collega')t=c.ref==null?'1/2 · Tocca il muro (o la porta) della stanza che resta ferma':c.o1!=null?'2/2 · Tocca la stessa porta nell\'altra stanza':'2/2 · Tocca il muro dell\'altra stanza, vicino allo spigolo da allineare';
   if(c.k==='paral')t=c.ref==null?'1/2 · Tocca il muro di riferimento':`2/2 · Tocca il muro da rendere ${c.perp?'perpendicolare':'parallelo'}, vicino all'estremo che deve muoversi`;
   if(c.k==='divarea')t=c.step==='pickA'?'Tocca dentro l\'area da dividere':c.step==='p1'?'Tocca il primo punto della linea di divisione (si aggancia a muri e spigoli)':'Tocca il secondo punto: l\'area si divide lungo la linea';
   if(c.k==='fig')t={rett:['Tocca il primo spigolo','Tocca lo spigolo opposto, oppure ⌨ misure'],pol:['Tocca il centro','Tocca un vertice, oppure ⌨ lati e raggio'],cer:['Tocca il centro','Tocca un punto della circonferenza, oppure ⌨ raggio'],
@@ -2315,11 +2319,12 @@ function cmdPoint(cur,a){
     case 'pickP':{const id=hitEdge(...Object.values(toS(cur.x,cur.y)),a.touch);if(id==null){flash('Tocca sopra una linea');return}
       const e=edgeById(id),N=NM(),pr=proj(cur.x,cur.y,N[e.a],N[e.b]);if(pr.t<=0.01||pr.t>=0.99){flash('Troppo vicino all\'estremo');return}
       pushUndo();addMark(pr.x,pr.y,'⫶','#0f9d58');splitEdge(e,r1(pr.x),r1(pr.y));c.copies++;changed();break}
-    case 'pickE':case 'pickE1':case 'pickE2':{const id=hitEdge(a.sx,a.sy,a.touch);if(id==null){flash('Tocca sopra una linea o un muro');return}
+    case 'pickE':case 'pickE1':case 'pickE2':{let id=hitEdge(a.sx,a.sy,a.touch);if(id==null){flash('Tocca sopra una linea o un muro');return}
       const wf=toW(a.sx,a.sy);
       if(c.k==='taglia'){pushUndo();if(trimEdge(id,wf)){c.copies++;changed()}else{undo.pop();flash('Nessun incrocio: niente da rifilare')}break}
       if(c.k==='estendi'){pushUndo();if(extendEdge(id,wf)){c.copies++;changed()}else{undo.pop();flash('Nessuna linea da raggiungere in quella direzione')}break}
-      if(c.k==='collega'){const e=edgeById(id);if(!e||e.kind!=='wall'){flash('Tocca un muro');break}if(c.ref==null){c.ref=id;c.p1=wf;render();break}if(id===c.ref){flash('Tocca il muro dell\'altra stanza');break}cgAsk(c,id,wf);break}
+      if(c.k==='collega'){const oi=opAt(wf,(a.touch?30:16)/V.sc),op=oi!=null?(S.ops||[]).find(o=>o.id===oi):null;if(op)id=op.eid;const e=edgeById(id);if(!e||e.kind!=='wall'){flash('Tocca un muro o una porta');break}
+        if(c.ref==null){c.ref=id;c.p1=wf;c.o1=op?op.id:null;render();break}if(id===c.ref){flash('Tocca il muro dell\'altra stanza');break}if(c.o1!=null&&!op){flash('Hai toccato una porta: ora tocca la stessa porta nell\'altra stanza');break}c.o2=op&&c.o1!=null?op.id:null;cgAsk(c,id,wf);break}
       if(c.k==='paral'){if(c.ref==null){c.ref=id;render();break}if(id===c.ref){flash('Tocca un altro muro');break}pushUndo();const r=makeParallel(c.ref,id,wf,c.perp);if(r){c.copies++;changed();const e=edgeById(id),N=NM();addMark((N[e.a].x+N[e.b].x)/2,(N[e.a].y+N[e.b].y)/2,c.perp?'⟂':'∥','#0f9d58');flash(r)}else undo.pop();break}
       if(c.k==='stacca'){sel=new Set([id]);const u0=undo.length;detachSel();if(undo.length>u0){c.copies++;const e=edgeById(id),N=NM();addMark((N[e.a].x+N[e.b].x)/2,(N[e.a].y+N[e.b].y)/2,'⛓','#0f9d58')}sel.clear();render();break}
       if(c.k==='unisci'){pushUndo();const n=joinEdges(chainOf(id),true);if(n){c.copies++;changed();flash(`Uniti ${n} tratti`+(JOINA>0.3?` (raddrizzati: erano storti fino a ${fmt(Math.round(JOINA*10)/10)}°)`:''))}else{undo.pop();flash('Nessun tratto allineato collegato (oltre 3° o con un muro che arriva in quel punto)')}break}
@@ -5179,7 +5184,7 @@ sCso:{s:'controsoffitti 3d trasparenti pieni',p:['⚙ › ▧ Controsoffitti: co
 'cmd:spezza':{s:'spezza dividi punto break',p:['Modifica › ⫶ Spezza.','Tocca la linea, poi il punto dove spezzarla.']},
 'cmd:dividi':{s:'dividi parti uguali',p:['Modifica › ┼ Dividi in parti.','Tocca la linea o il muro e scrivi in quante parti.']},
 'cmd:unisci':{s:'unire unisci muri tratti prospetto parete una sola join',p:['Modifica › ⟷ Unisci (oppure seleziona i tratti e premi Unisci: li unisce subito).','Tocca un pezzo del muro: si unisce ai tratti allineati e collegati, porte e finestre comprese.','Il comando resta attivo per altri muri; «Fine» per chiudere. Nel prospetto la parete diventa una sola.','Unisce anche i tratti quasi allineati (fino a 3° e pochi cm, come dai PDF) e li raddrizza.','Se non si unisce: i tratti sono storti oltre 3°, o un altro muro arriva proprio in quel punto (lì serve il nodo per chiudere i locali). Per vedere insieme tratti diversi usa Vista › ⊡ Nuovo prospetto.']},
-'cmd:collega':{s:'collega congiungi unisci stanze locali muro in comune attacca accosta rilievi file',p:['Modifica › ⧉ Collega stanze: per due stanze staccate (due rilievi, due file aggiunti).','Tocca il muro della stanza che resta ferma, poi il muro dell\'altra stanza vicino allo spigolo che deve combaciare.','Nel tastierino: spessore del muro in comune e distanza tra i due spigoli (0 = allineati).','L\'altra stanza si gira e si sposta, i due muri diventano uno; le misure interne restano quelle. ↶ Annulla torna indietro.']},
+'cmd:collega':{s:'collega congiungi unisci stanze locali muro in comune attacca accosta rilievi file',p:['Modifica › ⧉ Collega stanze: per due stanze staccate (due rilievi, due file aggiunti).','Porta con porta: tocca la porta in una stanza e la stessa porta nell\'altra: si allineano lì e diventano una porta sola.','Tocca il muro della stanza che resta ferma, poi il muro dell\'altra stanza vicino allo spigolo che deve combaciare.','Nel tastierino: spessore del muro in comune e distanza tra i due spigoli (0 = allineati).','L\'altra stanza si gira e si sposta, i due muri diventano uno; le misure interne restano quelle. ↶ Annulla torna indietro.']},
 'cmd:paral':{s:'rendi parallelo perpendicolare raddrizza squadra',p:['Modifica › ∥ Rendi parallelo.','Tocca il muro di riferimento, poi il muro da raddrizzare vicino all\'estremo che deve muoversi.','Nella barra scegli ∥ Parallelo o ⟂ Perpendicolare.']},
 'cmd:divarea':{s:'dividi area pavimento parete taglia in due',p:['Modifica › ✂ Dividi area (vale anche nel prospetto).','Tocca dentro l\'area, poi i due punti della linea di divisione: diventano due aree con gli stessi strati.']},
 'cmd:ricmuri':{s:'riconosci muri pdf doppie linee automatico aperture porte finestre',p:['Importa un PDF con «Linee vere».','Modifica › ▥ Riconosci muri (lavora sulle linee selezionate o su tutte quelle importate).','Controlla l\'anteprima: verde = muro trovato, rosso = linea senza coppia; tocca per escludere o rimettere, togli intere classi di spessore.','«Crea»: nascono i muri e le aperture trovate nei varchi.']},
@@ -6198,7 +6203,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.31',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.31.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
