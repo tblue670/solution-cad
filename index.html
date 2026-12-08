@@ -357,7 +357,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -6150,7 +6150,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6881,11 +6881,16 @@ function svProposeDiag(){const R0=svRec(),want=[];
     const dist=(i,j)=>{if(!R0)return 0;const A=R0.pos.get(v[i]),B=R0.pos.get(v[j]);return A&&B?Math.hypot(A.x-B.x,A.y-B.y):0};let pairs=[];
     if(n===4)pairs=[[0,2],[1,3]];
     else{const cand=[];for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;if(svInsideDiag(v,i,j))cand.push([i,j,dist(i,j)])}
-      cand.sort((a,b)=>b[2]-a[2]);if(cand.length){const c1=cand[0];pairs.push([c1[0],c1[1]]);const c2=cand.find(c=>c!==c1&&c[0]!==c1[0]&&c[0]!==c1[1]&&c[1]!==c1[0]&&c[1]!==c1[1])||cand.find(c=>c!==c1);if(c2)pairs.push([c2[0],c2[1]])}}
+      cand.sort((a,b)=>b[2]-a[2]);const X=(p,q)=>{const[i,j]=p,[k,l]=q;return(i<k&&k<j&&j<l)||(k<i&&i<l&&l<j)};cand.forEach(c=>{if(pairs.length<n-3&&!pairs.some(p=>X(p,c)))pairs.push([c[0],c[1]])})}
     pairs.forEach(([i,j])=>want.push({a:v[i],b:v[j],na:[v[(i+n-1)%n],v[(i+1)%n]],nb:[v[(j+n-1)%n],v[(j+1)%n]]}))});
   return want}
-function svSyncDiag(){const s=svS(),same=(x,y)=>(x.a===y.a&&x.b===y.b)||(x.a===y.b&&x.b===y.a),want=svProposeDiag().filter(w=>!(s.dx||[]).some(p=>same({a:p[0],b:p[1]},w))),old=s.d||[];
-  s.d=want.map(w=>{const o=old.find(x=>same(x,w));return{id:o?o.id:s.seq++,a:w.a,b:w.b,L:o?o.L:null,na:w.na,nb:w.nb}});return s.d.filter(d=>!(d.L>0))}
+function svSyncDiag(){const s=svS(),same=(x,y)=>(x.a===y.a&&x.b===y.b)||(x.a===y.b&&x.b===y.a),old=s.d||[],want=svProposeDiag();delete s.dx;
+  old.filter(d=>d.u&&svN(d.a)&&svN(d.b)&&!want.some(w=>same(w,d))).forEach(d=>{const g=svDiagNb(d.a,d.b);if(g)want.push(Object.assign(g,{u:1}))});
+  s.d=want.map(w=>{const o=old.find(x=>same(x,w));const r={id:o?o.id:s.seq++,a:w.a,b:w.b,L:o?o.L:null,na:w.na,nb:w.nb};if(w.u||o&&o.u)r.u=1;return r});return s.d.filter(d=>!(d.L>0))}
+/* angoli vicini dei due estremi, nell'ordine della stanza (serve per misurare da angolo interno ad angolo interno) */
+function svDiagNb(a,b){for(const f of svFaces()){const v=f.edges.map(d=>d.from),n=v.length,i=v.indexOf(a),j=v.indexOf(b);if(n<4||i<0||j<0||new Set(v).size!==n)continue;if(f.edges.some(d=>d.e.k!=='wall'))continue;
+    if((i+1)%n===j||(j+1)%n===i)return null;return{a,b,na:[v[(i+n-1)%n],v[(i+1)%n]],nb:[v[(j+n-1)%n],v[(j+1)%n]]}}return null}
+function svAddDiagStart(){svCloseCard();SV.tool='dg';SV.dgA=null;SV.from=null;SV.ls=null;svSync()}
 function svCornerOff(pos,nPrev,v,nNext,t){const eP=svEdgeBetween(nPrev,v),eN=svEdgeBetween(v,nNext),t1=eP&&eP.k==='wall'?t/2:0,t2=eN&&eN.k==='wall'?t/2:0;
   const P=pos.get(nPrev),V=pos.get(v),N=pos.get(nNext);if(!P||!V||!N)return{x:0,y:0};
   const l1=Math.hypot(V.x-P.x,V.y-P.y)||1,l2=Math.hypot(N.x-V.x,N.y-V.y)||1,n1={x:-(V.y-P.y)/l1,y:(V.x-P.x)/l1},n2={x:-(N.y-V.y)/l2,y:(N.x-V.x)/l2},c=n1.x*n2.x+n1.y*n2.y,den=1-c*c;
@@ -7005,7 +7010,7 @@ function svSync(){if(!SV.on)return;const n=svTodoW().length;svLsRender();
   $('svTodo').querySelector('span').textContent=n?`Mancano ${n}`:'Misure ok';$('svTodo').classList.toggle('warn',n>0);
   $('svStop').style.display=SV.tool==='wall'&&SV.from!=null?'':'none';$('svDel').style.display='none';
   $('svView').textContent=SV.view==='sk'?'Schizzo':'In scala';$('svUndo').disabled=!SV.U.length;$('svRedo').disabled=!SV.R.length;
-  const h={wall:SV.from==null?'Muri: tocca il primo angolo della stanza':'Tocca l\'angolo successivo · tocca il primo angolo per chiudere la stanza',p:'Porta: tocca il muro dove sta',f:'Finestra: tocca il muro dove sta',sel:'Tocca un muro, una porta o una finestra per scrivere le misure',lk:SV.lk?'Collega: ora tocca la stessa porta, o il muro accanto, nella stanza già rilevata':'Collega: tocca una porta o un muro della stanza nuova'}[SV.tool]||'';
+  const h={wall:SV.from==null?'Muri: tocca il primo angolo della stanza':'Tocca l\'angolo successivo · tocca il primo angolo per chiudere la stanza',p:'Porta: tocca il muro dove sta',f:'Finestra: tocca il muro dove sta',sel:'Tocca un muro, una porta o una finestra per scrivere le misure',dg:SV.dgA==null?'＋ Diagonale: tocca il primo angolo':'＋ Diagonale: ora tocca il secondo angolo',lk:SV.lk?'Collega: ora tocca la stessa porta, o il muro accanto, nella stanza già rilevata':'Collega: tocca una porta o un muro della stanza nuova'}[SV.tool]||'';
   if(!SV.msg)$('svHint').textContent=h;svDraw()}
 /* v0.10.30.1 · striscia misura dopo ogni tratto: scrivi la lunghezza subito, oppure tocca l'angolo successivo e misura dopo */
 function svLsOn(){const l=SV.ls;if(!l||SV.card||SV.tool!=='wall')return null;const e=svE(l.eid);return e||null}
@@ -7045,7 +7050,7 @@ function svDraw(){if(!SV.on)return;const g=SV.g,cv=SV.cv,W=cv.clientWidth,H=cv.c
     svLbl(g,(o.k==='p'?'P ':'F ')+svF(o.w)+(o.d!=null?' · '+svF(o.d):''),C.x-(B.y-A.y)/L*-30,C.y+(B.x-A.x)/L*-30,on?'#e8590c':o.k==='p'?'#a16207':'#0284c7',on)});
   svLblFlush(g);
   /* punti */
-  s.n.forEach(n=>{const p=svToS(P(n.id));g.fillStyle=SV.from===n.id?'#2e9e63':(dark?'#e8ebef':'#1f2328');g.beginPath();g.arc(p.x,p.y,SV.from===n.id?7:4,0,7);g.fill()});
+  s.n.forEach(n=>{const p=svToS(P(n.id));if(SV.tool==='dg'&&SV.dgA===n.id){g.fillStyle='#7c3aed';g.beginPath();g.arc(p.x,p.y,10,0,7);g.fill();return}g.fillStyle=SV.from===n.id?'#2e9e63':(dark?'#e8ebef':'#1f2328');g.beginPath();g.arc(p.x,p.y,SV.from===n.id?7:4,0,7);g.fill()});
   if(SV.from!=null&&SV.hov){const A=svToS(P(SV.from));g.setLineDash([4,4]);g.strokeStyle='#2e9e63';g.lineWidth=2;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(SV.hov.x,SV.hov.y);g.stroke();g.setLineDash([])}
   if(!s.n.length){g.fillStyle=dark?'#8f97a3':'#6b7380';g.font='15px system-ui,sans-serif';g.textAlign='center';const L=[];('Disegna la stanza a mano: tocca gli angoli uno dopo l\'altro, poi tocca ogni muro e scrivi la misura (interna, muro-muro)').split(' ').forEach(w=>{const c=L.length?L[L.length-1]+' '+w:w;if(L.length&&g.measureText(c).width>W-40)L.push(w);else if(L.length)L[L.length-1]=c;else L.push(w)});L.forEach((t,i)=>g.fillText(t,W/2,H/2+(i-(L.length-1)/2)*21))}}
 function svLbl(g,t,x,y,col,on){if(SV.lq){SV.lq.push({t,x,y,col,on,p:on?0:SV.lp||1});return}svLbl0(g,t,x,y,col,on)}
@@ -7084,6 +7089,10 @@ function svTap(x,y){const s=svS();
     if(closing){SV.tool='sel';svMsg('Stanza chiusa. Tocca i muri e scrivi le misure, oppure «Mancano»')}svSave();return}
   if(SV.tool==='p'||SV.tool==='f'){const o0=svOpNear(x,y);if(o0){svOpenOp(o0);return}const h=svEdgeNear(x,y);if(!h){svMsg('Tocca un muro');return}svRec0();const k=SV.tool,o={id:s.seq++,e:h.e.id,k,t:Math.max(.08,Math.min(.92,h.t)),w:k==='p'?80:120,h:k==='p'?210:140,sill:k==='p'?0:90,d:null,ref:'a',todo:1};s.o.push(o);svSave();svOpenOp(o);return}
   if(SV.tool==='lk'){svLinkTap(x,y);return}
+  if(SV.tool==='dg'){const n=svNodeNear(x,y,28);if(!n){svMsg('Tocca un angolo');return}if(SV.dgA==null||SV.dgA===n.id){SV.dgA=n.id;svSync();return}
+    const g=svDiagNb(SV.dgA,n.id);if(!g){svMsg('Servono due angoli non vicini della stessa stanza chiusa');return}
+    const same=d=>(d.a===g.a&&d.b===g.b)||(d.a===g.b&&d.b===g.a);let d=s.d.find(same);svRec0();if(!d){d=Object.assign({id:s.seq++,L:null,u:1},g);s.d.push(d)}
+    SV.dgA=null;SV.tool='sel';svSave();svOpenDiag([d]);return}
   const o=svOpNear(x,y);if(o){svOpenOp(o);return}
   const dg=svDiagNear(x,y);if(dg){svOpenDiag([dg]);return}
   const h=svEdgeNear(x,y);if(h){svOpenWall(h.e);return}
@@ -7199,9 +7208,10 @@ function svOpenOp(o){const e=svE(o.e);SV.card={k:'op',id:o.id};SV.ls=null;let K=
     if(!(w>0)||!(h>0)){svMsg('Scrivi larghezza e altezza');return}svRec0();Object.assign(o,{k,w,h,sill:sl,d:d!=null&&d>=0?d:null,ref});delete o.todo;svSave();svNextTodo(false)}}
 function svOpenDiag(list){SV.card={k:'diag'};SV.ls=null;const s=svS(),idx=new Map(s.n.map((n,i)=>[n.id,i]));list=list.filter(d=>svN(d.a)&&svN(d.b));if(!list.length){svCloseCard();return}
   const fin=()=>{const f=SV.finishing;svCloseCard();if(f){SV.skipD=true;svFinish()}};
-  svSheet({title:'Diagonali <small>da angolo interno ad angolo interno, facoltative</small>',okL:'✓ OK',skip:SV.finishing?fin:null,close:()=>{SV.finishing=false},
+  svSheet({title:'Diagonali <small>da angolo interno ad angolo interno</small>',okL:'✓ OK',skip:SV.finishing?fin:null,close:()=>{SV.finishing=false},
+    tg:'<div class="tg"><button class="b" id="shAddD">＋ Diagonale: tocca due angoli</button></div>',after:c=>{$('shAddD').onclick=()=>{SV.finishing=false;svAddDiagStart()}},
     fields:list.map(d=>({lab:'Diag. '+svLet(idx.get(d.a))+'–'+svLet(idx.get(d.b)),v:d.L>0?svF(d.L):'',ph:'?',id:d.id})),
-    del:()=>{const f=SV.sh.fields[SV.sh.ai],d=s.d.find(x=>x.id===f.id);if(!d)return;svRec0();s.dx=s.dx||[];s.dx.push([d.a,d.b]);s.d=s.d.filter(x=>x!==d);svToScale();svSave();
+    del:()=>{const f=SV.sh.fields[SV.sh.ai],d=s.d.find(x=>x.id===f.id);if(!d)return;svRec0();s.dx=null;s.d=s.d.filter(x=>x!==d);svToScale();svSave();
       const rest=list.filter(x=>x!==d&&s.d.includes(x));svMsg('Diagonale tolta');if(rest.length)svOpenDiag(rest);else svCloseCard()},
     ok:v=>{svRec0();SV.sh.fields.forEach((f,i)=>{const d=s.d.find(x=>x.id===f.id),x=svNum(v[i]);if(d)d.L=x>0?x:null});svToScale();svSave();fin()}});
   SV.cv&&svDraw();return;
@@ -7266,10 +7276,11 @@ function svOpenMenu(){const m=$('svMenu'),s=svS();if(m.classList.contains('show'
   <label class="svset">Spessore dei muri (cm)<input id="svmT" inputmode="decimal" value="${svF(s.t)}"></label>
   <label class="svset">Scarto massimo accettato (cm)<input id="svmTol" inputmode="decimal" value="${svF(s.tol)}"></label>
   <div class="mg">Progetto</div><button class="b" id="svmCad">◀ Pianta e 3D</button><button class="b" id="svmSave">💾 Salva</button><button class="b" id="svmShare">📤 Condividi</button><button class="b" id="svmOpen">📂 Apri file</button>
-  <div class="mg">Schizzo</div><button class="b warn" id="svmNew">🗑 Nuovo rilievo (cancella lo schizzo)</button>`;
+  <div class="mg">Schizzo</div><button class="b" id="svmDg">＋ Diagonale (tocca due angoli)</button><button class="b warn" id="svmNew">🗑 Nuovo rilievo (cancella lo schizzo)</button>`;
   m.classList.add('show');m.onclick=e=>e.stopPropagation();
   const num=(id,k,mn,mx)=>$(id).onchange=()=>{const v=svNum($(id).value);if(v>=mn&&v<=mx){s[k]=v;svSave()}};num('svmH','h',100,2000);num('svmT','t',3,100);num('svmTol','tol',.2,50);
   $('svmCad').onclick=()=>{m.classList.remove('show');svLeave()};$('svmSave').onclick=()=>{m.classList.remove('show');$('bSave').click()};$('svmShare').onclick=()=>{m.classList.remove('show');$('bShare').click()};$('svmOpen').onclick=()=>{m.classList.remove('show');$('bOpen').click()};
+  $('svmDg').onclick=()=>{m.classList.remove('show');svAddDiagStart()};
   $('svmNew').onclick=()=>{m.classList.remove('show');svRec0();Object.assign(s,{n:[],e:[],o:[],d:[],links:[]});delete s.anchor;SV.from=null;SV.tool='wall';svCloseCard();svSave();svFit();svDraw()}}
 document.addEventListener('click',e=>{const m=$('svMenu');if(m&&m.classList.contains('show')&&!m.contains(e.target)&&e.target.id!=='svMenuB')m.classList.remove('show')});
 
