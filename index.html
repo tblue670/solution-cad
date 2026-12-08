@@ -35,6 +35,7 @@ html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-a
 #main{position:fixed;top:54px;bottom:60px;left:0;right:0;display:flex}
 #plan{position:relative;flex:1;min-width:0;background:var(--plan);touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (orientation:portrait){#main{flex-direction:column}#plan,#v3{min-height:0}#v3{border-left:0!important;border-top:2px solid var(--bd)}}
 #v3{position:relative;flex:1;min-width:0;border-left:1px solid var(--bd);background:var(--v3);touch-action:none}
 #v3 canvas{display:block}
 #v3 .tools{position:absolute;right:8px;top:8px;display:flex;gap:6px}#v3 .lum3{display:flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--bd);border-radius:10px;padding:0 10px;font-size:17px;color:#d99a00}#v3 .lum3 input{width:110px;accent-color:#e0a800}
@@ -208,10 +209,11 @@ input[type=range]{width:100%}
 #bot .b.k i{font-style:normal;font-size:19px;line-height:23px}#bot .b.k span{white-space:nowrap}#bot .b.k.big span{font-weight:700}
 #bot .hint{display:none}#bot .b.alt{display:none}
 #gFix{display:none}body.bar-m #gFix{display:flex}body.bar-m #bot{justify-content:center}body.bar-m #top #bUndo,body.bar-m #top #bRedo{display:none!important}
+body.bar-m #top #tLine,body.bar-m #top #tSel,body.bar-m #xKp,body.bar-m #zFit,body.vo #zFit{display:none!important}
 #pal{position:fixed;z-index:31;display:none;background:#2a2e35;border:1px solid #56606d;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.38);padding:2px 4px 4px;touch-action:none;color:#e8ebef}
 body.bar-m #pal.has{display:block}
-#pal .ph{display:flex;align-items:center;gap:2px;height:26px;cursor:grab;touch-action:none}#pal .grip{flex:1;text-align:center;font-size:18px;letter-spacing:2px;color:#aeb5bf;line-height:26px;min-width:30px}
-#pal .ph .b{height:24px;min-width:26px;padding:0 4px;background:transparent;border:1px solid transparent;color:#cfd5dc;font-size:13px;border-radius:5px}
+#pal .ph{display:flex;align-items:center;gap:2px;height:44px;cursor:grab;touch-action:none;border-bottom:1px solid #3c434c;margin-bottom:2px}#pal .grip{flex:1;text-align:center;font-size:22px;letter-spacing:2px;color:#aeb5bf;line-height:44px;min-width:24px}
+#pal .ph .b{height:36px;min-width:30px;padding:0 4px;background:transparent;border:1px solid transparent;color:#cfd5dc;font-size:13px;border-radius:5px}
 #pal .pc{display:flex;gap:2px;align-items:flex-start}
 #pal .grp.show{display:flex;gap:2px;flex-wrap:wrap;max-width:min(560px,calc(100vw - 24px))}
 #pal.vert .pc,#pal.vert .grp.show{flex-direction:column;flex-wrap:wrap;max-height:calc(100dvh - 220px);max-width:none;align-content:flex-start}
@@ -343,7 +345,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.29</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -595,7 +597,7 @@ const LS='solutioncad_v01';
 
 /* ---------- dati ---------- */
 let S={nodes:[],edges:[],nid:1,eid:1};
-let last={th:30,h:270,chC:'in',chO:'C'};
+let last={th:30,h:270,chC:'out',chO:'C',chC30:1};
 const gsz=()=>last.grid===0?0.1:(last.grid||1); // v0.10.6.2: griglia spenta = 1 mm
 let tool='line', sel=new Set(), ortho=true, viewMode='split';
 const V={ox:0,oy:0,sc:0.6};          // pixel per cm
@@ -612,11 +614,19 @@ let selA=new Set();
 const NM=()=>{const m={};for(const n of S.nodes)m[n.id]=n;return m};
 const edgeById=id=>S.edges.find(e=>e.id===id);
 function save(){try{localStorage.setItem(LS,JSON.stringify({S,last,ortho,viewMode,dark}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.S){S=d.S;setTimeout(flBtn,0);last=d.last||last;ortho=d.ortho!==false;viewMode=d.viewMode||viewMode;dark=!!d.dark;return true}}catch(e){}return false}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.S){S=d.S;setTimeout(flBtn,0);last=d.last||last;if(!last.chC30){last.chC30=1;if(last.chC==='in')last.chC='out'}ortho=d.ortho!==false;viewMode=d.viewMode||viewMode;dark=!!d.dark;return true}}catch(e){}return false}
 function pushUndo(){undo.push(JSON.stringify(S));if(undo.length>150)undo.shift();redo=[]}
 function doUndo(){if(EL&&EL.dp&&EL.dp.a){EL.dp=null;renderElev();updBar();return}if(EL&&EL.dp&&EL.dp.pts&&EL.dp.pts.length){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null;renderElev();updBar();return}if(CMD&&undo.length<=CMD.undoLen)return;if(draw&&undoPoint())return;const cid=P&&P.mode==='cal'?P.id:null;if(KP)kpClose();if(P&&P.mode!=='print')closePanel(false);if(draw)finishChain(false);if(!undo.length)return;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());sel.clear();selA.clear();changed();if(cid&&calById(cid))openCal(cid)}
 function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());sel.clear();changed()}
-function changed(){flInit();flBtn();if(SZ.open)setTimeout(szRender,0);if(PRM&&P&&P.mode==='print'&&!SHV.drag)setTimeout(()=>{if(PRM){shRender();renderPrint()}},0);if(!S.areas)S.areas=[];if(selSt!=null&&!(S.stairs||[]).some(x=>x.id===selSt))selSt=null;fixOps();fixWA();if(!S.aid)S.aid=1;for(const id of [...sel])if(!edgeById(id))sel.delete(id);for(const id of [...selA])if(!S.areas.find(a=>a.id===id))selA.delete(id);dirty3d=true;save();render();updBar();if(EL)renderElev()}
+/* v0.10.30 · un'area legata a un locale che non esiste più (diviso da un tramezzo o da una linea) passa ai locali nati dentro di lei:
+   la prima resta, per le altre nasce una copia con gli stessi strati e finiture. Se non c'è nessun locale dentro resta libera dove era. */
+function relinkAreas(){if(draw||(P&&P.mode==='new'))return;if(!S.aid)S.aid=1;const L=(S.areas||[]).filter(a=>a.link&&a.link.length);if(!L.length)return;const RM=rooms(),key=r=>[...r.edges].sort((x,y)=>x-y).join(',');
+  const has=new Set(RM.map(key)),used=new Set(L.map(a=>a.type+'|'+a.link.join(',')));
+  for(const a of L){const k0=a.link.join(',');if(has.has(k0))continue;const P=a.pts;if(!P||P.length<3){a.link=null;continue}const A0=Math.abs(shoe(P))/10000;
+    const cand=RM.filter(r=>pip(r.cx,r.cy,P)&&r.area<=A0*1.02+0.02&&!used.has(a.type+'|'+key(r))).sort((p,q)=>q.area-p.area);
+    if(!cand.length){a.link=null;continue}
+    cand.forEach((r,i)=>{const k=key(r);used.add(a.type+'|'+k);const lk=k.split(',').map(Number);if(i===0){a.link=lk;return}const na=JSON.parse(JSON.stringify(a));na.id=S.aid++;na.name='';na.link=lk;S.areas.push(na)})}}
+function changed(){flInit();try{relinkAreas()}catch(e){}flBtn();if(SZ.open)setTimeout(szRender,0);if(PRM&&P&&P.mode==='print'&&!SHV.drag)setTimeout(()=>{if(PRM){shRender();renderPrint()}},0);if(!S.areas)S.areas=[];if(selSt!=null&&!(S.stairs||[]).some(x=>x.id===selSt))selSt=null;fixOps();fixWA();if(!S.aid)S.aid=1;for(const id of [...sel])if(!edgeById(id))sel.delete(id);for(const id of [...selA])if(!S.areas.find(a=>a.id===id))selA.delete(id);dirty3d=true;save();render();updBar();if(EL)renderElev()}
 
 /* v0.10.9.3 · stacca un estremo dagli altri muri: nodo nuovo nello stesso punto (keep = muri che restano insieme) */
 function detachEnd(e,end,keep){const nid=e[end],oth=S.edges.filter(x=>x!==e&&!(keep&&keep.has(x.id))&&(x.a===nid||x.b===nid));if(!oth.length)return false;const n=NM()[nid],nn=addNode(n.x,n.y);
@@ -705,9 +715,13 @@ function geom(){
       const lim=Math.max(i.e.th,j.e.th)*4+5;
       if(c&&Math.hypot(c.x-P0.x,c.y-P0.y)<lim){i.cp=c;j.cm=c}
     }
+    if(n===3)for(let x=0;x<3;x++){const i=L[x],j=L[(x+1)%3],s=L[(x+2)%3];if(i.u.x*j.u.x+i.u.y*j.u.y>-0.995||Math.abs(i.dp-j.dm)>0.5||Math.abs(i.dm-j.dp)>0.5)continue;
+      for(const r of [i,j]){const p=nP(r.u),m=nM(r.u);r.cp={x:P0.x+p.x*r.dp,y:P0.y+p.y*r.dp};r.cm={x:P0.x+m.x*r.dm,y:P0.y+m.y*r.dm}}
+      const pS=nP(i.u),onP=s.u.x*pS.x+s.u.y*pS.y>0,fp=onP?i.cp:i.cm,sp={x:P0.x+nP(s.u).x*s.dp,y:P0.y+nP(s.u).y*s.dp},sm={x:P0.x+nM(s.u).x*s.dm,y:P0.y+nM(s.u).y*s.dm};
+      const c1=inter(sp,s.u,fp,i.u),c2=inter(sm,s.u,fp,i.u);if(c1&&c2){s.cp=c1;s.cm=c2;s.cut=true}break}
   }
   const polys={};
-  for(const id in out){const{ra,rb}=out[id];const A=N[ra.e.a],B=N[ra.e.b];polys[id]=[ra.cp,rb.cm,{x:B.x,y:B.y},rb.cp,ra.cm,{x:A.x,y:A.y}]}
+  for(const id in out){const{ra,rb}=out[id];const A=N[ra.e.a],B=N[ra.e.b];const mc=r=>({x:(r.cp.x+r.cm.x)/2,y:(r.cp.y+r.cm.y)/2});polys[id]=[ra.cp,rb.cm,rb.cut?mc(rb):{x:B.x,y:B.y},rb.cp,ra.cm,ra.cut?mc(ra):{x:A.x,y:A.y}]}
   return polys;
 }
 
@@ -999,7 +1013,7 @@ function render0(){try{sbUpd()}catch(_){}
     fb.style.left=x+'px';fb.style.top=y+'px';fb.style.display='flex';
   }else fb.style.display='none';
   drawMarks();drawHov();
-  if(!S.edges.length&&!draw){g.fillStyle=TH.empty;g.font='15px system-ui,sans-serif';g.textAlign='center';hText(tool==='line'?'Tocca per mettere il primo punto · oppure premi «Esempio»':'Premi ✎ Linea per disegnare',r.width/2,40)}
+  if(!S.edges.length&&!draw){g.fillStyle=TH.empty;g.font='15px system-ui,sans-serif';g.textAlign='center';{const y0=r.height*0.42;if(tool==='line'){hText('Tocca per mettere il primo punto',r.width/2,y0);hText('oppure File › Esempio',r.width/2,y0+22)}else hText('Premi ✎ Disegna per iniziare',r.width/2,y0)}}
 }
 
 /* ---------- aggancio ---------- */
@@ -1052,7 +1066,9 @@ function snap(wx,wy,excl){
   if(!NS&&rulOn()){const al=alnFind(px,py,c,dir,excl,VN,tol);if(al){px=al.x;py=al.y;aln=true;ALG=al}}
   let be=null,bp=null;bd=tol;
   for(const e of NS?[]:S.edges){if(e.a===excl||e.b===excl||!lyV('e',e))continue;if(draw&&(e.a===draw.cur||e.b===draw.cur)&&ang)continue;
-    const pr=proj(px,py,N[e.a],N[e.b]);if(pr.t>0.002&&pr.t<0.998&&pr.d<bd){bd=pr.d;be=e;bp=pr}}
+    const pr=proj(px,py,N[e.a],N[e.b]);if(!(pr.t>0.002&&pr.t<0.998))continue;let dd=pr.d;
+    if(e.kind==='wall'&&+e.th>0){const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,s=(px-A.x)*(-(B.y-A.y)/L)+(py-A.y)*((B.x-A.x)/L),dS=e.al==='P'?e.th:e.al==='C'?e.th/2:0,dO=e.th-dS;if(s>=-dO-0.5&&s<=dS+0.5)dd=Math.min(dd,tol*0.25)}
+    if(dd<bd){bd=dd;be=e;bp=pr}}
   if(be){ALG=null;
     if(ang&&c){const A=N[be.a],B=N[be.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1;const q=inter(c,dir,A,{x:(B.x-A.x)/L,y:(B.y-A.y)/L});
       if(q){const pr=proj(q.x,q.y,A,B);if(pr.t>0.002&&pr.t<0.998)return{x:q.x,y:q.y,type:'edge',id:be.id}}}
@@ -5779,20 +5795,22 @@ function barMode(){if(!last.barM28){last.barM28=1;last.bar='m';save()}const v=BA
 const PALG=['gLine','gSel','gArea','gSt','gOp','gNone','gEl','gElD','gElS'];
 function palDock(on){const C=$('palC'),B=$('bot'),ar=$('botAr');if(!C||!B)return;for(const id of PALG){const g=$(id);if(!g)continue;if(on&&g.parentNode!==C)C.appendChild(g);else if(!on&&g.parentNode!==B)B.insertBefore(g,ar)}palUpd()}
 function palKey(){return innerHeight>=innerWidth?'v':'h'}
-function palDef(){return palKey()==='h'?{x:9999,y:130,vert:true}:{x:6,y:58,vert:true}}
+function palDef(){return palKey()==='h'?{x:9999,y:130,vert:true}:{x:6,y:Math.max(320,Math.round(innerHeight*0.34)),vert:true}}
 function palUpd(){const P=$('pal');if(!P)return;const on=document.body.classList.contains('bar-m');const vis=on&&[...P.querySelectorAll('.grp.show .b.k')].some(b=>b.style.display!=='none'&&getComputedStyle(b).display!=='none');P.classList.toggle('has',vis);if(!vis)return;
   const st=(last.palP||{})[palKey()]||palDef();P.classList.toggle('vert',!!st.vert);P.classList.toggle('min',!!last.palMin);palClamp(st)}
 function palClamp(st){const P=$('pal'),w=P.offsetWidth,h=P.offsetHeight,yB=($('sb').getBoundingClientRect().top||innerHeight-94)-4;let x=Math.max(2,Math.min(innerWidth-w-2,st.x)),y=Math.max(50,Math.min(yB-h,st.y));P.style.left=x+'px';P.style.top=y+'px'}
 function palSave(p){last.palP=last.palP||{};last.palP[palKey()]=Object.assign({},(last.palP[palKey()]||palDef()),p);save()}
 {let D=null;const H=$('palH');
-  H.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const P=$('pal');D={id:e.pointerId,dx:e.clientX-P.offsetLeft,dy:e.clientY-P.offsetTop};H.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation()});
-  H.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;palClamp({x:e.clientX-D.dx,y:e.clientY-D.dy})});
-  const up=e=>{if(!D)return;try{H.releasePointerCapture(D.id)}catch(_){}D=null;const P=$('pal');palSave({x:P.offsetLeft,y:P.offsetTop})};H.addEventListener('pointerup',up);H.addEventListener('pointercancel',up);
+  /* v0.10.30 · tutta la striscia in alto è la maniglia: si trascina da qualunque punto; ⇄ e ✕ scattano solo se il dito non si è mosso */
+  const palBtn={palRot:()=>{const k=palKey(),st=(last.palP||{})[k]||palDef();palSave({vert:!st.vert});palUpd()},palX:()=>{last.palMin=true;save();palUpd()}};
+  H.addEventListener('pointerdown',e=>{const P=$('pal'),b=e.target.closest('button');D={id:e.pointerId,dx:e.clientX-P.offsetLeft,dy:e.clientY-P.offsetTop,x0:e.clientX,y0:e.clientY,mv:false,b:b?b.id:null};H.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation()});
+  H.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;if(!D.mv&&Math.hypot(e.clientX-D.x0,e.clientY-D.y0)<7)return;D.mv=true;palClamp({x:e.clientX-D.dx,y:e.clientY-D.dy})});
+  const up=e=>{if(!D)return;try{H.releasePointerCapture(D.id)}catch(_){}const d=D;D=null;if(!d.mv){if(e.type==='pointerup'&&d.b&&palBtn[d.b])palBtn[d.b]();return}const P=$('pal');palSave({x:P.offsetLeft,y:P.offsetTop})};H.addEventListener('pointerup',up);H.addEventListener('pointercancel',up);
+  ['palRot','palX'].forEach(id=>$(id).addEventListener('click',e=>{if(e.detail===0)palBtn[id]()}));
   $('pal').addEventListener('pointerdown',e=>e.stopPropagation());
   /* tasti della palette sul rilascio del dito: dopo un trascinamento il primo click a volte non arriva */
   const tapB=(id,fn)=>{const b=$(id);b.addEventListener('pointerdown',e=>{b._d=e.pointerId;e.stopPropagation()});b.addEventListener('pointerup',e=>{if(b._d===e.pointerId){b._d=null;fn()}});b.addEventListener('pointercancel',()=>{b._d=null})};
-  tapB('palRot',()=>{const k=palKey(),st=(last.palP||{})[k]||palDef();palSave({vert:!st.vert});palUpd()});
-  tapB('palX',()=>{last.palMin=true;save();palUpd()});tapB('palDot',()=>{last.palMin=false;save();palUpd()});
+  tapB('palDot',()=>{last.palMin=false;save();palUpd()});
   addEventListener('resize',()=>setTimeout(palUpd,50))}
 $('xLine').onclick=()=>{if(EL){$('ePoly').click();return}setTool('line')};
 $('xSel').onclick=()=>{if(EL){if(KP)kpClose();if(EL.tool!=='sel')elTool(EL.tool,EL.mk);return}setTool('sel')};
@@ -6113,7 +6131,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.29',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
