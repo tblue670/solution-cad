@@ -359,7 +359,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.9</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.10</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -3408,7 +3408,12 @@ function waFit(w,R){const B=waBox(w),kx=(R.u1-R.u0)/((B.u1-B.u0)||1),ky=(R.v1-R.
 function kpRectVals(f){if(!KP)return null;const c=KP.cmp||{a:0,b:f.L},F={};for(const x of KP.fields){const t=String(x.val==null?'':x.val).trim();F[x.label.split(' ')[0]]=t===''?null:num(t)}
   /* v0.10.9.13 (Silvio): Larghezza e Altezza + distanze dai bordi della zona; ciò che è vuoto non conta */
   const ax=(S0,d1,d2,a,b)=>{if(S0>0){const u0=d1!=null?a+d1:d2!=null?b-d2-S0:a;return[u0,u0+S0]}return[a+(d1||0),b-(d2||0)]};
-  const [u0,u1]=ax(F.Larghezza,F.Sinistra,F.Destra,c.a,c.b),[v0,v1]=ax(F.Altezza,F.Terra,F.Soffitto,0,f.H),R={u0:r1(u0),u1:r1(u1),v0:r1(v0),v1:r1(v1)};
+  let [u0,u1]=ax(F.Larghezza,F.Sinistra,F.Destra,c.a,c.b),[v0,v1]=ax(F.Altezza,F.Terra,F.Soffitto,0,f.H);
+  /* v0.10.30.10: fino a 1 cm oltre il bordo si assorbe (misure col metro); oltre, il messaggio dice lo spazio che c'è */
+  const TOL=1.01,cl=(v,lo,hi)=>v<lo&&v>=lo-TOL?lo:v>hi&&v<=hi+TOL?hi:v;KP.why=null;
+  if(u0<c.a-0.01||u1>c.b+0.01){const need=r1(u1-u0),room=r1(c.b-c.a)-(F.Sinistra||0)-(F.Destra||0);u0=cl(u0,c.a,c.b);u1=cl(u1,c.a,c.b);if(u0<c.a-0.01||u1>c.b+0.01)KP.why=`Non entra in larghezza: spazio ${fmt(r1(room))} cm, chiesti ${fmt(need)} (${fmt(r1(need-room))} cm in più)`}
+  if(v0<-0.01||v1>f.H+0.01){const need=r1(v1-v0),room=r1(f.H)-(F.Terra||0)-(F.Soffitto||0);v0=cl(v0,0,f.H);v1=cl(v1,0,f.H);if(v0<-0.01||v1>f.H+0.01)KP.why=`Non entra in altezza: parete alta ${fmt(r1(f.H))} cm, ${fmt(r1(room))} libera, chiesti ${fmt(need)}`}
+  const R={u0:r1(u0),u1:r1(u1),v0:r1(v0),v1:r1(v1)};
   return(R.u1-R.u0>=1&&R.v1-R.v0>=1&&R.u0>=c.a-0.01&&R.v0>=-0.01&&R.u1<=c.b+0.01&&R.v1<=f.H+0.01)?R:null}
 /* v0.10.9.14 · come SimplyCAD moveSide: il lato i si sposta parallelo a sé stesso di dist (lungo la sua normale sinistra); i lati vicini si allungano o si accorciano */
 function moveSideXY(P0,i,dist){const P=P0.map(q=>({...q})),n=P.length,j=(i+1)%n,a=P[i],c=P[j],L=Math.hypot(c.x-a.x,c.y-a.y);if(L<1e-6)return P;
@@ -3428,7 +3433,7 @@ function campoName(f,c){if(c&&c.n)return c.n;if(faceCampi(f).length<2)return `tu
 function kpCampo(f){return{extra:()=>zoneList(f).length>1?`<div class="seg"><button class="b" id="kpCmp" style="width:100%">⇔ ${campoName(f,KP.cmp)} ▾</button></div>`:'',
   bind:()=>{const b=$('kpCmp');if(b)b.onclick=()=>slPick(b,zoneList(f).map((c,i)=>({c,t:campoName(f,c),on:Math.abs(c.a-KP.cmp.a)<0.01&&Math.abs(c.b-KP.cmp.b)<0.01})),it=>{KP.cmp=it.c;if(EL)EL.cmp=it.c;renderKp();renderElev()})}}}
 function kpRect(){const f=elFace();const C=zoneList(f),c0=EL.cmp&&C.find(c=>Math.abs(c.a-EL.cmp.a)<0.01&&Math.abs(c.b-EL.cmp.b)<0.01);const dz=EL.dp&&EL.dp.a?zoneFor(f,EL.dp.a.u,EL.dp.a.u):null;kpOpen({mode:'erect',cmp:dz||c0||C.filter(c=>c.z&&!c.op).sort((p,q)=>(q.b-q.a)-(p.b-p.a))[0]||C[0],...kpCampo(f),title:(EL.mk==='nic'?'Nicchia':'Rettangolo')+' · misure (cm) · vuoto = non conta',okLabel:'Crea',fields:[{label:'Larghezza',val:''},{label:'Altezza',val:''},{label:'Sinistra',val:''},{label:'Destra',val:''},{label:'Terra',val:''},{label:'Soffitto',val:''}],
-  ok:()=>{const R=kpRectVals(f);if(!R){KP.msg='Misure non valide o fuori dalla parete';renderKp();return}kpClose();addWA(rectPts(R),EL.mk==='nic'?'nic':undefined)}})}
+  ok:()=>{const R=kpRectVals(f);if(!R){KP.msg=KP.why||'Misure non valide o fuori dalla parete';renderKp();return}kpClose();addWA(rectPts(R),EL.mk==='nic'?'nic':undefined)}})}
 function kpPoly(){kpOpen({mode:'fld',title:'Tratto successivo',okLabel:'Metti',fields:[{label:'Lunghezza cm',val:''},{label:'Angolo ° (vuoto = dritto)',val:''}],
   extra:()=>`<div class="seg">${[[0,'→'],[90,'↑'],[180,'←'],[270,'↓']].map(d=>`<button class="b" data-ekd="${d[0]}">${d[1]}</button>`).join('')}</div><div class="seg"><button class="b" id="kpEEnd">✓ Fine</button></div>`,
   bind:el=>{el.querySelectorAll('[data-ekd]').forEach(b=>b.onclick=()=>kpPolyOk(+b.dataset.ekd));$('kpEEnd').onclick=elFinishPoly},ok:()=>kpPolyOk(null)})}
@@ -3437,7 +3442,7 @@ function kpPolyOk(deg){const L=num(KP.fields[0].val),Av=KP.fields[1].val,P2=EL.d
   if(deg==null&&Av!==''&&!isNaN(num(Av)))deg=num(Av);let a=0;if(deg!=null)a=deg*Math.PI/180;else if(P2.length>1){const p=P2[P2.length-2],q=P2[P2.length-1];a=Math.atan2(q.v-p.v,q.u-p.u)}
   const q=P2[P2.length-1],f=elFace();elPoint({u:Math.max(0,Math.min(f.L,r1(q.u+Math.cos(a)*L))),v:Math.max(0,Math.min(f.H,r1(q.v+Math.sin(a)*L)))});
   if(KP){KP.fields.forEach(x=>{x.val='';x.fresh=false});KP.act=0;renderKp()}}
-function kpWA(id,which){const w=(S.wa||[]).find(x=>x.id===id),f=w&&faceGeo(w.eid,w.side);if(!f)return;const B=waBox(w),bad=()=>{KP.msg='Non entra nella parete';renderKp()};
+function kpWA(id,which){const w=(S.wa||[]).find(x=>x.id===id),f=w&&faceGeo(w.eid,w.side);if(!f)return;const B=waBox(w),bad=()=>{KP.msg=KP.why||'Non entra nella parete';renderKp()};
   if(!which){const cw=zoneFor(f,B.u0,B.u1);kpOpen({mode:'erect',cmp:cw,...kpCampo(f),title:'Misure (cm) · vuoto = non conta',okLabel:'Applica',fields:[{label:'Larghezza',val:fmt(r1(B.u1-B.u0))},{label:'Altezza',val:fmt(r1(B.v1-B.v0))},{label:'Sinistra',val:fmt(r1(B.u0-cw.a))},{label:'Destra',val:''},{label:'Terra',val:fmt(B.v0)},{label:'Soffitto',val:''}],
     ok:()=>{const R=kpRectVals(f);if(!R)return bad();pushUndo();waFit(w,R);kpClose();changed()}});return}
   if(which==='s'){kpOpen({mode:'fld',title:'Larghezza e altezza (da in basso a sinistra)',okLabel:'Applica',fields:[{label:'Larghezza cm',val:fmt(B.u1-B.u0)},{label:'Altezza cm',val:fmt(B.v1-B.v0)}],
@@ -6152,7 +6157,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.9',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.10',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6166,7 +6171,7 @@ $('bSaveAs').onclick=()=>saveAs();
 $('bShare').onclick=async()=>{const f=new File([pjTxt()],pjName(),{type:'application/json'});try{await navigator.share({files:[f],title:pjName()})}catch(e){if(!(e&&e.name==='AbortError'))dlSave()}};
 saveLbl();
 if(matchMedia('(pointer:coarse)').matches){['file','lImpF'].forEach(id=>{const f=$(id);if(f)f.removeAttribute('accept')})}
-$('bOpen').onclick=async()=>{if(!CANPK||!window.showOpenFilePicker){$('file').click();return}try{const [h]=await window.showOpenFilePicker({types:[{description:'Progetto Solution CAD o SimplyCAD',accept:{'application/json':['.json']}}]});const f=await h.getFile();const r=await loadPj(f);if(r==='merge')return;if(r){FH=h;last.fname=h.name.replace(/\.json$/i,'');save();saveLbl()}}catch(e){if(!(e&&e.name==='AbortError'))$('file').click()}};
+$('bOpen').onclick=async()=>{if(!CANPK||!window.showOpenFilePicker){$('file').click();return}try{const [h]=await window.showOpenFilePicker(matchMedia('(pointer:coarse)').matches?{}:{types:[{description:'Progetto Solution CAD o SimplyCAD',accept:{'application/json':['.json']}}]});const f=await h.getFile();const r=await loadPj(f);if(r==='merge')return;if(r){FH=h;last.fname=h.name.replace(/\.json$/i,'');save();saveLbl()}}catch(e){if(!(e&&e.name==='AbortError'))$('file').click()}};
 /* v0.10.8 · apertura dei progetti di SimplyCAD (.json): muri, porte, finestre, zone → pavimenti, controsoffitti, pilastri, scale.
    SimplyCAD lavora in metri con l'asse y verso l'alto; qui centimetri con y verso il basso. */
 function scImport(d){const fl=d.currentFloorId||((d.floors||[])[0]||{}).id,onF=o=>!o.floorId||!fl||o.floorId===fl,rep={walls:0,doors:0,wins:0,zones:0,ceils:0,pil:0,stairs:0,skip:{}};
