@@ -274,13 +274,13 @@ details.sec{border-radius:4px}
 .icg{display:none}svg.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #bot .b.k i svg.ic{width:21px;height:21px;vertical-align:middle;stroke-width:1.6}
 #sv{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:var(--plan,#fbfbfc);touch-action:none}
-#svTop{display:flex;align-items:center;gap:4px;padding:6px;background:var(--bar,#2a2e35);color:#fff;flex:none;overflow-x:auto}
-#svTop .b{background:transparent;border:1px solid transparent;color:#d7dbe0;height:38px;padding:0 10px;white-space:nowrap}#svTop .b:disabled{opacity:.35}
+#svTop{display:flex;align-items:center;gap:4px;padding:3px 6px;background:var(--bar,#2a2e35);color:#fff;flex:none;overflow-x:auto}
+#svTop .b{background:transparent;border:1px solid transparent;color:#d7dbe0;height:36px;padding:0 10px;white-space:nowrap}#svTop .b:disabled{opacity:.35}
 #svTop .b.big{background:#2e9e63;color:#fff;font-weight:600}#svTit{flex:1;font-weight:600;font-size:14px;padding:0 6px;white-space:nowrap}
 #svCv{flex:1;width:100%;min-height:0;display:block;touch-action:none}
-#svHint{position:absolute;left:8px;right:8px;top:58px;text-align:center;font-size:13px;color:var(--mut,#6b7380);pointer-events:none}
-#svBot{display:flex;gap:2px;padding:4px;background:var(--bar2,#33383f);flex:none;overflow-x:auto}
-#svBot .b{flex:1 0 auto;min-width:64px;height:58px;flex-direction:column;display:flex;align-items:center;justify-content:center;gap:2px;background:transparent;border:1px solid transparent;color:#d7dbe0;font-size:12px}
+#svHint{position:absolute;left:8px;right:8px;top:50px;text-align:center;font-size:13px;color:var(--mut,#6b7380);pointer-events:none}
+#svBot{display:flex;gap:2px;padding:2px 4px;background:var(--bar2,#33383f);flex:none;overflow-x:auto}
+#svBot .b{flex:1 0 auto;min-width:64px;height:50px;flex-direction:column;display:flex;align-items:center;justify-content:center;gap:2px;background:transparent;border:1px solid transparent;color:#d7dbe0;font-size:12px}
 #svBot .b i{font-style:normal;font-size:19px;line-height:22px}#svBot .b.on{background:#3d4652;color:#fff;box-shadow:inset 0 -2px 0 var(--acc,#2f6fd6)}#svBot .b.warn{color:#fbbf24}
 #svCard{display:none;position:absolute;left:50%;transform:translateX(-50%);top:54px;width:min(430px,calc(100% - 12px));max-height:calc(100% - 140px);overflow:auto;background:var(--surf,#fff);color:var(--ink,#1f2328);border:1px solid #b9bfc7;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:10px 12px;z-index:2}
 #svCard .svh{font-weight:700;font-size:15px;margin-bottom:8px}#svCard .svh small{display:block;font-weight:400;font-size:12px;color:var(--mut,#6b7380)}
@@ -295,7 +295,7 @@ details.sec{border-radius:4px}
 #svCard.sh .ch .c small{font-size:10.5px;font-weight:400;color:var(--mut,#6b7380)}#svCard.sh .ch .c.on{border:2px solid var(--acc,#2f6fd6);background:#eef4ff;color:#1f2328}#svCard.sh .ch .c i{font-style:normal;color:#9aa1ab;font-weight:400;font-size:12px}
 #svCard.sh .kp{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#svCard.sh .kp .b{height:42px;min-width:0;padding:0;font-size:19px}#svCard.sh .kp .b.ok{grid-column:span 2;background:#2e9e63;border-color:#2e9e63;color:#fff;font-weight:600;font-size:16px}
 #svBot .b.svmin{flex:0 0 auto;min-width:40px;color:#aeb5bf}#sv.barmin #svBot{display:none}
-#svBub{display:none;position:absolute;right:8px;top:58px;width:52px;height:52px;border-radius:26px;background:#2f6fd6;color:#fff;border:2px solid #fff;font-size:24px;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.3);padding:0}#sv.barmin #svBub{display:block}
+#svBub{display:none;position:absolute;left:8px;bottom:8px;width:52px;height:52px;border-radius:26px;background:#2f6fd6;color:#fff;border:2px solid #fff;font-size:24px;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.3);padding:0}#sv.barmin #svBub{display:block}
 #svLs{display:none;position:absolute;left:0;right:0;z-index:3;background:var(--bar2,#33383f);border-top:1px solid #4a515b;padding:4px;box-sizing:border-box}
 #svLs .r{display:flex;gap:4px;margin-bottom:4px}#svLs .d{flex:1;display:flex;align-items:center;gap:6px;background:#fff;color:#1f2328;border-radius:4px;padding:0 10px;height:44px;font-size:20px;font-weight:600;min-width:0}
 #svLs .d small{font-size:12px;font-weight:400;color:#6b7380;white-space:nowrap}#svLs .d i{font-style:normal;font-size:13px;color:#6b7380;font-weight:400}
@@ -359,7 +359,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.7</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.8</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -5785,7 +5785,7 @@ if(!framed){try{history.pushState({sc:1},'');let lastBack=0;
 {const root=document.documentElement,standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
   const canFs=!!(root.requestFullscreen||root.webkitRequestFullscreen)&&(!framed||document.fullscreenEnabled===true),isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
   if(!canFs||standalone){$('bFull').style.display='none'}
-  if(canFs&&!standalone&&!framed&&!navigator.webdriver){let want=true,armed=false,manual=0;
+  if(canFs&&(!standalone||matchMedia('(pointer: coarse)').matches)&&!framed&&!navigator.webdriver){let want=true,armed=false,manual=0;
     const enter=()=>{if(!want||isFs())return;try{const pr=(root.requestFullscreen||root.webkitRequestFullscreen).call(root,{navigationUI:'hide'});if(pr&&pr.catch)pr.catch(arm)}catch(e){arm()}};
     const arm=()=>{if(armed)return;armed=true;const go=()=>{armed=false;document.removeEventListener('pointerup',go,true);document.removeEventListener('keydown',go,true);enter()};document.addEventListener('pointerup',go,true);document.addEventListener('keydown',go,true)};
     for(const b of [$('bFull'),$('dFull')])b.addEventListener('click',()=>{want=!isFs();if(!want)manual=Date.now()},true);
@@ -6152,7 +6152,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.7',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.8',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6970,14 +6970,14 @@ function svBuild(){if($('sv'))return;const d=document.createElement('div');d.id=
 <div id="svTop"><button class="b" id="svExit" title="Torna al CAD">◀<span class="svl"> CAD</span></button><button class="b" id="svUndo" title="Annulla">↶</button><button class="b" id="svRedo" title="Ripeti">↷</button>
 <span id="svTit">Rilievo</span><button class="b" id="svView">Schizzo</button><button class="b big" id="svFin">✓ Fine<span class="svl"> rilievo</span></button><button class="b" id="svMenuB" title="Menu">⋯</button></div>
 <canvas id="svCv"></canvas><div id="svHint"></div><div id="svCard"></div><div id="svLs"></div><div id="svMenu" class="dd"></div>
-<button id="svBub" title="Mostra i comandi">▴</button><div id="svBot"><button class="b k svmin" id="svMin" title="Chiudi i comandi in una bolla"><i>▾</i><span>Chiudi</span></button><button class="b k" data-t="wall"><i>✎</i><span>Muri</span></button><button class="b k" data-t="p"><i>🚪</i><span>Porta</span></button><button class="b k" data-t="f"><i>🪟</i><span>Finestra</span></button><button class="b k" data-t="sel"><i>➤</i><span>Misura</span></button><button class="b k" data-t="lk"><i>🔗</i><span>Collega</span></button><button class="b k" id="svTodo"><i>📏</i><span>Mancano</span></button><button class="b k" id="svStop"><i>✓</i><span>Fine tratto</span></button><button class="b k" id="svDel"><i>🗑</i><span>Elimina</span></button></div>`;
+<button id="svBub" title="Mostra i comandi">▴</button><div id="svBot"><button class="b k svmin" id="svMin" title="Chiudi i comandi in una bolla"><i>▾</i><span>Chiudi</span></button><button class="b k" data-t="wall"><i>✎</i><span>Muri</span></button><button class="b k" data-t="p"><i>🚪</i><span>Porta</span></button><button class="b k" data-t="f"><i>🪟</i><span>Finestra</span></button><button class="b k" data-t="sel"><i>➤</i><span>Misura</span></button><button class="b k" data-t="lk"><i>🔗</i><span>Collega</span></button><button class="b k" id="svStop"><i>✓</i><span>Fine tratto</span></button><button class="b k" id="svDel"><i>🗑</i><span>Elimina</span></button></div>`;
   document.body.appendChild(d);SV.cv=$('svCv');SV.g=SV.cv.getContext('2d');
   const barMin=v=>{last.svBarMin=v;save();d.classList.toggle('barmin',v);svSize();if(SV.sh)svSheetRender();svSync()};d.classList.toggle('barmin',!!last.svBarMin);
   $('svMin').onclick=()=>barMin(true);$('svBub').onclick=()=>barMin(false);
   $('svExit').onclick=()=>svLeave();$('svUndo').onclick=()=>svUndo();$('svRedo').onclick=()=>svRedo();$('svFin').onclick=()=>svFinish();
   $('svView').onclick=()=>{SV.view=SV.view==='sk'?'sc':'sk';svFit();svDraw()};$('svMenuB').onclick=e=>{e.stopPropagation();svOpenMenu()};
   d.querySelectorAll('#svBot [data-t]').forEach(b=>b.onclick=()=>{SV.tool=SV.tool===b.dataset.t&&b.dataset.t!=='sel'?'sel':b.dataset.t;SV.from=null;SV.lk=null;SV.ls=null;svCloseCard();svSync()});
-  $('svTodo').onclick=()=>svNextTodo(true);$('svStop').onclick=()=>{SV.from=null;svSync()};
+  $('svStop').onclick=()=>{SV.from=null;svSync()};
   $('svDel').onclick=()=>svDelCur();
   addEventListener('keydown',svLsKey,true);
   const svDelCur0=()=>{const c=SV.card;if(!c)return;svRec0();const s=svS();
@@ -7009,9 +7009,9 @@ function svRedo(){if(!SV.R.length)return;SV.U.push(svSnap());S.sv=JSON.parse(SV.
 function svSave(){save();svSync()}
 function svMsg(t){const h=$('svHint');if(!h)return;SV.msg=t;h.textContent=t;h.classList.add('svm');clearTimeout(SV.mt);SV.mt=setTimeout(()=>{SV.msg=null;h.classList.remove('svm');svSync()},2600)}
 function svTodoW(){return svW().filter(e=>!(e.L>0)).sort((a,b)=>a.id-b.id)}
-function svSync(){if(!SV.on)return;const n=svTodoW().length;svLsRender();
+function svSync(){if(!SV.on)return;svLsRender();{const bb=$('svBub');if(bb){const c=$('svCard'),l=$('svLs');let h=0;if(c&&c.style.display==='block'&&c.classList.contains('sh'))h=c.offsetHeight;if(l&&l.style.display==='block')h=Math.max(h,l.offsetHeight);bb.style.bottom=(h+8)+'px'}}
   document.querySelectorAll('#svBot [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===SV.tool));
-  $('svTodo').querySelector('span').textContent=n?`Mancano ${n}`:'Misure ok';$('svTodo').classList.toggle('warn',n>0);
+  
   $('svStop').style.display=SV.tool==='wall'&&SV.from!=null?'':'none';$('svDel').style.display='none';
   $('svView').textContent=SV.view==='sk'?'Schizzo':'In scala';$('svUndo').disabled=!SV.U.length;$('svRedo').disabled=!SV.R.length;
   const h={wall:SV.from==null?'Muri: tocca il primo angolo della stanza':'Tocca l\'angolo successivo · tocca il primo angolo per chiudere la stanza',p:'Porta: tocca il muro dove sta',f:'Finestra: tocca il muro dove sta',sel:'Tocca un muro, una porta o una finestra per scrivere le misure',dg:SV.dgA==null?'＋ Diagonale: tocca il primo angolo':'＋ Diagonale: ora tocca il secondo angolo',lk:SV.lk?'Collega: ora tocca la stessa porta, o il muro accanto, nella stanza già rilevata':'Collega: tocca una porta o un muro della stanza nuova'}[SV.tool]||'';
@@ -7166,7 +7166,7 @@ function svCardShow(html){const c=$('svCard');SV.sh=null;c.classList.remove('sh'
 const SVDIR=[[0,'→'],[90,'↓'],[180,'←'],[270,'↑']];
 function svOpenWall(e){const s=svS(),i=svW().sort((a,b)=>a.id-b.id).indexOf(e),n=svTodoW().length;SV.card={k:'wall',id:e.id};SV.ls=null;
   let dir=svNorm(e.dir||0);const more=n>(e.L>0?0:1);
-  svSheet({title:`Muro ${i+1} <small>${n?n+(n===1?' misura mancante':' misure mancanti'):'misure complete'}</small>`,okL:more?'✓ OK ▶':'✓ OK',
+  svSheet({title:`Muro ${i+1}`,okL:more?'✓ OK ▶':'✓ OK',
     tg:`<div class="tg">${SVDIR.map(([d,a])=>`<button class="b ${dir===d?'on':''}" data-sd="${d}">${a}</button>`).join('')}</div>`,
     fields:[{lab:'Lunghezza cm',v:e.L>0?svF(e.L):'',ph:'?'},{lab:'Gradi',v:svF(dir)},{lab:'Spessore cm',v:e.t>0?svF(e.t):'',ph:svF(s.t)+' gen.'}],
     after:c=>c.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{dir=+b.dataset.sd;SV.sh.fields[1].txt=String(dir);svSheetRender()}),
