@@ -359,7 +359,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.31.4</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.31.5</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2390,8 +2390,10 @@ function askVals(){
     for(let i=0;i<nc;i++)for(let j=0;j<nr;j++){if(!i&&!j)continue;applyTf(p=>({x:p.x+i*dx,y:p.y+j*dy}),true,false,0,src)}kpClose();changed();endCmd(true)}};
   else if(c.k==='offset')cfg={title:'Parallela · distanza',okLabel:'OK',fields:[{label:'Distanza cm',val:fmt(lastOff)}],ok:()=>{const d=num(KP.fields[0].val);if(!(d>0)){KP.msg='Distanza non valida';renderKp();return}lastOff=d;kpClose();showCbox()}};
   else if(c.k==='smusso')cfg={title:'Smusso · distanze dallo spigolo',okLabel:'OK',fields:[{label:'Prima linea cm',val:fmt(lastSm[0])},{label:'Seconda linea cm',val:fmt(lastSm[1])}],ok:()=>{const a=num(KP.fields[0].val),b=num(KP.fields[1].val);if(!(a>=0&&b>=0)){KP.msg='Valori non validi';renderKp();return}lastSm=[a,b];kpClose();c.step='pickE1';showCbox()}};
-  else if(c.k==='op'){const D=OPDEF[c.ty],fin=OPT[c.ty].g==='fin'&&c.ty!=='pf';cfg={title:'Misure: '+OPT[c.ty].n,okLabel:'OK',fields:[{label:'Larghezza cm',val:fmt(D.w)},{label:'Altezza cm',val:fmt(D.h)},...(fin?[{label:'Davanzale cm',val:fmt(D.sill)}]:[])],ok:()=>{const w=num(KP.fields[0].val),h=num(KP.fields[1].val),sl=fin?num(KP.fields[2].val)||0:0;if(!(w>5&&h>5)){KP.msg='Misure non valide';renderKp();return}
-    OPDEF[c.ty]={w,h,sill:sl};try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}kpClose();showCbox()}}}
+  else if(c.k==='op'){const LO=c.lastOp!=null?(S.ops||[]).find(o=>o.id===c.lastOp&&o.ty===c.ty):null,D=LO||OPDEF[c.ty],fin=OPT[c.ty].g==='fin'&&c.ty!=='pf';cfg={title:(LO?'Misure di quella appena messa (e delle prossime): ':'Misure: ')+OPT[c.ty].n,okLabel:'OK',fields:[{label:'Larghezza cm',val:fmt(D.w)},{label:'Altezza cm',val:fmt(D.h)},...(fin?[{label:'Davanzale cm',val:fmt(D.sill||0)}]:[])],ok:()=>{const w=num(KP.fields[0].val),h=num(KP.fields[1].val),sl=fin?num(KP.fields[2].val)||0:0;if(!(w>5&&h>5)){KP.msg='Misure non valide';renderKp();return}
+    if(LO){const e=edgeById(LO.eid),N=NM(),L=e?Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y):0;if(e&&w>L-1){KP.msg='Il muro è lungo '+fmt(r1(L))+' cm: la larghezza non ci sta';renderKp();return}
+      pushUndo();LO.w=w;LO.h=h;LO.sill=sl;if(e)LO.d=Math.max(w/2,Math.min(L-w/2,LO.d));const G=opGeom(LO);if(G){LO.x=G.c.x;LO.y=G.c.y;LO.ux=G.u.x;LO.uy=G.u.y}changed()}
+    OPDEF[c.ty]={w,h,sill:sl};try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}kpClose();showCbox();if(LO)flash(OPT[c.ty].n+' '+fmt(w)+'×'+fmt(h)+(sl?' · davanzale '+fmt(sl):'')+' · anche le prossime')}}}
   else if(c.k==='dividi')cfg={title:'Dividi in parti uguali',okLabel:'Dividi',fields:[{label:'Numero di parti',val:'2'}],ok:()=>{const n=Math.round(num(KP.fields[0].val));if(!(n>=2&&n<=100)){KP.msg='Da 2 a 100';renderKp();return}pushUndo();divideEdge(c.eid,n);kpClose();c.copies++;c.step='pickE';changed();showCbox()}};
   else if(c.k==='fig'){const t=c.ft,A=c.f[0];
     if(t==='rett'&&A){const sx=cursor&&cursor.x<A.x?-1:1,sy=cursor&&cursor.y<A.y?-1:1;cfg={title:'Rettangolo · misure',okLabel:'Crea',fields:[{label:'Lunghezza (orizzontale) cm',val:''},{label:'Larghezza (verticale) cm',val:''}],ok:()=>{const L=num(KP.fields[0].val),H=num(KP.fields[1].val);if(!(L>0&&H>0)){KP.msg='Scrivi le due misure';renderKp();return}kpClose();figMake(figPts(c,{x:A.x+sx*L,y:A.y+sy*H}))}}}
@@ -2982,13 +2984,13 @@ function renderOpPanel(){
 }
 function delOp(){if(selOp==null)return;if(fzDelOps(opGrp()))return;pushUndo();const D=new Set(opGrp().map(o=>o.id));S.ops=S.ops.filter(o=>!D.has(o.id));selOp=null;selOps.clear();changed()}
 /* inserimento: comando con riquadro istruzioni */
-function startOp(ty){if(EL){elOpTool(ty);return}if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();const st=CMD&&CMD.k==='op'?CMD.st:fzNewSt();if(CMD)endCmd(true);tool='sel';selOp=null;
-  CMD={k:'op',ic:OPT[ty].ic,n:'Inserisci: '+OPT[ty].n,ty,st,snap:JSON.stringify(S),undoLen:undo.length,step:'place',copies:0};showCbox();render();updBar()}
+function startOp(ty){if(EL){elOpTool(ty);return}if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();const st=CMD&&CMD.k==='op'?CMD.st:fzNewSt(),lo=CMD&&CMD.k==='op'?CMD.lastOp:null;if(CMD)endCmd(true);tool='sel';selOp=null;
+  CMD={k:'op',ic:OPT[ty].ic,n:'Inserisci: '+OPT[ty].n,ty,st,snap:JSON.stringify(S),undoLen:undo.length,step:'place',copies:0,lastOp:lo};showCbox();render();updBar()}
 function opGhost(cur){if(!cur)return null;const id=hitEdge(...Object.values(toS(cur.x,cur.y)),true);if(id==null)return null;const e=edgeById(id),N=NM(),A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y),D=OPDEF[CMD.ty];
   if(L<D.w+1)return{bad:'Muro troppo corto per '+fmt(D.w)+' cm',id};const pr=proj(cur.x,cur.y,A,B);const ac=(cur.x-pr.x)*(-(B.y-A.y)/L)+(cur.y-pr.y)*((B.x-A.x)/L);
   return{eid:id,d:Math.max(D.w/2,Math.min(L-D.w/2,pr.t*L)),w:D.w,h:D.h,sill:D.sill,ty:CMD.ty,st:CMD.st,side:ac>=0?1:-1,hinge:0,...scExtra(CMD.ty)}}
 function placeOp(cur){const gh=opGhost(cur);if(!gh){flash('Tocca sopra un muro o una linea');return}if(gh.bad){flash(gh.bad);return}
-  pushUndo();if(!S.ops)S.ops=[];if(!S.oid)S.oid=1;const op={id:S.oid++,...gh};const G=opGeom(op);op.x=G.c.x;op.y=G.c.y;op.ux=G.u.x;op.uy=G.u.y;S.ops.push(op);CMD.copies++;
+  pushUndo();if(!S.ops)S.ops=[];if(!S.oid)S.oid=1;const op={id:S.oid++,...gh};const G=opGeom(op);op.x=G.c.x;op.y=G.c.y;op.ux=G.u.x;op.uy=G.u.y;S.ops.push(op);CMD.copies++;CMD.lastOp=op.id;
   addMark(G.c.x,G.c.y,OPT[op.ty].ic,'#0f9d58');changed();showCbox()}
 /* segni dei punti di contatto: compaiono per un attimo dove il comando ha agito */
 let MARKS=[];
@@ -6205,7 +6207,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.31.4',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.31.5',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
