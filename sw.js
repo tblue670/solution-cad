@@ -1,4 +1,4 @@
-// Solution CAD (v0.10.33.3): si apre SUBITO dalla copia salvata sul dispositivo.
+// Solution CAD (v0.10.33.4): si apre SUBITO dalla copia salvata sul dispositivo.
 // La versione nuova la scarica la pagina (controllo «Nuova versione»): qui viene salvata prima di rispondere,
 // così il pulsante verde ricarica all'istante la versione già scaricata.
 const C='solutioncad-v2';
@@ -7,6 +7,7 @@ self.addEventListener('install',e=>self.skipWaiting());
 // all'attivazione: la copia salvata della pagina diventa quella del sito (le copie vecchie sotto altri nomi si buttano),
 // così non si riapre mai una versione vecchia rimasta in memoria da un'installazione precedente
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  try{for(const n of await caches.keys())if(n!==C)await caches.delete(n)}catch(_){}
   try{const c=await caches.open(C);const x=await fetch(HOME,{cache:'no-store'});if(x.ok){await c.put(HOME,x.clone());
     for(const k of await c.keys()){const u=new URL(k.url);if(u.origin===location.origin&&k.url!==HOME&&(u.pathname.endsWith('/')||u.pathname.endsWith('.html')))await c.delete(k)}}}catch(_){}
   await self.clients.claim()})()));
@@ -14,7 +15,8 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 const keyOf=(u,nav)=>(nav||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html'))&&u.href.startsWith(HOME.replace(/\/$/,''))?HOME:null;
 const store=(k,x)=>x&&x.ok&&x.type!=='opaqueredirect'?caches.open(C).then(c=>c.put(k,x.clone())).then(()=>x,()=>x):x;
 const fromNet=(r,k)=>fetch(r,{cache:'no-store'}).then(x=>store(k,x));
-const saved=(r,k)=>caches.match(k).then(h=>h||caches.match(r,{ignoreSearch:true}));
+// SOLO nella cache di adesso: caches.match cercava anche nelle cache delle versioni vecchie (solutioncad-v1 = rel. 9.15)
+const saved=(r,k)=>caches.open(C).then(c=>c.match(k).then(h=>h||c.match(r,{ignoreSearch:true})));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url),cdn=u.hostname==='cdn.jsdelivr.net';
   if(u.origin!==location.origin&&!cdn)return;
