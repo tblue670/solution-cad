@@ -359,7 +359,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.31.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.31.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -674,7 +674,9 @@ function cgAsk(c,id,wf){const e1=edgeById(c.ref),e2=edgeById(id);if(!e1||!e2)ret
 function cgDo(id1,p1,id2,p2,T,D,oA,oB){const e1=edgeById(id1),e2=edgeById(id2);if(!e1||!e2)return null;
   const CA=cgComp(id1),CB=cgComp(id2),N=NM(),cen=C=>{let x=0,y=0,k=0;for(const i of C.Nd){const n=N[i];if(n){x+=n.x;y+=n.y;k++}}return{x:x/k,y:y/k}};
   const nrm=e=>{const M=NM(),A=M[e.a],B=M[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1;return{A,u:{x:(B.x-A.x)/L,y:(B.y-A.y)/L},n:{x:-(B.y-A.y)/L,y:(B.x-A.x)/L}}};
-  const side=(e,C)=>{const g=nrm(e),c=cen(C);return((c.x-g.A.x)*g.n.x+(c.y-g.A.y)*g.n.y)>0?1:-1};
+  const side=(e,C)=>{const g=nrm(e),M=NM(),B=M[e.b],m={x:(g.A.x+B.x)/2,y:(g.A.y+B.y)/2},k=(+e.th||30)/2+3,RM=rooms().filter(r=>(r.edges||[]).some(x=>(x.id??x)===e.id||x===e.id));
+    for(const s of [1,-1]){const q={x:m.x+g.n.x*k*s,y:m.y+g.n.y*k*s};if(RM.some(r=>pip(q.x,q.y,r.net||r.poly)))return s}
+    const c=cen(C);return((c.x-g.A.x)*g.n.x+(c.y-g.A.y)*g.n.y)>0?1:-1};
   const s1=side(e1,CA),s2=side(e2,CB),g1=nrm(e1),o1={x:-s1*g1.n.x,y:-s1*g1.n.y};
   const F1=faceGeo(id1,s1>0?'P':'M');if(!F1){flash('Muro non valido');return null}
   const near=(F,p)=>Math.hypot(F.A.x-p.x,F.A.y-p.y)<=Math.hypot(F.B.x-p.x,F.B.y-p.y)?[F.A,F.B]:[F.B,F.A];const [c1,c1o]=near(F1,p1);
@@ -6203,7 +6205,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.31.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.31.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7016,13 +7018,15 @@ function svReconstruct(){const s=svS(),t=s.t/100,walls=svW().sort((a,b)=>a.id-b.
   if(LK.length&&comps.size>1){const l0=LK[0],r0=l0.k==='wall'?fd(svE(l0.eO).a):fd(svE(s.o.find(o=>o.id===l0.to).e).a);const done=new Set([r0]);
     const doorAt=(o,P)=>{const e=svE(o.e),A=P(e.a),B=P(e.b),L=Math.hypot(B.x-A.x,B.y-A.y)||1,u={x:(B.x-A.x)/L,y:(B.y-A.y)/L},cA=cOf(e,e.a),cB=cOf(e,e.b),w=o.w/100;
       const s0=o.d!=null?(o.ref==='b'?L-(cB+o.d/100+w/2):cA+o.d/100+w/2):cA+(o.t!=null?o.t:.5)*(L-cA-cB);return{p:{x:A.x+u.x*s0,y:A.y+u.y*s0},u,e}};
-    const nrm=(D,list,P)=>{const g=list.reduce((a,i)=>({x:a.x+P(i).x/list.length,y:a.y+P(i).y/list.length}),{x:0,y:0});let n={x:-D.u.y,y:D.u.x};if((g.x-D.p.x)*n.x+(g.y-D.p.y)*n.y<0)n={x:-n.x,y:-n.y};return n};
+    const FC=svFaces(),nrm=(D,list,P,e)=>{let n={x:-D.u.y,y:D.u.x};const f=e&&FC.find(f=>f.edges.some(d=>d.e&&d.e.id===e.id)),poly=f&&f.edges.map(d=>P(d.from)).filter(Boolean);
+      if(poly&&poly.length>=3){const k=0.05,q={x:D.p.x+n.x*k,y:D.p.y+n.y*k};if(!pip(q.x,q.y,poly))n={x:-n.x,y:-n.y};return n}
+      const g=list.reduce((a,i)=>({x:a.x+P(i).x/list.length,y:a.y+P(i).y/list.length}),{x:0,y:0});if((g.x-D.p.x)*n.x+(g.y-D.p.y)*n.y<0)n={x:-n.x,y:-n.y};return n};
     for(let it=0;it<=LK.length;it++){let prog=false;
       LK.forEach(l=>{
         if(l.k==='wall'){let eO=svE(l.eO),eN=svE(l.eN),rO=fd(eO.a),rN=fd(eN.a);if(rN===rO)return;if(done.has(rN)&&!done.has(rO))return;if(!done.has(rO)||done.has(rN))return;
           const Pp=i=>placed.get(i),Pl=i=>pos.get(i),ref=l.ref===eO.b?eO.b:eO.a,oth=ref===eO.a?eO.b:eO.a;
-          const Po=Pp(ref),Qo=Pp(oth),Lo=Math.hypot(Qo.x-Po.x,Qo.y-Po.y)||1,u={x:(Qo.x-Po.x)/Lo,y:(Qo.y-Po.y)/Lo},n1=nrm({p:Po,u},comps.get(rO),Pp);
-          const A=Pl(eN.a),B=Pl(eN.b),LN=Math.hypot(B.x-A.x,B.y-A.y)||1,n2=nrm({p:A,u:{x:(B.x-A.x)/LN,y:(B.y-A.y)/LN}},comps.get(rN),Pl);
+          const Po=Pp(ref),Qo=Pp(oth),Lo=Math.hypot(Qo.x-Po.x,Qo.y-Po.y)||1,u={x:(Qo.x-Po.x)/Lo,y:(Qo.y-Po.y)/Lo},n1=nrm({p:{x:(Po.x+Qo.x)/2,y:(Po.y+Qo.y)/2},u},comps.get(rO),Pp,eO);
+          const A=Pl(eN.a),B=Pl(eN.b),LN=Math.hypot(B.x-A.x,B.y-A.y)||1,n2=nrm({p:{x:(A.x+B.x)/2,y:(A.y+B.y)/2},u:{x:(B.x-A.x)/LN,y:(B.y-A.y)/LN}},comps.get(rN),Pl,eN);
           const phi=Math.atan2(-n1.y,-n1.x)-Math.atan2(n2.y,n2.x),c=Math.cos(phi),sn=Math.sin(phi),rot=q=>({x:(q.x-A.x)*c-(q.y-A.y)*sn,y:(q.x-A.x)*sn+(q.y-A.y)*c});
           const b2=rot(B),st=b2.x*u.x+b2.y*u.y>=0?eN.a:eN.b,s0=st===eN.a?{x:0,y:0}:b2;
           const cO=cOf(eO,ref),cN=cOf(eN,st),t1=eO.t>0?eO.t/100:t,t2=eN.t>0?eN.t/100:t,off=t1/2+t2/2-(l.D>0?l.D/100:t),along=cO+(l.d||0)/100-cN;
@@ -7030,7 +7034,7 @@ function svReconstruct(){const s=svS(),t=s.t/100,walls=svW().sort((a,b)=>a.id-b.
           comps.get(rN).forEach(i=>{const r=rot(Pl(i));placed.set(i,{x:tg.x+r.x-s0.x,y:tg.y+r.y-s0.y})});done.add(rN);prog=true;return}
         const oN=s.o.find(o=>o.id===l.o),oO=s.o.find(o=>o.id===l.to),rN=fd(svE(oN.e).a),rO=fd(svE(oO.e).a);if(rN===rO)return;
         let fix,mov,of,om;if(done.has(rO)&&!done.has(rN)){fix=rO;mov=rN;of=oO;om=oN}else if(done.has(rN)&&!done.has(rO)){fix=rN;mov=rO;of=oN;om=oO}else return;
-        const Pp=i=>placed.get(i),Pl=i=>pos.get(i),D1=doorAt(of,Pp),D2=doorAt(om,Pl),n1=nrm(D1,comps.get(fix),Pp),n2=nrm(D2,comps.get(mov),Pl);
+        const Pp=i=>placed.get(i),Pl=i=>pos.get(i),D1=doorAt(of,Pp),D2=doorAt(om,Pl),n1=nrm(D1,comps.get(fix),Pp,D1.e),n2=nrm(D2,comps.get(mov),Pl,D2.e);
         const phi=Math.atan2(-n1.y,-n1.x)-Math.atan2(n2.y,n2.x),c=Math.cos(phi),sn=Math.sin(phi);
         const t1=D1.e.t>0?D1.e.t/100:t,t2=D2.e.t>0?D2.e.t/100:t,TT=l.T>0?l.T/100:t,off=t1/2+t2/2-TT,tg={x:D1.p.x+n1.x*off,y:D1.p.y+n1.y*off};
         comps.get(mov).forEach(i=>{const q=Pl(i),dx=q.x-D2.p.x,dy=q.y-D2.p.y;placed.set(i,{x:tg.x+dx*c-dy*sn,y:tg.y+dx*sn+dy*c})});done.add(mov);prog=true});
@@ -7078,9 +7082,9 @@ function svScPos(){const R=svRec();if(!R)return null;const k=1/(svRatio()/100);c
 function svPts(){if(SV.view==='sc'){const m=svScPos();if(m)return id=>m.get(id)||svN(id)}return id=>svN(id)}
 function svFit(){const s=svS(),P=svPts(),pts=s.n.map(n=>P(n.id)).filter(Boolean),r=SV.cv.getBoundingClientRect();
   if(!pts.length){SV.vs=1;SV.vx=r.width/2;SV.vy=r.height/2;return}
-  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),w=Math.max(...xs)-Math.min(...xs)||1,h=Math.max(...ys)-Math.min(...ys)||1,k=Math.min(3,Math.max(.15,Math.min((r.width-80)/w,(r.height-160)/h)));
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),w=Math.max(...xs)-Math.min(...xs)||1,h=Math.max(...ys)-Math.min(...ys)||1,k=Math.min(3,Math.max(.002,Math.min((r.width-80)/w,(r.height-160)/h)));
   SV.vs=k;SV.vx=r.width/2-(Math.min(...xs)+w/2)*k;SV.vy=r.height/2-(Math.min(...ys)+h/2)*k}
-function svZoom(k,x,y){const w=svToW(x,y);SV.vs=Math.max(.05,Math.min(20,SV.vs*k));SV.vx=x-w.x*SV.vs;SV.vy=y-w.y*SV.vs;svDraw()}
+function svZoom(k,x,y){const w=svToW(x,y);SV.vs=Math.max(.002,Math.min(20,SV.vs*k));SV.vx=x-w.x*SV.vs;SV.vy=y-w.y*SV.vs;svDraw()}
 function svSnap(){return JSON.stringify(svS())}
 function svRec0(){SV.U.push(svSnap());if(SV.U.length>200)SV.U.shift();SV.R=[]}
 function svUndo(){if(!SV.U.length){svMsg('Niente da annullare');return}SV.R.push(svSnap());S.sv=JSON.parse(SV.U.pop());SV.from=null;SV.ls=null;svCloseCard();svSave()}
@@ -7142,8 +7146,8 @@ function svDraw(){if(!SV.on)return;const g=SV.g,cv=SV.cv,W=cv.clientWidth,H=cv.c
   if(!s.n.length){g.fillStyle=dark?'#8f97a3':'#6b7380';g.font='15px system-ui,sans-serif';g.textAlign='center';const L=[];('Disegna la stanza a mano: tocca gli angoli uno dopo l\'altro, poi tocca ogni muro e scrivi la misura (interna, muro-muro)').split(' ').forEach(w=>{const c=L.length?L[L.length-1]+' '+w:w;if(L.length&&g.measureText(c).width>W-40)L.push(w);else if(L.length)L[L.length-1]=c;else L.push(w)});L.forEach((t,i)=>g.fillText(t,W/2,H/2+(i-(L.length-1)/2)*21))}}
 function svLbl(g,t,x,y,col,on){if(SV.lq){SV.lq.push({t,x,y,col,on,p:on?0:SV.lp||1});return}svLbl0(g,t,x,y,col,on)}
 function svLblFlush(g){const q=SV.lq;SV.lq=null;if(!q)return;q.sort((a,b)=>a.p-b.p);const done=[];g.font='600 13px system-ui,sans-serif';
-  q.forEach(L=>{const w=g.measureText(L.t).width+12,h=22,hit=(x,y)=>done.some(r=>Math.abs(r.x-x)<(r.w+w)/2&&Math.abs(r.y-y)<(r.h+h)/2);
-    const tries=[[0,0],[0,-24],[0,24],[w*.6+8,0],[-w*.6-8,0]];let ok=null;for(const [dx,dy] of tries){if(!hit(L.x+dx,L.y+dy)){ok=[dx,dy];break}}
+  q.forEach(L=>{const w=g.measureText(L.t).width+16,h=24,hit=(x,y)=>done.some(r=>Math.abs(r.x-x)<(r.w+w)/2&&Math.abs(r.y-y)<(r.h+h)/2);
+    const tries=[[0,0],[0,-27],[0,27],[w*.6+12,0],[-w*.6-12,0],[0,-52],[0,52],[w*.6+12,-27],[-w*.6-12,27]];let ok=null;for(const [dx,dy] of tries){if(!hit(L.x+dx,L.y+dy)){ok=[dx,dy];break}}
     if(!ok){if(!L.on)return;ok=[0,0]}done.push({x:L.x+ok[0],y:L.y+ok[1],w,h});svLbl0(g,L.t,L.x+ok[0],L.y+ok[1],L.col,L.on)})}
 function svLbl0(g,t,x,y,col,on){g.font=(on?'700 ':'600 ')+'13px system-ui,sans-serif';const w=g.measureText(t).width+10;g.fillStyle=on?col:'rgba(255,255,255,.92)';g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.roundRect(x-w/2,y-10,w,20,4);g.fill();g.stroke();g.fillStyle=on?'#fff':col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+.5)}
 function svOpT(o,e){if(o.d!=null&&e.L>0){const f=(o.d+o.w/2)/e.L;return Math.max(.04,Math.min(.96,o.ref==='b'?1-f:f))}return o.t}
@@ -7197,7 +7201,7 @@ function svOpenDLink(oN,oO){const s=svS(),eA=svE(s.o.find(x=>x.id===oN).e),eB=sv
   <label>Spessore del muro alla porta (cm) · si misura sulla spalletta<input id="svLT" inputmode="decimal" value="${svF(tv)}"></label>
   <div class="row"><button class="b" id="svCx">Annulla</button><button class="b on" id="svOk">Collega</button></div>`);
   $('svCx').onclick=()=>svCloseCard();$('svOk').onclick=()=>{const T=svNum($('svLT').value);if(!(T>=2&&T<=150)){svMsg('Scrivi lo spessore del muro (es. 30)');return}svRec0();
-    const fd=svRoot(),rn=fd(eA.a);s.links=(s.links||[]).filter(l=>!svLinkOf(l,rn,fd));s.links.push({o:oN,to:oO,T});eA.t=T;eB.t=T;svToScale();svFit();svCloseCard();SV.tool='sel';svSave();svMsg('Stanze collegate dalla porta')}}
+    const fd=svRoot(),rn=fd(eA.a);s.links=(s.links||[]).filter(l=>!svLinkOf(l,rn,fd));s.links.push({o:oN,to:oO,T});eA.t=T;eB.t=T;const rt=svLinkTurn(eB,eA);svToScale();svFit();svCloseCard();SV.tool='sel';svSave();svMsg('Stanze collegate dalla porta'+(rt?' · la stanza nuova è stata girata di '+svF(Math.abs(rt))+'°':''))}}
 function svOpenWLink(eNid,eOid){const s=svS(),eN=svE(eNid),eO=svE(eOid),old=(s.links||[]).find(l=>l.k==='wall'&&l.eN===eNid&&l.eO===eOid);let ref=old&&old.ref!=null?old.ref:eO.a;
   SV.card={k:'wlink',eN:eNid,eO:eOid,ref};const show=()=>svCardShow(`<div class="svh">Collega le stanze dal muro<small>il muro della stanza nuova sta di fronte al muro della stanza già rilevata</small></div>
   <label>Distanza tra le due facce (cm) · se le stanze si toccano è lo spessore del muro<input id="svLD" inputmode="decimal" value="${svF(old?old.D:(eO.t>0?eO.t:s.t))}"></label>
@@ -7207,8 +7211,16 @@ function svOpenWLink(eNid,eOid){const s=svS(),eN=svE(eNid),eO=svE(eOid),old=(s.l
   $('svCard').querySelectorAll('[data-lr]').forEach(b=>b.onclick=()=>{ref=b.dataset.lr==='a'?eO.a:eO.b;SV.card.ref=ref;$('svCard').querySelectorAll('[data-lr]').forEach(x=>x.classList.toggle('on',x===b));svDraw()});
   $('svCx').onclick=()=>svCloseCard();$('svOk').onclick=()=>{const D=svNum($('svLD').value),dv=String($('svLd').value).trim().replace(',','.'),d=dv===''?0:parseFloat(dv);
     if(!(D>=2&&D<=3000)){svMsg('Scrivi la distanza tra le facce (es. 30)');return}if(!isFinite(d)){svMsg('Scrivi lo scostamento (0 se allineati)');return}svRec0();
-    const fd=svRoot(),rn=fd(eN.a);s.links=(s.links||[]).filter(l=>!svLinkOf(l,rn,fd));s.links.push({k:'wall',eN:eNid,eO:eOid,D,d,ref});if(D<70){eN.t=D;eO.t=D}
-    svToScale();svFit();svCloseCard();SV.tool='sel';svSave();svMsg(D<70?'Stanze collegate dal muro in comune':'Stanze collegate attraverso il corridoio')}}
+    const fd=svRoot(),rn=fd(eN.a);s.links=(s.links||[]).filter(l=>!svLinkOf(l,rn,fd));s.links.push({k:'wall',eN:eNid,eO:eOid,D,d,ref});if(D<70){eN.t=D;eO.t=D}const rt=svLinkTurn(eO,eN);
+    svToScale();svFit();svCloseCard();SV.tool='sel';svSave();svMsg((D<70?'Stanze collegate dal muro in comune':'Stanze collegate attraverso il corridoio')+(rt?' · la stanza nuova è stata girata di '+svF(Math.abs(rt))+'°':''))}}
+/* v0.10.31.4: gira la stanza di eMov (direzioni dei muri e schizzo) perché il suo muro guardi il muro eFix; restituisce i gradi */
+function svLinkTurn(eFix,eMov){const s=svS(),FC=svFaces(),fd=svRoot(),out=e=>{const A=svN(e.a),B=svN(e.b),L=Math.hypot(B.x-A.x,B.y-A.y)||1,ns={x:-(B.y-A.y)/L,y:(B.x-A.x)/L},m={x:(A.x+B.x)/2,y:(A.y+B.y)/2};
+    const f=FC.find(f=>f.edges.some(d=>d.e&&d.e.id===e.id)),poly=f&&f.edges.map(d=>svN(d.from));let sg=1;if(poly&&poly.length>=3){const k=L*0.02;if(pip(m.x+ns.x*k,m.y+ns.y*k,poly))sg=-1}
+    const th=(e.dir||0)*SVD2R;return Math.atan2(sg*Math.cos(th),-sg*Math.sin(th))};
+  let d=(out(eFix)+Math.PI-out(eMov))*180/Math.PI;d=((d%360)+540)%360-180;d=Math.round(d*10)/10;if(Math.abs(d)<0.5)return 0;
+  const r=fd(eMov.a),W=svW().filter(e=>fd(e.a)===r),ids=new Set();W.forEach(e=>{e.dir=svNorm((e.dir||0)+d);ids.add(e.a);ids.add(e.b)});
+  const N=s.n.filter(n=>ids.has(n.id)),cx=N.reduce((a,n)=>a+n.x,0)/N.length,cy=N.reduce((a,n)=>a+n.y,0)/N.length,c=Math.cos(d*SVD2R),sn=Math.sin(d*SVD2R);
+  N.forEach(n=>{const x=n.x-cx,y=n.y-cy;n.x=cx+x*c-y*sn;n.y=cy+x*sn+y*c});return d}
 /* un collegamento «appartiene» alla stanza nuova rn: ricollegarla sostituisce il vecchio */
 function svLinkOf(l,rn,fd){const s=svS();if(l.k==='wall'){const e=svE(l.eN);return e&&fd(e.a)===rn}const o=s.o.find(x=>x.id===l.o),e=o&&svE(o.e);return e&&fd(e.a)===rn}
 
@@ -7217,7 +7229,7 @@ function svCloseCard(){SV.card=null;SV.sh=null;const c=$('svCard');if(c){c.style
 /* v0.10.30.3 · scheda bassa: campi a «pastiglia» + tastierino proprio (niente tastiera del telefono che copre il disegno) */
 function svFitAbove(c){const s=svS(),P=svPts(),fd=svRoot(),sh=SV.sh&&SV.sh.fields?new Set(SV.sh.fields.map(f=>f.id)):null,rs=new Set((s.d||[]).filter(d=>!sh||sh.has(d.id)).map(d=>fd(d.a))),pts=s.n.filter(n=>rs.has(fd(n.id))).map(n=>P(n.id)).filter(Boolean);if(!pts.length)return;
   const vr=SV.cv.getBoundingClientRect(),cr=c.getBoundingClientRect(),top=70,bot=cr.top-vr.top-36,W=vr.width-70,H=bot-top;if(H<80)return;
-  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),w=Math.max(...xs)-Math.min(...xs)||1,h=Math.max(...ys)-Math.min(...ys)||1,k=Math.min(SV.vs,Math.max(.05,Math.min(W/w,H/h)));
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),w=Math.max(...xs)-Math.min(...xs)||1,h=Math.max(...ys)-Math.min(...ys)||1,k=Math.min(SV.vs,Math.max(.002,Math.min(W/w,H/h)));
   SV.vs=k;SV.vx=vr.width/2-(Math.min(...xs)+w/2)*k;SV.vy=top+H/2-(Math.min(...ys)+h/2)*k}
 function svSheet(o){const c=$('svCard');SV.sh=o;o.ai=o.ai||0;o.fields.forEach(f=>{f.txt=f.v!=null&&f.v!==''?String(f.v).replace('.',','):'';f.fresh=true});
   c.classList.add('sh');c.style.display='block';svSheetRender();svReveal();svSync()}
