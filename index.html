@@ -326,7 +326,7 @@ body.vo #bot,body.vo #fab,body.vo #svBack{display:none!important}
 #sb .b{height:28px;min-width:30px;font-size:12.5px;color:#d7dbe0;background:transparent;border:1px solid #444a53;border-radius:4px;padding:0 9px}#sb .b:hover{background:#3a4048}#sb .b.on{background:#3d4652;color:#fff}
 #sb .sp{flex:1;min-width:4px}
 #sbAid{display:flex;gap:3px;margin-left:6px;padding-left:6px;border-left:1px solid #444a53}#sbAid .b.k{flex-direction:row;height:28px;min-width:0;padding:0 7px;gap:4px;font-size:12px}#sbAid .b.k i{font-style:normal;font-size:14px;line-height:1}#sbAid .b.k i svg.ic{width:16px;height:16px;vertical-align:middle}#sbAid .b.k.on{background:#1c5f9e;border-color:#3d8bd6;color:#fff}#sbAid .b.k.snoff{opacity:.75}
-body.bar-u #bot #eGrid,body.bar-u #bot #eSnap,body.bar-u #bot #bKp{display:none!important}body.vo #sbAid .b.k span{display:none}#bRul span,#bSnap span,#bGrid span{display:none}#bOrtho:not(.on) span{display:none}#sbAid .b.k{padding:0 7px}
+body.bar-u #bot #eGrid,body.bar-u #bot #eSnap,body.bar-u #bot #bKp,body.bar-u #bot #bUp{display:none!important}body.vo #sbAid .b.k span{display:none}#bRul span,#bSnap span,#bGrid span{display:none}#bOrtho:not(.on) span{display:none}#sbAid .b.k{padding:0 7px}
 #sb #bFloor,#sb #bLay,#sb #bFz{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#sbAid{flex:0 0 auto}#zm{flex:0 0 auto}
 @media(max-width:1100px){#sbSc{display:none}#sb .b{padding:0 7px}}
 body.bar-u #gFix .b.k span{display:none}body.bar-u #gFix .b.k{min-width:46px;padding:0 5px}body.bar-u #gFix .b.k.on{box-shadow:inset 0 -3px 0 #3d8bd6}
@@ -370,7 +370,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.33.5</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.34</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -865,10 +865,17 @@ function rooms(){
       const D=pcDiff([rg(net)],cps.map(c=>rg(c.pts)));const r0=res[res.length-1];r0.area=mpArea(D)/10000;r0.cpA=Math.abs(An)/10000-r0.area;
       if(D.length===1&&D[0].length===1)r0.netCp=D[0][0].slice(0,-1).map(([x,y])=>({x,y}))}}
   }
+  for(const r of res){const inO=(x,y)=>res.some(o=>o!==r&&o.area<r.area&&pip(x,y,o.net));if(!pip(r.cx,r.cy,r.net)||inO(r.cx,r.cy)){const q=rmPole(r.net,inO,{x:r.cx,y:r.cy});if(q){r.cx=q.x;r.cy=q.y}}}
   res.sort((a,b)=>(a.cy-b.cy)||(a.cx-b.cx));res.forEach((r,i)=>{r.name='Locale '+(i+1);r._others=res});
-  if(S.rmi&&S.rmi.length)for(const r of res){const i=rmInfo(r);if(i){if(String(i.n||'').trim())r.name=String(i.n).trim();else if(RDEST[i.d])r.name=RDEST[i.d].n}}
+  if(S.rmi&&S.rmi.length)for(const r of res){const i=rmInfo(r);if(i&&i.lx!=null&&pip(i.lx,i.ly,r.net)){r.lx=i.lx;r.ly=i.ly}if(i){if(String(i.n||'').trim())r.name=String(i.n).trim();else if(RDEST[i.d])r.name=RDEST[i.d].n}}
   return res;
 }
+/* v0.10.34: punto dentro il poligono il più lontano dai bordi (griglia + raffinamento), escluso dov'è un altro locale */
+function rmPole(P,bad,c0){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of P){x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)}
+  const dE=(x,y)=>{let m=1e9;for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length],vx=b.x-a.x,vy=b.y-a.y,L2=vx*vx+vy*vy||1,u=Math.max(0,Math.min(1,((x-a.x)*vx+(y-a.y)*vy)/L2));m=Math.min(m,Math.hypot(a.x+u*vx-x,a.y+u*vy-y))}return m};
+  const C=[],n=40,sx=(x1-x0)/n,sy=(y1-y0)/n;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const x=x0+i*sx,y=y0+j*sy;if(!pip(x,y,P)||(bad&&bad(x,y)))continue;C.push({x,y,d:dE(x,y)})}
+  if(!C.length)return null;const m=Math.max(...C.map(q=>q.d)),c=c0||{x:(x0+x1)/2,y:(y0+y1)/2};let best=null,bd=1e18;
+  for(const q of C)if(q.d>=m*0.8){const d=Math.hypot(q.x-c.x,q.y-c.y);if(d<bd){bd=d;best=q}}return best&&{x:best.x,y:best.y}} /* la più vicina al baricentro tra quelle comode per la scritta */
 const fm2=v=>v.toFixed(2).replace('.',',');
 const fq=(q,u)=>u==='pz'?String(Math.round(q)):fm2(q);
 
@@ -1001,14 +1008,14 @@ function render0(){try{sbUpd()}catch(_){}
     g.strokeStyle=sel.has(e.id)?'#e8590c':e.imp?(dark?'#9aa3ad':'#56606b'):TH.line;g.lineWidth=sel.has(e.id)?(e.imp?2:3):e.imp?1.2:2;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
   // nomi e superfici dei locali
   const wideOf=P2=>{let a=1e9,b=-1e9;for(const q of P2){const t=toS(q.x,q.y).x;a=Math.min(a,t);b=Math.max(b,t)}return b-a};
-  lyAl('e',{kind:'wall'});for(const rm of lyMurV()&&!S.nmOff?RM:[]){const c=toS(rm.cx,rm.cy);g.textAlign='center';g.textBaseline='middle';if(wideOf(rm.net)<60)continue;
-    g.fillStyle=TH.roomTx;g.font='600 13px system-ui,sans-serif';hText(rm.name,c.x,c.y-8);
+  RMLB=[];lyAl('e',{kind:'wall'});for(const rm of lyMurV()&&!S.nmOff?RM:[]){const c=toS(rm.lx??rm.cx,rm.ly??rm.cy);g.textAlign='center';g.textBaseline='middle';if(wideOf(rm.net)<60)continue;
+    g.fillStyle=TH.roomTx;g.font='600 13px system-ui,sans-serif';{const w=Math.max(60,g.measureText(rm.name).width+16);RMLB.push({k:rmKey(rm),x:c.x-w/2,y:c.y-18,w,h:36})}if(RMDRAG&&RMDRAG===rmKey(rm)){g.save();g.strokeStyle='#3d8bd6';g.setLineDash([4,3]);g.strokeRect(c.x-RMLB[RMLB.length-1].w/2,c.y-18,RMLB[RMLB.length-1].w,36);g.restore()}hText(rm.name,c.x,c.y-8);
     g.font='12px system-ui,sans-serif';hText(fm2(rm.area)+' m²',c.x,c.y+8)}
   // etichette aree
   {const cnt={};for(const a of S.nmOff?[]:AR){if(!lyV('a',a))continue;if(a.type==='sla'&&!selA.has(a.id))continue;lyAl('a',a);const P2=areaPoly(a,RM);let cx=0,cy=0;const A2=shoe(P2);
     if(Math.abs(A2)>1){for(let k=0;k<P2.length;k++){const p=P2[k],q=P2[(k+1)%P2.length],f=p.x*q.y-q.x*p.y;cx+=(p.x+q.x)*f;cy+=(p.y+q.y)*f}cx/=6*A2;cy/=6*A2}
     const key=a.link?a.link.join(','):'a'+a.id;const k=cnt[key]=(cnt[key]||0)+1;
-    const c=toS(cx,cy),off=a.link?14+k*16:(k-1)*16;
+    let c=toS(cx,cy);const off=a.link?14+k*16:(k-1)*16;if(a.link){const rl=RM.find(r=>rmKey(r)===key);if(rl)c=toS(rl.lx??rl.cx,rl.ly??rl.cy)}
     g.textAlign='center';g.textBaseline='middle';g.font=(selA.has(a.id)?'700 ':'')+'12px system-ui,sans-serif';g.fillStyle=selA.has(a.id)?'#c2410c':TH.roomTx;
     const lt=`${isHole(a)?'− Foro ('+ATY[a.type]+', '+HDM[a.dm||'self']+')':AIC[a.type]+' '+ATY[a.type]}${a.link?'':' · '+aName(a)}${finOf(a)&&a.type!=='lib'?' · '+finOf(a):a.type==='lib'?' · '+finOf(a):''}${a.link?'':' · '+fm2(Math.abs(A2)/10000)+' m²'}`;if(g.measureText(lt).width+8<=wideOf(P2))hText(lt,c.x,c.y+off)}}
   lyRst();drawOps();lyRst();
@@ -3853,6 +3860,7 @@ cv.addEventListener('pointerdown',ev=>{
   if(CMD&&cmdWants()){const pt=!['sel','pickE','pickE1','pickE2'].includes(CMD.step);act={k:'cmd',touch,sx,sy,pt,ox:V.ox,oy:V.oy,moved:false};if(!pt)CMD.hov={x:sx,y:sy};if(pt)cmdCursor(sx,sy,touch);render();return}
   if(tool==='line'){act={k:'line',touch};setCursor(sx,sy,touch);render();return}
   if(pick){act={k:'pick',touch,sx,sy};setCursor(sx,sy,touch,null,true);render();return}
+  if(tool==='sel'&&!CMD&&!PRT){const lb=RMLB.find(b=>sx>=b.x&&sx<=b.x+b.w&&sy>=b.y&&sy<=b.y+b.h);if(lb){act={k:'rmlbl',key:lb.k,sx,sy,touch,started:false};return}}
   {const oh=selOp!=null?opHits.find(b=>sx>=b.x-6&&sx<=b.x+b.w+6&&sy>=b.y-6&&sy<=b.y+b.h+6):null;if(oh){act={k:'oplbl',id:oh.id,which:oh.k,sx,sy};return}
    let oid=selOp!=null?opAt(toW(sx,sy),(touch?34:14)/V.sc,true,selOp):null;if(oid==null)oid=opAt(toW(sx,sy),(touch?16:9)/V.sc);if(oid==null&&!stairAt(toW(sx,sy)))oid=opAt(toW(sx,sy),(touch?16:9)/V.sc,true);if(oid!=null){act={k:'opdrag',id:oid,touch,started:false,sx,sy};return}}
   if(selCp!=null){const c=cpFoot().find(x=>x.w.id===selCp);if(c&&(cpAtW(toW(sx,sy),(touch?8:5)/V.sc)||{}).w===c.w){act={k:'cpmove',id:selCp,touch,started:false,sx,sy,w0:toW(sx,sy),p0:c.w.pts.map(q=>({...q}))};return}}
@@ -3879,6 +3887,8 @@ cv.addEventListener('pointermove',ev=>{
   if(!act&&ev.pointerType==='mouse')hoverAt(sx,sy);
   if(!act){if(ev.pointerType==='mouse'&&CMD&&cmdWants()&&['pickE','pickE1','pickE2'].includes(CMD.step)){CMD.hov={x:sx,y:sy};render();return}if(ev.pointerType==='mouse'&&CMD&&cmdWants()&&!['sel','pickE','pickE1','pickE2'].includes(CMD.step)){cmdCursor(sx,sy,false);render();return}if(ev.pointerType==='mouse'&&tool==='line'){setCursor(sx,sy,false);render()}return}
   if((act.k==='calpt'||act.k==='rwtap')&&Math.hypot(sx-act.sx,sy-act.sy)>8)act.k='pan';
+  if(act.k==='rmlbl'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<8)return;const rm=rooms().find(r=>rmKey(r)===act.key);if(!rm)return;const w=toW(sx,sy);if(!pip(w.x,w.y,rm.net))return;
+    if(!act.started){pushUndo();act.started=true}const i=rmInfo(rm,true);i.lx=r1(w.x);i.ly=r1(w.y);RMDRAG=act.key;render();return}
   if(act.k==='prdrag'){const w=toW(sx,sy);PRM.c={x:act.c0.x+w.x-act.w0.x,y:act.c0.y+w.y-act.w0.y};render();return}
   if(act.k==='caldrag'){const c=calById(P&&P.id),w=toW(sx,sy);if(c){c.x=act.x0+w.x-act.w0.x;c.y=act.y0+w.y-act.w0.y;act.moved=true;render()}return}
   if(act.k==='pan'){if(Math.hypot(sx-act.sx,sy-act.sy)>5)act.mv=1;if(act.b!==2||act.mv){V.ox=act.ox+sx-act.sx;V.oy=act.oy+sy-act.sy;cv.style.cursor='grabbing';render()}}
@@ -3922,6 +3932,7 @@ cv.addEventListener('pointermove',ev=>{
   else if(act.k==='tap'){if(!act.moved&&Math.hypot(sx-act.sx,sy-act.sy)>7)act.moved=true;if(act.moved){V.ox=act.ox+sx-act.sx;V.oy=act.oy+sy-act.sy;render()}}
   else if(act.k==='box'){act.ex=sx;act.ey=sy;if(!act.moved&&Math.hypot(sx-act.sx,sy-act.sy)>6)act.moved=true;render()}
 });
+let RMLB=[],RMDRAG=null;
 function endPtr(ev,cancel){
   ptr.delete(ev.pointerId);
   if(gest){if(ptr.size<2)gest=null;act=null;BOX=null;return}
@@ -3931,6 +3942,7 @@ function endPtr(ev,cancel){
   if(cancel){cursor=null;render();return}
   if(a.k==='calpt'){calTap(toW(a.sx,a.sy),a.sx,a.sy);return}
   if(a.k==='rwtap'){rwTap(a.sx,a.sy);return}
+  if(a.k==='rmlbl'){RMDRAG=null;if(a.started)changed();else tapSelect(a.sx,a.sy,a.touch,false);return}
   if(a.k==='prdrag'){S.prC=PRM.c;save();return}
   if(a.k==='caldrag'){if(a.moved){undo.push(a.snap);redo=[];save();renderCalPanel()}return}
   if(a.k==='line'){if(cursor){placePoint(cursor);lsOpen()}if(a.touch)cursor=null;render()}
@@ -6210,7 +6222,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.33.5',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.34',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
