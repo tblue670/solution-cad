@@ -166,15 +166,15 @@ input[type=range]{width:100%}
 #panel .ex .cm-d,#panel .ex .cm-h .cm-d,#panel .ex .num{opacity:.45;text-decoration:line-through}
 #panel .cm-f{border:1px solid rgba(28,126,214,.5);border-radius:8px;padding:8px;margin:6px 0;display:flex;flex-direction:column;gap:4px}
 #panel .cm-f select,#panel .cm-f .txt{width:100%}
-#fab{position:absolute;display:none;gap:6px;z-index:5}
+#fab,#efab{position:absolute;display:none;gap:6px;z-index:5}
 #lstrip{position:absolute;display:none;z-index:6;background:var(--surf);border:1.5px solid var(--acc);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.22);padding:3px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #lstrip .r{display:flex;gap:2px}#lstrip .r+.r{margin-top:2px}
 #lstrip button{min-width:27px;height:30px;border:1px solid var(--bd);border-radius:6px;background:var(--surf);color:var(--ink);font:600 14px system-ui,sans-serif;padding:0 2px;cursor:pointer;touch-action:manipulation}
 #lstrip button.ok{background:var(--acc);color:#fff;border-color:var(--acc);min-width:36px}
 #lstrip .d{flex:1;min-width:92px;height:30px;display:flex;align-items:center;justify-content:flex-end;padding:0 6px;border-radius:6px;background:rgba(11,107,203,.08);font:700 15px system-ui,sans-serif;color:var(--acc);white-space:nowrap}
 #lstrip .d i{font-style:normal;font-weight:500;opacity:.55}
-#fab button{width:46px;height:46px;border-radius:50%;border:2px solid var(--acc);background:var(--surf);color:var(--acc);font-size:21px;box-shadow:0 3px 10px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
-#fab button.u{border-color:var(--mut);color:var(--mut);font-size:19px}
+#efab button,#fab button{width:46px;height:46px;border-radius:50%;border:2px solid var(--acc);background:var(--surf);color:var(--acc);font-size:21px;box-shadow:0 3px 10px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+#efab button.u,#fab button.u{border-color:var(--mut);color:var(--mut);font-size:19px}
 #kp{position:fixed;left:12px;bottom:72px;width:272px;background:var(--surf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:36;display:none;touch-action:none}
 #kp .hd{padding:9px 12px;font-weight:600;font-size:14px;border-bottom:1px solid var(--bd);cursor:move;display:flex;align-items:center}
 #kp .hd span{flex:1}
@@ -326,7 +326,7 @@ body.vo #bot,body.vo #fab,body.vo #svBack{display:none!important}
 #sb .b{height:28px;min-width:30px;font-size:12.5px;color:#d7dbe0;background:transparent;border:1px solid #444a53;border-radius:4px;padding:0 9px}#sb .b:hover{background:#3a4048}#sb .b.on{background:#3d4652;color:#fff}
 #sb .sp{flex:1;min-width:4px}
 #sbAid{display:flex;gap:3px;margin-left:6px;padding-left:6px;border-left:1px solid #444a53}#sbAid .b.k{flex-direction:row;height:28px;min-width:0;padding:0 7px;gap:4px;font-size:12px}#sbAid .b.k i{font-style:normal;font-size:14px;line-height:1}#sbAid .b.k i svg.ic{width:16px;height:16px;vertical-align:middle}#sbAid .b.k.on{background:#1c5f9e;border-color:#3d8bd6;color:#fff}#sbAid .b.k.snoff{opacity:.75}
-body.bar-u #bot #eGrid,body.bar-u #bot #eSnap,body.bar-u #bot #bKp,body.bar-u #bot #bUp{display:none!important}
+body.bar-u #bot #eGrid,body.bar-u #bot #eSnap,body.bar-u #bot #bKp,body.bar-u #bot #bUp,body.efab-on #bot #eKp,body.efab-on #bot #eUp{display:none!important}
 body.bar-u #gEl .b.k,body.bar-u #gElD .b.k,body.bar-u #gElS .b.k{min-width:44px;padding-left:1px;padding-right:1px;letter-spacing:-.1px}body.vo #sbAid .b.k span{display:none}#bRul span,#bSnap span,#bGrid span{display:none}#bOrtho:not(.on) span{display:none}#sbAid .b.k{padding:0 7px}
 #sb #bFloor,#sb #bLay,#sb #bFz{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#sbAid{flex:0 0 auto}#zm{flex:0 0 auto}
 @media(max-width:1100px){#sbSc{display:none}#sb .b{padding:0 7px}}
@@ -371,7 +371,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.34.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.34.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -402,7 +402,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
 <div id="elB"><button class="b" id="elBk">◀ Torna al prospetto</button><button class="b" id="elBx" title="Non tornare">✕</button></div>
-<div id="elev"><div id="ewrap"><canvas id="ecv"></canvas><div id="etnav"><button class="b" id="ePrev" title="Parete precedente">◀</button><div id="etitle"></div><button class="b" id="eNext" title="Parete successiva">▶</button></div><div class="etools"><button class="b" id="eSh" title="Metti il prospetto nella tavola di stampa">➕ Tavola</button><button class="b" id="eFit" title="Adatta">⤢</button><button class="b" id="eX" title="Chiudi il prospetto">✕</button></div></div>
+<div id="elev"><div id="ewrap"><canvas id="ecv"></canvas><div id="efab"><button id="efKp" title="Misure">⌨</button><button class="u" id="efUp" title="Annulla ultimo punto">↶</button></div><div id="etnav"><button class="b" id="ePrev" title="Parete precedente">◀</button><div id="etitle"></div><button class="b" id="eNext" title="Parete successiva">▶</button></div><div class="etools"><button class="b" id="eSh" title="Metti il prospetto nella tavola di stampa">➕ Tavola</button><button class="b" id="eFit" title="Adatta">⤢</button><button class="b" id="eX" title="Chiudi il prospetto">✕</button></div></div>
   <div id="emini" class="win"><div class="mh" id="emHd"><span>Pianta</span><button id="mBig" title="Ingrandisci">⤢</button><button id="mIcon" title="Riduci a icona">—</button><button id="mDock" title="Affianca al prospetto">◫</button></div><canvas id="mcv"></canvas></div></div>
 
 <div id="bot">
@@ -3314,8 +3314,13 @@ function elStep(d){const f=elFace();if(!f)return;const polys=geom(),tgt=d>0?f.B:
 function renderElev(){if(!EL)return;const f=elFace();if(!f)return;const r=ecv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(r.width<2)return;
   const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(ecv.width!==W||ecv.height!==H){ecv.width=W;ecv.height=H}
   const g0=g,V0={ox:V.ox,oy:V.oy,sc:V.sc},lb0=labelBox;g=eg;V.ox=EV.ox;V.oy=EV.oy;V.sc=EV.sc;
-  try{drawElev(f,r,dpr)}finally{g=g0;V.ox=V0.ox;V.oy=V0.oy;V.sc=V0.sc;labelBox=lb0}
+  try{drawElev(f,r,dpr)}finally{g=g0;V.ox=V0.ox;V.oy=V0.oy;V.sc=V0.sc;labelBox=lb0}efabUpd(r);
   const nm=faceName(f);$('etitle').textContent=`▥ Parete ${nm==='esterno'?'esterna':'verso '+nm} · ${fmt(f.L)} × ${fmt(f.H)} cm`;renderMini()}
+/* v0.10.34.4: ⌨ e ↶ tondi vicino all'ultimo punto anche nel prospetto */
+function efabUpd(r){const fb=$('efab');if(!fb)return;const d=EL&&EL.dp,q=d&&(d.pts&&d.pts.length?d.pts[d.pts.length-1]:d.a);
+  const on=!!(q&&q.u!=null&&['poly','rect','op'].includes(EL.tool)&&lastPT!=='mouse');document.body.classList.toggle('efab-on',on);
+  if(!on){if(fb.style.display!=='none'){fb.style.display='none';updBar()}return}const was=fb.style.display==='flex';fb.style.display='flex';const p=eS(q.u,q.v),w=fb.offsetWidth||98,h=fb.offsetHeight||46;
+  let x=p.x+28,y=p.y+28;if(x+w>r.width-4)x=p.x-28-w;if(y+h>r.height-4)y=p.y-28-h;fb.style.left=Math.max(4,x)+'px';fb.style.top=Math.max(4,y)+'px';if(!was)updBar()}
 function drawElev0(f,r,dpr){
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);
   const E=(u,v)=>toS(u,-v),L=f.L,H=f.H;
@@ -3658,7 +3663,8 @@ $('eAll').onclick=()=>{const f=elFace();if(!f)return;const C=zoneList(f).filter(
 $('eZoc').onclick=()=>{const f=elFace();if(f)addWA(rectPts({u0:0,u1:f.L,v0:0,v1:Math.min(f.H,last.zh||10)}),'zoc')};
 $('eGira').onclick=()=>{const f=elFace();if(!f)return;const o=f.side==='P'?'M':'P';if(!faceGeo(EL.eid,o)){flash('L\'altra faccia non si può aprire');return}const r=SZRET;openElev(EL.eid,o);SZRET=r;const nm=faceName(elFace());flash(`Altra faccia: ${nm==='esterno'?'parete esterna':'verso '+nm}`)};$('ePrev').onclick=()=>elStep(-1);$('eNext').onclick=()=>elStep(1);$('eX').onclick=closeElev;$('eFit').onclick=()=>{elFit();renderElev()};
 $('eNo').onclick=()=>{if(KP)kpClose();EL.tool='sel';EL.dp=null;ecur=null;renderElev();updBar()};
-$('eEnd').onclick=elFinishPoly;$('eUp').onclick=()=>{if(EL.dp&&EL.dp.a)EL.dp=null;else if(EL.dp&&EL.dp.pts){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null}renderElev();updBar()};
+$('eEnd').onclick=elFinishPoly;$('efKp').onclick=()=>$('eKp').click();$('efUp').onclick=()=>$('eUp').click();
+$('eUp').onclick=()=>{if(EL.dp&&EL.dp.a)EL.dp=null;else if(EL.dp&&EL.dp.pts){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null}renderElev();updBar()};
 $('eOrtho').onclick=()=>{setAng(ortho?15:90)};
 $('eKp').onclick=()=>{if(KP){kpClose();return}EL.tool==='op'?kpOpNew():EL.tool==='rect'?kpRect():kpPoly()};
 $('eSim').onclick=()=>simWA($('eSim'));$('eProp').onclick=()=>EL.op!=null?openOp(EL.op):openWA(EL.sel);$('eMis').onclick=()=>EL.op!=null?kpOpE(EL.op,null):kpWA(EL.sel,null);$('eDup').onclick=()=>EL.op!=null?dupOpE():dupWA();$('eDel').onclick=()=>EL.op!=null?delOpE():delWA();
@@ -6225,7 +6231,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.34.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.34.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
