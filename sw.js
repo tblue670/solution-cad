@@ -1,4 +1,4 @@
-// Solution CAD (v0.10.33.2): si apre SUBITO dalla copia salvata sul dispositivo.
+// Solution CAD (v0.10.33.3): si apre SUBITO dalla copia salvata sul dispositivo.
 // La versione nuova la scarica la pagina (controllo «Nuova versione»): qui viene salvata prima di rispondere,
 // così il pulsante verde ricarica all'istante la versione già scaricata.
 const C='solutioncad-v2';
@@ -24,6 +24,6 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
   if(r.cache==='no-store'){e.respondWith(fromNet(r,k).catch(()=>saved(r,k).then(h=>h||Response.error())));return}
   // tutto il resto: copia salvata subito; se manca, dal sito. Icone e pdf.js si rinfrescano in background.
   e.respondWith(saved(r,k).then(h=>{
-    if(h){if(!home)e.waitUntil(fromNet(r,k).catch(()=>{}));return h}
+    if(h){e.waitUntil(fromNet(r,k).catch(()=>{}));return h} /* anche la pagina: la volta dopo si apre l'ultima scaricata */
     return fromNet(r,k).catch(()=>Response.error())}));
 });
