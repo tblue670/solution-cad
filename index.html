@@ -166,6 +166,12 @@ input[type=range]{width:100%}
 #panel .cm-f{border:1px solid rgba(28,126,214,.5);border-radius:8px;padding:8px;margin:6px 0;display:flex;flex-direction:column;gap:4px}
 #panel .cm-f select,#panel .cm-f .txt{width:100%}
 #fab{position:absolute;display:none;gap:6px;z-index:5}
+#lstrip{position:absolute;display:none;z-index:6;background:var(--surf);border:1.5px solid var(--acc);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.22);padding:3px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#lstrip .r{display:flex;gap:2px}#lstrip .r+.r{margin-top:2px}
+#lstrip button{min-width:27px;height:30px;border:1px solid var(--bd);border-radius:6px;background:var(--surf);color:var(--ink);font:600 14px system-ui,sans-serif;padding:0 2px;cursor:pointer;touch-action:manipulation}
+#lstrip button.ok{background:var(--acc);color:#fff;border-color:var(--acc);min-width:36px}
+#lstrip .d{flex:1;min-width:92px;height:30px;display:flex;align-items:center;justify-content:flex-end;padding:0 6px;border-radius:6px;background:rgba(11,107,203,.08);font:700 15px system-ui,sans-serif;color:var(--acc);white-space:nowrap}
+#lstrip .d i{font-style:normal;font-weight:500;opacity:.55}
 #fab button{width:46px;height:46px;border-radius:50%;border:2px solid var(--acc);background:var(--surf);color:var(--acc);font-size:21px;box-shadow:0 3px 10px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
 #fab button.u{border-color:var(--mut);color:var(--mut);font-size:19px}
 #kp{position:fixed;left:12px;bottom:72px;width:272px;background:var(--surf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:36;display:none;touch-action:none}
@@ -317,7 +323,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.26</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.27</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -342,7 +348,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="sb"><button class="b vo-k" id="bFloor" title="Piani dell'edificio">🏢 <span id="bFloorT">Piano terra</span> ▾</button><button class="b" id="bLay" title="Livelli: visibili, congelati, sposta">☰ Livelli</button><button class="b" id="bFz" title="Fase: stato di fatto, progetto, comparativa">◧ <span id="bFzT">Stato di fatto</span> ▾</button><span class="sp"></span><span id="sbSc" title="Scala di stampa (File › Impostazioni)"></span><span id="zm"><button class="b" id="zOut" title="Rimpicciolisci">−</button><button class="b" id="zPc" title="Scala sullo schermo: tocca per sceglierla"></button><button class="b" id="zIn" title="Ingrandisci">+</button><button class="b" id="zFit" title="Inquadra tutto (0)">⤢ <span class="zl">Inquadra</span></button></span></div>
 <div id="lt"></div>
 <div id="main">
-  <div id="plan"><canvas id="cv"></canvas><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div></div>
+  <div id="plan"><canvas id="cv"></canvas><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div><div id="lstrip"></div></div>
   <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
@@ -992,7 +998,7 @@ function rulAng(c,a,wx,wy){const N=NM(),R=260/V.sc,tol=0.055;let best=null;
     const ax=(A.x+B.x)/2,ay=(A.y+B.y)/2,pr=proj(wx,wy,A,B),pc=proj(c.x,c.y,A,B),d=Math.min(pr.d,pc.d);if(d>R)continue;
     for(let k=0;k<4;k++){const ca=ea+k*Math.PI/2;let df=((a-ca)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;df=Math.abs(df);if(df<tol&&(!best||df+d*1e-5<best.s))best={a:ca,e:e.id,k:k%2,s:df+d*1e-5}}}
   return best}
-function drawRuler(){drawGuides();if(!RULG||tool!=='line'||!draw||!draw.cur)return;const N=NM(),c=RULG.c,L=4000/V.sc,p1=toS(c.x-Math.cos(RULG.a)*L,c.y-Math.sin(RULG.a)*L),p2=toS(c.x+Math.cos(RULG.a)*L,c.y+Math.sin(RULG.a)*L),GC=RULG.k?GCOL.sq:GCOL.par;
+function drawRuler(){drawGuides();lsPlace();if(!RULG||tool!=='line'||!draw||!draw.cur)return;const N=NM(),c=RULG.c,L=4000/V.sc,p1=toS(c.x-Math.cos(RULG.a)*L,c.y-Math.sin(RULG.a)*L),p2=toS(c.x+Math.cos(RULG.a)*L,c.y+Math.sin(RULG.a)*L),GC=RULG.k?GCOL.sq:GCOL.par;
   if(cursor){const pc=toS(cursor.x,cursor.y);guideTag(pc.x+14,pc.y-30,RULG.k?'⊥ a squadra':'∥ parallela',GC)}
   g.save();g.strokeStyle=GC;g.lineWidth=1;g.setLineDash([8,5]);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();
   const e=S.edges.find(x=>x.id===RULG.ref);if(e&&N[e.a]&&N[e.b]){const a=toS(N[e.a].x,N[e.a].y),b=toS(N[e.b].x,N[e.b].y);g.setLineDash([]);g.lineWidth=4;g.globalAlpha=.35;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}g.restore()}
@@ -1059,7 +1065,7 @@ function placePoint(sp){
   }
   changed();
 }
-function undoPoint(){
+function undoPoint(){lsHide();
   if(!draw||!draw.hist||!draw.hist.length)return false;
   const h=draw.hist.pop();S=JSON.parse(h.s);draw.start=h.start;draw.cur=h.cur;draw.newEdges=h.ne;draw.own=h.own||[];
   if(draw.cur==null){draw=null;undo.pop();if(KP&&!editId)kpClose()}
@@ -1071,7 +1077,7 @@ let areaIntent=false;
 function finishChain(ask){
   if(!draw)return;
   const ne=draw.newEdges.filter(id=>edgeById(id)),st=draw.start;
-  draw=null;cleanOrphans();if(KP&&!editId)kpClose();
+  draw=null;lsHide();cleanOrphans();if(KP&&!editId)kpClose();
   if(ne.length){sel=new Set(ne);changed();if(ask)openWhat('new',st)}else changed();
 }
 function drawDir(deg){
@@ -1083,6 +1089,38 @@ function drawDir(deg){
   return 0;
 }
 let kpAimA=null;
+/* v0.10.27 · misura scritta dopo il gesto (idea SketchUp, scelta di Silvio): appena metti un punto, accanto al tratto
+   compare una striscia di cifre; scrivi la lunghezza e ✓ = quel tratto diventa lungo così nella stessa direzione.
+   Sul PC basta battere il numero e Invio. Toccare il disegno o ✕ = si va avanti come prima. */
+let LSTR=null;
+function lsEdge(){if(!LSTR||!draw||draw.cur==null)return null;const e=edgeById(LSTR.eid);if(!e||!draw.newEdges.includes(e.id)||(e.b!==draw.cur&&e.a!==draw.cur))return null;return e}
+function lsOpen(){LSTR=null;if(!draw||!draw.newEdges.length||tool!=='line')return lsHide();const eid=draw.newEdges[draw.newEdges.length-1],e=edgeById(eid);if(!e||(e.a!==draw.cur&&e.b!==draw.cur))return lsHide();LSTR={eid,txt:''};lsRender()}
+function lsHide(){LSTR=null;const el=$('lstrip');if(el)el.style.display='none'}
+function lsLen(e){const N=NM(),A=N[e.a],B=N[e.b];return A&&B?Math.hypot(B.x-A.x,B.y-A.y):0}
+function lsRender(){const el=$('lstrip'),e=lsEdge();if(!el)return;if(!e||KP){el.style.display='none';if(!e)LSTR=null;return}
+  el.innerHTML=`<div class="r"><div class="d">${LSTR.txt?LSTR.txt+' <i>cm</i>':'<i>'+fmt(Math.round(lsLen(e)*10)/10)+' cm</i>'}</div><button data-lk="⌫" title="Cancella">⌫</button><button class="ok" data-lk="OK" title="Applica la misura al tratto">✓</button><button data-lk="X" title="Chiudi la striscia">✕</button></div><div class="r">${'1234567890'.split('').map(k=>`<button data-lk="${k}">${k}</button>`).join('')}<button data-lk=",">,</button></div>`;
+  el.querySelectorAll('[data-lk]').forEach(b=>{b.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation()};b.onclick=ev=>{ev.stopPropagation();lsKey(b.dataset.lk)}});
+  el.style.display='block';lsPlace()}
+function lsPlace(){const el=$('lstrip');if(!LSTR||!el||el.style.display==='none')return;const e=lsEdge();if(!e){lsHide();return}
+  const N=NM(),A=N[e.a===draw.cur?e.b:e.a],B=N[draw.cur],a=toS(A.x,A.y),b=toS(B.x,B.y),L=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=(b.y-a.y)/L,ny=-(b.x-a.x)/L;
+  const w=el.offsetWidth,h=el.offsetHeight,pw=$('plan').clientWidth,ph=$('plan').clientHeight,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+  let best=null;for(const s of [1,-1]){let x=mx+nx*s*(26+h/2)-w/2,y=my+ny*s*(26+h/2)-h/2;x=Math.max(4,Math.min(pw-w-4,x));y=Math.max(4,Math.min(ph-h-4,y));
+    const fb=$('fab').style.display!=='none'?{x:parseFloat($('fab').style.left)||0,y:parseFloat($('fab').style.top)||0}:null;
+    const pen=(fb&&Math.abs(fb.x+70-(x+w/2))<w/2+80&&Math.abs(fb.y+23-(y+h/2))<h/2+30?1000:0)+(cursor?(()=>{const c=toS(cursor.x,cursor.y);return Math.abs(c.x-(x+w/2))<w/2+20&&Math.abs(c.y-(y+h/2))<h/2+20?500:0})():0);
+    if(!best||pen<best.p)best={x,y,p:pen}}
+  el.style.left=best.x+'px';el.style.top=best.y+'px'}
+function lsKey(k){if(!LSTR)return;const e=lsEdge();if(!e){lsHide();return}
+  if(k==='X'){lsHide();render();return}
+  if(k==='OK'){const L=num(LSTR.txt);if(!(L>0)){lsHide();render();return}lsApply(e,L);return}
+  if(k==='⌫')LSTR.txt=LSTR.txt.slice(0,-1);
+  else if(k===','){if(!LSTR.txt.includes(','))LSTR.txt=(LSTR.txt||'0')+','}
+  else if(LSTR.txt.replace(',','').length<7)LSTR.txt+=k;
+  lsRender()}
+function lsApply(e,L){const N=NM(),o=N[e.a===draw.cur?e.b:e.a],c=N[draw.cur];const L0=Math.hypot(c.x-o.x,c.y-o.y);if(!(L0>0)){lsHide();return}
+  const x=r1(o.x+(c.x-o.x)/L0*L),y=r1(o.y+(c.y-o.y)/L0*L);
+  if(draw.cur===draw.start||!draw.own.includes(draw.cur)){lsHide();flash('Questo punto è attaccato a un altro: correggi con ⌨ Misura');return}
+  draw.hist.push({s:JSON.stringify(S),start:draw.start,cur:draw.cur,ne:[...draw.newEdges],own:[...draw.own]});
+  c.x=x;c.y=y;lsHide();cursor=null;changed();updBar();flash(`Tratto di ${fmt(L)} cm`)}
 function placeByLen(L,deg){
   const N=NM(),c=N[draw.cur],a=drawDir(deg);
   const x=c.x+Math.cos(a)*L,y=c.y+Math.sin(a)*L;
@@ -1094,7 +1132,7 @@ function placeByLen(L,deg){
 /* ---------- tastierino ---------- */
 let KP=null,kpPos=null;
 const num=v=>parseFloat(String(v).replace(',','.'));
-function kpOpen(cfg){KP=cfg;setTimeout(render,0);KP.act=0;KP.msg='';KP.fields.forEach(f=>f.fresh=!!f.val);renderKp();$('kp').style.display='block';kpPlace()}
+function kpOpen(cfg){lsHide();KP=cfg;setTimeout(render,0);KP.act=0;KP.msg='';KP.fields.forEach(f=>f.fresh=!!f.val);renderKp();$('kp').style.display='block';kpPlace()}
 
 /* tiene in vista, accanto al tastierino, l'elemento su cui si lavora e la sua anteprima */
 function kpKeepVisible(){
@@ -3585,7 +3623,7 @@ function swapSel(){
 }
 
 /* ---------- barre ---------- */
-function setTool(t){if(EL)closeElev();areaIntent=false;if(CMD)endCmd(true);if(KP)kpClose();if(draw&&t!=='line')finishChain(true);tool=t;cursor=null;updBar();render()}
+function setTool(t){lsHide();if(EL)closeElev();areaIntent=false;if(CMD)endCmd(true);if(KP)kpClose();if(draw&&t!=='line')finishChain(true);tool=t;cursor=null;updBar();render()}
 /* v0.10.6.2: il pannello delle proprietà segue l'oggetto selezionato (porta/finestra, scala, area) */
 let PFB=false;function panelFollow(){if(!P||PFB||!['op','stair','area'].includes(P.mode))return;PFB=true;try{
   if(selOp!=null){if(P.mode!=='op'||P.id!==selOp)openOp(selOp)}
@@ -3730,7 +3768,7 @@ function endPtr(ev,cancel){
   if(a.k==='rwtap'){rwTap(a.sx,a.sy);return}
   if(a.k==='prdrag'){S.prC=PRM.c;save();return}
   if(a.k==='caldrag'){if(a.moved){undo.push(a.snap);redo=[];save();renderCalPanel()}return}
-  if(a.k==='line'){if(cursor)placePoint(cursor);if(a.touch)cursor=null;render()}
+  if(a.k==='line'){if(cursor){placePoint(cursor);lsOpen()}if(a.touch)cursor=null;render()}
   else if(a.k==='node'){
     if(a.started){if(cursor.type==='node'&&cursor.id!==a.id)mergeNodes(cursor.id,a.id);
       else if(cursor.type==='edge'){const e=edgeById(cursor.id);if(e){const nid=splitEdge(e,cursor.x,cursor.y);mergeNodes(nid,a.id)}}
@@ -5977,7 +6015,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.26',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.27',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6373,6 +6411,12 @@ document.addEventListener('keydown',e=>{
     if(k==='Tab'){KP.act=(KP.act+1)%KP.fields.length;renderKp();e.preventDefault();return}
     if(k==='Escape'){kpClose();e.preventDefault();return}}
   if((e.key==='Backspace')&&tool==='line'&&draw){e.preventDefault();undoPoint();updBar();return}
+  if(LSTR&&!KP&&tool==='line'&&draw){const k=e.key;
+    if(/^[0-9]$/.test(k)){lsKey(k);e.preventDefault();return}
+    if(k===','||k==='.'){lsKey(',');e.preventDefault();return}
+    if(k==='Backspace'&&LSTR.txt){lsKey('⌫');e.preventDefault();return}
+    if(k==='Enter'){lsKey('OK');e.preventDefault();return}
+    if(k==='Escape'){lsKey('X');e.preventDefault();return}}
   if(/^[0-9]$/.test(e.key)&&tool==='line'&&draw&&draw.cur){kpDraw();kpKey(e.key);e.preventDefault();return}
   if(e.key==='Escape'&&$('mmenu').classList.contains('show')){$('mmenu').classList.remove('show');return}
   if(e.key==='Escape'&&$('lib').style.display==='flex'){closeLib();return}
