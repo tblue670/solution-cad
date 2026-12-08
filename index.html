@@ -332,6 +332,7 @@ body.top-ic #top #tLine svg.ic,body.top-ic #top #tSel svg.ic,body.top-mix #top #
 body.top-ic #top #tLine,body.top-mix #top #tLine{border-radius:4px 0 0 4px;margin-left:6px}body.top-ic #top #tSel,body.top-mix #top #tSel{border-radius:0 4px 4px 0}
 #main{bottom:94px}#elev{bottom:94px}#panel,#lib{max-height:calc(100dvh - 176px)}body.lay-a #panel,body.lay-a #lib{max-height:calc(100dvh - 140px)}#bhint{bottom:100px}#cbox{bottom:104px}#kp{bottom:106px}body.vo #bhint{bottom:40px}#top #tLine,#top #tSel{border:1px solid #444a53}
 body.vo #bLay,body.vo #sbSc{display:none!important}body.vo #main{bottom:34px}body.vo #sb{bottom:0}
+body.vo #sb #zm{display:none!important}body.vo #sb .b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 #lt{position:fixed;left:0;top:48px;bottom:94px;width:64px;background:#2f343b;border-right:1px solid #1b1e23;display:none;flex-direction:column;align-items:center;padding-top:6px;gap:4px;z-index:9;overflow-y:auto}
 body.lay-bc #lt{display:flex}body.lay-bc #main,body.lay-bc #elev{left:64px}body.lay-bc #lib{left:76px}body.lay-bc #bhint{left:74px}
 #lt .b{flex-direction:column;width:56px;height:56px;min-width:0;padding:2px;font-size:10.5px;gap:3px;color:#d7dbe0;background:transparent;border:1px solid transparent;border-radius:6px;white-space:normal;line-height:1.05;text-align:center}
@@ -349,7 +350,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1343,7 +1344,7 @@ function openWhat(mode,startHint){
      wst:w?(w.st||'es'):(fzCur()==='prog'?'new':fzCur()==='sdf'?'es':(last.wst||'es')),wmat:w?(w.mat||'lat'):(last.wmat||'lat'),
      lw:(es.find(e=>e.lt)||{lt:{}}).lt.w,ld:(es.find(e=>e.lt)||{lt:{}}).lt.d,lsu:(es.find(e=>e.lt)||{lt:{}}).lt.su||'muro',th:w?w.th:last.th,h:w?w.h:last.h,
      chC:w&&['in','out','C'].includes(w.ch)?w.ch:last.chC,chO:w&&['sx','dx','C'].includes(w.ch)?w.ch:last.chO,atype:last.aty||'pav',allLines:!w,seg:es.length===1&&!w&&!cs.some(c=>c.closed)};{const F=figOfSel();if(F)P.fig={t:F.t,r:r1(F.O.r)}}if(mode==='new'&&areaIntent&&P.hasC)P.kind='area';areaIntent=false;
-  renderPanel();$('panel').style.display='flex';render();
+  P.sel0=[...sel];renderPanel();$('panel').style.display='flex';render();
 }
 function renderPanel(){
   const q=P,n=sel.size;
@@ -3647,7 +3648,8 @@ ecv.addEventListener('pointerup',e=>eEnd(e,false));ecv.addEventListener('pointer
 ecv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!eact&&EL&&EL.tool!=='sel'){ecur=null;renderElev()}});
 
 ecv.addEventListener('wheel',ev=>{ev.preventDefault();const f=Math.exp(-ev.deltaY*0.0015),w={x:(ev.offsetX-EV.ox)/EV.sc,y:(ev.offsetY-EV.oy)/EV.sc};EV.sc=Math.max(0.05,Math.min(20,EV.sc*f));EV.ox=ev.offsetX-w.x*EV.sc;EV.oy=ev.offsetY-w.y*EV.sc;renderElev()},{passive:false});
-function elTap(sx,sy){const q=eW(sx,sy),f=elFace();if(!f)return;if(P&&P.mode==='wa')closePanel(true);
+function elTap(sx,sy){const re=!!(P&&(P.mode==='wa'||P.mode==='op'));elTap0(sx,sy);if(re&&EL){if(EL.op!=null){if(!P||P.mode!=='op'||P.id!==EL.op)openOp(EL.op)}else if(EL.sel!=null){if(!P||P.mode!=='wa'||P.id!==EL.sel)openWA(EL.sel)}}}
+function elTap0(sx,sy){const q=eW(sx,sy),f=elFace();if(!f)return;if(P&&P.mode==='wa')closePanel(true);
   const ol=opRects(f,true).filter(h=>q.u>=h.a&&q.u<=h.b&&q.v>=h.v0&&q.v<=h.v1).map(h=>({o:h.op.id}));
   const list=[...ol,...(S.wa||[]).filter(w=>w.eid===f.e.id&&w.side===f.side&&pipUV(q,w.pts)).sort((a,b)=>waSortK(b)-waSortK(a)).map(w=>({w:w.id}))];
   if(!list.length){EL.sel=null;EL.op=null}else{const i=list.findIndex(x=>(x.o!=null&&x.o===EL.op)||(x.w!=null&&x.w===EL.sel));const n=list[(i+1)%list.length];EL.op=n.o!=null?n.o:null;EL.sel=n.w!=null?n.w:null}renderElev();updBar()}
@@ -3716,10 +3718,16 @@ function swapSel(){
 /* ---------- barre ---------- */
 function setTool(t){lsHide();if(EL)closeElev();areaIntent=false;if(CMD)endCmd(true);if(KP)kpClose();if(draw&&t!=='line')finishChain(true);tool=t;cursor=null;updBar();render()}
 /* v0.10.6.2: il pannello delle proprietà segue l'oggetto selezionato (porta/finestra, scala, area) */
-let PFB=false;function panelFollow(){if(!P||PFB||!['op','stair','area'].includes(P.mode))return;PFB=true;try{
-  if(selOp!=null){if(P.mode!=='op'||P.id!==selOp)openOp(selOp)}
-  else if(selSt!=null){if(P.mode!=='stair'||P.id!==selSt)openStair(selSt)}
-  else if(selA.size===1&&!sel.size){const id=[...selA][0];if(P.mode!=='area'||P.id!==id)openArea(id)}}finally{PFB=false}}
+/* v0.10.30.2 · segue anche muri e linee (pannello Tipo) e passa da un tipo di oggetto all'altro; le modifiche di prima restano */
+let PFB=false;const selKey=a=>[...a].map(String).sort().join(',');
+function panelFollow(){if(!P||PFB||EL||!['op','stair','area','edit'].includes(P.mode))return;PFB=true;try{
+  const any=selOp!=null||selSt!=null||selA.size>0||sel.size>0;if(!any)return;
+  if(P.mode==='edit'){if(!P.sel0||selKey(P.sel0)===selKey(sel)&&selOp==null&&selSt==null)return;
+    const nw=[...sel];sel.clear();P.sel0.forEach(i=>sel.add(i));closePanel(true);sel.clear();nw.forEach(i=>sel.add(i))}
+  if(selOp!=null){if(!P||P.mode!=='op'||P.id!==selOp)openOp(selOp)}
+  else if(selSt!=null){if(!P||P.mode!=='stair'||P.id!==selSt)openStair(selSt)}
+  else if(selA.size===1&&!sel.size){const id=[...selA][0];if(!P||P.mode!=='area'||P.id!==id)openArea(id)}
+  else if(sel.size&&!selA.size){if(P)closePanel(true);openWhat('edit')}}finally{PFB=false}}
 function updBar(){try{$('xLine').classList.toggle('on',EL?(EL.tool==='poly'||EL.tool==='rect'):tool==='line');$('xSel').classList.toggle('on',EL?EL.tool==='sel':tool==='sel')}catch(e){}setTimeout(panelFollow,0);if($('bScaleT'))$('bScaleT').textContent='1:'+(+S.scala||100);
   $('tLine').classList.toggle('on',tool==='line');$('tSel').classList.toggle('on',tool==='sel');setTimeout(barOvf,0);
   $('bOrtho').classList.toggle('on',angM()>0);$('bRul').classList.toggle('on',rulOn());$('bOrtho').querySelector('span').textContent=angM()?angM()+'°':'Libero';
@@ -6135,7 +6143,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6817,6 +6825,7 @@ requestAnimationFrame(()=>{fit();updBar()});
 init3d();
 /* ===================== RILIEVO (schizzo + misure → pianta in scala) · algoritmi portati da SimplyCAD v34.17 ===================== */
 const SVD2R=Math.PI/180;
+let GPD=null;document.addEventListener('pointerdown',e=>{GPD=e.target},true);['mousedown','mouseup','click'].forEach(k=>document.addEventListener(k,e=>{if(e.isTrusted&&GPD&&GPD.tagName==='CANVAS'&&e.target!==GPD&&(k!=='mousedown'||e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents)){e.stopImmediatePropagation();e.preventDefault()}},true));
 const SV={on:false,tool:'wall',from:null,card:null,view:'sk',vx:0,vy:0,vs:1,U:[],R:[],ptr:new Map(),pan:null,rk:'',rv:null};
 function svS(){if(!S.sv||!Array.isArray(S.sv.n))S.sv={n:[],e:[],o:[],d:[],seq:1};const s=S.sv;if(!s.d)s.d=[];if(!s.o)s.o=[];if(!(s.h>0))s.h=last.h||270;if(!(s.t>0))s.t=last.th||30;if(!(s.tol>0))s.tol=5;return s}
 const svN=id=>svS().n.find(n=>n.id===id),svE=id=>svS().e.find(e=>e.id===id),svW=()=>svS().e.filter(e=>e.k==='wall');
