@@ -359,7 +359,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.8</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.9</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -6152,7 +6152,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.8',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.9',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6166,7 +6166,7 @@ $('bSaveAs').onclick=()=>saveAs();
 $('bShare').onclick=async()=>{const f=new File([pjTxt()],pjName(),{type:'application/json'});try{await navigator.share({files:[f],title:pjName()})}catch(e){if(!(e&&e.name==='AbortError'))dlSave()}};
 saveLbl();
 if(matchMedia('(pointer:coarse)').matches){['file','lImpF'].forEach(id=>{const f=$(id);if(f)f.removeAttribute('accept')})}
-$('bOpen').onclick=async()=>{if(!CANPK||!window.showOpenFilePicker){$('file').click();return}try{const [h]=await window.showOpenFilePicker({types:[{description:'Progetto Solution CAD o SimplyCAD',accept:{'application/json':['.json']}}]});const f=await h.getFile();if(await loadPj(f)){FH=h;last.fname=h.name.replace(/\.json$/i,'');save();saveLbl()}}catch(e){if(!(e&&e.name==='AbortError'))$('file').click()}};
+$('bOpen').onclick=async()=>{if(!CANPK||!window.showOpenFilePicker){$('file').click();return}try{const [h]=await window.showOpenFilePicker({types:[{description:'Progetto Solution CAD o SimplyCAD',accept:{'application/json':['.json']}}]});const f=await h.getFile();const r=await loadPj(f);if(r==='merge')return;if(r){FH=h;last.fname=h.name.replace(/\.json$/i,'');save();saveLbl()}}catch(e){if(!(e&&e.name==='AbortError'))$('file').click()}};
 /* v0.10.8 · apertura dei progetti di SimplyCAD (.json): muri, porte, finestre, zone → pavimenti, controsoffitti, pilastri, scale.
    SimplyCAD lavora in metri con l'asse y verso l'alto; qui centimetri con y verso il basso. */
 function scImport(d){const fl=d.currentFloorId||((d.floors||[])[0]||{}).id,onF=o=>!o.floorId||!fl||o.floorId===fl,rep={walls:0,doors:0,wins:0,zones:0,ceils:0,pil:0,stairs:0,skip:{}};
@@ -6507,8 +6507,36 @@ function scReport(r){const sk=Object.entries(r.skip).map(([k,v])=>`${k} ${v}`).j
   const no=[sk?'arredi, sanitari e punti impianto ('+sk+')':'',r.impianti?r.impianti+' linee impianti':'',r.images?r.images+' immagini di sfondo (arriveranno con l\'import delle planimetrie)':'',r.floors>1?'piani oltre a quello aperto':''].filter(Boolean);
   $('panel').innerHTML=`<div class="hd" id="pHd">📂 Progetto SimplyCAD${r.ver?' v'+esc(String(r.ver)):''}</div><div class="bd"><span class="lbl">Portati</span><div>${li.join(' · ')}</div><span class="hint" style="font-size:12px">I locali (${r.rooms} in SimplyCAD) si riconoscono dai muri chiusi; i nomi vanno riscritti.</span>${no.length?`<span class="lbl">Non portati</span><div>${no.join(' · ')}</div>`:''}${r.lay&&r.lay.length?`<span class="lbl">Livelli liberi creati</span><div>${r.lay.map(esc).join(' · ')}</div>`:''}<span class="lbl">Da controllare</span><div>verso e cerniera delle porte, tipo delle finestre</div></div><div class="ft"><button class="b on" id="pOk">OK</button></div>`;
   $('panel').style.display='flex';$('pOk').onclick=()=>closePanel(true);dragPanel($('pHd'))}
-async function loadPj(f){try{let d=JSON.parse(await f.text());if(!d.S&&Array.isArray(d.walls)){const r=scImport(d);d={S:r.S};setTimeout(()=>scReport(r.rep),300)}if(!d.S||!Array.isArray(d.S.nodes))throw 0;pushUndo();S=d.S;if(d.CI)for(const[k,v]of Object.entries(d.CI))calPut(k,v);if(!S.areas)S.areas=[];sel.clear();selA.clear();changed();fit();fit3d();return true}catch(e){flash('File non valido: non è un progetto Solution CAD o SimplyCAD');return false}}
-$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;FH=null;if(await loadPj(f)){last.fname=f.name.replace(/\.json$/i,'');save()}saveLbl();$('file').value=''};
+/* v0.10.30.9 · c'è già un disegno? */
+function pjHas(){const has=o=>o&&((o.edges||[]).length||(o.areas||[]).length||(o.stairs||[]).length||(o.txts||[]).length||(o.dims||[]).length||(o.roofs||[]).length);return !!(has(S)||(S.floors||[]).some(F=>has(F.d)))}
+/* aggiunge il piano attivo del file I accanto al disegno (a destra), sul piano attivo, con id nuovi */
+function pjMerge(I,CI){const cl=x=>JSON.parse(JSON.stringify(x)),A=k=>Array.isArray(I[k])?cl(I[k]):[];
+  const nodes=A('nodes'),edges=A('edges'),ops=A('ops'),wa=A('wa'),areas=A('areas'),dims=A('dims'),txts=A('txts'),lights=A('lights'),stairs=A('stairs'),roofs=A('roofs'),cals=A('cals'),vims=A('vims');
+  /* ingombri: disegno attuale e file */
+  const bb=(N,Ar,St)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const p=q=>{if(q&&isFinite(q.x)&&isFinite(q.y)){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}};N.forEach(p);Ar.forEach(a=>(a.pts||[]).forEach(p));St.forEach(p);return x0<1e9?{x0,y0,x1,y1}:null};
+  const bc=bb(S.nodes||[],S.areas||[],S.stairs||[]),bi=bb(nodes,areas,stairs)||{x0:0,y0:0,x1:0,y1:0};
+  const dx=bc?r1(bc.x1+300-bi.x0):0,dy=bc?r1(bc.y0-bi.y0):0,mv=q=>{if(q&&isFinite(q.x))q.x=r1(q.x+dx);if(q&&isFinite(q.y))q.y=r1(q.y+dy)};
+  for(const k of ['nid','eid','oid','wid','aid','did','tid','lid','sid','rid','fid'])if(!(S[k]>0))S[k]=1;
+  const nm=new Map(),em=new Map(),om=new Map(),fm=new Map();
+  nodes.forEach(n=>{const o=n.id;n.id=S.nid++;nm.set(o,n.id);mv(n);delete n.sv});
+  if(I.figs)for(const fg in I.figs){const n=S.fid++;fm.set(+fg,n);if(!S.figs)S.figs={};S.figs[n]=cl(I.figs[fg])}
+  const E=edges.filter(e=>nm.has(e.a)&&nm.has(e.b));E.forEach(e=>{const o=e.id;e.id=S.eid++;em.set(o,e.id);e.a=nm.get(e.a);e.b=nm.get(e.b);delete e.sv;if(e.fg!=null)e.fg=fm.get(+e.fg)??e.fg});
+  const O=ops.filter(o=>em.has(o.eid));O.forEach(o=>{const i=o.id;o.id=S.oid++;om.set(i,o.id);o.eid=em.get(o.eid);mv(o)});
+  const W=wa.filter(w=>em.has(w.eid));W.forEach(w=>{w.id=S.wid++;w.eid=em.get(w.eid)});
+  areas.forEach(a=>{a.id=S.aid++;(a.pts||[]).forEach(mv);if(Array.isArray(a.link))a.link=a.link.map(x=>em.get(x)).filter(x=>x!=null);if(a.link&&!a.link.length)a.link=null});
+  const D=dims.filter(dm=>{dm.id=S.did++;if(dm.eid!=null)dm.eid=em.get(dm.eid)??null;return (dm.r||[]).every(r=>{if(r.f!=null){r.f=em.get(r.f);if(r.f==null)return false}else if(r.o!=null){r.o=om.get(r.o);if(r.o==null)return false}else if(r.n!=null){r.n=nm.get(r.n);if(r.n==null)return false}else mv(r);if(r.cx!=null){r.cx=r1(r.cx+dx);r.cy=r1(r.cy+dy)}return true})});
+  txts.forEach(x=>{x.id=S.tid++;mv(x);if(x.tip)mv(x.tip)});lights.forEach(l=>{l.id=S.lid++;mv(l)});stairs.forEach(s=>{s.id=S.sid++;mv(s)});roofs.forEach(r=>{r.id=S.rid++;(r.pts||[]).forEach(mv)});
+  cals.forEach(c=>mv(c));vims.forEach(v=>{if(Array.isArray(v.aux))for(let i=0;i+1<v.aux.length;i+=2){v.aux[i]=r1(v.aux[i]+dx);v.aux[i+1]=r1(v.aux[i+1]+dy)}});
+  if(Array.isArray(I.lay)&&Array.isArray(S.lay))I.lay.forEach(l=>{if(l&&!S.lay.some(x=>x.id===l.id))S.lay.push(cl(l))});
+  if(CI)for(const[k,v]of Object.entries(CI))calPut(k,v);
+  const add=(k,L)=>{if(!L.length)return;if(!Array.isArray(S[k]))S[k]=[];S[k].push(...L)};
+  add('nodes',nodes.filter(n=>[...nm.values()].includes(n.id)));add('edges',E);add('ops',O);add('wa',W);add('areas',areas);add('dims',D);add('txts',txts);add('lights',lights);add('stairs',stairs);add('roofs',roofs);add('cals',cals);add('vims',vims);
+  return{n:E.filter(e=>e.kind==='wall').length,fl:Array.isArray(I.floors)?I.floors.length:1}}
+async function loadPj(f){try{let d=JSON.parse(await f.text());if(!d.S&&Array.isArray(d.walls)){const r=scImport(d);d={S:r.S};setTimeout(()=>scReport(r.rep),300)}if(!d.S||!Array.isArray(d.S.nodes))throw 0;
+  if(pjHas()){pushUndo();const r=pjMerge(d.S,d.CI);if(!S.areas)S.areas=[];sel.clear();selA.clear();dirty3d=true;changed();fit();fit3d();const nmF=String(f.name||'file').replace(/\.json$/i,'');
+    flash(`«${nmF}» aggiunto accanto al disegno (${r.n} muri)${r.fl>1?' · solo il piano che era attivo nel file':''} · ↶ Annulla lo toglie · per aprirlo da solo premi prima Nuovo`,6000);return 'merge'}
+  pushUndo();S=d.S;if(d.CI)for(const[k,v]of Object.entries(d.CI))calPut(k,v);if(!S.areas)S.areas=[];sel.clear();selA.clear();changed();fit();fit3d();return true}catch(e){flash('File non valido: non è un progetto Solution CAD o SimplyCAD');return false}}
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const r=await loadPj(f);if(r==='merge'){$('file').value='';return}if(r){FH=null;last.fname=f.name.replace(/\.json$/i,'');save()}saveLbl();$('file').value=''};
 $('bEx').onclick=()=>{
   pushUndo();S={nodes:[],edges:[],nid:1,eid:1,areas:[],aid:1,ops:[],oid:1,wa:[],wid:1};sel.clear();selA.clear();draw=null;
   const p=[[0,0],[700,0],[700,500],[0,500]].map(q=>addNode(q[0],q[1]));
@@ -7260,6 +7288,8 @@ function svApply(R){const s=svS();pushUndo();
       const ty=o.k==='p'?'bat':o.k==='v'?'vano':(o.w>=100?'f2':'f1');S.ops.push({id:S.oid++,eid:E.id,...OPDEF[ty],ty,st:'es',side:1,hinge:0,d:Math.round(c*10)/10,w:o.w,h:o.h,sill:o.k==='f'?(o.sill||0):0})})});
   svWeld();S.svSig=svSig();changed();return ne}
 /* v0.10.13.1: impronta dei muri del rilievo, per accorgersi se sono stati cambiati nel CAD */
+/* v0.10.30.9: le stanze già portate nel CAD diventano muri normali: un rilievo nuovo non le toglie più */
+function svFreeze(){let k=0;const f=L=>(L||[]).forEach(x=>{if(x.sv){delete x.sv;k++}});f(S.edges);f(S.nodes);(S.floors||[]).forEach(F=>{if(F.d){f(F.d.edges);f(F.d.nodes)}});delete S.svSig;if(k)save();return k}
 function svSig(){const N=NM(),E=S.edges.filter(e=>e.sv),ix=new Map(E.map((e,i)=>[e.id,i]));return JSON.stringify([E.map(e=>[N[e.a]&&N[e.a].x,N[e.a]&&N[e.a].y,N[e.b]&&N[e.b].x,N[e.b]&&N[e.b].y,e.th,e.h,e.kind]),(S.ops||[]).filter(o=>ix.has(o.eid)).map(o=>[ix.get(o.eid),o.d,o.w,o.h,o.ty,o.sill])])}
 /* muri delle stanze collegate: il muro in comune non si duplica (resta un muro solo, con una porta sola) e gli angoli che toccano un muro lo dividono */
 function svWeld(){const N=()=>NM(),SVE=()=>S.edges.filter(e=>e.sv&&e.kind==='wall'),TOL=2;
@@ -7288,12 +7318,12 @@ function svOpenMenu(){const m=$('svMenu'),s=svS();if(m.classList.contains('show'
   <label class="svset">Spessore dei muri (cm)<input id="svmT" inputmode="decimal" value="${svF(s.t)}"></label>
   <label class="svset">Scarto massimo accettato (cm)<input id="svmTol" inputmode="decimal" value="${svF(s.tol)}"></label>
   <div class="mg">Progetto</div><button class="b" id="svmCad">◀ Pianta e 3D</button><button class="b" id="svmSave">💾 Salva</button><button class="b" id="svmShare">📤 Condividi</button><button class="b" id="svmOpen">📂 Apri file</button>
-  <div class="mg">Schizzo</div><button class="b" id="svmDg">＋ Diagonale (tocca due angoli)</button><button class="b warn" id="svmNew">🗑 Nuovo rilievo (cancella lo schizzo)</button>`;
+  <div class="mg">Schizzo</div><button class="b" id="svmDg">＋ Diagonale (tocca due angoli)</button><button class="b warn" id="svmNew">🗑 Nuovo rilievo <small>(la pianta già fatta resta)</small></button>`;
   m.classList.add('show');m.onclick=e=>e.stopPropagation();
   const num=(id,k,mn,mx)=>$(id).onchange=()=>{const v=svNum($(id).value);if(v>=mn&&v<=mx){s[k]=v;svSave()}};num('svmH','h',100,2000);num('svmT','t',3,100);num('svmTol','tol',.2,50);
   $('svmCad').onclick=()=>{m.classList.remove('show');svLeave()};$('svmSave').onclick=()=>{m.classList.remove('show');$('bSave').click()};$('svmShare').onclick=()=>{m.classList.remove('show');$('bShare').click()};$('svmOpen').onclick=()=>{m.classList.remove('show');$('bOpen').click()};
   $('svmDg').onclick=()=>{m.classList.remove('show');svAddDiagStart()};
-  $('svmNew').onclick=()=>{m.classList.remove('show');svRec0();Object.assign(s,{n:[],e:[],o:[],d:[],links:[]});delete s.anchor;SV.from=null;SV.tool='wall';svCloseCard();svSave();svFit();svDraw()}}
+  $('svmNew').onclick=()=>{m.classList.remove('show');svRec0();svFreeze();Object.assign(s,{n:[],e:[],o:[],d:[],links:[]});delete s.anchor;SV.from=null;SV.tool='wall';svCloseCard();svSave();svFit();svDraw()}}
 document.addEventListener('click',e=>{const m=$('svMenu');if(m&&m.classList.contains('show')&&!m.contains(e.target)&&e.target.id!=='svMenuB')m.classList.remove('show')});
 
 /* ===== v0.10.12 · TELEFONO IN SOLA VISTA: sul telefono il CAD si guarda e non si modifica (si disegna col Rilievo).
