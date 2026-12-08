@@ -287,6 +287,13 @@ details.sec{border-radius:4px}
 #svCard label{display:block;font-size:12px;color:var(--mut,#6b7380);margin:6px 0}#svCard input{display:block;width:100%;box-sizing:border-box;height:42px;font-size:18px;padding:0 10px;border:1px solid var(--bd,#cfd4db);border-radius:4px;margin-top:3px;background:var(--surf,#fff);color:var(--ink,#1f2328)}
 #svCard .seg{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end}#svCard .seg .b{flex:1;height:40px;font-size:17px;min-width:44px}#svCard .svang{flex:1.4;margin:0}#svCard .svang input{height:40px}
 #svCard .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#svCard .row{display:flex;gap:8px;margin-top:10px}#svCard .row .b{flex:1;height:44px}#svCard .row .b.del{flex:0 0 auto;padding:0 12px;color:#c0392b;border-color:#e3b4ae}
+#svCard.sh{top:auto;left:0;right:0;transform:none;width:auto;max-height:none;overflow:visible;border-radius:8px 8px 0 0;padding:4px 6px 6px;border-bottom:none;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+#svCard.sh .hd{display:flex;align-items:center;gap:4px;height:38px}#svCard.sh .hd b{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#svCard.sh .hd b small{font-weight:400;color:var(--mut,#6b7380);font-size:12px}
+#svCard.sh .hd .b{height:36px;min-width:40px;padding:0 8px;font-size:15px}#svCard.sh .hd .b.del{color:#c0392b;border-color:#e3b4ae}
+#svCard.sh .tg{display:flex;gap:4px;margin:2px 0 4px}#svCard.sh .tg .b{flex:1;height:34px;min-width:0;padding:0;font-size:15px}
+#svCard.sh .ch{display:flex;gap:4px;margin-bottom:4px;flex-wrap:wrap}#svCard.sh .ch .c{flex:1 1 0;min-width:62px;height:46px;border:1px solid var(--bd,#cfd4db);border-radius:4px;background:var(--surf,#fff);color:var(--ink,#1f2328);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:600;padding:0 2px;line-height:1.1}
+#svCard.sh .ch .c small{font-size:10.5px;font-weight:400;color:var(--mut,#6b7380)}#svCard.sh .ch .c.on{border:2px solid var(--acc,#2f6fd6);background:#eef4ff;color:#1f2328}#svCard.sh .ch .c i{font-style:normal;color:#9aa1ab;font-weight:400;font-size:12px}
+#svCard.sh .kp{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#svCard.sh .kp .b{height:42px;min-width:0;padding:0;font-size:19px}#svCard.sh .kp .b.ok{grid-column:span 2;background:#2e9e63;border-color:#2e9e63;color:#fff;font-weight:600;font-size:16px}
 #svLs{display:none;position:absolute;left:0;right:0;z-index:3;background:var(--bar2,#33383f);border-top:1px solid #4a515b;padding:4px;box-sizing:border-box}
 #svLs .r{display:flex;gap:4px;margin-bottom:4px}#svLs .d{flex:1;display:flex;align-items:center;gap:6px;background:#fff;color:#1f2328;border-radius:4px;padding:0 10px;height:44px;font-size:20px;font-weight:600;min-width:0}
 #svLs .d small{font-size:12px;font-weight:400;color:#6b7380;white-space:nowrap}#svLs .d i{font-style:normal;font-size:13px;color:#6b7380;font-weight:400}
@@ -350,7 +357,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -6143,7 +6150,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.3',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6877,7 +6884,7 @@ function svProposeDiag(){const R0=svRec(),want=[];
       cand.sort((a,b)=>b[2]-a[2]);if(cand.length){const c1=cand[0];pairs.push([c1[0],c1[1]]);const c2=cand.find(c=>c!==c1&&c[0]!==c1[0]&&c[0]!==c1[1]&&c[1]!==c1[0]&&c[1]!==c1[1])||cand.find(c=>c!==c1);if(c2)pairs.push([c2[0],c2[1]])}}
     pairs.forEach(([i,j])=>want.push({a:v[i],b:v[j],na:[v[(i+n-1)%n],v[(i+1)%n]],nb:[v[(j+n-1)%n],v[(j+1)%n]]}))});
   return want}
-function svSyncDiag(){const s=svS(),want=svProposeDiag(),old=s.d||[],same=(x,y)=>(x.a===y.a&&x.b===y.b)||(x.a===y.b&&x.b===y.a);
+function svSyncDiag(){const s=svS(),same=(x,y)=>(x.a===y.a&&x.b===y.b)||(x.a===y.b&&x.b===y.a),want=svProposeDiag().filter(w=>!(s.dx||[]).some(p=>same({a:p[0],b:p[1]},w))),old=s.d||[];
   s.d=want.map(w=>{const o=old.find(x=>same(x,w));return{id:o?o.id:s.seq++,a:w.a,b:w.b,L:o?o.L:null,na:w.na,nb:w.nb}});return s.d.filter(d=>!(d.L>0))}
 function svCornerOff(pos,nPrev,v,nNext,t){const eP=svEdgeBetween(nPrev,v),eN=svEdgeBetween(v,nNext),t1=eP&&eP.k==='wall'?t/2:0,t2=eN&&eN.k==='wall'?t/2:0;
   const P=pos.get(nPrev),V=pos.get(v),N=pos.get(nNext);if(!P||!V||!N)return{x:0,y:0};
@@ -6965,7 +6972,7 @@ function svBuild(){if($('sv'))return;const d=document.createElement('div');d.id=
   $('svDel').onclick=()=>svDelCur();
   addEventListener('keydown',svLsKey,true);
   const svDelCur0=()=>{const c=SV.card;if(!c)return;svRec0();const s=svS();
-    if(c.k==='wall'){const oi=new Set(s.o.filter(o=>o.e===c.id).map(o=>o.id));s.links=(s.links||[]).filter(l=>l.eN!==c.id&&l.eO!==c.id&&!oi.has(l.o)&&!oi.has(l.to));s.e=s.e.filter(e=>e.id!==c.id);s.o=s.o.filter(o=>o.e!==c.id);s.n=s.n.filter(n=>s.e.some(e=>e.a===n.id||e.b===n.id))}else if(c.k==='op'){s.o=s.o.filter(o=>o.id!==c.id);s.links=(s.links||[]).filter(l=>l.o!==c.id&&l.to!==c.id)}
+    if(c.k==='wall'){const oi=new Set(s.o.filter(o=>o.e===c.id).map(o=>o.id));s.links=(s.links||[]).filter(l=>l.eN!==c.id&&l.eO!==c.id&&!oi.has(l.o)&&!oi.has(l.to));s.e=s.e.filter(e=>e.id!==c.id);s.o=s.o.filter(o=>o.e!==c.id);s.n=s.n.filter(n=>s.e.some(e=>e.a===n.id||e.b===n.id));s.d=(s.d||[]).filter(d=>svN(d.a)&&svN(d.b))}else if(c.k==='op'){s.o=s.o.filter(o=>o.id!==c.id);s.links=(s.links||[]).filter(l=>l.o!==c.id&&l.to!==c.id)}
     svCloseCard();svSave();svMsg(c.k==='wall'?'Muro eliminato':'Eliminata')};SV.del=svDelCur0;
   const cv=SV.cv;cv.addEventListener('pointerdown',svPD);cv.addEventListener('pointermove',svPM);cv.addEventListener('pointerup',svPU);cv.addEventListener('pointercancel',e=>{SV.ptr.delete(e.pointerId);SV.pan=null});
   cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY<0?1.15:1/1.15;svZoom(k,e.offsetX,e.offsetY)},{passive:false});
@@ -6996,7 +7003,7 @@ function svTodoW(){return svW().filter(e=>!(e.L>0)).sort((a,b)=>a.id-b.id)}
 function svSync(){if(!SV.on)return;const n=svTodoW().length;svLsRender();
   document.querySelectorAll('#svBot [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===SV.tool));
   $('svTodo').querySelector('span').textContent=n?`Mancano ${n}`:'Misure ok';$('svTodo').classList.toggle('warn',n>0);
-  $('svStop').style.display=SV.tool==='wall'&&SV.from!=null?'':'none';$('svDel').style.display=SV.card&&(SV.card.k==='wall'||SV.card.k==='op')?'':'none';
+  $('svStop').style.display=SV.tool==='wall'&&SV.from!=null?'':'none';$('svDel').style.display='none';
   $('svView').textContent=SV.view==='sk'?'Schizzo':'In scala';$('svUndo').disabled=!SV.U.length;$('svRedo').disabled=!SV.R.length;
   const h={wall:SV.from==null?'Muri: tocca il primo angolo della stanza':'Tocca l\'angolo successivo · tocca il primo angolo per chiudere la stanza',p:'Porta: tocca il muro dove sta',f:'Finestra: tocca il muro dove sta',sel:'Tocca un muro, una porta o una finestra per scrivere le misure',lk:SV.lk?'Collega: ora tocca la stessa porta, o il muro accanto, nella stanza già rilevata':'Collega: tocca una porta o un muro della stanza nuova'}[SV.tool]||'';
   if(!SV.msg)$('svHint').textContent=h;svDraw()}
@@ -7015,39 +7022,51 @@ function svLsKeyIn(k){const l=SV.ls;if(!l)return;
     svRec0();e.L=L;svToScale();SV.ls=null;svSave();svMsg('Muro '+(svW().sort((a,b)=>a.id-b.id).indexOf(e)+1)+' = '+svF(L)+' cm'+(SV.from!=null?' · tocca l\'angolo successivo':''));return}
   if(k===','||k==='.'){if(l.txt.includes(','))return;l.txt+=(l.txt?'':'0')+',';svLsRender();return}
   if(/^\d$/.test(k)&&l.txt.length<8){l.txt+=k;svLsRender()}}
-function svLsKey(ev){if(!SV.on||!svLsOn())return;const tg=ev.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
+function svLsKey(ev){if(SV.on&&SV.sh){const tg=ev.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
+    const m={Backspace:'bk',Enter:'ok',Tab:'tab','.':',',',':','};const k=m[ev.key]||(/^\d$/.test(ev.key)?ev.key:null);if(ev.key==='Escape'){ev.preventDefault();svCloseCard();return}if(!k)return;ev.preventDefault();ev.stopPropagation();svSheetKey(k);return}
+  if(!SV.on||!svLsOn())return;const tg=ev.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
   const m={Backspace:'bk',Enter:'ok',Escape:'x','.':',',',':','};const k=m[ev.key]||(/^\d$/.test(ev.key)?ev.key:null);if(!k)return;ev.preventDefault();ev.stopPropagation();svLsKeyIn(k)}
 function svDraw(){if(!SV.on)return;const g=SV.g,cv=SV.cv,W=cv.clientWidth,H=cv.clientHeight,s=svS(),P=svPts(),dark=document.body.classList.contains('dark');
   g.clearRect(0,0,W,H);g.fillStyle=dark?'#15181d':'#f7f8fa';g.fillRect(0,0,W,H);
   const st=40*SV.vs;if(st>8){g.strokeStyle=dark?'#22262d':'#e6e9ee';g.lineWidth=1;g.beginPath();for(let x=SV.vx%st;x<W;x+=st){g.moveTo(x,0);g.lineTo(x,H)}for(let y=SV.vy%st;y<H;y+=st){g.moveTo(0,y);g.lineTo(W,y)}g.stroke()}
   const ink=dark?'#e8ebef':'#1f2328',sc=SV.view==='sc';
   /* diagonali */
-  (s.d||[]).forEach(d=>{const A=svToS(P(d.a)),B=svToS(P(d.b));g.setLineDash([6,5]);g.strokeStyle='#7c3aed';g.lineWidth=1.5;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.setLineDash([]);
-    svLbl(g,d.L>0?svF(d.L):'diag. ?',(A.x+B.x)/2,(A.y+B.y)/2,'#7c3aed',SV.card&&SV.card.k==='diag')});
+  SV.lq=[];SV.lp=3;(s.d||[]).forEach(d=>{if(!P(d.a)||!P(d.b))return;const A=svToS(P(d.a)),B=svToS(P(d.b));g.setLineDash([6,5]);g.strokeStyle='#7c3aed';g.lineWidth=1.5;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.setLineDash([]);
+    svLbl(g,d.L>0?svF(d.L):'diag. ?',(A.x+B.x)/2,(A.y+B.y)/2,'#7c3aed',SV.card&&SV.card.k==='diag')});SV.lp=1;
   /* muri */
   svW().forEach(e=>{const A=svToS(P(e.a)),B=svToS(P(e.b)),opW=SV.card&&SV.card.k==='op'&&(s.o.find(o=>o.id===SV.card.id)||{}).e===e.id,on=SV.card&&(SV.card.k==='wall'&&SV.card.id===e.id||opW||SV.card.k==='wlink'&&(SV.card.eN===e.id||SV.card.eO===e.id))||SV.lk&&SV.lk.o==null&&SV.lk.e===e.id,todo=!(e.L>0);
     g.lineCap='round';g.strokeStyle=on?'#e8590c':todo?'#d97706':ink;g.lineWidth=sc?Math.max(3,(e.t||s.t)*SV.vs/svRatio()):5;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();
     const dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;svLbl(g,todo?'?':svF(e.L),(A.x+B.x)/2+nx*16,(A.y+B.y)/2+ny*16,on?'#e8590c':todo?'#d97706':(dark?'#9fb4d9':'#2f6fd6'),on);
     if(on&&!(SV.card&&SV.card.k==='wlink'&&SV.card.eN===e.id)&&!(SV.lk&&!SV.card)){g.font='700 14px system-ui,sans-serif';[['A',A,-1],['B',B,1]].forEach(([t,p,sg])=>{const q={x:p.x+(dx/l)*sg*18+nx*-18,y:p.y+(dy/l)*sg*18+ny*-18};g.fillStyle='#e8590c';g.beginPath();g.arc(q.x,q.y,12,0,7);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,q.x,q.y+.5)})}});
   /* aperture */
-  s.o.forEach(o=>{const e=svE(o.e);if(!e)return;const A=svToS(P(e.a)),B=svToS(P(e.b)),L=Math.hypot(B.x-A.x,B.y-A.y)||1,u={x:(B.x-A.x)/L,y:(B.y-A.y)/L},t=svOpT(o,e),ww=sc&&e.L>0?o.w/e.L*L:Math.max(14,Math.min(L*.5,o.w/(svRatio()||1)*SV.vs)),C={x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t},on=SV.card&&(SV.card.k==='op'&&SV.card.id===o.id||SV.card.k==='dlink'&&(SV.card.oN===o.id||SV.card.oO===o.id))||SV.lk&&SV.lk.o===o.id;
+  SV.lp=2;s.o.forEach(o=>{const e=svE(o.e);if(!e)return;const A=svToS(P(e.a)),B=svToS(P(e.b)),L=Math.hypot(B.x-A.x,B.y-A.y)||1,u={x:(B.x-A.x)/L,y:(B.y-A.y)/L},t=svOpT(o,e),ww=sc&&e.L>0?o.w/e.L*L:Math.max(14,Math.min(L*.5,o.w/(svRatio()||1)*SV.vs)),C={x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t},on=SV.card&&(SV.card.k==='op'&&SV.card.id===o.id||SV.card.k==='dlink'&&(SV.card.oN===o.id||SV.card.oO===o.id))||SV.lk&&SV.lk.o===o.id;
     g.strokeStyle=on?'#e8590c':o.k==='p'?'#a16207':'#0284c7';g.lineWidth=9;g.lineCap='butt';g.beginPath();g.moveTo(C.x-u.x*ww/2,C.y-u.y*ww/2);g.lineTo(C.x+u.x*ww/2,C.y+u.y*ww/2);g.stroke();
     g.fillStyle='#fff';g.font='600 10px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(o.k==='p'?'P':'F',C.x,C.y+.5);
     svLbl(g,(o.k==='p'?'P ':'F ')+svF(o.w)+(o.d!=null?' · '+svF(o.d):''),C.x-(B.y-A.y)/L*-30,C.y+(B.x-A.x)/L*-30,on?'#e8590c':o.k==='p'?'#a16207':'#0284c7',on)});
+  svLblFlush(g);
   /* punti */
   s.n.forEach(n=>{const p=svToS(P(n.id));g.fillStyle=SV.from===n.id?'#2e9e63':(dark?'#e8ebef':'#1f2328');g.beginPath();g.arc(p.x,p.y,SV.from===n.id?7:4,0,7);g.fill()});
   if(SV.from!=null&&SV.hov){const A=svToS(P(SV.from));g.setLineDash([4,4]);g.strokeStyle='#2e9e63';g.lineWidth=2;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(SV.hov.x,SV.hov.y);g.stroke();g.setLineDash([])}
   if(!s.n.length){g.fillStyle=dark?'#8f97a3':'#6b7380';g.font='15px system-ui,sans-serif';g.textAlign='center';const L=[];('Disegna la stanza a mano: tocca gli angoli uno dopo l\'altro, poi tocca ogni muro e scrivi la misura (interna, muro-muro)').split(' ').forEach(w=>{const c=L.length?L[L.length-1]+' '+w:w;if(L.length&&g.measureText(c).width>W-40)L.push(w);else if(L.length)L[L.length-1]=c;else L.push(w)});L.forEach((t,i)=>g.fillText(t,W/2,H/2+(i-(L.length-1)/2)*21))}}
-function svLbl(g,t,x,y,col,on){g.font=(on?'700 ':'600 ')+'13px system-ui,sans-serif';const w=g.measureText(t).width+10;g.fillStyle=on?col:'rgba(255,255,255,.92)';g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.roundRect(x-w/2,y-10,w,20,4);g.fill();g.stroke();g.fillStyle=on?'#fff':col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+.5)}
+function svLbl(g,t,x,y,col,on){if(SV.lq){SV.lq.push({t,x,y,col,on,p:on?0:SV.lp||1});return}svLbl0(g,t,x,y,col,on)}
+function svLblFlush(g){const q=SV.lq;SV.lq=null;if(!q)return;q.sort((a,b)=>a.p-b.p);const done=[];g.font='600 13px system-ui,sans-serif';
+  q.forEach(L=>{const w=g.measureText(L.t).width+12,h=22,hit=(x,y)=>done.some(r=>Math.abs(r.x-x)<(r.w+w)/2&&Math.abs(r.y-y)<(r.h+h)/2);
+    const tries=[[0,0],[0,-24],[0,24],[w*.6+8,0],[-w*.6-8,0]];let ok=null;for(const [dx,dy] of tries){if(!hit(L.x+dx,L.y+dy)){ok=[dx,dy];break}}
+    if(!ok){if(!L.on)return;ok=[0,0]}done.push({x:L.x+ok[0],y:L.y+ok[1],w,h});svLbl0(g,L.t,L.x+ok[0],L.y+ok[1],L.col,L.on)})}
+function svLbl0(g,t,x,y,col,on){g.font=(on?'700 ':'600 ')+'13px system-ui,sans-serif';const w=g.measureText(t).width+10;g.fillStyle=on?col:'rgba(255,255,255,.92)';g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.roundRect(x-w/2,y-10,w,20,4);g.fill();g.stroke();g.fillStyle=on?'#fff':col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+.5)}
 function svOpT(o,e){if(o.d!=null&&e.L>0){const f=(o.d+o.w/2)/e.L;return Math.max(.04,Math.min(.96,o.ref==='b'?1-f:f))}return o.t}
 /* ---------- tocchi ---------- */
-function svPD(e){SV.cv.setPointerCapture(e.pointerId);SV.ptr.set(e.pointerId,{x:e.offsetX,y:e.offsetY,x0:e.offsetX,y0:e.offsetY});
-  if(SV.ptr.size===2){const [a,b]=[...SV.ptr.values()];SV.pan={pinch:Math.hypot(a.x-b.x,a.y-b.y),moved:true}}else SV.pan={x:e.offsetX,y:e.offsetY,moved:false}}
+function svPD(e){SV.cv.setPointerCapture(e.pointerId);SV.ptr.set(e.pointerId,{x:e.offsetX,y:e.offsetY,x0:e.offsetX,y0:e.offsetY});SV.mv=null;
+  if(SV.ptr.size===1&&SV.tool==='sel'&&SV.view!=='sc'){const nn=svNodeNear(e.offsetX,e.offsetY),h=nn?null:svEdgeNear(e.offsetX,e.offsetY,16);const id=nn?nn.id:h&&!svOpNear(e.offsetX,e.offsetY)?h.e.a:null;
+    if(id!=null){const fd=svRoot(),r=fd(id);SV.mv={ids:svS().n.filter(n=>fd(n.id)===r).map(n=>n.id),on:false}}}
+  if(SV.ptr.size===2){SV.mv=null;const [a,b]=[...SV.ptr.values()];SV.pan={pinch:Math.hypot(a.x-b.x,a.y-b.y),moved:true}}else SV.pan={x:e.offsetX,y:e.offsetY,moved:false}}
 function svPM(e){const p=SV.ptr.get(e.pointerId);if(!p){if(SV.from!=null&&e.pointerType==='mouse'){SV.hov={x:e.offsetX,y:e.offsetY};svDraw()}return}
   const ox=p.x,oy=p.y;p.x=e.offsetX;p.y=e.offsetY;if(!SV.pan)return;
   if(SV.ptr.size===2){const [a,b]=[...SV.ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(SV.pan.pinch){svZoom(d/SV.pan.pinch,(a.x+b.x)/2,(a.y+b.y)/2);SV.vx+=(p.x-ox)/2;SV.vy+=(p.y-oy)/2}SV.pan.pinch=d;return}
-  if(!SV.pan.moved&&Math.hypot(p.x-p.x0,p.y-p.y0)>9)SV.pan.moved=true;if(SV.pan.moved){SV.vx+=p.x-ox;SV.vy+=p.y-oy;svDraw()}}
-function svPU(e){const p=SV.ptr.get(e.pointerId);SV.ptr.delete(e.pointerId);if(!p||!SV.pan)return;const was=SV.pan;if(SV.ptr.size===0)SV.pan=null;if(was.moved)return;svTap(p.x,p.y)}
+  if(!SV.pan.moved&&Math.hypot(p.x-p.x0,p.y-p.y0)>9)SV.pan.moved=true;if(SV.pan.moved){
+    if(SV.mv&&SV.ptr.size===1){if(!SV.mv.on){SV.mv.on=true;svRec0();svCloseCard();svMsg('Sposti la stanza: lascia il dito dove deve stare')}const dx=(p.x-ox)/SV.vs,dy=(p.y-oy)/SV.vs;SV.mv.ids.forEach(id=>{const n=svN(id);if(n){n.x+=dx;n.y+=dy}});svDraw();return}
+    SV.vx+=p.x-ox;SV.vy+=p.y-oy;svDraw()}}
+function svPU(e){const p=SV.ptr.get(e.pointerId);SV.ptr.delete(e.pointerId);if(SV.mv&&SV.mv.on){SV.mv=null;SV.pan=null;svSave();return}if(!p||!SV.pan)return;const was=SV.pan;if(SV.ptr.size===0)SV.pan=null;if(was.moved)return;svTap(p.x,p.y)}
 function svNodeNear(x,y,R=22){let best=null,bd=R;const P=svPts();svS().n.forEach(n=>{const q=svToS(P(n.id)),d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=n}});return best}
 function svEdgeNear(x,y,R=20){let best=null,bd=R;const P=svPts();svW().forEach(e=>{const A=svToS(P(e.a)),B=svToS(P(e.b)),dx=B.x-A.x,dy=B.y-A.y,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-A.x)*dx+(y-A.y)*dy)/l2)),d=Math.hypot(A.x+dx*t-x,A.y+dy*t-y);
     const L=Math.sqrt(l2),nx=-dy/L,ny=dx/L,dl=Math.hypot((A.x+B.x)/2+nx*16-x,(A.y+B.y)/2+ny*16-y);const dd=Math.min(d,dl);if(dd<bd){bd=dd;best={e,t}}});return best}
@@ -7097,15 +7116,44 @@ function svOpenWLink(eNid,eOid){const s=svS(),eN=svE(eNid),eO=svE(eOid),old=(s.l
 function svLinkOf(l,rn,fd){const s=svS();if(l.k==='wall'){const e=svE(l.eN);return e&&fd(e.a)===rn}const o=s.o.find(x=>x.id===l.o),e=o&&svE(o.e);return e&&fd(e.a)===rn}
 
 /* ---------- schede ---------- */
-function svCloseCard(){SV.card=null;const c=$('svCard');if(c){c.style.display='none';c.innerHTML=''}if(SV.on)svSync()}
+function svCloseCard(){SV.card=null;SV.sh=null;const c=$('svCard');if(c){c.style.display='none';c.innerHTML='';c.classList.remove('sh')}if(SV.on)svSync()}
+/* v0.10.30.3 · scheda bassa: campi a «pastiglia» + tastierino proprio (niente tastiera del telefono che copre il disegno) */
+function svSheet(o){const c=$('svCard');SV.sh=o;o.ai=o.ai||0;o.fields.forEach(f=>{f.txt=f.v!=null&&f.v!==''?String(f.v).replace('.',','):'';f.fresh=true});
+  c.classList.add('sh');c.style.display='block';svSheetRender();svReveal();svSync()}
+function svSheetRender(){const o=SV.sh,c=$('svCard');if(!o)return;
+  c.innerHTML=`<div class="hd"><b>${o.title}</b>${o.del?'<button class="b del" id="shDel">🗑</button>':''}${o.skip?'<button class="b" id="shSkip">Salta</button>':''}<button class="b" id="shX">✕</button></div>${o.tg||''}
+  <div class="ch">${o.fields.map((f,i)=>`<button class="c ${i===o.ai?'on':''}" data-fi="${i}"><small>${f.lab}</small>${f.txt?f.txt:`<i>${f.ph||'—'}</i>`}</button>`).join('')}</div>
+  <div class="kp">${['1','2','3','4','5','6','bk','7','8','9','0',','].map(k=>`<button class="b" data-sk="${k}">${k==='bk'?'⌫':k}</button>`).join('')}<button class="b ok" data-sk="ok">${o.okL||'✓ OK'}</button></div>`;
+  c.style.bottom=($('svBot').offsetHeight||0)+'px';
+  c.querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{o.ai=+b.dataset.fi;o.fields[o.ai].fresh=true;svSheetRender()});
+  c.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>svSheetKey(b.dataset.sk));
+  if(o.del)$('shDel').onclick=()=>o.del();if(o.skip)$('shSkip').onclick=()=>o.skip();$('shX').onclick=()=>{const f=o.close;svCloseCard();if(f)f()};
+  if(o.after)o.after(c)}
+function svSheetKey(k){const o=SV.sh;if(!o)return;const f=o.fields[o.ai];
+  if(k==='ok'){o.ok(o.fields.map(x=>x.txt));return}
+  if(k==='tab'){o.ai=(o.ai+1)%o.fields.length;o.fields[o.ai].fresh=true;svSheetRender();return}
+  if(k==='bk'){f.fresh=false;f.txt=f.txt.slice(0,-1);svSheetRender();return}
+  if(f.fresh){f.txt='';f.fresh=false}
+  if(k===','||k==='.'){if(f.int||f.txt.includes(','))return;f.txt+=(f.txt?'':'0')+',';svSheetRender();return}
+  if(/^\d$/.test(k)&&f.txt.length<8){f.txt+=k;svSheetRender()}}
 function svReveal(){const c=$('svCard'),k=SV.card;if(!c||!k||!SV.cv)return;const s=svS();let e=null;if(k.k==='wall')e=svE(k.id);else if(k.k==='op'){const o=s.o.find(o=>o.id===k.id);e=o&&svE(o.e)}if(!e)return;
-  const P=svPts(),A=svToS(P(e.a)),B=svToS(P(e.b)),cr=c.getBoundingClientRect(),vr=SV.cv.getBoundingClientRect(),top=cr.bottom-vr.top+40,H=vr.height-30;
+  const P=svPts(),A=svToS(P(e.a)),B=svToS(P(e.b)),cr=c.getBoundingClientRect(),vr=SV.cv.getBoundingClientRect(),sh=c.classList.contains('sh'),top=sh?70:cr.bottom-vr.top+40,H=sh?cr.top-vr.top-40:vr.height-30;
   const y0=Math.min(A.y,B.y),y1=Math.max(A.y,B.y),x0=Math.min(A.x,B.x),x1=Math.max(A.x,B.x);
   if(y0<top||y1>H){let dy=top-y0;if(y1+dy>H&&y1-y0<H-top)dy=H-y1;if(y1-y0>=H-top)dy=top-y0;SV.vy+=dy}
   if(x0<30)SV.vx+=30-x0;else if(x1>vr.width-30)SV.vx-=x1-(vr.width-30)}
-function svCardShow(html){const c=$('svCard');c.innerHTML=html;c.style.display='block';const r0=c.querySelector('.row');if(r0&&SV.card&&(SV.card.k==='wall'||SV.card.k==='op')){const b=document.createElement('button');b.className='b del';b.textContent='🗑 Elimina';b.onclick=()=>svDelCur();r0.insertBefore(b,r0.firstChild)}svReveal();svSync();const f=c.querySelector('input');if(f&&!svPhone())setTimeout(()=>{f.focus();f.select()},30)}
+function svCardShow(html){const c=$('svCard');SV.sh=null;c.classList.remove('sh');c.innerHTML=html;c.style.display='block';const r0=c.querySelector('.row');if(r0&&SV.card&&(SV.card.k==='wall'||SV.card.k==='op')){const b=document.createElement('button');b.className='b del';b.textContent='🗑 Elimina';b.onclick=()=>svDelCur();r0.insertBefore(b,r0.firstChild)}svReveal();svSync();const f=c.querySelector('input');if(f&&!svPhone())setTimeout(()=>{f.focus();f.select()},30)}
 const SVDIR=[[0,'→'],[90,'↓'],[180,'←'],[270,'↑']];
-function svOpenWall(e){const s=svS(),i=svW().sort((a,b)=>a.id-b.id).indexOf(e),n=svTodoW().length;SV.card={k:'wall',id:e.id};
+function svOpenWall(e){const s=svS(),i=svW().sort((a,b)=>a.id-b.id).indexOf(e),n=svTodoW().length;SV.card={k:'wall',id:e.id};SV.ls=null;
+  let dir=svNorm(e.dir||0);const more=n>(e.L>0?0:1);
+  svSheet({title:`Muro ${i+1} <small>${n?n+(n===1?' misura mancante':' misure mancanti'):'misure complete'}</small>`,okL:more?'✓ OK ▶':'✓ OK',
+    tg:`<div class="tg">${SVDIR.map(([d,a])=>`<button class="b ${dir===d?'on':''}" data-sd="${d}">${a}</button>`).join('')}</div>`,
+    fields:[{lab:'Lunghezza cm',v:e.L>0?svF(e.L):'',ph:'?'},{lab:'Gradi',v:svF(dir)},{lab:'Spessore cm',v:e.t>0?svF(e.t):'',ph:svF(s.t)+' gen.'}],
+    after:c=>c.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{dir=+b.dataset.sd;SV.sh.fields[1].txt=String(dir);svSheetRender()}),
+    del:()=>svDelCur(),
+    ok:v=>{const L=svNum(v[0]),d=parseFloat(String(v[1]).replace(',','.')),t=svNum(v[2]);if(v[0].trim()&&!(L>0)){svMsg('Misura non valida');return}
+      svRec0();e.L=L>0?L:null;if(isFinite(d))e.dir=svNorm(d);e.t=t>0?t:null;if(!e.t)delete e.t;svToScale();svSave();svNextTodo(false)}});
+  return;
+  /* vecchia scheda grande (non più usata) */
   svCardShow(`<div class="svh">Muro ${i+1}${e.L>0?'':' · da misurare'}<small>${n?n+' misure mancanti':'tutte le misure scritte'}</small></div>
   <label>Lunghezza interna (cm, oppure metri con la virgola)<input id="svL" inputmode="decimal" value="${e.L>0?svF(e.L):''}" placeholder="es. 345 oppure 3,45"></label>
   <div class="lbl">Direzione</div><div class="seg">${SVDIR.map(([d,a])=>`<button class="b ${svNorm(e.dir)===d?'on':''}" data-sd="${d}">${a}</button>`).join('')}<label class="svang">gradi<input id="svDir" inputmode="decimal" value="${svF(svNorm(e.dir||0))}"></label></div>
@@ -7121,9 +7169,24 @@ function svToScale(){let R;try{R=svReconstruct()}catch(_){return}if(!R)return;co
   const par=new Map(s.n.map(n=>[n.id,n.id])),fd=i=>{while(par.get(i)!==i)i=par.get(i);return i};svW().forEach(e=>par.set(fd(e.a),fd(e.b)));(s.links||[]).forEach(l=>{let a,b;if(l.k==='wall'){a=svE(l.eN);b=svE(l.eO)}else{const x=s.o.find(o=>o.id===l.o),y=s.o.find(o=>o.id===l.to);a=x&&svE(x.e);b=y&&svE(y.e)}if(a&&b)par.set(fd(a.a),fd(b.a))});
   const G=new Map();s.n.forEach(n=>{if(!R.pos.has(n.id))return;const r=fd(n.id);if(!G.has(r))G.set(r,[]);G.get(r).push(n)});
   G.forEach(list=>{let ox=0,oy=0,nx=0,ny=0;list.forEach(n=>{const p=R.pos.get(n.id);ox+=n.x;oy+=n.y;nx+=p.x*k;ny+=p.y*k});ox/=list.length;oy/=list.length;nx/=list.length;ny/=list.length;
-    list.forEach(n=>{const p=R.pos.get(n.id);n.x=p.x*k-nx+ox;n.y=p.y*k-ny+oy})})}
+    list.forEach(n=>{const p=R.pos.get(n.id);n.x=p.x*k-nx+ox;n.y=p.y*k-ny+oy})});
+  /* v0.10.30.3 · una stanza che dopo la scala finisce sopra un'altra (non collegata) si sposta a destra */
+  const bb=l=>{const xs=l.map(n=>n.x),ys=l.map(n=>n.y);return{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}},placed=[],gap=60*k/100;
+  [...G.values()].sort((a,b)=>Math.min(...a.map(n=>n.id))-Math.min(...b.map(n=>n.id))).forEach(l=>{let b=bb(l);
+    const ov=()=>placed.find(q=>b.x0<q.x1+gap/2&&b.x1>q.x0-gap/2&&b.y0<q.y1+gap/2&&b.y1>q.y0-gap/2);let q=ov(),guard=0;
+    while(q&&guard++<20){const dx=q.x1+gap-b.x0;l.forEach(n=>n.x+=dx);b=bb(l);q=ov()}placed.push(b)})}
 function svNextTodo(manual){const w=svTodoW()[0];if(w){svOpenWall(w);return}const o=svS().o.find(o=>o.todo);if(o){svOpenOp(o);return}svCloseCard();if(manual)svMsg('Tutte le misure sono scritte: «Fine rilievo» ricostruisce la pianta')}
-function svOpenOp(o){const e=svE(o.e);SV.card={k:'op',id:o.id};const isP=o.k==='p';
+function svOpenOp(o){const e=svE(o.e);SV.card={k:'op',id:o.id};SV.ls=null;let K=o.k,RF=o.ref||'a';const wi=svW().sort((a,b)=>a.id-b.id).indexOf(e)+1;
+  const tg=()=>`<div class="tg"><button class="b ${K==='p'?'on':''}" data-ok="p">Porta</button><button class="b ${K==='f'?'on':''}" data-ok="f">Finestra</button><button class="b ${RF!=='b'?'on':''}" data-or="a">da A</button><button class="b ${RF==='b'?'on':''}" data-or="b">da B</button></div>`;
+  svSheet({title:`${K==='p'?'Porta':'Finestra'} sul muro ${wi} <small>A e B sul muro arancione</small>`,tg:tg(),
+    fields:[{lab:'Largh. cm',v:svF(o.w)},{lab:'Alt. cm',v:svF(o.h)},{lab:'Dist. da '+RF.toUpperCase(),v:o.d!=null?svF(o.d):'',ph:'dove toccata'},{lab:'Davanz. cm',v:svF(o.sill||0)}],
+    after:c=>{c.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{K=b.dataset.ok;if(K==='p'){const f=SV.sh.fields[3];if(svNum(f.txt)>0)f.txt='0'}SV.sh.tg=tg();SV.sh.title=SV.sh.title.replace(/^(Porta|Finestra)/,K==='p'?'Porta':'Finestra');svSheetRender()});
+      c.querySelectorAll('[data-or]').forEach(b=>b.onclick=()=>{RF=b.dataset.or;SV.sh.tg=tg();SV.sh.fields[2].lab='Dist. da '+RF.toUpperCase();svSheetRender()})},
+    del:()=>svDelCur(),
+    ok:v=>{const w=svNum(v[0]),h=svNum(v[1]),d=v[2].trim()?svNum(v[2]):null,sl=svNum(v[3])||0;if(!(w>0)||!(h>0)){svMsg('Scrivi larghezza e altezza');return}
+      svRec0();Object.assign(o,{k:K,w,h,sill:sl,d:d!=null&&d>=0?d:null,ref:RF});delete o.todo;svSave();svNextTodo(false)}});
+  return;
+  const isP=o.k==='p';
   svCardShow(`<div class="svh">${isP?'Porta':'Finestra'} sul muro ${svW().sort((a,b)=>a.id-b.id).indexOf(e)+1}</div>
   <div class="seg"><button class="b ${isP?'on':''}" data-ok="p">Porta</button><button class="b ${isP?'':'on'}" data-ok="f">Finestra</button></div>
   <div class="g2"><label>Larghezza (cm)<input id="svOw" inputmode="decimal" value="${svF(o.w)}"></label><label>Altezza (cm)<input id="svOh" inputmode="decimal" value="${svF(o.h)}"></label></div>
@@ -7134,7 +7197,14 @@ function svOpenOp(o){const e=svE(o.e);SV.card={k:'op',id:o.id};const isP=o.k==='
   $('svCard').querySelectorAll('[data-or]').forEach(b=>b.onclick=()=>{ref=b.dataset.or;$('svCard').querySelectorAll('[data-or]').forEach(x=>x.classList.toggle('on',x===b));svDraw()});
   $('svCx').onclick=()=>svCloseCard();$('svOk').onclick=()=>{const w=svNum($('svOw').value),h=svNum($('svOh').value),d=$('svOd').value.trim()?svNum($('svOd').value):null,sl=svNum($('svOs').value)||0;
     if(!(w>0)||!(h>0)){svMsg('Scrivi larghezza e altezza');return}svRec0();Object.assign(o,{k,w,h,sill:sl,d:d!=null&&d>=0?d:null,ref});delete o.todo;svSave();svNextTodo(false)}}
-function svOpenDiag(list){SV.card={k:'diag'};const s=svS(),idx=new Map(s.n.map((n,i)=>[n.id,i]));
+function svOpenDiag(list){SV.card={k:'diag'};SV.ls=null;const s=svS(),idx=new Map(s.n.map((n,i)=>[n.id,i]));list=list.filter(d=>svN(d.a)&&svN(d.b));if(!list.length){svCloseCard();return}
+  const fin=()=>{const f=SV.finishing;svCloseCard();if(f){SV.skipD=true;svFinish()}};
+  svSheet({title:'Diagonali <small>da angolo interno ad angolo interno, facoltative</small>',okL:'✓ OK',skip:SV.finishing?fin:null,close:()=>{SV.finishing=false},
+    fields:list.map(d=>({lab:'Diag. '+svLet(idx.get(d.a))+'–'+svLet(idx.get(d.b)),v:d.L>0?svF(d.L):'',ph:'?',id:d.id})),
+    del:()=>{const f=SV.sh.fields[SV.sh.ai],d=s.d.find(x=>x.id===f.id);if(!d)return;svRec0();s.dx=s.dx||[];s.dx.push([d.a,d.b]);s.d=s.d.filter(x=>x!==d);svToScale();svSave();
+      const rest=list.filter(x=>x!==d&&s.d.includes(x));svMsg('Diagonale tolta');if(rest.length)svOpenDiag(rest);else svCloseCard()},
+    ok:v=>{svRec0();SV.sh.fields.forEach((f,i)=>{const d=s.d.find(x=>x.id===f.id),x=svNum(v[i]);if(d)d.L=x>0?x:null});svToScale();svSave();fin()}});
+  SV.cv&&svDraw();return;
   svCardShow(`<div class="svh">Diagonali di controllo<small>misurale da angolo interno ad angolo interno: correggono i muri non a squadra</small></div>
   ${list.map(d=>`<label>Diagonale ${svLet(idx.get(d.a))}–${svLet(idx.get(d.b))} (cm)<input data-dg="${d.id}" inputmode="decimal" value="${d.L>0?svF(d.L):''}" placeholder="facoltativa"></label>`).join('')}
   <div class="row"><button class="b" id="svCx">${SV.finishing?'Salta':'Chiudi'}</button><button class="b on" id="svOk">OK</button></div>`);
