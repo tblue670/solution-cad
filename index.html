@@ -371,7 +371,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.34.5</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.34.7</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -865,6 +865,12 @@ function rooms(){
     if(CPF){const eds=new Set(cyc.map(c=>c.e.id)),cps=CPF.filter(c=>c.low&&eds.has(c.w.eid));if(cps.length){const rg=Q=>{const r=Q.map(q=>[q.x,q.y]);r.push(r[0]);return[r]};
       const D=pcDiff([rg(net)],cps.map(c=>rg(c.pts)));const r0=res[res.length-1];r0.area=mpArea(D)/10000;r0.cpA=Math.abs(An)/10000-r0.area;
       if(D.length===1&&D[0].length===1)r0.netCp=D[0][0].slice(0,-1).map(([x,y])=>({x,y}))}}
+    /* v0.10.34.7 (Silvio 08/12): sotto i vani liberi il pavimento del locale continua fino a metà spessore del muro */
+    {const r0=res[res.length-1],VO=(S.ops||[]).filter(o=>o.ty==='vano');if(VO.length){const strips=[];
+      cyc.forEach((c,k)=>{if(c.e.kind!=='wall')return;const ln=lines[k],e=c.e,L=Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y),fwd=e.a===c.u;
+        for(const o of VO){if(o.eid!==e.id)continue;const w=Math.min(+o.w,L),dd=Math.max(w/2,Math.min(L-w/2,+o.d)),sc=fwd?dd:L-dd,s0=sc-w/2,s1=sc+w/2,d0=ln.d+1,d1=ln.d-e.th/2;
+          const Q=[[s0,d0],[s1,d0],[s1,d1],[s0,d1]].map(([s,d])=>[ln.a.x+ln.t.x*s+ln.nin.x*d,ln.a.y+ln.t.y*s+ln.nin.y*d]);Q.push(Q[0]);strips.push([Q])}});
+      if(strips.length){const base=(r0.netCp||net).map(q=>[q.x,q.y]);base.push(base[0]);try{const U=PCL.union([base],...strips);if(U.length===1&&U[0].length===1){r0.netF=U[0][0].slice(0,-1).map(([x,y])=>({x,y}));r0.areaF=mpArea(U)/10000}}catch(err){}}}}
   }
   for(const r of res){const inO=(x,y)=>res.some(o=>o!==r&&o.area<r.area&&pip(x,y,o.net));if(!pip(r.cx,r.cy,r.net)||inO(r.cx,r.cy)){const q=rmPole(r.net,inO,{x:r.cx,y:r.cy});if(q){r.cx=q.x;r.cy=q.y}}}
   res.sort((a,b)=>(a.cy-b.cy)||(a.cx-b.cx));res.forEach((r,i)=>{r.name='Locale '+(i+1);r._others=res});
@@ -1013,12 +1019,12 @@ function render0(){try{sbUpd()}catch(_){}
     g.fillStyle=TH.roomTx;g.font='600 13px system-ui,sans-serif';{const w=Math.max(60,g.measureText(rm.name).width+16);RMLB.push({k:rmKey(rm),x:c.x-w/2,y:c.y-18,w,h:36})}if(RMDRAG&&RMDRAG===rmKey(rm)){g.save();g.strokeStyle='#3d8bd6';g.setLineDash([4,3]);g.strokeRect(c.x-RMLB[RMLB.length-1].w/2,c.y-18,RMLB[RMLB.length-1].w,36);g.restore()}hText(rm.name,c.x,c.y-8);
     g.font='12px system-ui,sans-serif';hText(fm2(rm.area)+' m²',c.x,c.y+8)}
   // etichette aree
-  {const cnt={};for(const a of S.nmOff?[]:AR){if(!lyV('a',a))continue;if(a.type==='sla'&&!selA.has(a.id))continue;lyAl('a',a);const P2=areaPoly(a,RM);let cx=0,cy=0;const A2=shoe(P2);
+  {const cnt={},LBX=RMLB.map(b=>({x:b.x,y:b.y,w:b.w,h:b.h}));const lbHit=(x,y,w,h)=>LBX.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y);for(const a of S.nmOff?[]:AR){if(!lyV('a',a))continue;if(a.type==='sla'&&!selA.has(a.id))continue;lyAl('a',a);const P2=areaPoly(a,RM);let cx=0,cy=0;const A2=shoe(P2);
     if(Math.abs(A2)>1){for(let k=0;k<P2.length;k++){const p=P2[k],q=P2[(k+1)%P2.length],f=p.x*q.y-q.x*p.y;cx+=(p.x+q.x)*f;cy+=(p.y+q.y)*f}cx/=6*A2;cy/=6*A2}
     const key=a.link?a.link.join(','):'a'+a.id;const k=cnt[key]=(cnt[key]||0)+1;
     let c=toS(cx,cy);const off=a.link?14+k*16:(k-1)*16;if(a.link){const rl=RM.find(r=>rmKey(r)===key);if(rl)c=toS(rl.lx??rl.cx,rl.ly??rl.cy)}
     g.textAlign='center';g.textBaseline='middle';g.font=(selA.has(a.id)?'700 ':'')+'12px system-ui,sans-serif';g.fillStyle=selA.has(a.id)?'#c2410c':TH.roomTx;
-    const lt=`${isHole(a)?'− Foro ('+ATY[a.type]+', '+HDM[a.dm||'self']+')':AIC[a.type]+' '+ATY[a.type]}${a.link?'':' · '+aName(a)}${finOf(a)&&a.type!=='lib'?' · '+finOf(a):a.type==='lib'?' · '+finOf(a):''}${a.link?'':' · '+fm2(Math.abs(A2)/10000)+' m²'}`;if(g.measureText(lt).width+8<=wideOf(P2))hText(lt,c.x,c.y+off)}}
+    const lt=`${isHole(a)?'− Foro ('+ATY[a.type]+', '+HDM[a.dm||'self']+')':AIC[a.type]+' '+ATY[a.type]}${a.link?'':' · '+aName(a)}${finOf(a)&&a.type!=='lib'?' · '+finOf(a):a.type==='lib'?' · '+finOf(a):''}${a.link?'':' · '+fm2(Math.abs(A2)/10000)+' m²'}`;const tw=g.measureText(lt).width;if(tw+8<=wideOf(P2)){let y=c.y+off;if(!a.link){for(const d of [0,16,-16,32,-32,48,-48,64,-64]){const yy=c.y+off+d,w=toW(c.x,yy);if(!pip(w.x,w.y,P2))continue;if(!lbHit(c.x-tw/2-4,yy-8,tw+8,16)){y=yy;break}}}LBX.push({x:c.x-tw/2-4,y:y-8,w:tw+8,h:16});hText(lt,c.x,y)}}}
   lyRst();drawOps();lyRst();
   for(const h of (S.areas||[]).filter(isHole)){const[r0,r1]=holeRange(h);if(!(r0<100&&r1>100)||!lyV('a',h))continue;lyAl('a',h);const p=areaPoly(h,RM).map(q=>toS(q.x,q.y));if(p.length<3)continue; /* foro che passa il piano di taglio: buca anche i muri in pianta */
     g.save();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fillStyle=dark?'#14181d':'#fbfcfd';g.fill();g.clip();g.strokeStyle='rgba(208,48,48,.55)';g.lineWidth=1;
@@ -1571,7 +1577,7 @@ function newArea(type,pts,link,name){
 }
 function areaPoly(a,RM){
   if(a.link){const key=a.link.join(','),rm=(RM||rooms()).find(r=>[...r.edges].sort((x,y)=>x-y).join(',')===key);
-    if(rm){const nt=rm.netCp||rm.net;a.pts=nt.map(q=>({x:Math.round(q.x*10)/10,y:Math.round(q.y*10)/10}));a._room=rm.name;return nt}}
+    if(rm){const nt=(a.type==='pav'&&rm.netF)||rm.netCp||rm.net;a.pts=nt.map(q=>({x:Math.round(q.x*10)/10,y:Math.round(q.y*10)/10}));a._room=rm.name;return nt}}
   a._room=null;return a.pts;
 }
 /* v0.10.7 · ＋ Somma / − Sottrai sulle aree in pianta. Ogni area occupa un tratto di quota (aRange); un'area − Sottrai è un buco che toglie
@@ -2901,7 +2907,7 @@ function drawOp(op,ghost){
   const quad=(a0,a1,c0,c1)=>{const q=[P(a0,c0),P(a1,c0),P(a1,c1),P(a0,c1)];g.beginPath();q.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath()};
   if(op.st==='close'&&!ghost){quad(-hw,hw,-G.dO,G.dS);g.fillStyle='rgba(208,48,48,.35)';g.fill();g.strokeStyle='#d03030';g.lineWidth=1;hStroke();
     g.save();g.clip();g.strokeStyle='rgba(208,48,48,.8)';g.beginPath();for(let k=-w;k<w+20;k+=12){const a=P(-hw+k,-G.dO),b=P(-hw+k-12,G.dS);g.moveTo(a.x,a.y);g.lineTo(b.x,b.y)}hStroke();g.restore()}
-  else{quad(-hw,hw,-G.dO-0.6,G.dS+0.6);g.fillStyle=dark?'#161b21':'#f8f9fb';g.fill();if(op.st==='new'&&!ghost){g.fillStyle='rgba(230,180,0,.22)';g.fill()}
+  else{quad(-hw,hw,-G.dO-0.6,G.dS+0.6);g.fillStyle=dark?'#161b21':'#f8f9fb';g.fill();if(op.ty==='vano'&&!ghost){const PV=(S.areas||[]).filter(a=>a.type==='pav'&&a.link&&lyV('a',a));if(PV.length){const RMv=rooms();g.save();g.clip();for(const a of PV){const p=areaPoly(a,RMv).map(q=>toS(q.x,q.y));if(p.length<3)continue;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fillStyle=hexA(a.color,.45);g.fill()}g.restore();quad(-hw,hw,-G.dO-0.6,G.dS+0.6)}}if(op.st==='new'&&!ghost){g.fillStyle='rgba(230,180,0,.22)';g.fill()}
     g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();for(const a of[-hw,hw]){const p0=P(a,-G.dO),p1=P(a,G.dS);g.moveTo(p0.x,p0.y);g.lineTo(p1.x,p1.y)}hStroke()}
   const face=s>0?G.dS:-G.dO,arc=(hj,oj,r,dash)=>{const v1=oj-hj;g.setLineDash(dash?[4,3]:[]);g.beginPath();const H0=P(hj,face),L1=P(hj,face+s*r);g.moveTo(H0.x,H0.y);g.lineTo(L1.x,L1.y);hStroke();
     g.beginPath();for(let k=0;k<=16;k++){const t=k/16*Math.PI/2,p=P(hj+v1*Math.cos(t),face+s*r*Math.sin(t));k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)}hStroke();g.setLineDash([])};
@@ -6232,7 +6238,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.34.5',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.34.7',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
