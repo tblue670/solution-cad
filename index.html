@@ -370,11 +370,11 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.32.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.33</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
-  <button class="b mn" data-dd="mQ" title="Quote" id="mnQ">📏Quote</button>
+  <button class="b mn" data-dd="mQ" title="Annota: quote e testi" id="mnQ">📏Annota</button>
   <button class="b mn vo-k vo-only" id="voSv" title="Torna al rilievo">◀ Rilievo</button>
   <button class="b mn" id="tLine" title="Disegna linee (L)">✎ Matita</button>
   <button class="b mn" id="tSel" title="Seleziona (S)">➤ Seleziona</button>
@@ -418,7 +418,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   </div>
   <div class="grp" id="gSel">
     <span class="hint" id="hSel"></span>
-    <button class="b k big" id="bMod2"><i>⚒</i><span>Modifica</span></button><button class="b k big" id="bWhat"><i>❔</i><span>Tipo</span></button><button class="b k " id="bSim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bLen"><i>📏</i><span>Misura</span></button><button class="b k " id="bElev"><i>▥</i><span>Prospetto</span></button><button class="b k " id="bMkArea"><i>▦</i><span>Area</span></button><button class="b k " id="bWFin"><i>🎨</i><span>Finiture</span></button><button class="b k " id="bSwap"><i>⇄</i><span>Muri</span></button><button class="b k " id="bTrim" data-qc="taglia"><i>✂</i><span>Rifila</span></button><button class="b k alt" id="bDetach"><i>⛓</i><span>Stacca</span></button><button class="b k alt" data-qc="estendi"><i>↦</i><span>Estendi</span></button><button class="b k alt" data-qc="angolo"><i>⌐</i><span>Angolo</span></button><button class="b k alt" data-qc="spezza"><i>⫶</i><span>Dividi in un punto</span></button><button class="b k alt" data-qc="dividi"><i>┼</i><span>Dividi in parti</span></button><button class="b k alt" id="bAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k alt" id="bChain"><i>⛓</i><span>Tutta la figura</span></button><button class="b k warn" id="bDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bDesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreS"><i>⋯</i><span>Altro</span></button>
+    <button class="b k big" id="bWhat"><i>❔</i><span>Tipo</span></button><button class="b k " id="bSim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bLen"><i>📏</i><span>Misura</span></button><button class="b k big" id="bMod2"><i>⚒</i><span>Modifica</span></button><button class="b k " id="bElev"><i>▥</i><span>Prospetto</span></button><button class="b k " id="bMkArea"><i>▦</i><span>Area</span></button><button class="b k " id="bWFin"><i>🎨</i><span>Finiture</span></button><button class="b k " id="bSwap"><i>⇄</i><span>Muri</span></button><button class="b k " id="bTrim" data-qc="taglia"><i>✂</i><span>Rifila</span></button><button class="b k alt" id="bDetach"><i>⛓</i><span>Stacca</span></button><button class="b k alt" data-qc="estendi"><i>↦</i><span>Estendi</span></button><button class="b k alt" data-qc="angolo"><i>⌐</i><span>Angolo</span></button><button class="b k alt" data-qc="spezza"><i>⫶</i><span>Dividi in un punto</span></button><button class="b k alt" data-qc="dividi"><i>┼</i><span>Dividi in parti</span></button><button class="b k alt" id="bAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k alt" id="bChain"><i>⛓</i><span>Tutta la figura</span></button><button class="b k warn" id="bDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bDesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreS"><i>⋯</i><span>Altro</span></button>
   </div>
   <div class="grp" id="gArea">
     <span class="hint" id="hArea"></span>
@@ -464,7 +464,6 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <button class="b" id="bSaveAs">💾 Salva con nome… <small>cartella, Drive</small></button>
   <button class="b" id="bShare">📤 Condividi <small>Drive, e-mail…</small></button>
   <button class="b" id="bDp">📋 Dati progetto <small>committente, immobile, catasto</small></button>
-  <button class="b" id="bEx">Esempio</button>
   <div class="mg">Rilievo</div>
   <button class="b" id="bSv">📱 Rilievo da misure <small>schizzo, misure, diagonali · telefono</small></button>
   <div class="mg">Pianta da ricalcare</div>
@@ -484,33 +483,28 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <button class="b" id="bAbc">▤ Abaco porte e finestre</button>
 </div>
 <div id="mDis" class="dd">
-  <div class="mg">Superfici</div>
+  <div class="mg">Costruzione</div>
   <button class="b" id="dArea">▦ Area <small>disegna, poi scegli il tipo</small></button>
+  <button class="b" id="dPil">■ Pilastro <small>tondo, quadrato, rettangolare · pieno o cavo</small></button>
+  <button class="b" id="dStair">⊿ Scala <small>8 tipi, verifiche</small></button>
+  <button class="b" id="dRoof">🏠 Tetto <small>dal contorno: falde e timpani</small></button>
   <div class="mg">Figure <small style="font-weight:400">· poi scegli il Tipo</small></div>
   <button class="b" data-fig="rett">▭ Rettangolo</button>
   <button class="b" data-fig="pol">⬡ Poligono regolare</button>
   <button class="b" data-fig="cer">◯ Cerchio</button>
   <button class="b" data-fig="semi">◓ Semicerchio</button>
   <button class="b" data-fig="arco">◠ Arco</button>
-  <div class="mg">Testi</div>
-  <button class="b" id="dTxt">A Testo <small>una riga: titoli, etichette</small></button>
-  <button class="b" id="dNote">¶ Nota <small>più righe nel riquadro</small></button>
-  <button class="b" id="dLead">↗ Richiamo <small>freccia e testo</small></button>
-  <div class="mg">Pilastri, scale e luci</div>
-  <button class="b" id="dPil">■ Pilastro <small>tondo, quadrato, rettangolare · pieno o cavo</small></button>
-  <button class="b" id="dLuce">💡 Punto luce <small>potenza e colore · si accende nel 3D con Notte</small></button>
-  <button class="b" id="dStair">⊿ Scala <small>8 tipi, verifiche</small></button>
-  <div class="mg">Tetto</div>
-  <button class="b" id="dRoof">🏠 Tetto <small>dal contorno: falde e timpani</small></button>
   <div class="mg">Aperture</div>
   <button class="b" id="dDoor">🚪 Porta <small>P</small></button>
   <button class="b" id="dWin">🪟 Finestra <small>F</small></button>
   <button class="b" id="dVano">▭ Vano libero <small>V</small></button>
   <button class="b" id="dGal">★ Galleria serramenti <small>misure pronte e i tuoi</small></button>
+  <div class="mg">Impianti</div>
+  <button class="b" id="dLuce">💡 Punto luce <small>potenza e colore · si accende nel 3D con Notte</small></button>
   <div class="mg">Materiali</div>
   <button class="b" id="bSkLib">🎨 Skin e finiture <small>libreria</small></button>
 </div>
-<div id="legacy" style="display:none"><button id="mnSel"></button><button id="dLine"></button><button id="dWhat"></button><button id="dOrtho"></button><button id="dMkArea"></button><button id="dWFin"></button></div>
+<div id="legacy" style="display:none"><button class="b" id="bEx">Esempio</button><button class="b" id="sSnap">⊙ Aggancio <small id="sSnapT"></small></button><button class="b" id="sRul">📐 Guide colorate e punto medio <small id="sRulT"></small></button><button class="b" id="vFz">◧ Fase <small id="vFzT"></small></button><button class="b" id="bFit">⤢ Inquadra tutto <small>0</small></button><button class="b" id="dFull">⛶ Schermo intero</button><button class="b" id="bQm">Quote: interne</button><button id="mnSel"></button><button id="dLine"></button><button id="dWhat"></button><button id="dOrtho"></button><button id="dMkArea"></button><button id="dWFin"></button></div>
 <div id="mSel" class="dd" style="display:none!important">
   <button class="b" id="dSel">➤ Seleziona <small>S</small></button>
   <button class="b" id="dAll">⬚ Seleziona tutto <small>Ctrl+A</small></button>
@@ -524,14 +518,14 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <button class="b" id="dQuota">📐 Quota <small>muro, punti, catena, locale</small></button>
   <button class="b" id="dMis">📏 Misura veloce <small>non resta nel disegno</small></button>
   <button class="b" id="qLen">📐 Lunghezza e angolo <small>dell'elemento selezionato</small></button>
-  <div class="mg">Mostra</div>
-  <button class="b" id="bQm">Quote: interne</button>
+  <div class="mg">Testi</div>
+  <button class="b" id="dTxt">A Testo <small>una riga: titoli, etichette</small></button>
+  <button class="b" id="dNote">¶ Nota <small>più righe nel riquadro</small></button>
+  <button class="b" id="dLead">↗ Richiamo <small>freccia e testo</small></button>
 </div>
 <div id="mSet" class="dd">
   <div class="mg">Tablet e dito</div>
   <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>
-  <button class="b" id="sSnap">⊙ Aggancio <small id="sSnapT"></small></button>
-  <button class="b" id="sRul">📐 Guide colorate e punto medio <small id="sRulT"></small></button>
   <button class="b" id="sLsm">⌨ Misura dopo il tratto <small id="sLsmT"></small></button>
   <button class="b" id="sTop" style="display:none">☰ Barra in alto <small id="sTopT"></small></button>
   <button class="b" id="sUi" style="display:none">▦ Disposizione comandi <small id="sUiT"></small></button>
@@ -548,21 +542,20 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <button class="b" id="sCso">▧ Controsoffitti <small id="sCsoT"></small></button>
 </div>
 <div id="m3d" class="dd">
-  <div class="mg">Finestre</div>
-  <button class="b" id="vPlan">Solo pianta <small>1</small></button>
-  <button class="b" id="vSplit">Pianta + 3D <small>2</small></button>
-  <button class="b" id="v3d">Solo 3D <small>3</small></button>
   <div class="mg">Nel 3D</div>
   <button class="b" id="vTour">🚶 Tour <small>cammina nel 3D</small></button>
   <button class="b" id="vTourS">📍 Partenza del tour <small id="vTourST"></small></button>
   <button class="b" id="vDN">🌙 Notte <small>accende i punti luce</small></button>
   <button class="b" id="vFl3">▤ Piani nel 3D <small id="vFl3T">tutti</small></button>
   <button class="b" id="bSkV">Skin visibili: sì</button>
+  <button class="b" id="v3Zone">🧊 Zona in 3D <small>il 3D mostra solo la parte selezionata</small></button>
 </div>
 <div id="mVis" class="dd">
-  <div class="mg">Vista</div>
-  <button class="b" id="vFz">◧ Fase <small id="vFzT"></small></button>
-  <button class="b" id="bFit">⤢ Inquadra tutto <small>0</small></button>
+  <div class="mg">Pianta e 3D</div>
+  <button class="b" id="vPlan">Solo pianta <small>1</small></button>
+  <button class="b" id="vSplit">Pianta + 3D <small>2</small></button>
+  <button class="b" id="v3d">Solo 3D <small>3</small></button>
+  <div class="mg">Prospetti e sezioni</div>
   <button class="b" id="vSecL">✂ Apri sezione o prospetto <small id="vSecN"></small></button>
   <button class="b" id="dElev">▥ Prospetto <small>un muro = la parete, più muri = insieme · W</small></button>
   <div class="mg">Mostra / nascondi <small style="opacity:.7">(nascosto resta nel computo)</small></div>
@@ -570,7 +563,6 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <div class="mg">Aspetto</div>
   <button class="b" id="bWdm">Muri: pieni</button>
   <button class="b" id="bTheme">◐ Scuro</button>
-  <button class="b" id="dFull">⛶ Schermo intero</button>
 </div>
 <div id="panel"></div>
 <div id="mmenu"></div>
@@ -1081,7 +1073,7 @@ function render0(){try{sbUpd()}catch(_){}
     fb.style.left=x+'px';fb.style.top=y+'px';fb.style.display='flex';
   }else fb.style.display='none';
   drawMarks();drawHov();
-  if(!S.edges.length&&!draw){g.fillStyle=TH.empty;g.font='15px system-ui,sans-serif';g.textAlign='center';{const y0=r.height*0.42;if(tool==='line'){hText('Tocca per mettere il primo punto',r.width/2,y0);hText('oppure File › Esempio',r.width/2,y0+22)}else hText('Premi ✎ Disegna per iniziare',r.width/2,y0)}}
+  if(!S.edges.length&&!draw){g.fillStyle=TH.empty;g.font='15px system-ui,sans-serif';g.textAlign='center';{const y0=r.height*0.42;if(tool==='line'){hText('Tocca per mettere il primo punto',r.width/2,y0);hText('oppure ❓ › Esempio',r.width/2,y0+22)}else hText('Premi ✎ Disegna per iniziare',r.width/2,y0)}}
 }
 
 /* ---------- aggancio ---------- */
@@ -2171,7 +2163,7 @@ let CMD=null,lastOff=50,lastSm=[20,20],cbPos=null;
 const r1=v=>Math.round(v*10)/10;
 const CKEY={sposta:'M',copia:'C',ruota:'R',offset:'O',taglia:'T',estendi:'E'};
 function openMM(anchor){const m=$('mmenu');
-  m.innerHTML=`<div class="mg">Annulla</div><button class="b" data-act="undo" ${undo.length?'':'disabled'}><span class="ic">↶</span><span>Annulla<small>Ctrl+Z</small></span></button><button class="b" data-act="redo" ${redo.length?'':'disabled'}><span class="ic">↷</span><span>Ripeti<small>Ctrl+Y</small></span></button><div class="mg">Selezione</div><button class="b" data-cmd="tutto"><span class="ic">⬚</span><span>Seleziona tutto</span><span class="ky">Ctrl+A</span></button><button class="b" data-act="desel" ${(sel.size||selA.size||selOp!=null)?'':'disabled'}><span class="ic">✕</span><span>Deseleziona</span><span class="ky">Esc</span></button><button class="b warn" data-cmd="elimina" ${(sel.size||selA.size)?'':'disabled'}><span class="ic">🗑</span><span>Elimina selezionati</span><span class="ky">Canc</span></button><button class="b" data-cmd="abaco"><span class="ic">▤</span><span>Abaco porte e finestre<small>elenco per tipo e misure: tocca una riga per cambiarle tutte insieme</small></span></button><button class="b" data-cmd="zona3d"><span class="ic">🧊</span><span>Zona in 3D<small>il 3D mostra solo la parte selezionata</small></span></button>`+
+  m.innerHTML=`<div class="mg">Selezione</div><button class="b" data-cmd="tutto"><span class="ic">⬚</span><span>Seleziona tutto</span><span class="ky">Ctrl+A</span></button><button class="b" data-act="desel" ${(sel.size||selA.size||selOp!=null)?'':'disabled'}><span class="ic">✕</span><span>Deseleziona</span><span class="ky">Esc</span></button>`+
     [...new Set(CMDL.filter(c=>c.g!=='Selezione').map(c=>c.g))].map(gr=>`<div class="mg">${gr==='Linee e muri'?'Geometria di linee e muri':gr}</div>`+CMDL.filter(c=>c.g===gr).map(c=>`<button class="b" data-cmd="${c.k}"><span class="ic">${c.ic}</span><span>${c.n}<small>${c.d}</small></span>${CKEY[c.k]?`<span class="ky">${CKEY[c.k]}</span>`:''}</button>`).join('')).join('');
   m.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{m.classList.remove('show');const a=b.dataset.act;if(a==='undo')doUndo();else if(a==='redo')doRedo();else $('dDesel').click()});
   const r=anchor.getBoundingClientRect();m.classList.add('show');const mh=m.offsetHeight;
@@ -5116,7 +5108,7 @@ bOpen:{s:'aprire caricare file json simplycad',p:['File › 📂 Apri file (Ctrl
 bSave:{s:'salvare memorizzare',p:['File › 💾 Salva (Ctrl+S).','Se il file è già stato scelto con «Salva con nome» lo riscrive; altrimenti lo mette in Download.','Il lavoro resta comunque salvato nel tablet ad ogni modifica: il file serve per portarlo altrove o tenerne copia.']},
 bSaveAs:{s:'salvare cartella google drive nome',p:['File › 💾 Salva con nome….','Si apre la finestra del sistema: scegli la cartella o Google Drive e il nome.','Da lì in poi 💾 Salva riscrive quel file. Dentro la pagina di Claude non si può scegliere la cartella: usa il sito tblue670.github.io/solution-cad.']},
 bShare:{s:'condividere inviare mail whatsapp drive telefono',p:['File › 📤 Condividi.','Scegli l\'app (Drive, e-mail, WhatsApp…): parte il file del progetto.','Serve anche per passare un rilievo dal telefono al tablet.']},
-bEx:{s:'prova demo esempio',p:['File › Esempio.','Si apre una piccola pianta di prova con tre locali, porte e finestre: utile per provare i comandi senza rovinare un lavoro vero.']},
+bEx:{s:'prova demo esempio',p:['❓ › 📄 Apri l\'esempio (sostituisce il disegno: ↶ Annulla lo riporta).','Si apre una piccola pianta di prova con tre locali, porte e finestre: utile per provare i comandi senza rovinare un lavoro vero.']},
 bSv:{s:'rilievo misure schizzo telefono diagonali stanze',p:['File › 📱 Rilievo da misure (sul telefono parte da solo).','Disegna lo schizzo della stanza a mano libera, non serve la scala.','Tocca ogni lato e scrivi la misura; aggiungi le diagonali per chiudere bene la forma.','«Fine rilievo» ricostruisce i muri in scala nel CAD. Se poi li hai corretti nel CAD, prima di rifarli ti chiede conferma.']},
 bCalIn:{s:'importare pianta immagine foto pdf scansione calco ricalcare vettoriale linee',p:['File › 🖼 Importa pianta, poi Immagine o PDF (con il PDF scegli la pagina).','Se il PDF ha linee vere ti chiede «Linee vere» o «Immagine da ricalcare»: con le linee vere scegli quali spessori e colori tenere.','Metti in scala: tocca due punti di una misura nota e scrivi la misura vera. Poi Raddrizza e Allinea se serve.','Il calco sta sul livello 0 «Calco»: ricalca sopra con la Matita, oppure usa Modifica › ▥ Riconosci muri sulle linee del PDF.']},
 bCalSet:{s:'calco scala posizione raddrizza allinea trasparenza blocca',p:['File › 🖼 Calco: scala e posizione.','Metti in scala (2 punti + misura vera), Raddrizza (2 punti), Allinea a un nodo, ruota di 90°.','Regola la trasparenza e blocca il calco quando è a posto, così non si sposta col dito.']},
@@ -5133,9 +5125,9 @@ dArea:{s:'pavimento controsoffitto soppalco foro nicchia superficie area poligon
 'fig:cer':{s:'cerchio tondo diametro raggio circonferenza figura',p:['Inserisci › ◯ Cerchio.','Tocca il centro: il tastierino chiede subito il Diametro (o tocca un punto della circonferenza).','Alla fine scegli il Tipo. Il Ø resta modificabile nel pannello dell\'area.']},
 'fig:semi':{s:'semicerchio mezzo cerchio diametro figura',p:['Inserisci › ◓ Semicerchio.','Tocca i due estremi del diametro (o ⌨ Diametro), poi da che parte va.','Alla fine scegli il Tipo.']},
 'fig:arco':{s:'arco curva freccia figura',p:['Inserisci › ◠ Arco.','Tocca inizio e fine, poi un punto da cui passa l\'arco (o ⌨ Freccia).','Alla fine scegli il Tipo.']},
-dTxt:{s:'testo scritta etichetta titolo',p:['Inserisci › A Testo.','Tocca dove metterlo e scrivi. Altezza in mm sul foglio (2,5 · 3,5 · 5 · 7 o libera), rotazione, ∥ al muro vicino.','Tocca il testo per cambiarlo; ✥ Sposta per spostarlo.']},
-dNote:{s:'nota testo lungo righe riquadro',p:['Inserisci › ¶ Nota.','Tocca dove metterla e scrivi su più righe; la larghezza del riquadro si regola nel pannello.']},
-dLead:{s:'richiamo freccia leader didascalia',p:['Inserisci › ↗ Richiamo.','Tocca la punta della freccia, poi dove va il testo, e scrivi.']},
+dTxt:{s:'testo scritta etichetta titolo',p:['Annota › A Testo.','Tocca dove metterlo e scrivi. Altezza in mm sul foglio (2,5 · 3,5 · 5 · 7 o libera), rotazione, ∥ al muro vicino.','Tocca il testo per cambiarlo; ✥ Sposta per spostarlo.']},
+dNote:{s:'nota testo lungo righe riquadro',p:['Annota › ¶ Nota.','Tocca dove metterla e scrivi su più righe; la larghezza del riquadro si regola nel pannello.']},
+dLead:{s:'richiamo freccia leader didascalia',p:['Annota › ↗ Richiamo.','Tocca la punta della freccia, poi dove va il testo, e scrivi.']},
 dPil:{s:'pilastro colonna tondo quadrato rettangolare cavo tubo',p:['Inserisci › ■ Pilastro.','Scegli tondo, quadrato o rettangolare; con ⌨ Misure scrivi Ø o lati, altezza e spessore (0 = pieno).','Tocca il centro: diventa un\'area «Pilastro / solido», visibile anche nel prospetto se tocca la parete.']},
 dLuce:{s:'luce punto luce lampada faretto illuminazione notte',p:['Inserisci › 💡 Punto luce.','Tocca dove metterlo; nel pannello potenza, colore e quota.','Nel 3D si accende con 3D › 🌙 Notte.']},
 dStair:{s:'scala gradini rampa chiocciola alzata pedata',p:['Inserisci › ⊿ Scala.','Tocca dove metterla: si aggancia allo spigolo di muro vicino.','Nel pannello scegli il tipo (8 tipi) e le misure; le verifiche di alzata e pedata sono nel pannello.']},
@@ -5146,23 +5138,23 @@ dVano:{s:'vano apertura passaggio varco senza serramento V',p:['Inserisci › �
 dGal:{s:'galleria serramenti misure pronte modelli salvati porte finestre',p:['Inserisci › ★ Galleria serramenti.','Tocca una voce: imposta tipo e misure e parte l\'inserimento sul muro.','Per salvare un tuo serramento: apri il suo pannello e premi ★ Salva in galleria.']},
 bSkLib:{s:'skin finiture materiali piastrelle pittura texture libreria',p:['Inserisci › 🎨 Skin e finiture.','Scegli o crea una finitura (pittura, piastrella con misure e fuga, foto).','Assegnala a un\'area o a una parete dal loro pannello.']},
 /* ---------- Quote ---------- */
-dQuota:{s:'quota misura dimensione catena locale muro quotare',p:['Quote › 📐 Quota.','Scegli il modo: Singola, Catena, Locale (lati interni) o Muro (spalla · apertura · spalla).','Tocca i punti: si agganciano a spigoli, spallette e nodi. Le quote sono interne di base.','Tocca una quota per scriverne la misura: sposta il muro o l\'apertura collegati.']},
-dMis:{s:'misura veloce distanza metro misurare',p:['Quote › 📏 Misura veloce.','Tocca due punti: vedi la distanza. Non resta nel disegno.']},
-qLen:{s:'lunghezza angolo muro linea misura scrivere',p:['Seleziona un muro o una linea.','Quote › 📐 Lunghezza e angolo (o ⌨ nella barra).','Scrivi la misura; scegli se gli altri muri attaccati seguono o restano fermi.']},
-bQm:{s:'quote interne esterne filo muro',p:['Quote › Quote: interne / esterne.','Di base le misure sono interne (filo muro interno); passa a esterne solo quando servono.']},
+dQuota:{s:'quota misura dimensione catena locale muro quotare',p:['Annota › 📐 Quota.','Scegli il modo: Singola, Catena, Locale (lati interni) o Muro (spalla · apertura · spalla).','Tocca i punti: si agganciano a spigoli, spallette e nodi. Le quote sono interne di base.','Tocca una quota per scriverne la misura: sposta il muro o l\'apertura collegati.']},
+dMis:{s:'misura veloce distanza metro misurare',p:['Annota › 📏 Misura veloce.','Tocca due punti: vedi la distanza. Non resta nel disegno.']},
+qLen:{s:'lunghezza angolo muro linea misura scrivere',p:['Seleziona un muro o una linea.','Annota › 📐 Lunghezza e angolo (o 📏 Misura nella barra della selezione).','Scrivi la misura; scegli se gli altri muri attaccati seguono o restano fermi.']},
+bQm:{s:'quote interne esterne filo muro',p:['⚙ › 📐 Quote: interne o esterne.','Di base le misure sono interne (filo muro interno); passa a esterne solo quando servono.']},
 /* ---------- Vista ---------- */
-bFit:{s:'inquadra zoom tutto adatta vista 0',p:['Vista › ⤢ Inquadra tutto (tasto 0), o ⤢ Inquadra nella riga in basso.','Il disegno riempie lo schermo.']},
+xFit:{s:'inquadra zoom tutto adatta vista 0',p:['⤢ Inquadra nella riga in basso (tasto 0).','Il disegno riempie lo schermo.']},
 'tp:prospins':{t:'Prospetto di più muri insieme',ic:'▥',rel:'dElev',s:'prospetto facciata facciate esterno interno muri non allineati spezzati insieme vista frontale tinta tutto',p:['Seleziona i muri del fronte (riquadro, oppure 🟰 Uguali) e premi ▥ Prospetto: vedi tutti i pezzi insieme, anche non allineati o spezzati dai muri a T.','Oppure disegna una linea con la Matita davanti ai muri e in Tipo scegli ▥ Prospetto: la linea diventa la traccia.','▤ Tutto mette la stessa finitura su tutte le pareti (ognuna resta un\'area del suo muro, il computo resta giusto); ⇄ Gira guarda dall\'altra parte.','Tocca una parete per aprirla e disegnarci sopra; con ✕ torni al prospetto d\'insieme. ▾ › ✎ Cambia nome (es. «nord»), ➕ Tavola per la stampa.']},
 'tp:sezione':{t:'Fare una sezione',ic:'✂',rel:'vSecL',s:'sezione taglio verticale A-A traccia nuova',p:['Disegna una linea dritta con la Matita dove vuoi tagliare.','In Tipo scegli ✂ Sezione: la linea diventa la traccia A–A e si apre la sezione con muri tagliati, solai, tetto e quote.','Le frecce dicono dove si guarda: ⇄ Gira per l\'altro verso; 📏 Misura per misurare.','«➕ Tavola» la mette nel foglio di stampa; la riapri da Vista › ✂ Apri sezione o prospetto.']},
 vSecL:{s:'aprire sezione esistente',p:['Vista › ✂ Apri una sezione, poi scegli quale. Oppure tocca la lettera della traccia in pianta.']},
 dElev:{s:'prospetto parete vista frontale rivestimento W',p:['Seleziona un muro (o un locale) e premi ▥ Prospetto (tasto W, o Vista › ▥ Prospetto). Con più muri selezionati si apre il prospetto d\'insieme.','Disegna sulla parete: ▭ Rettangolo (⌨ con Larghezza, Altezza e distanze dai bordi della zona), ⬠ Per punti, ▤ Tutto, ▁ Zoccolino, ▣ Nicchia.','Le frecce passano alla parete accanto; «➕ Tavola» la mette nel foglio di stampa.']},
 bWdm:{s:'muri pieni doppia linea retino contorno aspetto',p:['Vista › Muri: scegli pieni, doppia linea, retino o contorno.']},
 bTheme:{s:'tema scuro chiaro notte colori',p:['Vista › ◐ Scuro / Chiaro: cambia i colori dello schermo (la stampa resta in bianco).']},
-dFull:{s:'schermo intero',p:['Vista › ⛶ Schermo intero (o ⛶ in alto a destra). Tocca di nuovo per uscire.']},
+bFull:{s:'schermo intero',p:['⛶ in alto a destra. Tocca di nuovo per uscire.']},
 /* ---------- 3D ---------- */
-vPlan:{s:'solo pianta 2d',p:['3D › Solo pianta (tasto 1).']},
-vSplit:{s:'pianta e 3d affiancati',p:['3D › Pianta + 3D (tasto 2): il 3D si aggiorna mentre disegni.']},
-v3d:{s:'solo 3d tridimensionale',p:['3D › Solo 3D (tasto 3). Un dito ruota, due dita spostano e ingrandiscono.']},
+vPlan:{s:'solo pianta 2d',p:['Vista › Solo pianta (tasto 1).']},
+vSplit:{s:'pianta e 3d affiancati',p:['Vista › Pianta + 3D (tasto 2): il 3D si aggiorna mentre disegni.']},
+v3d:{s:'solo 3d tridimensionale',p:['Vista › Solo 3D (tasto 3). Un dito ruota, due dita spostano e ingrandiscono.']},
 vTour:{s:'tour camminare dentro passeggiata',p:['3D › 🚶 Tour.','Cammini dentro la casa: trascina per guardare intorno, i tasti a schermo per avanzare. «📍 Parti da qui» fissa la partenza.']},
 vTourS:{s:'partenza tour omino',p:['3D › 📍 Partenza del tour.','Tocca dove stare, poi verso dove guardare: compare l\'omino in pianta. «✖ Torna automatica» la toglie.']},
 vDN:{s:'notte luci buio',p:['3D › 🌙 Notte: il 3D diventa notturno e si accendono i punti luce.']},
@@ -5170,8 +5162,8 @@ vFl3:{s:'piani 3d mostrare solo piano',p:['3D › ▤ Piani nel 3D: tutti, solo 
 bSkV:{s:'skin visibili texture finiture',p:['3D › Skin visibili: sì/no. Spente, pianta e 3D sono più leggeri.']},
 /* ---------- Impostazioni ---------- */
 bFing:{s:'cursore dito mirino sopra',p:['⚙ › ☝ Cursore: fisso sopra il dito (consigliato), dinamico (in prova) o spento.']},
-sSnap:{s:'aggancio snap calamita nodi',p:['⚙ › ⊙ Aggancio, o il pulsante ⊙ nella barra del disegno: spento (rosso) il punto non si attacca a nodi e muri.']},
-sRul:{s:'righello guide parallela squadra allineato punto medio polar tracking',p:['📐 Guide (barra del disegno, o ⚙): mentre disegni la linea diventa ROSSA quando è parallela a un muro vicino (anche storto, anche da PDF) e VERDE quando è a squadra; il muro di riferimento si illumina dello stesso colore.','Linea tratteggiata AZZURRA: il punto si ferma allineato a uno spigolo esistente (in orizzontale, in verticale o lungo il muro di riferimento).','◆ azzurro: punto medio di un muro o di una linea. Nel prospetto: punti medi della parete, di porte, finestre e aree, con le guide azzurre.','Le guide sono accese di base: si spengono col pulsante 📐 Guide.']},
+bSnap:{s:'aggancio snap calamita nodi',p:['⊙ nella riga di stato in basso (blu = acceso): spento (rosso) il punto non si attacca a nodi e muri.']},
+bRul:{s:'righello guide parallela squadra allineato punto medio polar tracking',p:['📐 Guide nella riga di stato in basso (blu = accese): mentre disegni la linea diventa ROSSA quando è parallela a un muro vicino (anche storto, anche da PDF) e VERDE quando è a squadra; il muro di riferimento si illumina dello stesso colore.','Linea tratteggiata AZZURRA: il punto si ferma allineato a uno spigolo esistente (in orizzontale, in verticale o lungo il muro di riferimento).','◆ azzurro: punto medio di un muro o di una linea. Nel prospetto: punti medi della parete, di porte, finestre e aree, con le guide azzurre.','Le guide sono accese di base: si spengono col pulsante 📐 Guide.']},
 sTop:{s:'barra in alto icone scritte',p:['⚙ › ☰ Barra in alto: icone e scritte, solo icone, o Matita/Seleziona solo icona.']},
 sUi:{s:'disposizione comandi riga di stato strumenti a sinistra',p:['⚙ › ▦ Disposizione comandi: riga di stato in basso, strumenti a sinistra, oppure una riga compatta.']},
 sBar:{s:'barra selezione comandi barretta altro',p:['⚙ › ▭ Comandi della selezione: barra corta con «Altro», barretta vicino al dito, o barra completa.']},
@@ -5205,18 +5197,18 @@ sCso:{s:'controsoffitti 3d trasparenti pieni',p:['⚙ › ▧ Controsoffitti: co
 'cmd:ricmuri':{s:'riconosci muri pdf doppie linee automatico aperture porte finestre',p:['Importa un PDF con «Linee vere».','Modifica › ▥ Riconosci muri (lavora sulle linee selezionate o su tutte quelle importate).','Controlla l\'anteprima: verde = muro trovato, rosso = linea senza coppia; tocca per escludere o rimettere, togli intere classi di spessore.','«Crea»: nascono i muri e le aperture trovate nei varchi.']},
 'cmd:stacca':{s:'stacca separa muro libero',p:['Modifica › ⛓ Stacca (o barra del muro › Altro › Stacca).','Tocca il muro: si stacca dagli altri e poi si muove da solo.']},
 'cmd:tutto':{s:'seleziona tutto',p:['Modifica › ⬚ Seleziona tutto (Ctrl+A).']},
-'cmd:abaco':{s:'abaco porte finestre elenco serramenti tabella',p:['Modifica › ▤ Abaco porte e finestre.','Elenco per tipo e misure: tocca una riga per cambiarle tutte insieme.']},
-'cmd:zona3d':{s:'zona 3d parte selezionata isolare',p:['Seleziona una parte del disegno.','Modifica › 🧊 Zona in 3D: il 3D mostra solo quella parte.','Nel 3D ⤢ mostra di nuovo tutto l\'edificio; ✕ chiude il 3D e torna alla pianta.']},
-'cmd:elimina':{s:'elimina cancella togli canc',p:['Seleziona e premi 🗑 Elimina (o Canc). Annulla (↶) lo rimette.']},
+'cmd:abacoOld':{s:'abaco porte finestre elenco serramenti tabella',p:['Modifica › ▤ Abaco porte e finestre.','Elenco per tipo e misure: tocca una riga per cambiarle tutte insieme.']},
+v3Zone:{s:'zona 3d parte selezionata isolare',p:['Seleziona una parte del disegno.','3D › 🧊 Zona in 3D: il 3D mostra solo quella parte.','Nel 3D ⤢ mostra di nuovo tutto l\'edificio; ✕ chiude il 3D e torna alla pianta.']},
+xDel:{s:'elimina cancella togli canc',p:['Seleziona e premi 🗑 Elimina (o Canc). Annulla (↶) lo rimette.']},
 /* ---------- Barra e riga di stato ---------- */
-tLine:{s:'matita disegnare linee muri tracciare L',p:['Tocca ✎ Matita (tasto L).','Tocca i punti uno dopo l\'altro: il tastierino ⌨ fa scrivere lunghezza e angolo; i muri si agganciano a nodi e spigoli.','«Fine» chiude la catena; poi scegli il Tipo: Muri, Linee, area…']},
-tSel:{s:'seleziona selezionare riquadro finestra scegliere S',p:['Tocca ➤ Seleziona (tasto S), poi tocca gli elementi.','Riquadro: col dito doppio tocco e trascina; da sinistra a destra prende solo ciò che sta dentro, da destra a sinistra anche ciò che tocca.','Con un elemento selezionato compare la sua barra (Tipo, ⌨, Rifila, Altro…).']},
-bFz:{s:'fase stato di fatto progetto comparativa gialli rossi demolire costruire rilievo stato attuale',p:['Tocca il pulsante della fase nella riga in basso (o Vista › Fase).','Stato di fatto: il rilievo. Tutto quello che disegni è esistente, anche calchi e schizzi.','Progetto: lavori sullo stesso disegno. I muri e le aperture che disegni nascono nuovi (rossi); cancellando un muro esistente lo segni da demolire (resta una traccia grigia), una finestra esistente diventa da chiudere. Un nuovo cancellato sparisce.','Comparativa: tutto insieme, gialli le demolizioni e rossi le nuove costruzioni. È fatta da sola.','Nelle tavole ogni vista ha la sua fase; «Crea le 3 fasi» duplica la tavola in stato di fatto, progetto e comparativa (con la legenda).']},
-vFz:{s:'fase vista stato di fatto progetto comparativa gialli rossi',p:['Vista › ◧ Fase fa la stessa cosa del pulsante della fase nella riga in basso.','Stato di fatto: il rilievo. Progetto: quello che disegni nasce nuovo (rosso), quello che cancelli diventa da demolire. Comparativa: gialli e rossi insieme.']},
+xLine:{s:'matita disegnare linee muri tracciare L',p:['Tocca ✎ Disegna nella riga in basso (tasto L).','Tocca i punti uno dopo l\'altro: il tastierino ⌨ fa scrivere lunghezza e angolo; i muri si agganciano a nodi e spigoli.','«Fine» chiude la catena; poi scegli il Tipo: Muri, Linee, area…']},
+xSel:{s:'seleziona selezionare riquadro finestra scegliere S',p:['Tocca ↖ Seleziona nella riga in basso (tasto S), poi tocca gli elementi.','Riquadro: col dito doppio tocco e trascina; da sinistra a destra prende solo ciò che sta dentro, da destra a sinistra anche ciò che tocca.','Con un elemento selezionato compare la sua barra (Tipo, ⌨, Rifila, Altro…).']},
+bFz:{s:'fase stato di fatto progetto comparativa gialli rossi demolire costruire rilievo stato attuale',p:['Tocca il pulsante della fase nella riga in basso.','Stato di fatto: il rilievo. Tutto quello che disegni è esistente, anche calchi e schizzi.','Progetto: lavori sullo stesso disegno. I muri e le aperture che disegni nascono nuovi (rossi); cancellando un muro esistente lo segni da demolire (resta una traccia grigia), una finestra esistente diventa da chiudere. Un nuovo cancellato sparisce.','Comparativa: tutto insieme, gialli le demolizioni e rossi le nuove costruzioni. È fatta da sola.','Nelle tavole ogni vista ha la sua fase; «Crea le 3 fasi» duplica la tavola in stato di fatto, progetto e comparativa (con la legenda).']},
+vFzOld:{s:'fase vista stato di fatto progetto comparativa gialli rossi',p:['Vista › ◧ Fase fa la stessa cosa del pulsante della fase nella riga in basso.','Stato di fatto: il rilievo. Progetto: quello che disegni nasce nuovo (rosso), quello che cancelli diventa da demolire. Comparativa: gialli e rossi insieme.']},
 bDp:{s:'dati progetto committente cliente indirizzo comune catasto foglio mappale subalterno categoria pratica cila scia protocollo tecnico albo logo nome file pdf cartiglio intestazione',p:['File › 📋 Dati progetto: committente, immobile, catasto, pratica e tecnico, scritti una volta sola.','Vanno da soli nel cartiglio di ogni tavola, nel nome dei PDF (es. Rossi_Savona_Tav01_Pianta_SdF_1-100.pdf), nel nome del file del progetto e in testa a calcoli e tabelle CSV.','I dati del tecnico e il logo restano salvati su questo dispositivo: ogni progetto nuovo li trova già pronti.','Nel cartiglio (Tavole e stampa › ▸ Cartiglio) il pulsante 🔗 di ogni riga sceglie da quale dato prende il valore, oppure «Testo libero». ⚙ = automatico per ogni tavola: numero, scala, fase, data.']},
 bLay:{s:'livelli layer nascondi congela visibile',p:['Tocca ☰ Livelli nella riga in basso.','Per ogni livello: 👁 visibile, ❄ congelato, ✥ sposta, ⌫ svuota, ⤵ mette lì la selezione. ➕ Nuovo livello per i tuoi.','Un livello nascosto resta nel computo.']},
 bFloor:{s:'piani piano terra primo interrato aggiungere',p:['Tocca 🏢 il nome del piano nella riga in basso.','Cambia piano, aggiungine uno sopra o sotto (anche copiando muri), quote e altezze.','Solai e foro della scala si fanno da soli; il 3D mostra i piani impilati.']},
-bUndo:{s:'annulla indietro errore ctrl z',p:['Tocca ↶ in alto (Ctrl+Z). ↷ ripete (Ctrl+Y).']},
+xUndo:{s:'annulla indietro errore ctrl z',p:['Tocca ↶ nella riga in basso (Ctrl+Z). ↷ rifà (Ctrl+Y).']},
 zPc:{s:'zoom scala schermo ingrandire',p:['Nella riga in basso: − e + ingrandiscono, il numero 1:N sceglie la scala sullo schermo, ⤢ Inquadra mostra tutto.']},
 bSet:{s:'impostazioni preferenze opzioni',p:['Tocca ⚙ in alto a destra: cursore, aggancio, righello, barra, testi e quote nuovi, scala di stampa, controsoffitti.']},
 /* ---------- Argomenti ---------- */
@@ -5230,8 +5222,8 @@ bSet:{s:'impostazioni preferenze opzioni',p:['Tocca ⚙ in alto a destra: cursor
 /* ===== v0.10.20.1 · ❓ AIUTO · CERCA COMANDO (come SimplyCAD v34.1, approvato da Silvio 08/12).
    ❓ in alto accanto a ⚙ (anche Ctrl+K o F1): scrivi una o due parole; i comandi si prendono DA SOLI dai menu (anche quelli nuovi),
    con il percorso; ▶ Usa lo lancia, 📖 Come si usa mostra i passi (HELPG), 👉 Mostrami dove apre il menu e fa lampeggiare la voce. ===== */
-const HLPM=[['mnFile','menu','File'],['mnDis','mDis','Inserisci'],['mnQ','mQ','Quote'],['mnVis','mVis','Vista'],['mn3d','m3d','3D'],['mnCal','mCal','Calcoli'],['bSet','mSet','⚙ Impostazioni']];
-const HLPX=[['tLine','✎','Matita','Barra in alto'],['tSel','➤','Seleziona','Barra in alto'],['bUndo','↶','Annulla e ripeti','Barra in alto'],['bSet','⚙','Impostazioni','Barra in alto'],['bLay','☰','Livelli','Riga in basso'],['bFloor','🏢','Piani','Riga in basso'],['zPc','⤢','Zoom e scala sullo schermo','Riga in basso']];
+const HLPM=[['mnFile','menu','File'],['mnDis','mDis','Inserisci'],['mnQ','mQ','Annota'],['mnVis','mVis','Vista'],['mn3d','m3d','3D'],['mnCal','mCal','Calcoli'],['bSet','mSet','⚙ Impostazioni']];
+const HLPX=[['xLine','✎','Disegna','Riga in basso'],['xSel','↖','Seleziona','Riga in basso'],['xUndo','↶','Annulla e rifai','Riga in basso'],['xDel','🗑','Elimina','Riga in basso'],['xFit','⤢','Inquadra tutto','Riga in basso'],['bFz','◧','Fase','Riga di stato'],['bSnap','⊙','Aggancio','Riga di stato'],['bRul','📐','Guide colorate e punto medio','Riga di stato'],['bFull','⛶','Schermo intero','Barra in alto'],['bEx','📄','Esempio','❓ Aiuto'],['bSet','⚙','Impostazioni','Barra in alto'],['bLay','☰','Livelli','Riga in basso'],['bFloor','🏢','Piani','Riga in basso'],['zPc','⤢','Zoom e scala sullo schermo','Riga in basso']];
 const hFold=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const hTxt=el=>{const c=el.cloneNode(true);c.querySelectorAll('small,ic-g,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 const hIc=el=>{const g=el.querySelector('ic-g');return g?g.textContent.trim():''};
@@ -5239,7 +5231,7 @@ function hlpCmds(){const C=[];
   for(const[tr,dd,mn]of HLPM){const D=$(dd);if(!D)continue;let gr='';D.querySelectorAll(':scope > .mg, :scope > button.b').forEach(e=>{if(e.classList.contains('mg')){gr=e.textContent.replace(/·.*$/,'').replace(/\s+/g,' ').trim();return}
     const key=e.id||(e.dataset.fig?'fig:'+e.dataset.fig:null);if(!key||e.dataset.vly)return;const sm=e.querySelector('small');
     const t=hTxt(e).replace(/^[^\p{L}\p{N}]+/u,'').trim();if(!t)return;C.push({key,t,ic:hIc(e)||(e.textContent.trim().match(/^[^\p{L}\p{N}\s]+/u)||[''])[0],d:sm?sm.textContent.trim():'',path:mn+(gr&&gr!==mn?' › '+gr:''),tr,dd,el:e})})}
-  C.push(...[['tutto','⬚','Seleziona tutto','Selezione',''],['abaco','▤','Abaco porte e finestre','Selezione','elenco per tipo e misure'],['zona3d','🧊','Zona in 3D','Selezione','il 3D mostra solo la parte selezionata'],['elimina','🗑','Elimina','Selezione','gli elementi selezionati']].map(([k,ic,t,g,d])=>({key:'cmd:'+k,t,ic,d,path:'Modifica › '+g,cmd:k})));
+  C.push(...[['tutto','⬚','Seleziona tutto','Selezione','']].map(([k,ic,t,g,d])=>({key:'cmd:'+k,t,ic,d,path:'Modifica › '+g,cmd:k})));
   for(const c of CMDL){if(c.g==='Selezione')continue;C.push({key:'cmd:'+c.k,t:c.n,ic:c.ic,d:c.d,path:'Modifica › '+(c.g==='Linee e muri'?'Geometria di linee e muri':c.g),cmd:c.k})}
   for(const[id,ic,t,where]of HLPX)if(!C.some(c=>c.key===id))C.push({key:id,t,ic,d:'',path:where,el:$(id)});
   for(const k in HELPG)if(k.startsWith('tp:')){const h=HELPG[k];C.push({key:k,t:h.t,ic:h.ic,d:'',path:'Come si fa',topic:1})}
@@ -5252,8 +5244,8 @@ function hlpFind(q,C){const W=hFold(q).split(/[^\p{L}\p{N}]+/u).filter(w=>w.leng
     .filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,14).map(x=>x.c)}
 let HLP=null;
 function hlpOpen(q){closeDD();$('mmenu').classList.remove('show');if(KP)kpClose();let w=$('hlpW');
-  if(!w){w=document.createElement('div');w.id='hlpW';w.innerHTML='<div class="hlpBx"><div class="hlpH"><b>❓ Aiuto · cerca un comando</b><span class="sp"></span><button class="b" id="hlpX" title="Chiudi">✕</button></div><input id="hlpQ" type="search" autocomplete="off" placeholder="es. unire muri, prospetto, stampa, quota, pavimento"><div id="hlpL"></div></div>';document.body.appendChild(w);
-    $('hlpX').onclick=hlpClose;w.addEventListener('pointerdown',e=>{if(e.target===w)hlpClose()});
+  if(!w){w=document.createElement('div');w.id='hlpW';w.innerHTML='<div class="hlpBx"><div class="hlpH"><b>❓ Aiuto · cerca un comando</b><span class="sp"></span><button class="b" id="hlpEx" title="Apre una piccola pianta di prova">📄 Esempio</button><button class="b" id="hlpX" title="Chiudi">✕</button></div><input id="hlpQ" type="search" autocomplete="off" placeholder="es. unire muri, prospetto, stampa, quota, pavimento"><div id="hlpL"></div></div>';document.body.appendChild(w);
+    $('hlpX').onclick=hlpClose;$('hlpEx').onclick=()=>{hlpClose();$('bEx').click()};w.addEventListener('pointerdown',e=>{if(e.target===w)hlpClose()});
     const Q=$('hlpQ');Q.oninput=()=>{clearTimeout(Q._t);Q._t=setTimeout(hlpList,120)};Q.onkeydown=e=>{if(e.key==='Escape')hlpClose();if(e.key==='Enter'){const b=$('hlpL').querySelector('[data-hi]');if(b)b.click()}};
     $('hlpL').onclick=e=>{const b=e.target.closest('[data-hu],[data-hm],[data-hi],[data-hb],[data-hp]');if(!b)return;if(b.dataset.hb!=null)return hlpList();if(b.dataset.hp!=null)return hgOpen(HLP.res[+b.dataset.hp]);
       const c=HLP.res[+(b.dataset.hu??b.dataset.hm??b.dataset.hi)];if(!c)return;if(b.dataset.hu!=null)return hlpRun(c);if(b.dataset.hm!=null)return hlpShow(c);hlpCard(c)}}
@@ -5874,7 +5866,7 @@ for(const id of ['bSnap','eSnap'])$(id).onclick=()=>{last.nosnap=!last.nosnap;sa
 const GRIDS=[1,5,10,25,50,0];for(const id of ['bGrid','eGrid'])$(id).onclick=()=>pickOpt($(id),GRIDS.map(v=>[v,v?'# Passo '+v+' cm':'Griglia spenta']),last.grid==null?1:last.grid,v=>{last.grid=v;save();updBar();render();if(EL)renderElev();flash(last.grid===0?'Griglia spenta: il punto va dove lo porti (al millimetro), restano gli agganci a nodi e muri':last.grid>1?`Aggancio alla griglia ogni ${last.grid} cm (le misure scritte restano esatte)`:'Griglia di 1 cm')});
 /* v0.10.20.1 · comandi della selezione (Impostazioni, scelta di Silvio): c = barra corta + griglia Altro (base), p = barretta vicino alla selezione, f = barra completa */
 const BARN={u:'riga unica: fissi a sinistra, selezione a destra',f:'riga con tutti i comandi'};
-const BPRIM={gSel:['bMod2','bWhat','bLen','bDel','bDesel'],gArea:['bAProp','bAMv','bMod3','bADel','bADesel'],gOp:['bOProp','bOMv','bOFlip','bOHinge','bODel','bODesel']};
+const BPRIM={gSel:['bWhat','bLen','bMod2','bDel','bDesel'],gArea:['bAProp','bAMv','bMod3','bADel','bADesel'],gOp:['bOProp','bOMv','bOFlip','bOHinge','bODel','bODesel']};
 const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bLen','bOMis','bSwap','bTrim','bDetach','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bAAdd','bAdd']]];
 for(const g in BPRIM){const G=$(g);G.classList.add('pill');G.querySelectorAll('.b.k').forEach(b=>{if(!BPRIM[g].includes(b.id)&&!b.classList.contains('more')&&!b.classList.contains('alt'))b.classList.add('sec')})}
 function barMode(){if(!last.barU32){last.barU32=1;last.bar='u';last.ui='c';last.top='mix';save()}last.bar='u';const v='u';const B=document.body;B.classList.toggle('bar-f',v==='f');B.classList.remove('bar-p','bar-m');B.classList.toggle('bar-u',true);palDock(false);return v}
@@ -6218,7 +6210,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.32.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.33',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7421,6 +7413,7 @@ $('voMn').onclick=()=>slPick($('voMn'),[{v:'comp',t:'∑ Computo metrico'},{v:'a
   if(x.v==='ed'){try{sessionStorage.setItem('scad_voOff','1')}catch(_){}voApply();flash('CAD completo sbloccato fino alla chiusura dell\'app')}});
 /* avvio: sul telefono si apre il Rilievo; il pulsante «📱 Rilievo» riporta qui dal CAD */
 $('bSv').onclick=()=>{$('menu').classList.remove('show');svEnter()};
+$('v3Zone').onclick=()=>{closeDD();startCmd('zona3d')};
 setTimeout(()=>{let w=false;try{w=sessionStorage.getItem('scad_sv')==='1'}catch(_){}if(w||svPhone())svEnter();else svPhoneBtn();requestAnimationFrame(()=>requestAnimationFrame(()=>window.bootOff&&bootOff()))},0);
 
 /* v0.10.9.27.1 · app installata: controlla da sola se sul sito c'è una versione nuova e propone di aggiornare */
