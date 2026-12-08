@@ -295,7 +295,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.18</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.19</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -357,7 +357,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <div class="grp" id="gEl">
     <span class="hint" id="hEl"></span>
     <button class="b k big" id="eRect"><i>▭</i><span>Rettangolo</span></button><button class="b k big" id="ePoly"><i>⬠</i><span>Per punti</span></button><button class="b k " id="eAll"><i>▤</i><span>Tutto</span></button><button class="b k " id="eZoc"><i>▁</i><span>Zoccolino</span></button><button class="b k " id="eNic"><i>▣</i><span>Nicchia</span></button><button class="b k " id="eOp"><i>🚪</i><span>Porta/finestra</span></button><button class="b k " id="eMeas"><i>📏</i><span>Misura</span></button><span class="sep"></span>
-    <button class="b k " id="ePrev"><i>◀</i><span>Precedente</span></button><button class="b k " id="eNext"><i>▶</i><span>Successiva</span></button><button class="b k " id="eClose"><i>✕</i><span>Pianta</span></button>
+    <button class="b k " id="eGira" title="Guarda l'altra faccia dello stesso muro"><i>⇄</i><span>Gira</span></button><button class="b k " id="ePrev"><i>◀</i><span>Precedente</span></button><button class="b k " id="eNext"><i>▶</i><span>Successiva</span></button><button class="b k " id="eClose"><i>✕</i><span>Pianta</span></button>
   </div>
   <div class="grp" id="gElD">
     <span class="hint" id="hElD"></span>
@@ -470,10 +470,8 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="mVis" class="dd">
   <div class="mg">Vista</div>
   <button class="b" id="bFit">⤢ Inquadra tutto <small>0</small></button>
-  <button class="b" id="vSec">✂ Nuova sezione <small>traccia A–A in pianta</small></button>
-  <button class="b" id="vPr">⊡ Nuovo prospetto <small>linea davanti alla facciata o alla parete</small></button>
   <button class="b" id="vSecL">✂ Apri sezione o prospetto <small id="vSecN"></small></button>
-  <button class="b" id="dElev">▥ Prospetto della parete <small>W</small></button>
+  <button class="b" id="dElev">▥ Prospetto <small>un muro = la parete, più muri = insieme · W</small></button>
   <div class="mg">Mostra / nascondi <small style="opacity:.7">(nascosto resta nel computo)</small></div>
   <div id="visL" style="display:flex;flex-direction:column;gap:6px"></div>
   <div class="mg">Aspetto</div>
@@ -938,7 +936,7 @@ function render(){try{sbUpd()}catch(_){}
 }
 
 /* ---------- aggancio ---------- */
-/* v0.10.18 · righello automatico (idea di Silvio, come il polar tracking di AutoCAD): la riga si aggancia parallela o a squadra con i muri vicini, anche storti */
+/* v0.10.19 · righello automatico (idea di Silvio, come il polar tracking di AutoCAD): la riga si aggancia parallela o a squadra con i muri vicini, anche storti */
 let RULG=null;
 function rulAng(c,a,wx,wy){const N=NM(),R=260/V.sc,tol=0.055;let best=null;
   for(const e of S.edges){if(!lyV('e',e))continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;const ea=Math.atan2(B.y-A.y,B.x-A.x);
@@ -1191,7 +1189,7 @@ function openWhat(mode,startHint){
      kind:mode==='new'?null:(w?'wall':(es.find(e=>e.lt)?({tr:'trac',sc:'scav'})[es.find(e=>e.lt).lt.t]:'line')),
      wst:w?(w.st||'es'):(last.wst||'es'),wmat:w?(w.mat||'lat'):(last.wmat||'lat'),
      lw:(es.find(e=>e.lt)||{lt:{}}).lt.w,ld:(es.find(e=>e.lt)||{lt:{}}).lt.d,lsu:(es.find(e=>e.lt)||{lt:{}}).lt.su||'muro',th:w?w.th:last.th,h:w?w.h:last.h,
-     chC:w&&['in','out','C'].includes(w.ch)?w.ch:last.chC,chO:w&&['sx','dx','C'].includes(w.ch)?w.ch:last.chO,atype:last.aty||'pav',allLines:!w};{const F=figOfSel();if(F)P.fig={t:F.t,r:r1(F.O.r)}}if(mode==='new'&&areaIntent&&P.hasC)P.kind='area';areaIntent=false;
+     chC:w&&['in','out','C'].includes(w.ch)?w.ch:last.chC,chO:w&&['sx','dx','C'].includes(w.ch)?w.ch:last.chO,atype:last.aty||'pav',allLines:!w,seg:es.length===1&&!w&&!cs.some(c=>c.closed)};{const F=figOfSel();if(F)P.fig={t:F.t,r:r1(F.O.r)}}if(mode==='new'&&areaIntent&&P.hasC)P.kind='area';areaIntent=false;
   renderPanel();$('panel').style.display='flex';render();
 }
 function renderPanel(){
@@ -1203,6 +1201,7 @@ function renderPanel(){
   if(q.fig)h+=`<div class="row"><div><span class="lbl">${FIGI[q.fig.t]} Raggio (cm)</span><input class="num" id="pFr" inputmode="decimal" value="${fmt(q.fr||q.fig.r)}"></div><div><span class="lbl">Diametro</span><b style="font-size:16px">${fmt(2*(q.fr||q.fig.r))} cm</b></div></div>`;
   if(q.hasC)h+=`<button class="b ${q.kind==='wallarea'?'on':''}" data-k="wallarea" style="width:100%">▣ + ▦ Muri e pavimento</button>`;
   h+=`<div class="seg"><button class="b ${q.kind==='trac'?'on':''}" data-k="trac">⌇ Traccia</button><button class="b ${q.kind==='scav'?'on':''}" data-k="scav">⛏ Scavo</button></div>`;
+  if(q.seg)h+=`<div class="seg"><button class="b ${q.kind==='sz'?'on':''}" data-k="sz">✂ Sezione</button><button class="b ${q.kind==='pr'?'on':''}" data-k="pr">▥ Prospetto</button></div>`+(q.kind==='sz'||q.kind==='pr'?`<span class="hint" style="font-size:12px">La linea diventa la traccia ${q.kind==='sz'?'della sezione: le frecce dicono dove si guarda':'del prospetto: vedi i muri che ha davanti, il verso lo scelgo verso i muri'} (⇄ Gira per l'altro).</span>`:'');
   if(q.kind==='trac'||q.kind==='scav'){const tr=q.kind==='trac';
     h+=`<div class="row"><div><span class="lbl">Larghezza (cm)</span><input class="num" id="pLw" inputmode="decimal" value="${fmt(q.lw)}"></div><div><span class="lbl">Profondità (cm)</span><input class="num" id="pLd" inputmode="decimal" value="${fmt(q.ld)}"></div></div>`;
     if(tr)h+=`<span class="lbl">Dove</span><div class="seg">${[['muro','Su muro'],['pav','Su pavimento']].map(([k,v])=>`<button class="b ${q.lsu===k?'on':''}" data-su="${k}">${v}</button>`).join('')}</div>`;
@@ -1280,6 +1279,9 @@ function closePanel(ok){
   if(P.mode==='wfin'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';closeLib();changed();return}
   if(P.mode==='wa'){const w=(S.wa||[]).find(x=>x.id===P.id);if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}if(w&&isNic(w))last.ndp=+w.dp||15;if(w&&!isNic(w)){last.wty=w.type;last.wsk=last.wsk||{};last.wsk[w.type]=w.skin?JSON.parse(JSON.stringify(w.skin)):null}}else S=JSON.parse(P.snap);closeLib();P=null;$('panel').style.display='none';changed();return}
   if(P.mode==='area'){pick=null;closeLib();if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
+  if(ok&&(P.kind==='sz'||P.kind==='pr')){const snap=P.snap,pr=P.kind==='pr',ed=P.mode==='edit';S=JSON.parse(snap);const e=S.edges.find(x=>sel.has(x.id)),N=NM(),A=e&&N[e.a],B=e&&N[e.b];P=null;$('panel').style.display='none';
+    if(!A||!B||Math.hypot(B.x-A.x,B.y-A.y)<20){changed();flash('Linea troppo corta per una traccia');return}if(ed){undo.push(snap);redo=[]}
+    S.edges=S.edges.filter(x=>x.id!==e.id);S.nodes=S.nodes.filter(m=>!((m.id===e.a||m.id===e.b)&&!S.edges.some(x=>x.a===m.id||x.b===m.id)));sel.clear();tool='sel';updBar();changed();szMake(A,B,pr);return}
   let openA=null;
   if(ok&&(P.kind==='area'||P.kind==='wallarea'))openA=createAreasFromSel(P.kind==='area'?P.atype:'pav',P.kind==='area'&&P.allLines);
   if(ok){if(P.kind==='wall'||P.kind==='wallarea')Object.assign(last,{th:P.th,h:P.h,chC:P.chC,chO:P.chO,wst:P.wst,wmat:P.wmat});if(P.kind==='trac'||P.kind==='scav')last['lt_'+P.kind]={w:+P.lw||0,d:+P.ld||0};if(P.mode==='edit'&&P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}
@@ -3012,7 +3014,7 @@ function nicQty(w,f){const th=+f.e.th||0,thr=nicThr(w,th),d=nicDep(w,th),B=waBox
 function elFace(){return EL?faceGeo(EL.eid,EL.side):null}
 function openElev(eid,side){if(ELB){ELB=null;showElB()}if(TOUR)endTour();
   const polys=geom();
-  if(!eid){const e=S.edges.find(x=>sel.has(x.id)&&x.kind==='wall')||(selOp!=null&&edgeById((S.ops.find(o=>o.id===selOp)||{}).eid))||S.edges.find(x=>x.kind==='wall');
+  if(!eid){const ws=S.edges.filter(x=>sel.has(x.id)&&x.kind==='wall');if(ws.length>1){szFromWalls(ws);return}const e=S.edges.find(x=>sel.has(x.id)&&x.kind==='wall')||(selOp!=null&&edgeById((S.ops.find(o=>o.id===selOp)||{}).eid))||S.edges.find(x=>x.kind==='wall');
     if(!e||e.kind!=='wall'){flash('Il prospetto si fa sui muri: prima trasforma le linee in muri');return}eid=e.id}
   if(!side){const RM=rooms(),roomSel=RM.find(r=>r.edges.length===sel.size&&r.edges.every(id=>sel.has(id))),fs=['P','M'].map(s=>faceGeo(eid,s,polys)).filter(Boolean);
     let pf=null;if(roomSel)pf=fs.find(f=>pip((f.A.x+f.B.x)/2+f.n.x*4,(f.A.y+f.B.y)/2+f.n.y*4,roomSel.net));if(!pf)pf=fs.find(f=>faceName(f,RM)!=='esterno');side=(pf||fs[0]||{side:'P'}).side}
@@ -3353,7 +3355,7 @@ function elBar0(){
 $('eRect').onclick=()=>elTool('rect');$('eMeas').onclick=()=>elTool('mis');$('eOp').onclick=()=>slPick($('eOp'),Object.entries(OPT).filter(([k,v])=>!v.hid).map(([k,v])=>({k,t:`${v.ic} ${v.n} · ${fmt(OPDEF[k].w)}×${fmt(OPDEF[k].h)}`,on:k===(last.oty||'bat')})),it=>elOpTool(it.k));$('eNic').onclick=()=>elTool('rect','nic');$('ePoly').onclick=()=>elTool('poly');
 $('eAll').onclick=()=>{const f=elFace();if(!f)return;const C=zoneList(f).filter(c=>!c.op);if(C.length<2){addWA(rectPts({u0:0,u1:f.L,v0:0,v1:f.H}));return}slPick($('eAll'),[...C.map(c=>({c,t:campoName(f,c)})),{c:{a:0,b:f.L},t:`Tutta la parete · ${fmt(r1(f.L))} cm (senza i muri)`}],it=>addWA(rectPts({u0:it.c.a,u1:it.c.b,v0:0,v1:f.H})))};
 $('eZoc').onclick=()=>{const f=elFace();if(f)addWA(rectPts({u0:0,u1:f.L,v0:0,v1:Math.min(f.H,last.zh||10)}),'zoc')};
-$('ePrev').onclick=()=>elStep(-1);$('eNext').onclick=()=>elStep(1);$('eClose').onclick=closeElev;$('eX').onclick=closeElev;$('eFit').onclick=()=>{elFit();renderElev()};
+$('eGira').onclick=()=>{const f=elFace();if(!f)return;const o=f.side==='P'?'M':'P';if(!faceGeo(EL.eid,o)){flash('L\'altra faccia non si può aprire');return}const r=SZRET;openElev(EL.eid,o);SZRET=r;const nm=faceName(elFace());flash(`Altra faccia: ${nm==='esterno'?'parete esterna':'verso '+nm}`)};$('ePrev').onclick=()=>elStep(-1);$('eNext').onclick=()=>elStep(1);$('eClose').onclick=closeElev;$('eX').onclick=closeElev;$('eFit').onclick=()=>{elFit();renderElev()};
 $('eNo').onclick=()=>{if(KP)kpClose();EL.tool='sel';EL.dp=null;ecur=null;renderElev();updBar()};
 $('eEnd').onclick=elFinishPoly;$('eUp').onclick=()=>{if(EL.dp&&EL.dp.a)EL.dp=null;else if(EL.dp&&EL.dp.pts){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null}renderElev();updBar()};
 $('eOrtho').onclick=()=>{setAng(ortho?15:90)};
@@ -4079,7 +4081,7 @@ function pdfFromJpg(jpg,pw,ph,Wmm,Hmm){const enc=s=>new TextEncoder().encode(s),
   obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`);obj(4,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
   obj(5,`<< /Type /XObject /Subtype /Image /Width ${pw} /Height ${ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,jpg,'\nendstream');
   const xr=pos;add(`xref\n0 6\n0000000000 65535 f \n`+[1,2,3,4,5].map(i=>String(offs[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
-/* ===== v0.10.18 · TAVOLA COMPOSTA (stampa fase 2, scelta di Silvio 08/12/2026).
+/* ===== v0.10.19 · TAVOLA COMPOSTA (stampa fase 2, scelta di Silvio 08/12/2026).
    File › Stampa apre il foglio vero: dentro si mettono più viste (pianta di un piano, sezione, prospetto di una parete),
    ognuna con la sua scala e il suo titolo. Le viste restano collegate al progetto: si ridisegnano a ogni apertura.
    Il riquadro si sposta col dito; con «✋ Disegno» si sposta l'inquadratura dentro il riquadro; il quadratino in basso a destra lo allarga.
@@ -4191,7 +4193,7 @@ function shFaceAt(w){const polys=geom();let best=null,bd=Infinity;for(const e of
 function shPickTap(sx,sy){const f=shFaceAt(toW(sx,sy));if(!f){flash('Tocca vicino a una parete (dal lato che vuoi vedere)');return}shPickEnd({k:'el',fl:flCur().id,eid:f.e.id,side:f.side})}
 function shFromElev(){if(!EL)return;const v={k:'el',fl:flCur().id,eid:EL.eid,side:EL.side};closeElev();openPrint();shAdd(v)}
 function shFromSec(){const s=szCur();if(!s)return;szClose();openPrint();shAdd({k:'sz',sid:s.id})}
-/* v0.10.18 · AIUTO: schede «Come si usa». Chiave = id del pulsante del menu, 'fig:<tipo>' per le figure, 'cmd:<k>' per Modifica,
+/* v0.10.19 · AIUTO: schede «Come si usa». Chiave = id del pulsante del menu, 'fig:<tipo>' per le figure, 'cmd:<k>' per Modifica,
    'tp:<nome>' per gli argomenti senza un pulsante proprio. s = parole in più per la ricerca; p = passi; rel = pulsante da mostrare.
    REGOLA (Silvio): quando cambia un comando, aggiornare anche la sua scheda. */
 const HELPG={
@@ -4233,10 +4235,10 @@ qLen:{s:'lunghezza angolo muro linea misura scrivere',p:['Seleziona un muro o un
 bQm:{s:'quote interne esterne filo muro',p:['Quote › Quote: interne / esterne.','Di base le misure sono interne (filo muro interno); passa a esterne solo quando servono.']},
 /* ---------- Vista ---------- */
 bFit:{s:'inquadra zoom tutto adatta vista 0',p:['Vista › ⤢ Inquadra tutto (tasto 0), o ⤢ Inquadra nella riga in basso.','Il disegno riempie lo schermo.']},
-vPr:{s:'prospetto facciata facciate esterno interno muri non allineati spezzati insieme vista frontale',p:['Vista › ⊡ Nuovo prospetto.','Tocca due punti in pianta davanti alla facciata (o alla parete interna), un po\' più larghi di lei: il verso verso i muri lo sceglie da solo (⇄ Gira per l\'altro).','Vedi tutti i pezzi di muro che hai davanti, anche non allineati o spezzati dai muri a T, con porte, finestre, tetto, rivestimenti e quote.','Tocca una parete per aprirla e disegnarci sopra come sempre; con ✕ torni al prospetto.','«➕ Tavola» lo mette nel foglio di stampa; lo riapri da Vista › ✂ Apri sezione o prospetto.']},
-vSec:{s:'sezione taglio verticale A-A traccia',p:['Vista › ✂ Nuova sezione.','Tocca il primo e il secondo punto della traccia in pianta: le frecce dicono dove si guarda (⇄ Gira per l\'altro verso).','Si apre la finestra della sezione con muri tagliati, solai, tetto e quote; 📏 Misura per misurare.','«➕ Tavola» la mette nel foglio di stampa.']},
+'tp:prospins':{t:'Prospetto di più muri insieme',ic:'▥',rel:'dElev',s:'prospetto facciata facciate esterno interno muri non allineati spezzati insieme vista frontale tinta tutto',p:['Seleziona i muri del fronte (riquadro, oppure 🟰 Uguali) e premi ▥ Prospetto: vedi tutti i pezzi insieme, anche non allineati o spezzati dai muri a T.','Oppure disegna una linea con la Matita davanti ai muri e in Tipo scegli ▥ Prospetto: la linea diventa la traccia.','▤ Tutto mette la stessa finitura su tutte le pareti (ognuna resta un\'area del suo muro, il computo resta giusto); ⇄ Gira guarda dall\'altra parte.','Tocca una parete per aprirla e disegnarci sopra; con ✕ torni al prospetto d\'insieme. ▾ › ✎ Cambia nome (es. «nord»), ➕ Tavola per la stampa.']},
+'tp:sezione':{t:'Fare una sezione',ic:'✂',rel:'vSecL',s:'sezione taglio verticale A-A traccia nuova',p:['Disegna una linea dritta con la Matita dove vuoi tagliare.','In Tipo scegli ✂ Sezione: la linea diventa la traccia A–A e si apre la sezione con muri tagliati, solai, tetto e quote.','Le frecce dicono dove si guarda: ⇄ Gira per l\'altro verso; 📏 Misura per misurare.','«➕ Tavola» la mette nel foglio di stampa; la riapri da Vista › ✂ Apri sezione o prospetto.']},
 vSecL:{s:'aprire sezione esistente',p:['Vista › ✂ Apri una sezione, poi scegli quale. Oppure tocca la lettera della traccia in pianta.']},
-dElev:{s:'prospetto parete vista frontale rivestimento W',p:['Seleziona un muro (o un locale) e scegli Vista › ▥ Prospetto della parete (tasto W). Oppure doppio tocco sul muro.','Disegna sulla parete: ▭ Rettangolo (⌨ con Larghezza, Altezza e distanze dai bordi della zona), ⬠ Per punti, ▤ Tutto, ▁ Zoccolino, ▣ Nicchia.','Le frecce passano alla parete accanto; «➕ Tavola» la mette nel foglio di stampa.']},
+dElev:{s:'prospetto parete vista frontale rivestimento W',p:['Seleziona un muro (o un locale) e premi ▥ Prospetto (tasto W, o Vista › ▥ Prospetto). Con più muri selezionati si apre il prospetto d\'insieme.','Disegna sulla parete: ▭ Rettangolo (⌨ con Larghezza, Altezza e distanze dai bordi della zona), ⬠ Per punti, ▤ Tutto, ▁ Zoccolino, ▣ Nicchia.','Le frecce passano alla parete accanto; «➕ Tavola» la mette nel foglio di stampa.']},
 bWdm:{s:'muri pieni doppia linea retino contorno aspetto',p:['Vista › Muri: scegli pieni, doppia linea, retino o contorno.']},
 bTheme:{s:'tema scuro chiaro notte colori',p:['Vista › ◐ Scuro / Chiaro: cambia i colori dello schermo (la stampa resta in bianco).']},
 dFull:{s:'schermo intero',p:['Vista › ⛶ Schermo intero (o ⛶ in alto a destra). Tocca di nuovo per uscire.']},
@@ -4300,10 +4302,10 @@ bSet:{s:'impostazioni preferenze opzioni',p:['Tocca ⚙ in alto a destra: cursor
 'tp:tipo':{t:'Tipo: cosa diventa il disegno',ic:'◇',rel:'tLine',s:'tipo cosa sono trasformare linee in muri area pavimento',p:['Disegna con la Matita o con una figura, poi «Fine».','Si apre Tipo: scegli Muri, Linee, Tracce, o un tipo di area (pavimento, controsoffitto, soppalco…).','Per cambiarlo dopo: seleziona e premi «Tipo» nella barra (o secondo clic destro col mouse).']},
 'tp:uguali':{t:'Seleziona uguali e modifica insieme',ic:'🟰',rel:'tSel',s:'uguali stesso tipo stesse misure tutte le finestre insieme',p:['Seleziona una porta o una finestra.','Nella barra premi 🟰 Uguali: stesso tipo, oppure stesso tipo e stesse misure.','Nel pannello cambi le misure di tutte insieme.']},
 'tp:tastierino':{t:'Tastierino ⌨ delle misure',ic:'⌨',rel:'tLine',s:'tastierino numeri scrivere misura lunghezza',p:['Durante il disegno tocca ⌨ (o scrivi un numero): lunghezza e angolo del tratto.','Nei rettangoli: Larghezza e Altezza; nel prospetto anche Sinistra/Destra/Terra/Soffitto dai bordi della zona (vuoto = non conta).','✕ chiude il tastierino; un secondo tocco sul pulsante che l\'ha aperto lo richiude.']},
-'tp:prospetto':{t:'Disegnare sul prospetto',ic:'▥',rel:'dElev',s:'prospetto zona campo rivestimento zoccolino nicchia controparete parete',p:['Apri il prospetto (Vista › ▥ Prospetto della parete).','La parete è divisa in zone dai muri che la incrociano e dalle porte/finestre: le misure del ⌨ partono dai bordi della zona.','▭ Rettangolo, ⬠ Per punti, ▤ Tutto, ▁ Zoccolino, ▣ Nicchia; ✂ Dividi area per dividere; ⏫ Primo piano / ⏬ In fondo per l\'ordine.','📏 Misura dà le distanze dai bordi senza lasciare segni.']},
+'tp:prospetto':{t:'Disegnare sul prospetto',ic:'▥',rel:'dElev',s:'prospetto zona campo rivestimento zoccolino nicchia controparete parete',p:['Apri il prospetto (seleziona il muro e premi ▥ Prospetto).','La parete è divisa in zone dai muri che la incrociano e dalle porte/finestre: le misure del ⌨ partono dai bordi della zona.','▭ Rettangolo, ⬠ Per punti, ▤ Tutto, ▁ Zoccolino, ▣ Nicchia; ✂ Dividi area per dividere; ⏫ Primo piano / ⏬ In fondo per l\'ordine.','📏 Misura dà le distanze dai bordi senza lasciare segni; ⇄ Gira mostra l\'altra faccia dello stesso muro.']},
 'tp:sommasottrai':{t:'Somma o Sottrai (aree sovrapposte)',ic:'±',rel:'dArea',s:'somma sottrai foro nicchia sovrapposizione isola veletta profondità',p:['Ogni area sopra un\'altra cosa ha ＋ Somma o − Sottrai nel suo pannello.','− Sottrai fa un foro: scegli la profondità (solo questo strato, da cima a fondo, da quota a quota).','Un controsoffitto ＋ più piccolo a quota diversa diventa un\'isola con le velette calcolate.']}
 };
-/* ===== v0.10.18 · ❓ AIUTO · CERCA COMANDO (come SimplyCAD v34.1, approvato da Silvio 08/12).
+/* ===== v0.10.19 · ❓ AIUTO · CERCA COMANDO (come SimplyCAD v34.1, approvato da Silvio 08/12).
    ❓ in alto accanto a ⚙ (anche Ctrl+K o F1): scrivi una o due parole; i comandi si prendono DA SOLI dai menu (anche quelli nuovi),
    con il percorso; ▶ Usa lo lancia, 📖 Come si usa mostra i passi (HELPG), 👉 Mostrami dove apre il menu e fa lampeggiare la voce. ===== */
 const HLPM=[['mnFile','menu','File'],['mnDis','mDis','Inserisci'],['mnQ','mQ','Quote'],['mnVis','mVis','Vista'],['mn3d','m3d','3D'],['bSet','mSet','⚙ Impostazioni']];
@@ -4637,7 +4639,8 @@ function szGeo(sec){const p1=sec.p1,p2=sec.p2,L=Math.hypot(p2.x-p1.x,p2.y-p1.y);
       let cur=null;const flush=()=>{if(cur&&cur.length>1)roofsC.push(cur.sort((a,b)=>a.h-b.h));cur=null};
       for(let i=0;i<=n;i++){const sv=Math.min(L,i*ds),z=zAt(p1.x+ux*sv,p1.y+uy*sv);if(z===null){flush();continue}(cur||(cur=[])).push({h:H(sv),zt:base+z,zb:base+z-th})}flush()}
     /* parti in vista: da ogni punto della traccia si guarda avanti; il primo muro che si incontra è visibile */
-    const WF=S.edges.filter(e=>e.kind==='wall'&&lyV('e',e)&&Gm[e.id]).map(e=>({e,Q:Gm[e.id]}));
+    let WF=S.edges.filter(e=>e.kind==='wall'&&lyV('e',e)&&Gm[e.id]).map(e=>({e,Q:Gm[e.id]}));
+    if(sec.eids&&(sec.fid==null||!S.floors||f.id===sec.fid)){const W2=WF.filter(o=>sec.eids.includes(o.e.id));if(W2.length)WF=W2}
     if(WF.length){const ray=(qx,qy,Q)=>{let best=Infinity;for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length],ex=b.x-a.x,ey=b.y-a.y,den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;const wx=a.x-qx,wy=a.y-qy,t=(wx*ey-wy*ex)/den,v=(wx*dy-wy*dx)/den;if(t>0.01&&v>=-1e-9&&v<=1+1e-9&&t<best)best=t}return best};
       let run=null;const close=()=>{if(run&&run.e){if(sec.pr)szFace(run,Gm,proj,dx,dy);views.push(run)}run=null};
       for(let i=0;i<=n;i++){const sv=Math.min(L,i*ds),qx=p1.x+ux*sv,qy=p1.y+uy*sv;let hit=null,bt=4000;
@@ -4650,7 +4653,7 @@ function szGeo(sec){const p1=sec.p1,p2=sec.p2,L=Math.hypot(p2.x-p1.x,p2.y-p1.y);
   const zs=walls.map(c=>c.z1).concat(slabs.map(c=>c.z1),roofsC.flatMap(r=>r.map(q=>q.zt)),vrun.map(c=>c.z1),roofsP.flatMap(t=>t.pts.map(q=>q.z)));
   return{L,H,ux,uy,side,walls,rooms,slabs,ceils,views:vrun,steps,roofs:roofsC,roofsP:roofsP.sort((a,b)=>b.d-a.d),pr:!!sec.pr,fl,x0:xs.length?Math.min(...xs):0,x1:xs.length?Math.max(...xs):L,z0:Math.min(0,fl[0].elev||0),z1:zs.length?Math.max(...zs):300}}
 function rooms_(){return rooms()}
-/* v0.10.18 · PROSPETTO DI FACCIATA (Silvio 08/12): è una «sezione» con s.pr=1 tracciata davanti alla facciata o alla parete. Si vede ciò che sta davanti
+/* v0.10.19 · PROSPETTO DI FACCIATA (Silvio 08/12): è una «sezione» con s.pr=1 tracciata davanti alla facciata o alla parete. Si vede ciò che sta davanti
    (anche muri non allineati o spezzati dai muri a T), con le aree disegnate sulle pareti; il tocco su una parete apre il suo prospetto. */
 function szFace(run,Gm,proj,dx,dy){for(const sd of['P','M']){const g2=faceGeo(run.e.id,sd,Gm);if(!g2||g2.n.x*dx+g2.n.y*dy>=0)continue;
     const hA=proj(g2.A),hB=proj(g2.B),L=Math.hypot(g2.B.x-g2.A.x,g2.B.y-g2.A.y)||1,Hm=u=>hA+(hB-hA)*u/L;run.fc={side:sd};
@@ -4664,13 +4667,20 @@ function szDrawPr(c,G,o,X,Y){const poly=P=>{c.beginPath();P.forEach((q,i)=>i?c.l
 function szToElev(v){const id=SZ.id;if(v.f&&v.f.id!=null&&S.floors&&v.f.id!==S.flCur)flSwitch(v.f.id);szClose();SZRET=id;openElev(v.e.id,v.fc.side);flash('Parete aperta: disegna come sempre; con ✕ torni al prospetto')}
 /* ---------- finestra ---------- */
 function szEl(){let P2=$('sz');if(P2)return P2;P2=document.createElement('div');P2.id='sz';
-  P2.innerHTML=`<div class="szh"><b id="szT"></b><span class="sp"></span><button class="b" id="szSel" title="Scegli la sezione">A–A ▾</button><button class="b" id="szSh" title="Metti la sezione nella tavola di stampa">➕ Tavola</button><button class="b" id="szMeas" title="Misura: tocca due punti">📏 Misura</button><button class="b" id="szFlip" title="Guarda dall'altra parte">⇄ Gira</button><button class="b" id="szFit" title="Adatta">⤢</button><button class="b" id="szFull" title="Tutto schermo / affiancata">⛶</button><button class="b" id="szDel" title="Elimina la sezione">🗑</button><button class="b" id="szX" title="Chiudi">✕</button></div><canvas id="szCv"></canvas><div class="szf" id="szF"></div>`;
+  P2.innerHTML=`<div class="szh"><b id="szT"></b><span class="sp"></span><button class="b" id="szSel" title="Scegli la sezione">A–A ▾</button><button class="b" id="szAll" title="Una finitura su tutte le pareti del prospetto">▤ Tutto</button><button class="b" id="szSh" title="Metti la sezione nella tavola di stampa">➕ Tavola</button><button class="b" id="szMeas" title="Misura: tocca due punti">📏 Misura</button><button class="b" id="szFlip" title="Guarda dall'altra parte">⇄ Gira</button><button class="b" id="szFit" title="Adatta">⤢</button><button class="b" id="szFull" title="Tutto schermo / affiancata">⛶</button><button class="b" id="szDel" title="Elimina la sezione">🗑</button><button class="b" id="szX" title="Chiudi">✕</button></div><canvas id="szCv"></canvas><div class="szf" id="szF"></div>`;
   $('main').appendChild(P2);
   const cv2=$('szCv');cv2.style.touchAction='none';
   $('szX').onclick=()=>szClose();$('szSh').onclick=shFromSec;$('szFit').onclick=()=>{SZ.view=null;szRender()};$('szFull').onclick=()=>{SZ.full=!SZ.full;szLayout()};
   $('szFlip').onclick=()=>{const s=szCur();if(!s)return;pushUndo();s.side=(s.side||1)>0?-1:1;SZ.view=null;save();szRender();render()};
   $('szDel').onclick=()=>{const s=szCur();if(!s)return;pushUndo();S.secs=szList().filter(x=>x!==s);save();szClose();flash(`${szTitle(s)} eliminat${s.pr?'o':'a'} (Annulla l${s.pr?'o':'a'} rimette)`)};
-  $('szSel').onclick=()=>slPick($('szSel'),szList().map(s=>({v:s.id,t:szTitle(s),on:s.id===SZ.id})),x=>szOpen(x.v));
+  $('szSel').onclick=()=>slPick($('szSel'),[...szList().map(s=>({v:s.id,t:szTitle(s),on:s.id===SZ.id})),{v:'ren',t:'✎ Cambia nome a questo'}],x=>x.v==='ren'?szRen():szOpen(x.v));
+function szRen(){const s=szCur(),T=$('szT');if(!s||!T)return;T.innerHTML='';const i=document.createElement('input');i.id='szNm';i.value=s.name;i.inputMode='text';i.style.cssText='width:150px;font:inherit;padding:4px 6px;text-align:left';T.appendChild(i);i.focus();i.select();
+  const ok=()=>{const v=i.value.trim();if(v&&v!==s.name){pushUndo();s.name=v.slice(0,30);save();render()}szRender()};i.onkeydown=e=>{if(e.key==='Enter')i.blur()};i.onblur=ok}
+$('szAll').onclick=()=>{const s=szCur();if(!s||!s.pr||!SZG)return;slPick($('szAll'),Object.keys(WTY).filter(k=>k!=='nic'&&k!=='cp').map(k=>({v:k,t:WTY[k]})),it=>szAllWA(it.v))};
+function szAllWA(type){const seen=new Set(),cur=S.floors?S.flCur:null;let n=0,skip=0;pushUndo();if(!S.wa)S.wa=[];if(!S.wid)S.wid=1;
+  for(const v of SZG.views){if(!v.fc)continue;if(S.floors&&v.f&&v.f.id!=null&&v.f.id!==cur){skip++;continue}const k=v.e.id+v.fc.side;if(seen.has(k))continue;seen.add(k);const f=faceGeo(v.e.id,v.fc.side);if(!f)continue;const ls=(last.wsk||{})[type];
+    S.wa.push({id:S.wid++,eid:v.e.id,side:v.fc.side,pts:rectPts({u0:0,u1:r1(f.L),v0:0,v1:r1(f.H)}),type,name:'',color:WDEFC[type],skin:ls?JSON.parse(JSON.stringify(ls)):null,dir:'h',st:'bl',th:WDEFTH[type],vpp:false});n++}
+  last.wty=type;changed();szRender();flash(`${WTY[type]} su ${n} ${n===1?'parete':'pareti'}: ognuna resta un'area del suo muro (tocca una parete per modificarla)${skip?' · solo il piano attivo':''}`)}
   $('szMeas').onclick=()=>{SZ.meas=SZ.meas?null:{a:null,b:null,cur:null};$('szMeas').classList.toggle('on',!!SZ.meas);szFoot();szRender()};
   const ptr2=new Map();let pz=null,tap=null;
   const loc=e=>{const r=cv2.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
@@ -4701,7 +4711,7 @@ let SZG=null;
 function szRender(){if(!SZ.open)return;const s=szCur();if(!s){szClose();return}const cv2=$('szCv'),r=cv2.getBoundingClientRect(),d=devicePixelRatio||1;if(r.width<2)return;
   const W=Math.round(r.width*d),Hh=Math.round(r.height*d);if(cv2.width!==W||cv2.height!==Hh){cv2.width=W;cv2.height=Hh}
   const c=cv2.getContext('2d'),o=SZC();c.setTransform(d,0,0,d,0,0);c.fillStyle=o.bg;c.fillRect(0,0,r.width,r.height);
-  $('szT').textContent=`${szTitle(s)} · traccia ${fmt(r1(Math.hypot(s.p2.x-s.p1.x,s.p2.y-s.p1.y)))} cm`;$('szSel').textContent=`${s.pr?s.name:s.name+'–'+s.name} ▾`;
+  $('szT').textContent=`${szTitle(s)} · traccia ${fmt(r1(Math.hypot(s.p2.x-s.p1.x,s.p2.y-s.p1.y)))} cm`;$('szSel').textContent=`${s.pr?s.name:s.name+'–'+s.name} ▾`;$('szAll').style.display=s.pr?'':'none';
   const G=SZG=szGeo(s);if(!G||(!G.walls.length&&!G.rooms.length&&!G.slabs.length&&!G.views.length)){c.fillStyle=o.view;c.font='13px system-ui,sans-serif';c.textAlign='center';c.fillText('La traccia non attraversa nessun muro',r.width/2,r.height/2);return}
   if(!SZ.view)szFit(G,r.width,r.height);szDraw(c,G,o);szDrawMeas(c)}
 function szDraw(c,G,o){const V2=SZ.view,X=u=>V2.ox+u*V2.s,Y=z=>V2.oy-z*V2.s;
@@ -4763,7 +4773,16 @@ function szDrawMeas(c){const m=SZ.meas;if(!m||!SZ.view)return;const V2=SZ.view,X
 function szStart(pr){closeDD();if(P)closePanel(true);if(KP)kpClose();if(CMD)endCmd(true);if(draw)finishChain(false);if(RTF)roofEnd(true);sel.clear();selA.clear();tool='sel';if(viewMode==='3d')setView('split');
   SZT={p1:null,pr:!!pr};flash(pr?'Prospetto: tocca il primo punto della linea, davanti alla facciata o alla parete da guardare':'Sezione: tocca il primo punto della traccia');render();updBar()}
 function szTap(sx,sy){if(!SZT)return;const p=rfSnap(sx,sy);if(!SZT.p1){SZT.p1=p;flash(SZT.pr?'Prospetto: tocca il secondo punto. Il verso lo scelgo io verso i muri; se serve l\'altro usa ⇄ Gira':'Sezione: tocca il secondo punto. Le frecce dicono dove si guarda: per l\'altro verso usa ⇄ Gira');render();return}
-  if(Math.hypot(p.x-SZT.p1.x,p.y-SZT.p1.y)<20){flash('Punti troppo vicini');return}pushUndo();if(!S.sid2)S.sid2=1;const s={id:S.sid2++,name:szNextName(SZT.pr),p1:SZT.p1,p2:p,side:1};if(SZT.pr){s.pr=1;s.side=szAutoSide(s)}szList().push(s);SZT=null;save();render();szOpen(s.id)}
+  if(Math.hypot(p.x-SZT.p1.x,p.y-SZT.p1.y)<20){flash('Punti troppo vicini');return}pushUndo();const pr=SZT.pr,a=SZT.p1;SZT=null;szMake(a,p,pr)}
+/* v0.10.19 (Silvio: prima si fa, poi si sceglie): la traccia nasce da una linea (Tipo › Sezione/Prospetto) o dai muri selezionati (Prospetto) */
+function szMake(p1,p2,pr,o){if(!S.sid2)S.sid2=1;const s={id:S.sid2++,name:szNextName(pr),p1:{x:p1.x,y:p1.y},p2:{x:p2.x,y:p2.y},side:1,...(o||{})};if(pr){s.pr=1;if(!(o&&o.side))s.side=szAutoSide(s)}szList().push(s);save();render();szOpen(s.id);return s}
+function szFromWalls(ws){const N=NM();let cx=0,cy=0;for(const e of ws){const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y),t=2*Math.atan2(B.y-A.y,B.x-A.x);cx+=L*Math.cos(t);cy+=L*Math.sin(t)}
+  const an=Math.atan2(cy,cx)/2,ux=Math.cos(an),uy=Math.sin(an),nx=-uy,ny=ux,pts=ws.flatMap(e=>[N[e.a],N[e.b]]),ss=pts.map(q=>q.x*ux+q.y*uy),ts=pts.map(q=>q.x*nx+q.y*ny);
+  const all=S.nodes,mt=ts.reduce((a,b)=>a+b,0)/ts.length,ct=all.reduce((a,q)=>a+q.x*nx+q.y*ny,0)/(all.length||1),out=mt>=ct?1:-1;/* si guarda da fuori: dalla parte opposta al centro del disegno */
+  const th=Math.max(...ws.map(e=>+e.th||20)),t0=(out>0?Math.max(...ts):Math.min(...ts))+out*(th+120),s0=Math.min(...ss)-60,s1=Math.max(...ss)+60;
+  const P1={x:ux*s0+nx*t0,y:uy*s0+ny*t0},P2={x:ux*s1+nx*t0,y:uy*s1+ny*t0};pushUndo();
+  /* verso: (dx,dy)=(-uy*side,ux*side)=side·n deve puntare verso i muri, cioè −out·n */
+  return szMake(P1,P2,true,{side:-out,eids:ws.map(e=>e.id),fid:S.floors?S.flCur:null})}
 function szLbl(s){const L=Math.hypot(s.p2.x-s.p1.x,s.p2.y-s.p1.y)||1,ux=(s.p2.x-s.p1.x)/L,uy=(s.p2.y-s.p1.y)/L,sd=s.side||1;return{ux,uy,nx:-uy*sd,ny:ux*sd,a:{x:s.p1.x-ux*35,y:s.p1.y-uy*35},b:{x:s.p2.x+ux*35,y:s.p2.y+uy*35}}}
 let SZLBL=[];
 function drawSecs(){SZLBL=[];g.save();for(const s of szList()){const on=SZ.open&&SZ.id===s.id,A=toS(s.p1.x,s.p1.y),B=toS(s.p2.x,s.p2.y),Lb=szLbl(s);g.strokeStyle=s.pr?(on?'#1864ab':'#1c7ed6'):(on?'#c2410c':'#d9480f');g.lineWidth=on?2.2:1.6;g.setLineDash(s.pr?[10,6]:[16,4,3,4]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.setLineDash([]);
@@ -4911,7 +4930,7 @@ $('dArea').onclick=()=>{setTool('line');areaIntent=true;updBar();flash('Disegna 
 $('bClose').onclick=closeFig;$('fClose').onclick=()=>closeFig();$('fClose').addEventListener('pointerdown',e=>e.stopPropagation());
 for(const id of ['bSnap','eSnap'])$(id).onclick=()=>{last.nosnap=!last.nosnap;save();updBar();render();if(EL)renderElev();flash(last.nosnap?'Aggancio spento: il punto non si attacca a nodi, muri e oggetti (restano 90° e griglia). Attento: i muri vicini non si collegano':'Aggancio acceso')};
 const GRIDS=[1,5,10,25,50,0];for(const id of ['bGrid','eGrid'])$(id).onclick=()=>pickOpt($(id),GRIDS.map(v=>[v,v?'# Passo '+v+' cm':'Griglia spenta']),last.grid==null?1:last.grid,v=>{last.grid=v;save();updBar();render();if(EL)renderElev();flash(last.grid===0?'Griglia spenta: il punto va dove lo porti (al millimetro), restano gli agganci a nodi e muri':last.grid>1?`Aggancio alla griglia ogni ${last.grid} cm (le misure scritte restano esatte)`:'Griglia di 1 cm')});
-/* v0.10.18 · comandi della selezione (Impostazioni, scelta di Silvio): c = barra corta + griglia Altro (base), p = barretta vicino alla selezione, f = barra completa */
+/* v0.10.19 · comandi della selezione (Impostazioni, scelta di Silvio): c = barra corta + griglia Altro (base), p = barretta vicino alla selezione, f = barra completa */
 const BARN={c:'barra corta in basso',p:'barretta vicino alla selezione',f:'barra completa'};
 const BPRIM={gSel:['bMod2','bWhat','bLen','bDel','bDesel'],gArea:['bAProp','bAMv','bMod3','bADel','bADesel'],gOp:['bOProp','bOMv','bOFlip','bODel','bODesel']};
 const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bLen','bOMis','bSwap','bTrim','bDetach','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bAAdd','bAdd']]];
@@ -4941,7 +4960,7 @@ $('bAdd').onclick=()=>{addMode=!addMode;updBar()};
 $('bTheme').onclick=()=>{setTheme(!dark);$('menu').classList.remove('show')};
 
 
-$('bComp').onclick=()=>openComp();$('vSec').onclick=()=>szStart();$('vPr').onclick=()=>szStart(true);$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione: usa «✂ Nuova sezione»');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
+$('bComp').onclick=()=>openComp();$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione o prospetto: disegna una linea con la Matita e in Tipo scegli ✂ Sezione o ▥ Prospetto');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
 ['bMod','bMod2','bMod3'].forEach(id=>$(id).onclick=e=>{e.stopPropagation();document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));const m=$('mmenu');if(m.classList.contains('show'))m.classList.remove('show');else openMM($(id))});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#mmenu')&&!['bMod','bMod2','bMod3'].includes(e.target.id))$('mmenu').classList.remove('show')});
 $('bWFin').onclick=openWallFin;
@@ -4971,7 +4990,7 @@ function dn3d(){if(T)T.need=1;const nt=S.l3m==='n',b=$('b3dn');if(b){b.textConte
 $('vDN').onclick=()=>{$('b3dn').click();if(viewMode==='plan')setView('split')};
 $('b3dn').onclick=()=>{if(S.l3m==='n')delete S.l3m;else{S.l3m='n';if(!(S.lights||[]).length)flash('Nessun punto luce: mettili da Inserisci › 💡 Punto luce')}dirty3d=true;changed();lum3d()};
 $('lum3').oninput=()=>{S.l3=Math.max(.3,Math.min(2.5,(+$('lum3').value||100)/100));lum3d()};$('lum3').onchange=()=>{changed()};
-/* v0.10.18 · scala sullo schermo scelta a mano (richiesta di Silvio) + taratura con il righello */
+/* v0.10.19 · scala sullo schermo scelta a mano (richiesta di Silvio) + taratura con il righello */
 function zscPanel(){if(P&&P.mode==='zsc'){closePanel(true);return}if(P)closePanel(true);P={mode:'zsc'};const el=$('panel'),L=Math.round(10/CMPX());
   el.innerHTML=`<div class="hd" id="pHd">Scala sullo schermo<button class="x" id="zsX">✕</button></div><div class="bd">
     <div class="row" style="flex-wrap:wrap;gap:6px">${[20,50,100,200,500].map(n=>`<button class="b" data-zs="${n}">1:${n}</button>`).join('')}</div>
@@ -4987,14 +5006,14 @@ function zscPanel(){if(P&&P.mode==='zsc'){closePanel(true);return}if(P)closePane
   $('zsR').onchange=()=>{const m=num($('zsR').value);if(m>0&&m<100){const N=1/(V.sc*CMPX());last.cmpx=m/L;save();zoomTo(N);flash('Schermo tarato: la scala ora è quella vera');P=null;zscPanel()}};
   $('zsZ').onclick=()=>{const N=1/(V.sc*CMPX());delete last.cmpx;save();zoomTo(N);P=null;zscPanel()};
   $('zsOk').onclick=()=>closePanel(true);$('zsX').onclick=()=>closePanel(true)}
-/* v0.10.18 · disposizione dei comandi (Impostazioni, scelta di Silvio): C riga di stato (base), BC strumenti a sinistra + riga di stato, A una riga compatta */
+/* v0.10.19 · disposizione dei comandi (Impostazioni, scelta di Silvio): C riga di stato (base), BC strumenti a sinistra + riga di stato, A una riga compatta */
 const UIN={c:'riga di stato in basso',bc:'strumenti a sinistra e riga di stato',a:'una riga compatta'};
 function uiLay(){const v=UIN[last.ui]?last.ui:'c',B=document.body,tl=$('tLine'),ts=$('tSel'),fl=$('bFloor'),ly=$('bLay'),sb=$('sb'),lt=$('lt'),vis=$('mnVis');
   B.classList.toggle('lay-bc',v==='bc');B.classList.toggle('lay-a',v==='a');
   if(v==='bc'){lt.append(ts,tl);for(const b of[ts,tl])b.className=b.className.replace(/\bmn\b/,'').trim()}else{vis.before(tl,ts);for(const b of[tl,ts])if(!/\bmn\b/.test(b.className))b.className+=' mn'}
   if(v==='a'){$('top').querySelector('.sp').before(fl,ly);for(const b of[fl,ly])b.classList.add('mn')}else{sb.prepend(fl,ly);for(const b of[fl,ly])b.classList.remove('mn')}
   requestAnimationFrame(()=>{render();try{resize3d()}catch(_){}if(EL)layoutElev(false);if(SZ.open){SZ.view=null;szRender()}})}
-/* v0.10.18 · barra in alto (Silvio): Matita e Seleziona solo icona (base), tutto con scritte, tutto a icone */
+/* v0.10.19 · barra in alto (Silvio): Matita e Seleziona solo icona (base), tutto con scritte, tutto a icone */
 const TOPN={mix:'Matita e Seleziona solo icona',txt:'tutto con le scritte',ic:'solo icone'};
 function topMode(){const v=TOPN[last.top]?last.top:'mix',B=document.body;B.classList.toggle('top-mix',v==='mix');B.classList.toggle('top-ic',v==='ic');return v}
 $('sTop').onclick=()=>pickOpt($('sTop'),Object.entries(TOPN),topMode(),v=>{last.top=v;save();topMode();barOvf();setUpd()});
@@ -5227,7 +5246,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.18',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.19',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -5648,12 +5667,12 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='s'||e.key==='S')setTool('sel');
 });
 addEventListener('resize',()=>{render();resize3d();barOvf();if(EL)layoutElev(false);if(SZ.open){document.body.classList.toggle('sz-col',innerHeight>innerWidth);requestAnimationFrame(()=>{render();SZ.view=null;szRender()})}});
-document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return; /* v0.10.18: i campi di testo (nome del piano, cartiglio) usano la tastiera normale */
+document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return; /* v0.10.19: i campi di testo (nome del piano, cartiglio) usano la tastiera normale */
   e.preventDefault();i.blur();const lbl=(i.previousElementSibling&&i.previousElementSibling.textContent)||'Valore';
   kpOpen({mode:'fld',title:lbl,okLabel:'OK',fields:[{label:lbl,val:i.value}],ok:()=>{i.value=KP.fields[0].val;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));kpClose()}})},true);
 
 
-/* v0.10.18 · regola di Silvio: un secondo tocco sullo stesso pulsante richiude ciò che ha aperto (menu, elenchi, finestre, tastierino, griglia Altro) */
+/* v0.10.19 · regola di Silvio: un secondo tocco sullo stesso pulsante richiude ciò che ha aperto (menu, elenchi, finestre, tastierino, griglia Altro) */
 {const ovOpen=()=>{const r=[];document.querySelectorAll('.dd.show').forEach(d=>r.push('dd:'+d.id));if($('mmenu').classList.contains('show'))r.push('mm');
     for(const id of ['panel','lib','kp','sl2','galW','hlpW']){const e=$(id);if(e&&getComputedStyle(e).display!=='none'&&e.offsetWidth>0)r.push(id)}if($('bsh').classList.contains('show'))r.push('bsh');return r.join('|')};
   const ovClose=()=>{hlpClose();closeDD();$('mmenu').classList.remove('show');$('sl2').style.display='none';bshClose();if(KP)try{kpClose()}catch(_){}if(P)try{closePanel(true)}catch(_){}
