@@ -294,6 +294,8 @@ details.sec{border-radius:4px}
 #svCard.sh .ch{display:flex;gap:4px;margin-bottom:4px;flex-wrap:wrap}#svCard.sh .ch .c{flex:1 1 0;min-width:62px;height:46px;border:1px solid var(--bd,#cfd4db);border-radius:4px;background:var(--surf,#fff);color:var(--ink,#1f2328);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:600;padding:0 2px;line-height:1.1}
 #svCard.sh .ch .c small{font-size:10.5px;font-weight:400;color:var(--mut,#6b7380)}#svCard.sh .ch .c.on{border:2px solid var(--acc,#2f6fd6);background:#eef4ff;color:#1f2328}#svCard.sh .ch .c i{font-style:normal;color:#9aa1ab;font-weight:400;font-size:12px}
 #svCard.sh .kp{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#svCard.sh .kp .b{height:42px;min-width:0;padding:0;font-size:19px}#svCard.sh .kp .b.ok{grid-column:span 2;background:#2e9e63;border-color:#2e9e63;color:#fff;font-weight:600;font-size:16px}
+#svBot .b.svmin{flex:0 0 auto;min-width:40px;color:#aeb5bf}#sv.barmin #svBot{display:none}
+#svBub{display:none;position:absolute;right:8px;top:58px;width:52px;height:52px;border-radius:26px;background:#2f6fd6;color:#fff;border:2px solid #fff;font-size:24px;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.3);padding:0}#sv.barmin #svBub{display:block}
 #svLs{display:none;position:absolute;left:0;right:0;z-index:3;background:var(--bar2,#33383f);border-top:1px solid #4a515b;padding:4px;box-sizing:border-box}
 #svLs .r{display:flex;gap:4px;margin-bottom:4px}#svLs .d{flex:1;display:flex;align-items:center;gap:6px;background:#fff;color:#1f2328;border-radius:4px;padding:0 10px;height:44px;font-size:20px;font-weight:600;min-width:0}
 #svLs .d small{font-size:12px;font-weight:400;color:#6b7380;white-space:nowrap}#svLs .d i{font-style:normal;font-size:13px;color:#6b7380;font-weight:400}
@@ -357,7 +359,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.5</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.6</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -6150,7 +6152,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.5',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.6',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6968,8 +6970,10 @@ function svBuild(){if($('sv'))return;const d=document.createElement('div');d.id=
 <div id="svTop"><button class="b" id="svExit" title="Torna al CAD">◀<span class="svl"> CAD</span></button><button class="b" id="svUndo" title="Annulla">↶</button><button class="b" id="svRedo" title="Ripeti">↷</button>
 <span id="svTit">Rilievo</span><button class="b" id="svView">Schizzo</button><button class="b big" id="svFin">✓ Fine<span class="svl"> rilievo</span></button><button class="b" id="svMenuB" title="Menu">⋯</button></div>
 <canvas id="svCv"></canvas><div id="svHint"></div><div id="svCard"></div><div id="svLs"></div><div id="svMenu" class="dd"></div>
-<div id="svBot"><button class="b k" data-t="wall"><i>✎</i><span>Muri</span></button><button class="b k" data-t="p"><i>🚪</i><span>Porta</span></button><button class="b k" data-t="f"><i>🪟</i><span>Finestra</span></button><button class="b k" data-t="sel"><i>➤</i><span>Misura</span></button><button class="b k" data-t="lk"><i>🔗</i><span>Collega</span></button><button class="b k" id="svTodo"><i>📏</i><span>Mancano</span></button><button class="b k" id="svStop"><i>✓</i><span>Fine tratto</span></button><button class="b k" id="svDel"><i>🗑</i><span>Elimina</span></button></div>`;
+<button id="svBub" title="Mostra i comandi">▴</button><div id="svBot"><button class="b k svmin" id="svMin" title="Chiudi i comandi in una bolla"><i>▾</i><span>Chiudi</span></button><button class="b k" data-t="wall"><i>✎</i><span>Muri</span></button><button class="b k" data-t="p"><i>🚪</i><span>Porta</span></button><button class="b k" data-t="f"><i>🪟</i><span>Finestra</span></button><button class="b k" data-t="sel"><i>➤</i><span>Misura</span></button><button class="b k" data-t="lk"><i>🔗</i><span>Collega</span></button><button class="b k" id="svTodo"><i>📏</i><span>Mancano</span></button><button class="b k" id="svStop"><i>✓</i><span>Fine tratto</span></button><button class="b k" id="svDel"><i>🗑</i><span>Elimina</span></button></div>`;
   document.body.appendChild(d);SV.cv=$('svCv');SV.g=SV.cv.getContext('2d');
+  const barMin=v=>{last.svBarMin=v;save();d.classList.toggle('barmin',v);svSize();if(SV.sh)svSheetRender();svSync()};d.classList.toggle('barmin',!!last.svBarMin);
+  $('svMin').onclick=()=>barMin(true);$('svBub').onclick=()=>barMin(false);
   $('svExit').onclick=()=>svLeave();$('svUndo').onclick=()=>svUndo();$('svRedo').onclick=()=>svRedo();$('svFin').onclick=()=>svFinish();
   $('svView').onclick=()=>{SV.view=SV.view==='sk'?'sc':'sk';svFit();svDraw()};$('svMenuB').onclick=e=>{e.stopPropagation();svOpenMenu()};
   d.querySelectorAll('#svBot [data-t]').forEach(b=>b.onclick=()=>{SV.tool=SV.tool===b.dataset.t&&b.dataset.t!=='sel'?'sel':b.dataset.t;SV.from=null;SV.lk=null;SV.ls=null;svCloseCard();svSync()});
