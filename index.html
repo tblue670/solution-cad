@@ -51,6 +51,10 @@ html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-a
 #hlpW .hlpA{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 #hlpW .hlpN{font-size:13px;color:var(--mut);padding:4px 6px}
 #hlpW .hlpC{display:flex;flex-direction:column;gap:8px;padding:4px}#hlpW .hlpC>.b:first-child{align-self:flex-start}
+#hlpG{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:55;width:min(560px,94vw);background:var(--surf);border:2px solid var(--acc,#0b6bcb);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.28);display:none;flex-direction:column;gap:4px;padding:6px 8px;touch-action:none}
+#hlpG .hgR{display:flex;align-items:center;gap:6px}#hlpG .hgT{flex:1;min-width:0;font-size:14px;line-height:1.3;cursor:move}
+#hlpG .hgT small{display:block;font-size:11.5px;color:var(--mut)}#hlpG .b{min-width:40px;min-height:40px;padding:0 8px;flex:none}
+#hlpG ol{margin:2px 0 2px 18px;padding:0;font-size:13.5px;max-height:40vh;overflow-y:auto}#hlpG li{padding:2px 0}#hlpG li.cur{font-weight:700;color:var(--acc,#0b6bcb)}
 #hlpW .hlpCt{display:flex;align-items:center;gap:8px;font-size:17px}#hlpW .hlpP{font-size:13px;color:var(--mut)}
 #hlpW ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
 @keyframes hlpPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,159,0,0)}50%{box-shadow:0 0 0 4px rgba(245,159,0,.95)}}
@@ -295,7 +299,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.19</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.20</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -320,7 +324,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="lt"></div>
 <div id="main">
   <div id="plan"><canvas id="cv"></canvas><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div></div>
-  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3fit">⤢</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
+  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
@@ -365,7 +369,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   </div>
   <div class="grp" id="gElS">
     <span class="hint" id="hElS"></span>
-    <button class="b k big" id="eProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="eMis"><i>📏</i><span>Misure</span></button><button class="b k " id="eDiv"><i>✂</i><span>Dividi</span></button><button class="b k " id="eDup"><i>⧉</i><span>Duplica</span></button><button class="b k warn" id="eDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="eDesel"><i>✕</i><span>Deseleziona</span></button>
+    <button class="b k big" id="eProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="eSim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="eMis"><i>📏</i><span>Misure</span></button><button class="b k " id="eDiv"><i>✂</i><span>Dividi</span></button><button class="b k " id="eDup"><i>⧉</i><span>Duplica</span></button><button class="b k warn" id="eDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="eDesel"><i>✕</i><span>Deseleziona</span></button>
   </div>
   <button class="ar" id="botAr" title="Altri comandi">›</button>
 </div>
@@ -936,7 +940,7 @@ function render(){try{sbUpd()}catch(_){}
 }
 
 /* ---------- aggancio ---------- */
-/* v0.10.19 · righello automatico (idea di Silvio, come il polar tracking di AutoCAD): la riga si aggancia parallela o a squadra con i muri vicini, anche storti */
+/* v0.10.20 · righello automatico (idea di Silvio, come il polar tracking di AutoCAD): la riga si aggancia parallela o a squadra con i muri vicini, anche storti */
 let RULG=null;
 function rulAng(c,a,wx,wy){const N=NM(),R=260/V.sc,tol=0.055;let best=null;
   for(const e of S.edges){if(!lyV('e',e))continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;const ea=Math.atan2(B.y-A.y,B.x-A.x);
@@ -1423,25 +1427,40 @@ function openArea(id){
   P={mode:'area',id,snap:JSON.stringify(S)};renderArea();$('panel').style.display='flex';
 }
 const SECOPEN={strati:false,comp:true};
+/* v0.10.20: più aree selezionate = Proprietà insieme */
+const areaGrp=a=>selA.size>1&&selA.has(a.id)?S.areas.filter(x=>selA.has(x.id)&&x!==a):[];
+function areaDims(a){const P=areaPoly(a),C=roundInfo(P);if(C)return['c',r1(2*C.r)];const R=rectInfo(P);if(R)return['r',...[R.L,R.W].sort((x,y)=>x-y).map(r1)];return null}
+function areaShapeEq(x,a){const A=areaDims(a),B=areaDims(x);return!!A&&!!B&&A[0]===B[0]&&A.slice(1).every((v,i)=>Math.abs(v-B[i+1])<0.6)}
+const AKEYS=['type','layers','z','color','op','dm','zA','zB','h','sp','mat','skin','so'];
+function areaPropag(a,prev,AG){const J=JSON.stringify,cp=v=>v===undefined?undefined:JSON.parse(J(v));
+  for(const k of AKEYS){if(J(a[k])===J(prev[k]))continue;
+    for(const x of AG){
+      if(k==='so'){if(J((a.so||{}).ang)!==J((prev.so||{}).ang))x.so={...(x.so||{}),ang:(a.so||{}).ang};if(!Object.keys(a.so||{}).length)x.so={};continue}
+      if(k==='layers'&&a.type===prev.type&&x.type===a.type&&Array.isArray(x.layers)&&x.layers.length===a.layers.length&&prev.layers.length===a.layers.length){
+        a.layers.forEach((l,i)=>{const p=prev.layers[i],xl=x.layers[i];if(!xl||xl.n!==l.n)return;if(l.m!==p.m)xl.m=l.m;if(J(l.th)!==J(p.th))xl.th=l.th});continue}
+      if(k==='sp'&&a.sp>0&&!offPoly(areaPoly(x),a.sp))continue;
+      const v=cp(a[k]);if(v===undefined)delete x[k];else x[k]=v}}}
 function renderArea(){
   const a=S.areas.find(x=>x.id===P.id);if(!a){closePanel(false);return}
-  const RM=rooms(),q=areaQty(a,RM);
+  const RM=rooms(),q=areaQty(a,RM),AG=areaGrp(a),ng=AG.length+1,AEQ=AG.length>0&&AG.every(x=>areaShapeEq(x,a));
   const zl={ria:'Altezza del rialzo (cm)',sop:'Quota calpestio (cm)',cso:'Quota controsoffitto (cm)'}[a.type];
-  let h=`<div class="hd" id="pHd">${AIC[a.type]} ${ATY[a.type]} · ${aName(a)}</div><div class="bd">`;
-  const AF=a.fig&&['pol','cer','semi'].includes(a.fig.t)&&!a.link?figCircle(a.pts):null;
-  h+=`<span class="lbl">Nome</span><input class="txt" id="aNm" value="${(a.name||'').replace(/"/g,'&quot;')}" placeholder="${a._room||'Area '+a.id}">`;
+  let h=`<div class="hd" id="pHd">${AIC[a.type]} ${ATY[a.type]} · ${ng>1?ng+' aree insieme':aName(a)}</div><div class="bd">`;
+  if(ng>1)h+=`<div class="hint" style="font-size:12.5px">Ogni modifica vale per tutte le ${ng} aree selezionate. Nome, forma e posizione restano quelli di ognuna${AEQ?' (lati e diametro si cambiano insieme: hanno le stesse misure)':''}.</div>`;
+  const AF=ng===1&&a.fig&&['pol','cer','semi'].includes(a.fig.t)&&!a.link?figCircle(a.pts):null;
+  if(ng===1)h+=`<span class="lbl">Nome</span><input class="txt" id="aNm" value="${(a.name||'').replace(/"/g,'&quot;')}" placeholder="${a._room||'Area '+a.id}">`;
   h+=`<span class="lbl">Che cos'è</span><select id="aTy">${Object.keys(ATY).map(t=>`<option value="${t}" ${a.type===t?'selected':''}>${AIC[t]} ${ATY[t]}</option>`).join('')}</select>`;
   h+=`<span class="lbl">Su ciò che c'è sotto</span><div class="seg"><button class="b ${!isHole(a)?'on':''}" data-aop="+">＋ Somma</button><button class="b ${isHole(a)?'on':''}" data-aop="-">− Sottrai · foro</button></div>`;
   if(isHole(a)){h+=`<span class="lbl">Profondità del foro</span><div class="seg wrap">${Object.entries(HDM).map(([k,v])=>`<button class="b ${(a.dm||'self')===k?'on':''}" data-adm="${k}">${v}</button>`).join('')}</div>`;
     if(a.dm==='q')h+=`<div class="row"><div><span class="lbl">Da quota (cm)</span><input class="num" id="aZA" inputmode="decimal" value="${fmt(+a.zA||0)}"></div><div><span class="lbl">A quota (cm)</span><input class="num" id="aZB" inputmode="decimal" value="${fmt(a.zB==null?ceilH():+a.zB)}"></div></div>`;
     h+=`<span class="hint" style="font-size:12px">${a.dm==='all'?'Il foro passa tutto: pavimenti, rialzi, soppalchi, controsoffitti e il pavimento del locale.':a.dm==='q'?'Il foro toglie tutto quello che sta fra le due quote.':'Il foro toglie solo dalle aree alla stessa quota di questo tipo ('+ATY[a.type]+'). Per esempio, in un controsoffitto fa un foro con la veletta.'}</span>`}
-  {const P0=areaPoly(a),C=roundInfo(P0),Rr=!C&&rectInfo(P0);if(C)h+=`<div class="row"><div><span class="lbl">● Diametro (cm)</span><input class="num" id="aDia" inputmode="decimal" value="${fmt(r1(2*C.r))}"></div><div class="hint" style="font-size:12px;align-self:end">raggio ${fmt(r1(C.r))} cm</div></div>`;
+  if(ng===1||AEQ){const P0=areaPoly(a),C=roundInfo(P0),Rr=!C&&rectInfo(P0);if(C)h+=`<div class="row"><div><span class="lbl">● Diametro (cm)</span><input class="num" id="aDia" inputmode="decimal" value="${fmt(r1(2*C.r))}"></div><div class="hint" style="font-size:12px;align-self:end">raggio ${fmt(r1(C.r))} cm</div></div>`;
     else if(Rr)h+=`<div class="row"><div><span class="lbl">▭ Lato 1 (cm)</span><input class="num" id="aRL" inputmode="decimal" value="${fmt(r1(Rr.L))}"></div><div><span class="lbl">Lato 2 (cm)</span><input class="num" id="aRW" inputmode="decimal" value="${fmt(r1(Rr.W))}"></div></div>`}
   if(a.type==='sol'){h+=`<div class="row"><div><span class="lbl">Quota di partenza (cm)</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z)}"></div><div><span class="lbl">Altezza (cm)</span><input class="num" id="aSH" inputmode="decimal" value="${fmt(+a.h)}"></div></div><div class="row"><div><span class="lbl">Spessore (cm) · 0 = pieno</span><input class="num" id="aSp" inputmode="decimal" value="${fmt(+a.sp||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${+a.sp>0?'cavo: anello o tubo':'pieno'}</div></div>
     <span class="lbl">Materiale</span><div class="seg">${Object.entries(SMAT).map(([k,v])=>`<button class="b ${a.mat===k?'on':''}" data-smat="${k}">${v}</button>`).join('')}</div>
-    <div><span class="lbl">Base</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m · volume ${fq(q.A*(+a.h||0)/100,'m³')} m³</span></div>`}
+    <div><span class="lbl">Base${ng>1?' (questa)':''}</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m · volume ${fq(q.A*(+a.h||0)/100,'m³')} m³</span></div>`}
   else if(zl)h+=`<div class="row"><div><span class="lbl">${zl}</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z)}"></div><div><span class="lbl">Superficie</span><b style="font-size:18px">${fm2(q.A)} m²</b></div></div>`;
   else h+=`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`;
+  if(ng>1)h+=`<div><span class="lbl">Superficie di tutte le ${ng}</span> <b style="font-size:16px">${fm2(q.A+AG.reduce((s2,x)=>s2+areaQty(x,RM).A,0))} m²</b></div>`;
   if(AF)h+=`<div class="row"><div><span class="lbl">${FIGI[a.fig.t]} Raggio (cm)</span><input class="num" id="aFr" inputmode="decimal" value="${fmt(r1(AF.r))}"></div><div><span class="lbl">Diametro</span><b style="font-size:16px">${fmt(r1(2*AF.r))} cm</b></div></div>`;
   if(a.layers.length)h+=`<details class="sec" data-sec="strati" ${SECOPEN.strati?'open':''}><summary>Strati (dal basso) · spessore in cm</summary><div>`;
   a.layers.forEach((l,i)=>{const opts=(MATL[l.n]||[l.m]);
@@ -1457,16 +1476,17 @@ function renderArea(){
       <span class="hint" style="font-size:12px">${so.wall&&so.ox==null?'File allineate al muro scelto, partenza dal suo spigolo':so.ox!=null?'Partenza dal punto scelto'+(so.wall?' · file allineate al muro':''):'Partenza: angolo in alto a sinistra'}</span>`;
   }
   if(!sk)h+=`<div class="sw">${COLS.map(c=>`<button style="background:${c}" class="${a.color===c?'on':''}" data-col="${c}"></button>`).join('')}<input type="color" id="aCol" value="${a.color}" title="Altro colore"></div>`;
-  h+=`<details class="sec" data-sec="comp" ${SECOPEN.comp?'open':''}><summary>Computo</summary><div><table>${q.rows.map(r=>`<tr><td>${r.d}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}</table></div></details>`;
+  h+=`<details class="sec" data-sec="comp" ${SECOPEN.comp?'open':''}><summary>Computo${ng>1?' (di questa area)':''}</summary><div><table>${q.rows.map(r=>`<tr><td>${r.d}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}</table></div></details>`;
   if(a.link)h+=`<span class="hint" style="font-size:12px">Segue i muri del locale: se li sposti, l'area si aggiorna.</span>`;
   h+=`</div><div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   const el=$('panel');el.innerHTML=h;
   el.querySelectorAll('details[data-sec]').forEach(d=>d.ontoggle=()=>{SECOPEN[d.dataset.sec]=d.open});
-  const upd=()=>{dirty3d=true;save();render();updBar()};
+  let prevA=JSON.parse(JSON.stringify(a));
+  const upd=()=>{if(AG.length){areaPropag(a,prevA,AG);prevA=JSON.parse(JSON.stringify(a))}dirty3d=true;save();render();updBar()};
   $('aTy').onchange=()=>{const t=$('aTy').value;if(t===a.type)return;last.aty=t;
     const fin=finOf(a);a.type=t;a.layers=defLayers(t);a.z=DEFZ[t];a.color=DEFC[t];if(t==='sol'){a.h=a.h||last.sh||270;a.mat=a.mat||last.smat||'ca'}
     const fl=a.layers.find(l=>l.fin);if(fl&&(MATL[fl.n]||[]).includes(fin))fl.m=fin;upd();renderArea()};
-  $('aNm').oninput=()=>{a.name=$('aNm').value.trim();upd()};
+  if($('aNm'))$('aNm').oninput=()=>{a.name=$('aNm').value.trim();upd()};
   el.querySelectorAll('[data-aop]').forEach(b=>b.onclick=()=>{a.op=b.dataset.aop;if(a.op==='-'&&!a.dm)a.dm='self';upd();renderArea()});
   el.querySelectorAll('[data-adm]').forEach(b=>b.onclick=()=>{a.dm=b.dataset.adm;if(a.dm==='q'){if(a.zA==null)a.zA=0;if(a.zB==null)a.zB=ceilH()}upd();renderArea()});
   if($('aZA'))$('aZA').onchange=()=>{const v=parseFloat($('aZA').value.replace(',','.'));if(!isNaN(v)){a.zA=v;upd();renderArea()}};
@@ -1474,8 +1494,8 @@ function renderArea(){
   if($('aZ'))$('aZ').oninput=()=>{const v=parseFloat($('aZ').value.replace(',','.'));if(v>=0){a.z=v;upd();refreshQty()}};
   if($('aFr'))$('aFr').onchange=()=>{const v=parseFloat($('aFr').value.replace(',','.')),O=figCircle(a.pts);if(v>0&&O&&Math.abs(v-O.r)>0.05){const k=v/O.r;a.pts=a.pts.map(q=>({x:r1(O.x+(q.x-O.x)*k),y:r1(O.y+(q.y-O.y)*k)}));upd();renderArea()}};
   if($('aSp'))$('aSp').onchange=()=>{const v=parseFloat($('aSp').value.replace(',','.'))||0;if(v>0)a.sp=v;else delete a.sp;if(v>0&&!offPoly(areaPoly(a),v))flash('Spessore troppo grande: resta pieno');upd();renderArea()};
-  if($('aDia'))$('aDia').onchange=()=>{const v=parseFloat($('aDia').value.replace(',','.'));if(areaSetDia(a,v)){upd();renderArea()}};
-  if($('aRL'))$('aRL').onchange=$('aRW').onchange=()=>{const L2=parseFloat($('aRL').value.replace(',','.')),W2=parseFloat($('aRW').value.replace(',','.'));if(areaSetLW(a,L2,W2)){upd();renderArea()}};
+  if($('aDia'))$('aDia').onchange=()=>{const v=parseFloat($('aDia').value.replace(',','.'));if(areaSetDia(a,v)){for(const x of AG)areaSetDia(x,v);upd();renderArea()}};
+  if($('aRL'))$('aRL').onchange=$('aRW').onchange=()=>{const L2=parseFloat($('aRL').value.replace(',','.')),W2=parseFloat($('aRW').value.replace(',','.'));const R0=rectInfo(areaPoly(a));if(areaSetLW(a,L2,W2)){for(const x of AG){const Rx=rectInfo(areaPoly(x));if(!Rx)continue;Math.abs(Rx.L-R0.L)<0.6?areaSetLW(x,L2,W2):areaSetLW(x,W2,L2)}upd();renderArea()}};
   if($('aSH'))$('aSH').oninput=()=>{const v=parseFloat($('aSH').value.replace(',','.'));if(v>0){a.h=v;last.sh=v;upd();refreshQty()}};
   el.querySelectorAll('[data-smat]').forEach(b=>b.onclick=()=>{a.mat=b.dataset.smat;last.smat=a.mat;upd();renderArea()});
   el.querySelectorAll('[data-lm]').forEach(sl=>sl.onchange=()=>{a.layers[+sl.dataset.lm].m=sl.value;upd();renderArea()});
@@ -3103,6 +3123,7 @@ function drawElev(f,r,dpr){
     const q1=E(0,H),x=p0.x-30;g.beginPath();g.moveTo(x,p0.y);g.lineTo(x,q1.y);for(const yy of[p0.y,q1.y]){g.moveTo(x-6,yy);g.lineTo(x+6,yy)}g.stroke();label(x,(p0.y+q1.y)/2,'h '+fmt(H))}
   // area selezionata: vertici, punti a metà lato, quote dai bordi
   elHits=[];const sw=was.find(w=>w.id===EL.sel);
+  if(sw&&!PRT)for(const ow of waGrp())if(ow!==sw&&was.includes(ow)){poly(ow.pts);g.strokeStyle='#e8590c';g.lineWidth=2.5;g.stroke()}
   if(sw){poly(sw.pts);g.strokeStyle='#e8590c';g.lineWidth=2.5;g.stroke();
     sw.pts.forEach((q,i)=>{const q2=sw.pts[(i+1)%sw.pts.length],m=E((q.u+q2.u)/2,(q.v+q2.v)/2);g.fillStyle='rgba(232,89,12,.55)';g.beginPath();g.arc(m.x,m.y,4,0,7);g.fill()});
     for(const q of sw.pts){const p=E(q.u,q.v);g.fillStyle=TH.nodeF;g.strokeStyle='#e8590c';g.lineWidth=1.8;g.beginPath();g.arc(p.x,p.y,5.5,0,7);g.fill();g.stroke()}
@@ -3231,7 +3252,19 @@ function kpWA(id,which){const w=(S.wa||[]).find(x=>x.id===id),f=w&&faceGeo(w.eid
     /* v0.10.8.4: arrotondamenti fino a 5 mm si assorbono sul bordo (prima 110 + 50,5 su 160,5 veniva rifiutato) */
     const cl=(v,lo,hi)=>v<lo&&v>lo-0.5?lo:v>hi&&v<hi+0.5?hi:v;R={u0:cl(R.u0,0,f.L),u1:cl(R.u1,0,f.L),v0:cl(R.v0,0,f.H),v1:cl(R.v1,0,f.H)};
     if(R.u0<-0.01||R.u1>f.L+0.01||R.v0<-0.01||R.v1>f.H+0.01)return bad();pushUndo();waFit(w,R);kpClose();changed()}})}
-function delWA(){if(!EL||EL.sel==null)return;pushUndo();S.wa=S.wa.filter(w=>w.id!==EL.sel);EL.sel=null;if(P&&P.mode==='wa'){P=null;$('panel').style.display='none'}changed()}
+/* v0.10.20: più aree del prospetto insieme (EL.ms) */
+const waGrp=()=>EL&&EL.sel!=null&&EL.ms&&EL.ms.size>1&&EL.ms.has(EL.sel)?(S.wa||[]).filter(w=>EL.ms.has(w.id)):(S.wa||[]).filter(w=>EL&&w.id===EL.sel);
+const finW=w=>w.skin?w.skin.name:'';
+function simWA(btn){const w=(S.wa||[]).find(x=>x.id===EL.sel),f=elFace();if(!w||!f)return;if(isNic(w)){flash('Uguali vale per pitture, rivestimenti e altre aree, non per nicchie e fori');return}
+  const here=(S.wa||[]).filter(x=>x.eid===w.eid&&x.side===w.side&&!isNic(x)),all=(S.wa||[]).filter(x=>!isNic(x)&&faceGeo(x.eid,x.side)),L={},opts=[],fn=finW(w);
+  L.ty=here.filter(x=>x.type===w.type);opts.push(['ty',`${WTY[w.type]} su questa parete (${L.ty.length})`]);
+  if(fn){L.fin=here.filter(x=>x.type===w.type&&finW(x)===fn);opts.push(['fin',`Stessa finitura su questa parete: ${fn} (${L.fin.length})`])}
+  L.tya=all.filter(x=>x.type===w.type);opts.push(['tya',`${WTY[w.type]} su tutte le pareti (${L.tya.length})`]);
+  if(fn){L.fina=all.filter(x=>x.type===w.type&&finW(x)===fn);opts.push(['fina',`Stessa finitura su tutte le pareti: ${fn} (${L.fina.length})`])}
+  opts.push(['one','Solo questa']);
+  pickOpt(btn,opts,null,v=>{if(v==='one'){EL.ms=null;renderElev();updBar();return}EL.ms=new Set(L[v].map(x=>x.id));EL.ms.add(w.id);renderElev();updBar();
+    const no=L[v].filter(x=>x.eid!==w.eid||x.side!==w.side).length;flash(`${EL.ms.size} aree selezionate${no?` (${no} su altre pareti)`:''}: tocca ☰ Proprietà per cambiarle tutte insieme`)})}
+function delWA(){if(!EL||EL.sel==null)return;pushUndo();const D=new Set(waGrp().map(w=>w.id));S.wa=S.wa.filter(w=>!D.has(w.id));EL.sel=null;EL.ms=null;if(P&&P.mode==='wa'){P=null;$('panel').style.display='none'}changed()}
 function dupWA(){const w=(S.wa||[]).find(x=>x.id===EL.sel),f=elFace();if(!w||!f)return;pushUndo();const B=waBox(w),n=JSON.parse(JSON.stringify(w));n.id=S.wid++;n.k=null;
   const du=B.u1+20<=f.L?20:B.u0>=20?-20:0,dv=du?0:(B.v1+20<=f.H?20:-Math.min(20,B.v0));n.pts=n.pts.map(q=>({u:r1(q.u+du),v:r1(q.v+dv)}));S.wa.push(n);EL.sel=n.id;changed();flash('Copia creata: trascinala dove serve')}
 /* pannello dell'area sulla parete */
@@ -3239,10 +3272,13 @@ function openWA(id){const w=(S.wa||[]).find(x=>x.id===id);if(!w)return;if(P)clos
 function renderWA(){
   const w=(S.wa||[]).find(x=>x.id===P.id);if(!w){closePanel(false);return}const f=faceGeo(w.eid,w.side),q=waQty(w,f),sk=w.skin;
   if(isNic(w))return renderNic(w,f,q);
-  let h=`<div class="hd" id="pHd">${WIC[w.type]} ${WTY[w.type]} sulla parete</div><div class="bd">`;
-  h+=`<span class="lbl">Nome</span><input class="txt" id="wNm" value="${esc(w.name||'')}" placeholder="${WTY[w.type]} ${w.id}">`;
-  h+=`<span class="lbl">Che cos'è</span><select id="wTy">${Object.keys(WTY).map(t=>`<option value="${t}" ${w.type===t?'selected':''}>${WIC[t]} ${WTY[t]}</option>`).join('')}</select>`;
-  h+=`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b></div>`;
+  const WG=EL&&EL.sel===w.id?waGrp().filter(x=>x!==w&&!isNic(x)):[],ng=WG.length+1;
+  let h=`<div class="hd" id="pHd">${WIC[w.type]} ${WTY[w.type]} sulla parete${ng>1?' · '+ng+' insieme':''}</div><div class="bd">`;
+  if(ng>1)h+=`<div class="hint" style="font-size:12.5px">Ogni modifica vale per tutte le ${ng} aree selezionate. Nome, forma e posizione restano quelli di ognuna.</div>`;
+  if(ng===1)h+=`<span class="lbl">Nome</span><input class="txt" id="wNm" value="${esc(w.name||'')}" placeholder="${WTY[w.type]} ${w.id}">`;
+  h+=`<span class="lbl">Che cos'è</span><select id="wTy">${Object.keys(WTY).filter(t=>ng===1||t!=='nic').map(t=>`<option value="${t}" ${w.type===t?'selected':''}>${WIC[t]} ${WTY[t]}</option>`).join('')}</select>`;
+  h+=`<div><span class="lbl">Superficie${ng>1?' (questa)':''}</span> <b style="font-size:18px">${fm2(q.A)} m²</b></div>`;
+  if(ng>1)h+=`<div><span class="lbl">Superficie di tutte le ${ng}</span> <b style="font-size:16px">${fm2(q.A+WG.reduce((s2,x)=>{const fx=faceGeo(x.eid,x.side);return s2+(fx?waQty(x,fx).A:0)},0))} m²</b></div>`;
   if(w.type==='cp'){const m=w.cpm||'cg';
     h+=`<span class="lbl">Materiale</span><div class="seg">${Object.entries(CPM).map(([k,v])=>`<button class="b ${m===k?'on':''}" data-cpm="${k}">${v}</button>`).join('')}</div>`;
     if(m==='cg'){h+=`<span class="lbl">Orditura (montanti)</span><div class="seg">${[27,50,75,100].map(v=>`<button class="b ${(+w.cpo||50)===v?'on':''}" data-cpo="${v}">${v} mm</button>`).join('')}</div>`;
@@ -3265,7 +3301,8 @@ function renderWA(){
   h+=`<span class="hint" style="font-size:12px">Dove le aree si sovrappongono si vede e si conta solo quella davanti: di base l'ultima disegnata. Dentro le nicchie la finitura continua sul fondo e sui fianchi.</span>`;
   h+=`<details class="sec" data-sec="comp" ${SECOPEN.comp?'open':''}><summary>Computo</summary><div><table>${q.rows.map(r=>`<tr><td>${esc(r.d)}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}</table></div></details>`;
   h+=`</div><div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
-  const el=$('panel');el.innerHTML=h;const upd=()=>{dirty3d=true;save();renderElev();render();updBar()};
+  const el=$('panel');el.innerHTML=h;let prevW=JSON.parse(JSON.stringify(w));
+  const upd=()=>{if(WG.length){waPropag(w,prevW,WG);prevW=JSON.parse(JSON.stringify(w))}dirty3d=true;save();renderElev();render();updBar()};
   el.querySelectorAll('details[data-sec]').forEach(d=>d.ontoggle=()=>{SECOPEN[d.dataset.sec]=d.open});
   el.querySelectorAll('[data-cpm]').forEach(b=>b.onclick=()=>{w.cpm=b.dataset.cpm;if(w.cpm==='lat')w.th=8;if(w.cpm==='leg')w.th=w.th>0&&w.th<6?w.th:4;upd();renderWA()});
   el.querySelectorAll('[data-cpop]').forEach(b=>b.onclick=()=>{w.op=b.dataset.cpop;upd();renderWA()});
@@ -3275,7 +3312,7 @@ function renderWA(){
   if($('cpTh'))$('cpTh').onchange=()=>{const v=parseFloat($('cpTh').value.replace(',','.'));if(v>0&&v<60){w.th=v;upd();renderWA()}};
   if($('wCov'))$('wCov').onclick=()=>{w.cov=w.cov===false;upd();renderWA()};
   $('wTy').onchange=()=>{const t=$('wTy').value;if(t===w.type)return;w.type=t;w.th=WDEFTH[t];if(t==='cp'){w.cpm=w.cpm||'cg';w.cpo=w.cpo||50;w.cpl=w.cpl||1;w.skin=null}if(t==='nic'){w.pts=rectPts(waBox(w));w.skin=null;w.color=WDEFC.nic;if(w.dp==null)Object.assign(w,{dp:last.ndp||15,thr:false,fin:true,ns:'new'})}if(!w.skin)w.color=WDEFC[t];if(t==='zoc'){const B=waBox(w),f2=faceGeo(w.eid,w.side);if(f2&&B.v1-B.v0>30)waFit(w,{...B,v1:Math.min(f2.H,B.v0+(last.zh||10))})}upd();renderWA()};
-  $('wNm').oninput=()=>{w.name=$('wNm').value.trim();upd()};
+  if($('wNm'))$('wNm').oninput=()=>{w.name=$('wNm').value.trim();upd()};
   if($('wSk'))$('wSk').onclick=()=>openLib({label:`${WTY[w.type]} sulla parete`,cur:w.skin,apply:s2=>{w.skin=s2;upd();renderWA()}});
   if($('wSkX'))$('wSkX').onclick=()=>{w.skin=null;upd();renderWA()};
   el.querySelectorAll('[data-wpo]').forEach(b=>b.onclick=()=>{w.skin.posa=b.dataset.wpo;upd();renderWA()});
@@ -3285,13 +3322,15 @@ function renderWA(){
   el.querySelectorAll('[data-wst]').forEach(b=>b.onclick=()=>{w.st=b.dataset.wst;upd();renderWA()});
   el.querySelectorAll('[data-wcol]').forEach(b=>b.onclick=()=>{w.color=b.dataset.wcol;upd();renderWA()});
   if($('wCol'))$('wCol').oninput=()=>{w.color=$('wCol').value;upd()};
-  if($('wZh'))$('wZh').oninput=()=>{const v=parseFloat($('wZh').value.replace(',','.'));const B=waBox(w);if(v>=1&&f&&B.v0+v<=f.H+0.01){waFit(w,{...B,v1:B.v0+v});last.zh=v;upd();const t=el.querySelector('details[data-sec=comp] table');if(t)t.innerHTML=waQty(w,f).rows.map(r=>`<tr><td>${esc(r.d)}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}};
+  if($('wZh'))$('wZh').oninput=()=>{const v=parseFloat($('wZh').value.replace(',','.'));const B=waBox(w);if(v>=1&&f&&B.v0+v<=f.H+0.01){waFit(w,{...B,v1:B.v0+v});for(const x of WG){const fx=faceGeo(x.eid,x.side),Bx=waBox(x);if(x.type==='zoc'&&fx&&Bx.v0+v<=fx.H+0.01)waFit(x,{...Bx,v1:Bx.v0+v})}last.zh=v;upd();const t=el.querySelector('details[data-sec=comp] table');if(t)t.innerHTML=waQty(w,f).rows.map(r=>`<tr><td>${esc(r.d)}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}};
   if($('wTh'))$('wTh').oninput=()=>{const v=parseFloat($('wTh').value.replace(',','.'));if(v>=0){w.th=v;upd()}};
   $('wVpp').onclick=()=>{w.vpp=!w.vpp;upd();renderWA()};
-  for(const[id,d]of[['wFw',1],['wBk',-1]])if($(id))$(id).onclick=()=>{if(waStep(w,d)){upd();renderWA();flash(d>0?'⏫ In primo piano':'⏬ In fondo')}else flash(d>0?'È già in primo piano':'È già in fondo')};
+  for(const[id,d]of[['wFw',1],['wBk',-1]])if($(id))$(id).onclick=()=>{let mv=false;for(const x of WG)mv=waStep(x,d)||mv;if(waStep(w,d)||mv){upd();renderWA();flash(d>0?'⏫ In primo piano':'⏬ In fondo')}else flash(d>0?'È già in primo piano':'È già in fondo')};
   $('pNo').onclick=()=>closePanel(false);$('pOk').onclick=()=>closePanel(true);dragPanel($('pHd'));
 }
 /* pannello della nicchia o del foro (v0.10.2) */
+const WKEYS=['type','th','cpm','cpo','cpl','cpi','op','cov','skin','color','dir','st','vpp'];
+function waPropag(w,prev,WG){const J=JSON.stringify;for(const k of WKEYS){if(J(w[k])===J(prev[k]))continue;for(const x of WG){if(w[k]===undefined)delete x[k];else x[k]=JSON.parse(J(w[k]))}}}
 function renderNic(w,f,q){const el=$('panel'),th=f?+f.e.th||0:0,thr=nicThr(w,th),B=waBox(w);
   let h=`<div class="hd" id="pHd">${WIC.nic} ${thr?'Foro passante':'Nicchia'} nella parete</div><div class="bd">`;
   h+=`<span class="lbl">Nome</span><input class="txt" id="wNm" value="${esc(w.name||'')}" placeholder="${thr?'Foro':'Nicchia'} ${w.id}">`;
@@ -3344,12 +3383,13 @@ function elBar0(){
   const on=!!EL;for(const id of ['gEl','gElD','gElS'])$(id).classList.remove('show');
   if(!on)return;for(const id of ['gLine','gSel','gArea','gOp','gNone'])$(id).classList.remove('show');
   $('tLine').classList.remove('on');$('tSel').classList.remove('on');
+  if(EL.ms&&!EL.ms.has(EL.sel))EL.ms=null;
   const f=elFace();if(!f)return;
   if(EL.tool!=='sel'){$('gElD').classList.add('show');const n=EL.dp&&EL.dp.pts?EL.dp.pts.length:0;
     $('hElD').textContent=EL.tool==='mis'?(EL.dp&&EL.dp.m&&EL.dp.m.length===1?'📏 Tocca il secondo punto: distanza tra i due · le misure non restano nel disegno':'📏 Tocca un punto: distanze dai bordi della zona · poi un secondo punto per la distanza tra i due'):EL.tool==='div'?(EL.sel==null?'✂ Tocca l\'area da dividere':n?'✂ Tocca il secondo punto: l\'area si divide lungo la linea':'✂ Tocca il primo punto della linea che divide l\'area'):EL.tool==='op'?`${OPT[EL.oty||'bat'].ic} ${OPT[EL.oty||'bat'].n} · tocca la parete dove metterla, oppure ⌨ Misure`:EL.tool==='rect'?(EL.mk==='nic'?(EL.dp&&EL.dp.a?'▣ Nicchia · tocca l\'angolo opposto':'▣ Nicchia o foro · tocca il primo angolo, oppure ⌨ Misure'):EL.dp&&EL.dp.a?'▭ Tocca l\'angolo opposto':'▭ Tocca il primo angolo, oppure ⌨ Misure'):(n?`⬠ ${n} punti · tocca il successivo, o il primo per chiudere`:'⬠ Tocca il primo punto');
     $('eEnd').style.display=$('eOrtho').style.display=EL.tool==='poly'?'':'none';$('eUp').style.display=EL.tool==='poly'||EL.tool==='rect'?'':'none';$('eOrtho').classList.toggle('on',ortho);$('eKp').style.display=EL.tool==='mis'?'none':'';$('eUp').disabled=EL.tool==='rect'?!(EL.dp&&EL.dp.a):!n;$('eKp').classList.toggle('on',!!KP)}
   else if(EL.op!=null&&(S.ops||[]).some(o=>o.id===EL.op)){const op=S.ops.find(o=>o.id===EL.op);$('gElS').classList.add('show');$('hElS').textContent=`${OPT[op.ty].ic} ${OPT[op.ty].n} · ${fmt(+op.w)} × ${fmt(+op.h)}${+op.sill?' · davanzale '+fmt(+op.sill):''} · ${STN[op.st]}`}
-  else if(EL.sel!=null){const w=S.wa.find(x=>x.id===EL.sel);if(w){$('gElS').classList.add('show');const q=waQty(w,f);if(isNic(w)){const B=waBox(w);$('hElS').textContent=`${WIC.nic} ${w.name||(q.thr?'Foro passante':'Nicchia')} · ${fmt(B.u1-B.u0)} × ${fmt(B.v1-B.v0)}${q.thr?'':' · prof. '+fmt(q.d)} cm`}else $('hElS').textContent=`${WIC[w.type]} ${w.name||WTY[w.type]} · ${fm2(q.A)} m²${w.skin?' · '+w.skin.name:''}${w.type==='pit'&&q.A<0.005&&areaUV(w.pts)>1?' · coperta dal rivestimento':''}`}}
+  else if(EL.sel!=null){const w=S.wa.find(x=>x.id===EL.sel);if(w){$('gElS').classList.add('show');const q=waQty(w,f);if(isNic(w)){const B=waBox(w);$('hElS').textContent=`${WIC.nic} ${w.name||(q.thr?'Foro passante':'Nicchia')} · ${fmt(B.u1-B.u0)} × ${fmt(B.v1-B.v0)}${q.thr?'':' · prof. '+fmt(q.d)} cm`}else if(waGrp().length>1){const G=waGrp();$('hElS').textContent=`${G.length} aree insieme · ${fm2(G.reduce((s2,x)=>{const fx=faceGeo(x.eid,x.side);return s2+(fx?waQty(x,fx).A:0)},0))} m² · ☰ Proprietà le cambia insieme`}else $('hElS').textContent=`${WIC[w.type]} ${w.name||WTY[w.type]} · ${fm2(q.A)} m²${w.skin?' · '+w.skin.name:''}${w.type==='pit'&&q.A<0.005&&areaUV(w.pts)>1?' · coperta dal rivestimento':''}`}}
   else{$('gEl').classList.add('show');const nm=faceName(f);$('hEl').textContent=`▥ ${nm==='esterno'?'Parete esterna':'Verso '+nm}`}
   setTimeout(barOvf,0)}
 $('eRect').onclick=()=>elTool('rect');$('eMeas').onclick=()=>elTool('mis');$('eOp').onclick=()=>slPick($('eOp'),Object.entries(OPT).filter(([k,v])=>!v.hid).map(([k,v])=>({k,t:`${v.ic} ${v.n} · ${fmt(OPDEF[k].w)}×${fmt(OPDEF[k].h)}`,on:k===(last.oty||'bat')})),it=>elOpTool(it.k));$('eNic').onclick=()=>elTool('rect','nic');$('ePoly').onclick=()=>elTool('poly');
@@ -3360,7 +3400,7 @@ $('eNo').onclick=()=>{if(KP)kpClose();EL.tool='sel';EL.dp=null;ecur=null;renderE
 $('eEnd').onclick=elFinishPoly;$('eUp').onclick=()=>{if(EL.dp&&EL.dp.a)EL.dp=null;else if(EL.dp&&EL.dp.pts){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null}renderElev();updBar()};
 $('eOrtho').onclick=()=>{setAng(ortho?15:90)};
 $('eKp').onclick=()=>{if(KP){kpClose();return}EL.tool==='op'?kpOpNew():EL.tool==='rect'?kpRect():kpPoly()};
-$('eProp').onclick=()=>EL.op!=null?openOp(EL.op):openWA(EL.sel);$('eMis').onclick=()=>EL.op!=null?kpOpE(EL.op,null):kpWA(EL.sel,null);$('eDup').onclick=()=>EL.op!=null?dupOpE():dupWA();$('eDel').onclick=()=>EL.op!=null?delOpE():delWA();
+$('eSim').onclick=()=>simWA($('eSim'));$('eProp').onclick=()=>EL.op!=null?openOp(EL.op):openWA(EL.sel);$('eMis').onclick=()=>EL.op!=null?kpOpE(EL.op,null):kpWA(EL.sel,null);$('eDup').onclick=()=>EL.op!=null?dupOpE():dupWA();$('eDel').onclick=()=>EL.op!=null?delOpE():delWA();
 $('eDesel').onclick=()=>{if(P&&(P.mode==='wa'||P.mode==='op'))closePanel(true);EL.sel=null;EL.op=null;renderElev();updBar()};
 /* ---------- puntatore sul prospetto ---------- */
 ecv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -3509,8 +3549,8 @@ function updBar(){setTimeout(panelFollow,0);if($('bScaleT'))$('bScaleT').textCon
   $('gArea').classList.toggle('show',showA);
   if(showA){const RM=rooms(),as=S.areas.filter(a=>selA.has(a.id));
     if(as.length===1){const a=as[0],q=areaQty(a,RM),cy=CYC&&CYC.ids.includes(a.id)&&CYC.ids.length+(CYC.room?1:0)>1?`${CYC.ids.indexOf(a.id)+1} di ${CYC.ids.length+(CYC.room?1:0)} · `:'';$('hArea').textContent=cy+`${AIC[a.type]} ${ATY[a.type]} · ${aName(a)} · ${fm2(q.A)} m²${finOf(a)?' · '+finOf(a):''}`}
-    else $('hArea').textContent=`${as.length} aree · ${fm2(as.reduce((s,a)=>s+areaQty(a,RM).A,0))} m²`;
-    $('bAProp').style.display=as.length===1?'':'none';if(pick)$('hArea').textContent=pick.k==='start'?'📍 Tocca il punto da cui parte la posa':'📐 Tocca il muro a cui allineare le file';$('bAAdd').classList.toggle('on',addMode)}
+    else $('hArea').textContent=`${as.length} aree · ${fm2(as.reduce((s,a)=>s+areaQty(a,RM).A,0))} m² · ☰ Proprietà le cambia insieme`;
+    $('bAProp').style.display='';if(pick)$('hArea').textContent=pick.k==='start'?'📍 Tocca il punto da cui parte la posa':'📐 Tocca il muro a cui allineare le file';$('bAAdd').classList.toggle('on',addMode)}
   $('gLine').classList.toggle('show',tool==='line');
   $('gSel').classList.toggle('show',showSel);
   $('gNone').classList.toggle('show',tool==='sel'&&!sel.size&&!selA.size&&selOp==null&&selSt==null);
@@ -3882,7 +3922,9 @@ function simSel(btn){const es=S.edges.filter(e=>sel.has(e.id));if(!es.length)ret
   pickOpt(btn,opts,null,v=>{if(v==='zone'){opSetGroup(L.zone,`${L.zone.length} porte e finestre della zona`);return}sel=new Set(L[v].map(e=>e.id));selA.clear();render();updBar();flash(`${L[v].length} selezionati`)})}
 function simArea(btn){const as=S.areas.filter(a=>selA.has(a.id));if(!as.length)return;const a0=as[0],A=S.areas.filter(a=>lyE('a',a)),L={ty:A.filter(a=>a.type===a0.type)},opts=[['ty',`Aree «${ATY[a0.type]}» (${L.ty.length})`]];
   const f0=finOf(a0);if(f0){L.fin=A.filter(a=>a.type===a0.type&&finOf(a)===f0);opts.push(['fin',`Stessa finitura: ${f0} (${L.fin.length})`])}
-  pickOpt(btn,opts,null,v=>{selA=new Set(L[v].map(a=>a.id));sel.clear();render();updBar();flash(`${L[v].length} aree selezionate`)})}
+  {const D=areaDims(a0);if(D){L.eq=A.filter(a=>a.type===a0.type&&areaShapeEq(a,a0)&&(a0.type!=='sol'||Math.abs((+a.h||0)-(+a0.h||0))<0.6));const ds=D[0]==='c'?'Ø '+fmt(D[1]):fmt(D[1])+'×'+fmt(D[2]);opts.unshift(['eq',`${a0.type==='sol'?'Pilastri':'Aree «'+ATY[a0.type]+'»'} con le stesse misure: ${ds} (${L.eq.length})`])}}
+  opts.push(['one','Solo questa']);
+  pickOpt(btn,opts,null,v=>{if(v==='one'){selA=new Set([a0.id]);render();updBar();return}selA=new Set(L[v].map(a=>a.id));sel.clear();render();updBar();flash(`${L[v].length} aree selezionate: tocca ☰ Proprietà per cambiarle tutte insieme`)})}
 /* abaco: gruppi per tipo, misure, davanzale e stato */
 function openAbaco(){if(P)closePanel(true);P={mode:'abaco'};renderAbaco();$('panel').style.display='flex'}
 function abacoGroups(){const G=new Map();for(const o of (S.ops||[]).filter(opVis)){const k=[o.ty,Math.round(+o.w),Math.round(+o.h),Math.round(+o.sill||0),o.st||'es'].join('|');if(!G.has(k))G.set(k,[]);G.get(k).push(o)}
@@ -3904,9 +3946,9 @@ function selBox(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=p=>{x0=Math.min(x0
 function zone3d(){const R=selBox();if(!R){flash('Seleziona prima una zona col riquadro, dei muri o delle aperture');return}
   const m=60;ZONE3={x0:R.x0-m,y0:R.y0-m,x1:R.x1+m,y1:R.y1+m};if(viewMode==='plan')setView('split');let k=0;const go=()=>{if(!T){if(k++<50)setTimeout(go,200);return}zoneApply();
     const Z=ZONE3,cx=(Z.x0+Z.x1)/200,cz=(Z.y0+Z.y1)/200,Rr=Math.max((Z.x1-Z.x0)/100,(Z.y1-Z.y0)/100,2.5),hm=2.7;T.ctl.target.set(cx,hm*0.35,cz);T.cam.position.set(cx+Rr*0.7,Rr*0.95+hm,cz+Rr*1.05);T.ctl.update();T.need=1};go();
-  flash('3D della zona: ⤢ nel 3D (o ✕ Zona) torna all\'edificio intero')}
+  flash('3D della zona: ⤢ mostra l\'edificio intero, ✕ torna alla pianta')}
 function zoneApply(){if(!T)return;const TH=T.THREE,Z=ZONE3;T.ren.clippingPlanes=Z?[new TH.Plane(new TH.Vector3(1,0,0),-Z.x0/100),new TH.Plane(new TH.Vector3(-1,0,0),Z.x1/100),new TH.Plane(new TH.Vector3(0,0,1),-Z.y0/100),new TH.Plane(new TH.Vector3(0,0,-1),Z.y1/100)]:[];
-  if($('b3zone'))$('b3zone').style.display=Z?'':'none';T.need=1}
+  if($('b3zone'))$('b3zone').style.display='none';T.need=1}
 function zoneOff(){ZONE3=null;zoneApply()}
 /* ===== v0.10.10 · SvgCtx: un "finto" contesto 2D che invece di disegnare pixel scrive SVG (linee vere).
    Serve alla stampa in scala: lo stesso codice che disegna la pianta a video scrive il foglio vettoriale. ===== */
@@ -4081,7 +4123,7 @@ function pdfFromJpg(jpg,pw,ph,Wmm,Hmm){const enc=s=>new TextEncoder().encode(s),
   obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`);obj(4,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
   obj(5,`<< /Type /XObject /Subtype /Image /Width ${pw} /Height ${ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,jpg,'\nendstream');
   const xr=pos;add(`xref\n0 6\n0000000000 65535 f \n`+[1,2,3,4,5].map(i=>String(offs[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
-/* ===== v0.10.19 · TAVOLA COMPOSTA (stampa fase 2, scelta di Silvio 08/12/2026).
+/* ===== v0.10.20 · TAVOLA COMPOSTA (stampa fase 2, scelta di Silvio 08/12/2026).
    File › Stampa apre il foglio vero: dentro si mettono più viste (pianta di un piano, sezione, prospetto di una parete),
    ognuna con la sua scala e il suo titolo. Le viste restano collegate al progetto: si ridisegnano a ogni apertura.
    Il riquadro si sposta col dito; con «✋ Disegno» si sposta l'inquadratura dentro il riquadro; il quadratino in basso a destra lo allarga.
@@ -4193,7 +4235,7 @@ function shFaceAt(w){const polys=geom();let best=null,bd=Infinity;for(const e of
 function shPickTap(sx,sy){const f=shFaceAt(toW(sx,sy));if(!f){flash('Tocca vicino a una parete (dal lato che vuoi vedere)');return}shPickEnd({k:'el',fl:flCur().id,eid:f.e.id,side:f.side})}
 function shFromElev(){if(!EL)return;const v={k:'el',fl:flCur().id,eid:EL.eid,side:EL.side};closeElev();openPrint();shAdd(v)}
 function shFromSec(){const s=szCur();if(!s)return;szClose();openPrint();shAdd({k:'sz',sid:s.id})}
-/* v0.10.19 · AIUTO: schede «Come si usa». Chiave = id del pulsante del menu, 'fig:<tipo>' per le figure, 'cmd:<k>' per Modifica,
+/* v0.10.20 · AIUTO: schede «Come si usa». Chiave = id del pulsante del menu, 'fig:<tipo>' per le figure, 'cmd:<k>' per Modifica,
    'tp:<nome>' per gli argomenti senza un pulsante proprio. s = parole in più per la ricerca; p = passi; rel = pulsante da mostrare.
    REGOLA (Silvio): quando cambia un comando, aggiornare anche la sua scheda. */
 const HELPG={
@@ -4288,7 +4330,7 @@ sCso:{s:'controsoffitti 3d trasparenti pieni',p:['⚙ › ▧ Controsoffitti: co
 'cmd:stacca':{s:'stacca separa muro libero',p:['Modifica › ⛓ Stacca (o barra del muro › Altro › Stacca).','Tocca il muro: si stacca dagli altri e poi si muove da solo.']},
 'cmd:tutto':{s:'seleziona tutto',p:['Modifica › ⬚ Seleziona tutto (Ctrl+A).']},
 'cmd:abaco':{s:'abaco porte finestre elenco serramenti tabella',p:['Modifica › ▤ Abaco porte e finestre.','Elenco per tipo e misure: tocca una riga per cambiarle tutte insieme.']},
-'cmd:zona3d':{s:'zona 3d parte selezionata isolare',p:['Seleziona una parte del disegno.','Modifica › 🧊 Zona in 3D: il 3D mostra solo quella parte; tocca il pulsante della zona nel 3D per tornare a tutto.']},
+'cmd:zona3d':{s:'zona 3d parte selezionata isolare',p:['Seleziona una parte del disegno.','Modifica › 🧊 Zona in 3D: il 3D mostra solo quella parte.','Nel 3D ⤢ mostra di nuovo tutto l\'edificio; ✕ chiude il 3D e torna alla pianta.']},
 'cmd:elimina':{s:'elimina cancella togli canc',p:['Seleziona e premi 🗑 Elimina (o Canc). Annulla (↶) lo rimette.']},
 /* ---------- Barra e riga di stato ---------- */
 tLine:{s:'matita disegnare linee muri tracciare L',p:['Tocca ✎ Matita (tasto L).','Tocca i punti uno dopo l\'altro: il tastierino ⌨ fa scrivere lunghezza e angolo; i muri si agganciano a nodi e spigoli.','«Fine» chiude la catena; poi scegli il Tipo: Muri, Linee, area…']},
@@ -4300,12 +4342,13 @@ zPc:{s:'zoom scala schermo ingrandire',p:['Nella riga in basso: − e + ingrandi
 bSet:{s:'impostazioni preferenze opzioni',p:['Tocca ⚙ in alto a destra: cursore, aggancio, righello, barra, testi e quote nuovi, scala di stampa, controsoffitti.']},
 /* ---------- Argomenti ---------- */
 'tp:tipo':{t:'Tipo: cosa diventa il disegno',ic:'◇',rel:'tLine',s:'tipo cosa sono trasformare linee in muri area pavimento',p:['Disegna con la Matita o con una figura, poi «Fine».','Si apre Tipo: scegli Muri, Linee, Tracce, o un tipo di area (pavimento, controsoffitto, soppalco…).','Per cambiarlo dopo: seleziona e premi «Tipo» nella barra (o secondo clic destro col mouse).']},
-'tp:uguali':{t:'Seleziona uguali e modifica insieme',ic:'🟰',rel:'tSel',s:'uguali stesso tipo stesse misure tutte le finestre insieme',p:['Seleziona una porta o una finestra.','Nella barra premi 🟰 Uguali: stesso tipo, oppure stesso tipo e stesse misure.','Nel pannello cambi le misure di tutte insieme.']},
+'tp:uguali':{t:'Seleziona uguali e modifica insieme',ic:'🟰',rel:'tSel',s:'uguali stesso tipo stesse misure tutte le finestre insieme',p:['Seleziona una porta, una finestra o un\'area (in pianta o nel prospetto).','Nella barra premi 🟰 Uguali e scegli: stesso tipo, stesse misure (pilastri), stessa finitura; nel prospetto su questa parete o su tutte.','Premi ☰ Proprietà: ogni modifica vale per tutte le selezionate.','Nome, forma e posizione restano quelli di ognuna; lati e diametro cambiano insieme solo se hanno le stesse misure.']},
+'tp:guida':{t:'Tenere aperta la scheda mentre lavori',ic:'📌',rel:'tSel',s:'guida scheda aperta passi tieni aperta fissa aiuto mentre lavoro',p:['Apri ❓ Aiuto e cerca il comando.','Apri 📖 Come si usa e premi 📌 Tieni aperta.','La scheda diventa una striscia in alto: ◀ ▶ scorrono i passi, ☰ li mostra tutti, ✕ la chiude.','Trascina la scritta della striscia per spostarla dove non dà fastidio.']},
 'tp:tastierino':{t:'Tastierino ⌨ delle misure',ic:'⌨',rel:'tLine',s:'tastierino numeri scrivere misura lunghezza',p:['Durante il disegno tocca ⌨ (o scrivi un numero): lunghezza e angolo del tratto.','Nei rettangoli: Larghezza e Altezza; nel prospetto anche Sinistra/Destra/Terra/Soffitto dai bordi della zona (vuoto = non conta).','✕ chiude il tastierino; un secondo tocco sul pulsante che l\'ha aperto lo richiude.']},
 'tp:prospetto':{t:'Disegnare sul prospetto',ic:'▥',rel:'dElev',s:'prospetto zona campo rivestimento zoccolino nicchia controparete parete',p:['Apri il prospetto (seleziona il muro e premi ▥ Prospetto).','La parete è divisa in zone dai muri che la incrociano e dalle porte/finestre: le misure del ⌨ partono dai bordi della zona.','▭ Rettangolo, ⬠ Per punti, ▤ Tutto, ▁ Zoccolino, ▣ Nicchia; ✂ Dividi area per dividere; ⏫ Primo piano / ⏬ In fondo per l\'ordine.','📏 Misura dà le distanze dai bordi senza lasciare segni; ⇄ Gira mostra l\'altra faccia dello stesso muro.']},
 'tp:sommasottrai':{t:'Somma o Sottrai (aree sovrapposte)',ic:'±',rel:'dArea',s:'somma sottrai foro nicchia sovrapposizione isola veletta profondità',p:['Ogni area sopra un\'altra cosa ha ＋ Somma o − Sottrai nel suo pannello.','− Sottrai fa un foro: scegli la profondità (solo questo strato, da cima a fondo, da quota a quota).','Un controsoffitto ＋ più piccolo a quota diversa diventa un\'isola con le velette calcolate.']}
 };
-/* ===== v0.10.19 · ❓ AIUTO · CERCA COMANDO (come SimplyCAD v34.1, approvato da Silvio 08/12).
+/* ===== v0.10.20 · ❓ AIUTO · CERCA COMANDO (come SimplyCAD v34.1, approvato da Silvio 08/12).
    ❓ in alto accanto a ⚙ (anche Ctrl+K o F1): scrivi una o due parole; i comandi si prendono DA SOLI dai menu (anche quelli nuovi),
    con il percorso; ▶ Usa lo lancia, 📖 Come si usa mostra i passi (HELPG), 👉 Mostrami dove apre il menu e fa lampeggiare la voce. ===== */
 const HLPM=[['mnFile','menu','File'],['mnDis','mDis','Inserisci'],['mnQ','mQ','Quote'],['mnVis','mVis','Vista'],['mn3d','m3d','3D'],['bSet','mSet','⚙ Impostazioni']];
@@ -4333,7 +4376,7 @@ function hlpOpen(q){closeDD();$('mmenu').classList.remove('show');if(KP)kpClose(
   if(!w){w=document.createElement('div');w.id='hlpW';w.innerHTML='<div class="hlpBx"><div class="hlpH"><b>❓ Aiuto · cerca un comando</b><span class="sp"></span><button class="b" id="hlpX" title="Chiudi">✕</button></div><input id="hlpQ" type="search" autocomplete="off" placeholder="es. unire muri, prospetto, stampa, quota, pavimento"><div id="hlpL"></div></div>';document.body.appendChild(w);
     $('hlpX').onclick=hlpClose;w.addEventListener('pointerdown',e=>{if(e.target===w)hlpClose()});
     const Q=$('hlpQ');Q.oninput=()=>{clearTimeout(Q._t);Q._t=setTimeout(hlpList,120)};Q.onkeydown=e=>{if(e.key==='Escape')hlpClose();if(e.key==='Enter'){const b=$('hlpL').querySelector('[data-hi]');if(b)b.click()}};
-    $('hlpL').onclick=e=>{const b=e.target.closest('[data-hu],[data-hm],[data-hi],[data-hb]');if(!b)return;if(b.dataset.hb!=null)return hlpList();
+    $('hlpL').onclick=e=>{const b=e.target.closest('[data-hu],[data-hm],[data-hi],[data-hb],[data-hp]');if(!b)return;if(b.dataset.hb!=null)return hlpList();if(b.dataset.hp!=null)return hgOpen(HLP.res[+b.dataset.hp]);
       const c=HLP.res[+(b.dataset.hu??b.dataset.hm??b.dataset.hi)];if(!c)return;if(b.dataset.hu!=null)return hlpRun(c);if(b.dataset.hm!=null)return hlpShow(c);hlpCard(c)}}
   HLP={C:hlpCmds(),res:[]};w.style.display='flex';const Q=$('hlpQ');Q.value=q||'';hlpList();setTimeout(()=>{try{Q.focus()}catch(_){}},30)}
 function hlpClose(){const w=$('hlpW');if(w)w.style.display='none';HLP=null}
@@ -4348,7 +4391,27 @@ function hlpList(){if(!HLP)return;const q=$('hlpQ').value,L=$('hlpL');let res=hl
 function hlpCard(c){const L=$('hlpL'),i=HLP.res.indexOf(c),h=c.h;
   L.innerHTML=`<div class="hlpC"><button class="b" data-hb="1">← Risultati</button><div class="hlpCt"><span class="hlpI">${hEsc(c.ic)}</span><b>${hEsc(c.t)}</b></div><div class="hlpP">Dove: <b>${hEsc(c.path)}</b></div>
     ${h?`<ol>${h.p.map(x=>`<li>${hEsc(x)}</li>`).join('')}</ol>`:`<div class="hlpN">${hEsc(c.d||'Scheda non ancora scritta: usa «Mostrami dove» per trovarlo.')}</div>`}
-    <div class="hlpA">${hWhere(c)?`<button class="b" data-hm="${i}">👉 Mostrami dove</button>`:''}${hCan(c)?`<button class="b on" data-hu="${i}">▶ Usa</button>`:''}</div></div>`}
+    <div class="hlpA">${h?`<button class="b" data-hp="${i}">📌 Tieni aperta</button>`:''}${hWhere(c)?`<button class="b" data-hm="${i}">👉 Mostrami dove</button>`:''}${hCan(c)?`<button class="b on" data-hu="${i}">▶ Usa</button>`:''}</div></div>`}
+/* v0.10.20 · 📌 guida fissata: la scheda resta in una striscia sopra il disegno, un passo alla volta, senza bloccare i tocchi */
+let HG=null;
+function hgOpen(c){hlpClose();if(!c||!c.h)return;HG={c,i:0,all:false};let g=$('hlpG');
+  if(!g){g=document.createElement('div');g.id='hlpG';document.body.appendChild(g);
+    g.addEventListener('click',e=>{const b=e.target.closest('[data-hg]');if(!b||!HG)return;const k=b.dataset.hg,n=HG.c.h.p.length;
+      if(k==='p')HG.i=Math.max(0,HG.i-1);else if(k==='n')HG.i=Math.min(n-1,HG.i+1);else if(k==='l')HG.all=!HG.all;else if(k==='x')return hgClose();
+      else if(k==='u'){const c2=HG.c;HG.i=Math.min(n-1,1);setTimeout(()=>{try{if(c2.cmd)startCmd(c2.cmd);else if(c2.el)c2.el.click()}catch(err){console.warn(err)}},40)}
+      hgDraw()});
+    let D=null;g.addEventListener('pointerdown',e=>{if(!e.target.closest('.hgT'))return;const r=g.getBoundingClientRect();D={dx:e.clientX-r.left,dy:e.clientY-r.top,id:e.pointerId};try{g.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+    g.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const W=innerWidth,H=innerHeight,r=g.getBoundingClientRect(),x=Math.max(0,Math.min(W-r.width,e.clientX-D.dx)),y=Math.max(0,Math.min(H-60,e.clientY-D.dy));
+      g.style.left=x+'px';g.style.top=y+'px';g.style.transform='none';last.hgPos={x,y}});
+    const up=()=>{if(D){D=null;try{save()}catch(_){}}};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)}
+  const P0=last.hgPos;if(P0&&P0.x<innerWidth-80&&P0.y<innerHeight-60){g.style.left=P0.x+'px';g.style.top=P0.y+'px';g.style.transform='none'}else{g.style.left='';g.style.top='';g.style.transform=''}
+  g.style.display='flex';hgDraw()}
+function hgDraw(){const g=$('hlpG');if(!g||!HG)return;const c=HG.c,p=c.h.p,i=HG.i,n=p.length;
+  g.innerHTML=`<div class="hgR"><div class="hgT"><small>${hEsc(c.ic)} ${hEsc(c.t)} · passo ${i+1} di ${n}</small>${hEsc(p[i])}</div>
+    <button class="b" data-hg="p" ${i?'':'disabled'} title="Passo prima">◀</button><button class="b" data-hg="n" ${i<n-1?'':'disabled'} title="Passo dopo">▶</button>
+    <button class="b ${HG.all?'on':''}" data-hg="l" title="Tutti i passi">☰</button><button class="b" data-hg="x" title="Chiudi la guida">✕</button></div>
+    ${HG.all?`<ol>${p.map((x,k)=>`<li class="${k===i?'cur':''}">${hEsc(x)}</li>`).join('')}</ol>`:''}${!i&&hCan(c)?`<div class="hgR" style="justify-content:flex-end"><button class="b on" data-hg="u">▶ Usa il comando</button></div>`:''}`}
+function hgClose(){const g=$('hlpG');if(g)g.style.display='none';HG=null}
 function hlpRun(c){hlpClose();setTimeout(()=>{try{if(c.cmd)startCmd(c.cmd);else if(c.el)c.el.click()}catch(e){console.warn(e)}},40)}
 /* 👉 Mostrami dove: apre il menu giusto e fa lampeggiare la voce (e il pulsante del menu) */
 function hGlow(el){if(!el)return;el.classList.remove('hlpGlow');void el.offsetWidth;el.classList.add('hlpGlow');try{el.scrollIntoView({block:'nearest'})}catch(_){}setTimeout(()=>el.classList.remove('hlpGlow'),3600)}
@@ -4653,7 +4716,7 @@ function szGeo(sec){const p1=sec.p1,p2=sec.p2,L=Math.hypot(p2.x-p1.x,p2.y-p1.y);
   const zs=walls.map(c=>c.z1).concat(slabs.map(c=>c.z1),roofsC.flatMap(r=>r.map(q=>q.zt)),vrun.map(c=>c.z1),roofsP.flatMap(t=>t.pts.map(q=>q.z)));
   return{L,H,ux,uy,side,walls,rooms,slabs,ceils,views:vrun,steps,roofs:roofsC,roofsP:roofsP.sort((a,b)=>b.d-a.d),pr:!!sec.pr,fl,x0:xs.length?Math.min(...xs):0,x1:xs.length?Math.max(...xs):L,z0:Math.min(0,fl[0].elev||0),z1:zs.length?Math.max(...zs):300}}
 function rooms_(){return rooms()}
-/* v0.10.19 · PROSPETTO DI FACCIATA (Silvio 08/12): è una «sezione» con s.pr=1 tracciata davanti alla facciata o alla parete. Si vede ciò che sta davanti
+/* v0.10.20 · PROSPETTO DI FACCIATA (Silvio 08/12): è una «sezione» con s.pr=1 tracciata davanti alla facciata o alla parete. Si vede ciò che sta davanti
    (anche muri non allineati o spezzati dai muri a T), con le aree disegnate sulle pareti; il tocco su una parete apre il suo prospetto. */
 function szFace(run,Gm,proj,dx,dy){for(const sd of['P','M']){const g2=faceGeo(run.e.id,sd,Gm);if(!g2||g2.n.x*dx+g2.n.y*dy>=0)continue;
     const hA=proj(g2.A),hB=proj(g2.B),L=Math.hypot(g2.B.x-g2.A.x,g2.B.y-g2.A.y)||1,Hm=u=>hA+(hB-hA)*u/L;run.fc={side:sd};
@@ -4774,7 +4837,7 @@ function szStart(pr){closeDD();if(P)closePanel(true);if(KP)kpClose();if(CMD)endC
   SZT={p1:null,pr:!!pr};flash(pr?'Prospetto: tocca il primo punto della linea, davanti alla facciata o alla parete da guardare':'Sezione: tocca il primo punto della traccia');render();updBar()}
 function szTap(sx,sy){if(!SZT)return;const p=rfSnap(sx,sy);if(!SZT.p1){SZT.p1=p;flash(SZT.pr?'Prospetto: tocca il secondo punto. Il verso lo scelgo io verso i muri; se serve l\'altro usa ⇄ Gira':'Sezione: tocca il secondo punto. Le frecce dicono dove si guarda: per l\'altro verso usa ⇄ Gira');render();return}
   if(Math.hypot(p.x-SZT.p1.x,p.y-SZT.p1.y)<20){flash('Punti troppo vicini');return}pushUndo();const pr=SZT.pr,a=SZT.p1;SZT=null;szMake(a,p,pr)}
-/* v0.10.19 (Silvio: prima si fa, poi si sceglie): la traccia nasce da una linea (Tipo › Sezione/Prospetto) o dai muri selezionati (Prospetto) */
+/* v0.10.20 (Silvio: prima si fa, poi si sceglie): la traccia nasce da una linea (Tipo › Sezione/Prospetto) o dai muri selezionati (Prospetto) */
 function szMake(p1,p2,pr,o){if(!S.sid2)S.sid2=1;const s={id:S.sid2++,name:szNextName(pr),p1:{x:p1.x,y:p1.y},p2:{x:p2.x,y:p2.y},side:1,...(o||{})};if(pr){s.pr=1;if(!(o&&o.side))s.side=szAutoSide(s)}szList().push(s);save();render();szOpen(s.id);return s}
 function szFromWalls(ws){const N=NM();let cx=0,cy=0;for(const e of ws){const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y),t=2*Math.atan2(B.y-A.y,B.x-A.x);cx+=L*Math.cos(t);cy+=L*Math.sin(t)}
   const an=Math.atan2(cy,cx)/2,ux=Math.cos(an),uy=Math.sin(an),nx=-uy,ny=ux,pts=ws.flatMap(e=>[N[e.a],N[e.b]]),ss=pts.map(q=>q.x*ux+q.y*uy),ts=pts.map(q=>q.x*nx+q.y*ny);
@@ -4838,7 +4901,7 @@ cv.addEventListener('wheel',ev=>{ev.preventDefault();const f=Math.exp(-ev.deltaY
 $('tLine').onclick=()=>setTool('line');$('tSel').onclick=()=>setTool('sel');
 $('bUndo').onclick=doUndo;$('bRedo').onclick=doRedo;
 $('elBk').onclick=elBack;$('elBx').onclick=()=>{ELB=null;showElB()};$('vPlan').onclick=()=>setView('plan');$('vSplit').onclick=()=>setView('split');$('v3d').onclick=()=>setView('3d');
-$('bFit').onclick=()=>{fit();fit3d()};$('b3fit').onclick=()=>{zoneOff();fit3d()};$('b3zone').onclick=()=>{zoneOff();fit3d()};$('bOSim').onclick=()=>simOp($('bOSim'));$('bSim').onclick=()=>simSel($('bSim'));$('bASim').onclick=()=>simArea($('bASim'));$('bOZ3').onclick=$('bZ3').onclick=$('bAZ3').onclick=zone3d;
+$('bFit').onclick=()=>{fit();fit3d()};$('b3fit').onclick=()=>{zoneOff();fit3d()};$('b3zone').onclick=()=>{zoneOff();fit3d()};$('b3X').onclick=()=>{if(ZONE3)zoneOff();setView('plan')};$('bOSim').onclick=()=>simOp($('bOSim'));$('bSim').onclick=()=>simSel($('bSim'));$('bASim').onclick=()=>simArea($('bASim'));$('bOZ3').onclick=$('bZ3').onclick=$('bAZ3').onclick=zone3d;
 $('bOrtho').onclick=()=>pickOpt($('bOrtho'),ANGN,angM(),setAng);
 $('bRul').onclick=()=>{last.ruler=!last.ruler;save();updBar();render();flash(last.ruler?'Righello automatico acceso: le righe si allineano ai muri vicini':'Righello automatico spento')};
 /* menu a tendina: File, Disegna, Seleziona, Modifica, 3D */
@@ -4930,7 +4993,7 @@ $('dArea').onclick=()=>{setTool('line');areaIntent=true;updBar();flash('Disegna 
 $('bClose').onclick=closeFig;$('fClose').onclick=()=>closeFig();$('fClose').addEventListener('pointerdown',e=>e.stopPropagation());
 for(const id of ['bSnap','eSnap'])$(id).onclick=()=>{last.nosnap=!last.nosnap;save();updBar();render();if(EL)renderElev();flash(last.nosnap?'Aggancio spento: il punto non si attacca a nodi, muri e oggetti (restano 90° e griglia). Attento: i muri vicini non si collegano':'Aggancio acceso')};
 const GRIDS=[1,5,10,25,50,0];for(const id of ['bGrid','eGrid'])$(id).onclick=()=>pickOpt($(id),GRIDS.map(v=>[v,v?'# Passo '+v+' cm':'Griglia spenta']),last.grid==null?1:last.grid,v=>{last.grid=v;save();updBar();render();if(EL)renderElev();flash(last.grid===0?'Griglia spenta: il punto va dove lo porti (al millimetro), restano gli agganci a nodi e muri':last.grid>1?`Aggancio alla griglia ogni ${last.grid} cm (le misure scritte restano esatte)`:'Griglia di 1 cm')});
-/* v0.10.19 · comandi della selezione (Impostazioni, scelta di Silvio): c = barra corta + griglia Altro (base), p = barretta vicino alla selezione, f = barra completa */
+/* v0.10.20 · comandi della selezione (Impostazioni, scelta di Silvio): c = barra corta + griglia Altro (base), p = barretta vicino alla selezione, f = barra completa */
 const BARN={c:'barra corta in basso',p:'barretta vicino alla selezione',f:'barra completa'};
 const BPRIM={gSel:['bMod2','bWhat','bLen','bDel','bDesel'],gArea:['bAProp','bAMv','bMod3','bADel','bADesel'],gOp:['bOProp','bOMv','bOFlip','bODel','bODesel']};
 const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bLen','bOMis','bSwap','bTrim','bDetach','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bAAdd','bAdd']]];
@@ -4990,7 +5053,7 @@ function dn3d(){if(T)T.need=1;const nt=S.l3m==='n',b=$('b3dn');if(b){b.textConte
 $('vDN').onclick=()=>{$('b3dn').click();if(viewMode==='plan')setView('split')};
 $('b3dn').onclick=()=>{if(S.l3m==='n')delete S.l3m;else{S.l3m='n';if(!(S.lights||[]).length)flash('Nessun punto luce: mettili da Inserisci › 💡 Punto luce')}dirty3d=true;changed();lum3d()};
 $('lum3').oninput=()=>{S.l3=Math.max(.3,Math.min(2.5,(+$('lum3').value||100)/100));lum3d()};$('lum3').onchange=()=>{changed()};
-/* v0.10.19 · scala sullo schermo scelta a mano (richiesta di Silvio) + taratura con il righello */
+/* v0.10.20 · scala sullo schermo scelta a mano (richiesta di Silvio) + taratura con il righello */
 function zscPanel(){if(P&&P.mode==='zsc'){closePanel(true);return}if(P)closePanel(true);P={mode:'zsc'};const el=$('panel'),L=Math.round(10/CMPX());
   el.innerHTML=`<div class="hd" id="pHd">Scala sullo schermo<button class="x" id="zsX">✕</button></div><div class="bd">
     <div class="row" style="flex-wrap:wrap;gap:6px">${[20,50,100,200,500].map(n=>`<button class="b" data-zs="${n}">1:${n}</button>`).join('')}</div>
@@ -5006,14 +5069,14 @@ function zscPanel(){if(P&&P.mode==='zsc'){closePanel(true);return}if(P)closePane
   $('zsR').onchange=()=>{const m=num($('zsR').value);if(m>0&&m<100){const N=1/(V.sc*CMPX());last.cmpx=m/L;save();zoomTo(N);flash('Schermo tarato: la scala ora è quella vera');P=null;zscPanel()}};
   $('zsZ').onclick=()=>{const N=1/(V.sc*CMPX());delete last.cmpx;save();zoomTo(N);P=null;zscPanel()};
   $('zsOk').onclick=()=>closePanel(true);$('zsX').onclick=()=>closePanel(true)}
-/* v0.10.19 · disposizione dei comandi (Impostazioni, scelta di Silvio): C riga di stato (base), BC strumenti a sinistra + riga di stato, A una riga compatta */
+/* v0.10.20 · disposizione dei comandi (Impostazioni, scelta di Silvio): C riga di stato (base), BC strumenti a sinistra + riga di stato, A una riga compatta */
 const UIN={c:'riga di stato in basso',bc:'strumenti a sinistra e riga di stato',a:'una riga compatta'};
 function uiLay(){const v=UIN[last.ui]?last.ui:'c',B=document.body,tl=$('tLine'),ts=$('tSel'),fl=$('bFloor'),ly=$('bLay'),sb=$('sb'),lt=$('lt'),vis=$('mnVis');
   B.classList.toggle('lay-bc',v==='bc');B.classList.toggle('lay-a',v==='a');
   if(v==='bc'){lt.append(ts,tl);for(const b of[ts,tl])b.className=b.className.replace(/\bmn\b/,'').trim()}else{vis.before(tl,ts);for(const b of[tl,ts])if(!/\bmn\b/.test(b.className))b.className+=' mn'}
   if(v==='a'){$('top').querySelector('.sp').before(fl,ly);for(const b of[fl,ly])b.classList.add('mn')}else{sb.prepend(fl,ly);for(const b of[fl,ly])b.classList.remove('mn')}
   requestAnimationFrame(()=>{render();try{resize3d()}catch(_){}if(EL)layoutElev(false);if(SZ.open){SZ.view=null;szRender()}})}
-/* v0.10.19 · barra in alto (Silvio): Matita e Seleziona solo icona (base), tutto con scritte, tutto a icone */
+/* v0.10.20 · barra in alto (Silvio): Matita e Seleziona solo icona (base), tutto con scritte, tutto a icone */
 const TOPN={mix:'Matita e Seleziona solo icona',txt:'tutto con le scritte',ic:'solo icone'};
 function topMode(){const v=TOPN[last.top]?last.top:'mix',B=document.body;B.classList.toggle('top-mix',v==='mix');B.classList.toggle('top-ic',v==='ic');return v}
 $('sTop').onclick=()=>pickOpt($('sTop'),Object.entries(TOPN),topMode(),v=>{last.top=v;save();topMode();barOvf();setUpd()});
@@ -5246,7 +5309,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.19',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.20',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -5667,12 +5730,12 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='s'||e.key==='S')setTool('sel');
 });
 addEventListener('resize',()=>{render();resize3d();barOvf();if(EL)layoutElev(false);if(SZ.open){document.body.classList.toggle('sz-col',innerHeight>innerWidth);requestAnimationFrame(()=>{render();SZ.view=null;szRender()})}});
-document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return; /* v0.10.19: i campi di testo (nome del piano, cartiglio) usano la tastiera normale */
+document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return; /* v0.10.20: i campi di testo (nome del piano, cartiglio) usano la tastiera normale */
   e.preventDefault();i.blur();const lbl=(i.previousElementSibling&&i.previousElementSibling.textContent)||'Valore';
   kpOpen({mode:'fld',title:lbl,okLabel:'OK',fields:[{label:lbl,val:i.value}],ok:()=>{i.value=KP.fields[0].val;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));kpClose()}})},true);
 
 
-/* v0.10.19 · regola di Silvio: un secondo tocco sullo stesso pulsante richiude ciò che ha aperto (menu, elenchi, finestre, tastierino, griglia Altro) */
+/* v0.10.20 · regola di Silvio: un secondo tocco sullo stesso pulsante richiude ciò che ha aperto (menu, elenchi, finestre, tastierino, griglia Altro) */
 {const ovOpen=()=>{const r=[];document.querySelectorAll('.dd.show').forEach(d=>r.push('dd:'+d.id));if($('mmenu').classList.contains('show'))r.push('mm');
     for(const id of ['panel','lib','kp','sl2','galW','hlpW']){const e=$(id);if(e&&getComputedStyle(e).display!=='none'&&e.offsetWidth>0)r.push(id)}if($('bsh').classList.contains('show'))r.push('bsh');return r.join('|')};
   const ovClose=()=>{hlpClose();closeDD();$('mmenu').classList.remove('show');$('sl2').style.display='none';bshClose();if(KP)try{kpClose()}catch(_){}if(P)try{closePanel(true)}catch(_){}
