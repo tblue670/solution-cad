@@ -1,10 +1,15 @@
-// Solution CAD (v0.10.32.3): si apre SUBITO dalla copia salvata sul dispositivo.
+// Solution CAD (v0.10.33.2): si apre SUBITO dalla copia salvata sul dispositivo.
 // La versione nuova la scarica la pagina (controllo «Nuova versione»): qui viene salvata prima di rispondere,
 // così il pulsante verde ricarica all'istante la versione già scaricata.
 const C='solutioncad-v2';
 const HOME=new URL('./',self.registration.scope).href;
 self.addEventListener('install',e=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+// all'attivazione: la copia salvata della pagina diventa quella del sito (le copie vecchie sotto altri nomi si buttano),
+// così non si riapre mai una versione vecchia rimasta in memoria da un'installazione precedente
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  try{const c=await caches.open(C);const x=await fetch(HOME,{cache:'no-store'});if(x.ok){await c.put(HOME,x.clone());
+    for(const k of await c.keys()){const u=new URL(k.url);if(u.origin===location.origin&&k.url!==HOME&&(u.pathname.endsWith('/')||u.pathname.endsWith('.html')))await c.delete(k)}}}catch(_){}
+  await self.clients.claim()})()));
 // la pagina dell'app ha un solo posto nella copia salvata, sia aperta come «/» sia come «index.html»
 const keyOf=(u,nav)=>(nav||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html'))&&u.href.startsWith(HOME.replace(/\/$/,''))?HOME:null;
 const store=(k,x)=>x&&x.ok&&x.type!=='opaqueredirect'?caches.open(C).then(c=>c.put(k,x.clone())).then(()=>x,()=>x):x;
