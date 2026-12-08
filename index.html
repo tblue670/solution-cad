@@ -357,7 +357,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.4</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.30.5</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -6150,7 +6150,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.4',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.30.5',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7036,8 +7036,9 @@ function svDraw(){if(!SV.on)return;const g=SV.g,cv=SV.cv,W=cv.clientWidth,H=cv.c
   const st=40*SV.vs;if(st>8){g.strokeStyle=dark?'#22262d':'#e6e9ee';g.lineWidth=1;g.beginPath();for(let x=SV.vx%st;x<W;x+=st){g.moveTo(x,0);g.lineTo(x,H)}for(let y=SV.vy%st;y<H;y+=st){g.moveTo(0,y);g.lineTo(W,y)}g.stroke()}
   const ink=dark?'#e8ebef':'#1f2328',sc=SV.view==='sc';
   /* diagonali */
-  SV.lq=[];SV.lp=3;(s.d||[]).forEach(d=>{if(!P(d.a)||!P(d.b))return;const A=svToS(P(d.a)),B=svToS(P(d.b));g.setLineDash([6,5]);g.strokeStyle='#7c3aed';g.lineWidth=1.5;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.setLineDash([]);
-    svLbl(g,d.L>0?svF(d.L):'diag. ?',(A.x+B.x)/2,(A.y+B.y)/2,'#7c3aed',SV.card&&SV.card.k==='diag')});SV.lp=1;
+  const dgOn=!!(SV.card&&SV.card.k==='diag')||SV.tool==='dg',dgAct=dgOn&&SV.sh&&SV.sh.fields[SV.sh.ai]?SV.sh.fields[SV.sh.ai].id:null,nIdx=new Map(s.n.map((n,i)=>[n.id,i]));
+  SV.lq=[];SV.lp=3;(s.d||[]).forEach(d=>{if(!P(d.a)||!P(d.b))return;const A=svToS(P(d.a)),B=svToS(P(d.b)),act=d.id===dgAct;if(act){g.strokeStyle='#7c3aed';g.lineWidth=5}else{g.setLineDash([6,5]);g.strokeStyle='#7c3aed';g.lineWidth=1.5}g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.setLineDash([]);
+    const nm=dgOn?svLet(nIdx.get(d.a))+'–'+svLet(nIdx.get(d.b))+' ':'';svLbl(g,nm+(d.L>0?svF(d.L):(dgOn?'?':'diag. ?')),(A.x+B.x)/2,(A.y+B.y)/2,'#7c3aed',act)});SV.lp=1;
   /* muri */
   svW().forEach(e=>{const A=svToS(P(e.a)),B=svToS(P(e.b)),opW=SV.card&&SV.card.k==='op'&&(s.o.find(o=>o.id===SV.card.id)||{}).e===e.id,on=SV.card&&(SV.card.k==='wall'&&SV.card.id===e.id||opW||SV.card.k==='wlink'&&(SV.card.eN===e.id||SV.card.eO===e.id))||SV.lk&&SV.lk.o==null&&SV.lk.e===e.id,todo=!(e.L>0);
     g.lineCap='round';g.strokeStyle=on?'#e8590c':todo?'#d97706':ink;g.lineWidth=sc?Math.max(3,(e.t||s.t)*SV.vs/svRatio()):5;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();
@@ -7049,7 +7050,10 @@ function svDraw(){if(!SV.on)return;const g=SV.g,cv=SV.cv,W=cv.clientWidth,H=cv.c
     g.fillStyle='#fff';g.font='600 10px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(o.k==='p'?'P':'F',C.x,C.y+.5);
     svLbl(g,(o.k==='p'?'P ':'F ')+svF(o.w)+(o.d!=null?' · '+svF(o.d):''),C.x-(B.y-A.y)/L*-30,C.y+(B.x-A.x)/L*-30,on?'#e8590c':o.k==='p'?'#a16207':'#0284c7',on)});
   svLblFlush(g);
-  /* punti */
+  /* v0.10.30.5 · lettere degli angoli quando si lavora sulle diagonali */
+  if(dgOn){const fd=svRoot(),C=new Map();s.n.forEach(n=>{const r=fd(n.id),p=svToS(P(n.id)),c=C.get(r)||{x:0,y:0,k:0};c.x+=p.x;c.y+=p.y;c.k++;C.set(r,c)});
+    s.n.forEach(n=>{const p=svToS(P(n.id)),c=C.get(fd(n.id)),cx=c.x/c.k,cy=c.y/c.k,dx=p.x-cx,dy=p.y-cy,l=Math.hypot(dx,dy)||1,q={x:p.x+dx/l*22,y:p.y+dy/l*22};
+      g.fillStyle='#7c3aed';g.beginPath();g.arc(q.x,q.y,12,0,7);g.fill();g.fillStyle='#fff';g.font='700 14px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(svLet(nIdx.get(n.id)),q.x,q.y+.5)})}
   s.n.forEach(n=>{const p=svToS(P(n.id));if(SV.tool==='dg'&&SV.dgA===n.id){g.fillStyle='#7c3aed';g.beginPath();g.arc(p.x,p.y,10,0,7);g.fill();return}g.fillStyle=SV.from===n.id?'#2e9e63':(dark?'#e8ebef':'#1f2328');g.beginPath();g.arc(p.x,p.y,SV.from===n.id?7:4,0,7);g.fill()});
   if(SV.from!=null&&SV.hov){const A=svToS(P(SV.from));g.setLineDash([4,4]);g.strokeStyle='#2e9e63';g.lineWidth=2;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(SV.hov.x,SV.hov.y);g.stroke();g.setLineDash([])}
   if(!s.n.length){g.fillStyle=dark?'#8f97a3':'#6b7380';g.font='15px system-ui,sans-serif';g.textAlign='center';const L=[];('Disegna la stanza a mano: tocca gli angoli uno dopo l\'altro, poi tocca ogni muro e scrivi la misura (interna, muro-muro)').split(' ').forEach(w=>{const c=L.length?L[L.length-1]+' '+w:w;if(L.length&&g.measureText(c).width>W-40)L.push(w);else if(L.length)L[L.length-1]=c;else L.push(w)});L.forEach((t,i)=>g.fillText(t,W/2,H/2+(i-(L.length-1)/2)*21))}}
@@ -7127,6 +7131,10 @@ function svLinkOf(l,rn,fd){const s=svS();if(l.k==='wall'){const e=svE(l.eN);retu
 /* ---------- schede ---------- */
 function svCloseCard(){SV.card=null;SV.sh=null;const c=$('svCard');if(c){c.style.display='none';c.innerHTML='';c.classList.remove('sh')}if(SV.on)svSync()}
 /* v0.10.30.3 · scheda bassa: campi a «pastiglia» + tastierino proprio (niente tastiera del telefono che copre il disegno) */
+function svFitAbove(c){const s=svS(),P=svPts(),fd=svRoot(),rs=new Set((s.d||[]).map(d=>fd(d.a))),pts=s.n.filter(n=>rs.has(fd(n.id))).map(n=>P(n.id)).filter(Boolean);if(!pts.length)return;
+  const vr=SV.cv.getBoundingClientRect(),cr=c.getBoundingClientRect(),top=70,bot=cr.top-vr.top-36,W=vr.width-70,H=bot-top;if(H<80)return;
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),w=Math.max(...xs)-Math.min(...xs)||1,h=Math.max(...ys)-Math.min(...ys)||1,k=Math.min(3,Math.max(.05,Math.min(W/w,H/h)));
+  SV.vs=k;SV.vx=vr.width/2-(Math.min(...xs)+w/2)*k;SV.vy=top+H/2-(Math.min(...ys)+h/2)*k}
 function svSheet(o){const c=$('svCard');SV.sh=o;o.ai=o.ai||0;o.fields.forEach(f=>{f.txt=f.v!=null&&f.v!==''?String(f.v).replace('.',','):'';f.fresh=true});
   c.classList.add('sh');c.style.display='block';svSheetRender();svReveal();svSync()}
 function svSheetRender(){const o=SV.sh,c=$('svCard');if(!o)return;
@@ -7145,7 +7153,7 @@ function svSheetKey(k){const o=SV.sh;if(!o)return;const f=o.fields[o.ai];
   if(f.fresh){f.txt='';f.fresh=false}
   if(k===','||k==='.'){if(f.int||f.txt.includes(','))return;f.txt+=(f.txt?'':'0')+',';svSheetRender();return}
   if(/^\d$/.test(k)&&f.txt.length<8){f.txt+=k;svSheetRender()}}
-function svReveal(){const c=$('svCard'),k=SV.card;if(!c||!k||!SV.cv)return;const s=svS();let e=null;if(k.k==='wall')e=svE(k.id);else if(k.k==='op'){const o=s.o.find(o=>o.id===k.id);e=o&&svE(o.e)}if(!e)return;
+function svReveal(){const c=$('svCard'),k=SV.card;if(!c||!k||!SV.cv)return;const s=svS();let e=null;if(k.k==='diag'&&c.classList.contains('sh')){svFitAbove(c);return}if(k.k==='wall')e=svE(k.id);else if(k.k==='op'){const o=s.o.find(o=>o.id===k.id);e=o&&svE(o.e)}if(!e)return;
   const P=svPts(),A=svToS(P(e.a)),B=svToS(P(e.b)),cr=c.getBoundingClientRect(),vr=SV.cv.getBoundingClientRect(),sh=c.classList.contains('sh'),top=sh?70:cr.bottom-vr.top+40,H=sh?cr.top-vr.top-40:vr.height-30;
   const y0=Math.min(A.y,B.y),y1=Math.max(A.y,B.y),x0=Math.min(A.x,B.x),x1=Math.max(A.x,B.x);
   if(y0<top||y1>H){let dy=top-y0;if(y1+dy>H&&y1-y0<H-top)dy=H-y1;if(y1-y0>=H-top)dy=top-y0;SV.vy+=dy}
