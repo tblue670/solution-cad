@@ -359,7 +359,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.31.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.31.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -6203,7 +6203,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.31.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.31.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6965,7 +6965,7 @@ function svProposeDiag(){const R0=svRec(),want=[];
       cand.sort((a,b)=>b[2]-a[2]);const X=(p,q)=>{const[i,j]=p,[k,l]=q;return(i<k&&k<j&&j<l)||(k<i&&i<l&&l<j)};cand.forEach(c=>{if(pairs.length<n-3&&!pairs.some(p=>X(p,c)))pairs.push([c[0],c[1]])})}
     pairs.forEach(([i,j])=>want.push({a:v[i],b:v[j],na:[v[(i+n-1)%n],v[(i+1)%n]],nb:[v[(j+n-1)%n],v[(j+1)%n]]}))});
   return want}
-function svSyncDiag(){const s=svS(),same=(x,y)=>(x.a===y.a&&x.b===y.b)||(x.a===y.b&&x.b===y.a),old=s.d||[],want=svProposeDiag();delete s.dx;
+function svSyncDiag(){const s=svS(),same=(x,y)=>(x.a===y.a&&x.b===y.b)||(x.a===y.b&&x.b===y.a),old=s.d||[],want=svProposeDiag().filter(w=>!(s.dx||[]).some(p=>same({a:p[0],b:p[1]},w)));
   old.filter(d=>d.u&&svN(d.a)&&svN(d.b)&&!want.some(w=>same(w,d))).forEach(d=>{const g=svDiagNb(d.a,d.b);if(g)want.push(Object.assign(g,{u:1}))});
   s.d=want.map(w=>{const o=old.find(x=>same(x,w));const r={id:o?o.id:s.seq++,a:w.a,b:w.b,L:o?o.L:null,na:w.na,nb:w.nb};if(w.u||o&&o.u)r.u=1;return r});return s.d.filter(d=>!(d.L>0))}
 /* angoli vicini dei due estremi, nell'ordine della stanza (serve per misurare da angolo interno ad angolo interno) */
@@ -7178,7 +7178,7 @@ function svTap(x,y){const s=svS();
   if(SV.tool==='lk'){svLinkTap(x,y);return}
   if(SV.tool==='dg'){const n=svNodeNear(x,y,28);if(!n){svMsg('Tocca un angolo');return}if(SV.dgA==null||SV.dgA===n.id){SV.dgA=n.id;svSync();return}
     const g=svDiagNb(SV.dgA,n.id);if(!g){svMsg('Servono due angoli non vicini della stessa stanza chiusa');return}
-    const same=d=>(d.a===g.a&&d.b===g.b)||(d.a===g.b&&d.b===g.a);let d=s.d.find(same);svRec0();if(!d){d=Object.assign({id:s.seq++,L:null,u:1},g);s.d.push(d)}
+    const same=d=>(d.a===g.a&&d.b===g.b)||(d.a===g.b&&d.b===g.a);let d=s.d.find(same);svRec0();s.dx=(s.dx||[]).filter(p=>!same({a:p[0],b:p[1]}));if(!d){d=Object.assign({id:s.seq++,L:null,u:1},g);s.d.push(d)}
     SV.dgA=null;SV.tool='sel';svSave();svOpenDiag([d]);return}
   const o=svOpNear(x,y);if(o){svOpenOp(o);return}
   const dg=svDiagNear(x,y);if(dg){svOpenDiag([dg]);return}
@@ -7302,8 +7302,8 @@ function svOpenDiag(list){SV.card={k:'diag'};SV.ls=null;const s=svS(),idx=new Ma
   svSheet({title:'Diagonali <small>da angolo interno ad angolo interno</small>',okL:'✓ OK',skip:SV.finishing?fin:null,close:()=>{SV.finishing=false},
     tg:'<div class="tg"><button class="b" id="shAddD">＋ Diagonale: tocca due angoli</button></div>',after:c=>{$('shAddD').onclick=()=>{SV.finishing=false;svAddDiagStart()}},
     fields:list.map(d=>({lab:'Diag. '+svLet(idx.get(d.a))+'–'+svLet(idx.get(d.b)),v:d.L>0?svF(d.L):'',ph:'?',id:d.id})),
-    del:()=>{const f=SV.sh.fields[SV.sh.ai],d=s.d.find(x=>x.id===f.id);if(!d)return;svRec0();s.dx=null;s.d=s.d.filter(x=>x!==d);svToScale();svSave();
-      const rest=list.filter(x=>x!==d&&s.d.includes(x));svMsg('Diagonale tolta');if(rest.length)svOpenDiag(rest);else svCloseCard()},
+    del:()=>{const f=SV.sh.fields[SV.sh.ai],d=s.d.find(x=>x.id===f.id);if(!d)return;svRec0();s.dx=s.dx||[];s.dx.push([d.a,d.b]);s.d=s.d.filter(x=>x!==d);svToScale();svSave();
+      const rest=list.filter(x=>x!==d&&s.d.includes(x));svMsg('Diagonale tolta: non viene più chiesta (＋ Diagonale per rimetterla)');if(rest.length)svOpenDiag(rest);else svCloseCard()},
     ok:v=>{svRec0();SV.sh.fields.forEach((f,i)=>{const d=s.d.find(x=>x.id===f.id),x=svNum(v[i]);if(d)d.L=x>0?x:null});svToScale();svSave();fin()}});
   SV.cv&&svDraw();return;
   svCardShow(`<div class="svh">Diagonali di controllo<small>misurale da angolo interno ad angolo interno: correggono i muri non a squadra</small></div>
