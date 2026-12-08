@@ -317,7 +317,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 </head>
 <body>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.25</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.25.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -4054,7 +4054,7 @@ class SvgCtx{
 const PAPER={A4:[297,210],A3:[420,297],A2:[594,420],A1:[841,594],A0:[1189,841]},PMG=10,PU=4;/* margine 10 mm; 1 unità SVG = 0,25 mm */
 const CART_KEY='solutioncad_cartigli_v1';
 let PRM=null,PRT=null;
-const CART0=()=>({name:'Base',logo:null,fields:[{l:'Tavola',k:'tav',v:''},{l:'Intervento',k:'tit',v:''},{l:'Committente',k:'cm',v:''},{l:'Ubicazione',k:'ubi',v:''},{l:'Dati catastali',k:'cat',v:''},{l:'Tecnico',k:'tec',v:''},{l:'Scala',k:'sc',v:''},{l:'Data',k:'data',v:''},{l:'Tavole',k:'ntav',v:''}]});
+const CART0=()=>({name:'Base',logo:null,fields:[{l:'Tavola',k:'tav',v:''},{l:'Intervento',k:'tit',v:''},{l:'Committente',k:'cm',v:''},{l:'Ubicazione',k:'ubi',v:''},{l:'Dati catastali',k:'cat',v:''},{l:'Tecnico',k:'tec',v:''},{l:'Piano',k:'pia',v:''},{l:'Scala',k:'sc',v:''},{l:'Data',k:'data',v:''},{l:'Tavole',k:'ntav',v:''}]});
 const cartModels=()=>{try{return JSON.parse(localStorage.getItem(CART_KEY)||'[]')}catch(e){return[]}};
 function cartOf0(){if(!S.cart){const M=cartModels();S.cart=M.length?JSON.parse(JSON.stringify(M[0])):CART0()}return S.cart}
 function prSize(sh){sh=sh||shCur();const p=PAPER[sh.f]||PAPER.A3;return sh.o==='V'?[p[1],p[0]]:[p[0],p[1]]}
@@ -4669,7 +4669,7 @@ const DPK=[/* chiave, nome nel menu, etichetta proposta, automatico */
   ['cm','Committente','Committente'],['cf','C.F. / P.IVA','C.F. / P.IVA'],['ubi','Ubicazione (indirizzo, comune)','Ubicazione'],['ind','Indirizzo','Indirizzo'],['com','Comune','Comune'],
   ['cat','Dati catastali','Dati catastali'],['tec','Tecnico (nome e albo)','Tecnico'],['ts','Studio','Studio'],['ta','Albo e numero','Albo']];
 const DPKM=Object.fromEntries(DPK.map(d=>[d[0],d]));
-const DPSHORT=new Set(['sc','data','ntav','fz','fmt','rev','pia','prot','tipo','cf']);/* campi corti: fino a tre per riga */
+const DPSHORT=new Set(['sc','data','ntav','fz','fmt','rev','pia','prot','tipo','cf']);/* campi corti: fino a quattro per riga */
 const DPTIPI=['Rilievo','CILA','SCIA','Permesso di costruire','Sanatoria','Altro'];
 function dpDevTec(){try{return JSON.parse(localStorage.getItem(TEC_KEY)||'null')||{}}catch(e){return{}}}
 function dpSaveDevTec(t){try{localStorage.setItem(TEC_KEY,JSON.stringify(t));return true}catch(e){try{localStorage.setItem(TEC_KEY,JSON.stringify({...t,logo:null}))}catch(_){}return false}}
@@ -4693,7 +4693,7 @@ function dpVal(k,sh,pv){const I=dpInfo(),T=dpTec();sh=sh||shCur();
     case'ts':case'ta':return dpT(T[k]);
     default:return dpT(I[k])}}
 /* le righe del cartiglio: i campi corti vicini stanno insieme, fino a tre per riga */
-function cartRows(c){const R=[];for(const f of c.fields){const last=R[R.length-1];if(f.k&&DPSHORT.has(f.k)&&last&&last.length<3&&last.every(x=>x.k&&DPSHORT.has(x.k)))last.push(f);else R.push([f])}return R}
+function cartRows(c){const R=[];for(const f of c.fields){const last=R[R.length-1];if(f.k&&DPSHORT.has(f.k)&&last&&last.length<4&&last.every(x=>x.k&&DPSHORT.has(x.k)))last.push(f);else R.push([f])}return R}
 const cartLogo=c=>c.logo||(dpTec().logo)||null;
 /* i cartigli fatti prima: le righe riconosciute vengono collegate; i valori scritti a mano passano nei Dati progetto */
 const DPLBL=[[/^tavola$/i,'tav'],[/^(n\.? ?)?tavole$/i,'ntav'],[/^scala$/i,'sc'],[/^data$/i,'data'],[/^piano$/i,'pia'],[/^(foglio|formato)$/i,'fmt'],[/^committente|^cliente|^propriet/i,'cm'],[/^(indirizzo|ubicazione)$/i,'ubi'],[/^tecnico|^progettista/i,'tec'],[/^(progetto|intervento|oggetto)$/i,'tit'],[/catast/i,'cat'],[/^fase$/i,'fz'],[/^protocollo/i,'prot'],[/^rev/i,'rev'],[/^studio$/i,'ts'],[/^comune$/i,'com']];
@@ -5950,7 +5950,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.25',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.25.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
