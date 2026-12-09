@@ -380,7 +380,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.43.5</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.43.6</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1069,7 +1069,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
         for(const e of S.edges){if(!PMV.E.has(e.id))continue;const a0=N0[e.a]||N2[e.a],b0=N0[e.b]||N2[e.b];if(!a0||!b0)continue;const A=toS(a0.x+ox,a0.y+oy),B=toS(b0.x+ox,b0.y+oy),L2=Math.hypot(B.x-A.x,B.y-A.y)||1,o=(e.kind==='wall'?(+e.th||0)*V.sc/2:0),nx=-(B.y-A.y)/L2*o,ny=(B.x-A.x)/L2*o;g.beginPath();if(o>1){g.moveTo(A.x+nx,A.y+ny);g.lineTo(B.x+nx,B.y+ny);g.lineTo(B.x-nx,B.y-ny);g.lineTo(A.x-nx,A.y-ny);g.closePath()}else{g.moveTo(A.x,A.y);g.lineTo(B.x,B.y)}g.stroke()}
         for(const a of S.areas||[]){if(!PMV.A.has(a.id))continue;const p0=PMV.AP0[a.id]||areaPoly(a);const P2=p0.map(q=>toS(q.x+ox,q.y+oy));g.beginPath();P2.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.stroke()}
         const c0=toS(PMV.H0.x+ox,PMV.H0.y+oy);g.setLineDash([]);g.fillStyle='#0f9d58';g.font='700 12px system-ui';g.fillText(String(k),c0.x+10,c0.y-8);g.setLineDash([7,5])}g.restore();
-      const Lc=Math.hypot(C.D.x,C.D.y),e1=toS(PMV.H0.x+C.D.x*C.n,PMV.H0.y+C.D.y*C.n);label(Math.max(90,Math.min(innerWidth-90,e1.x)),e1.y+34,'⧉ '+C.n+' × '+fmt(Math.round(Lc*10)/10)+' cm','#0f9d58')}
+      const Lc=Math.hypot(C.D.x,C.D.y),e1=toS(PMV.H0.x+C.D.x*C.n,PMV.H0.y+C.D.y*C.n);0}
     if(false){const dl=pmDirList(PMV),dk=PMV.dir;for(const it of dl){const on=dk&&Math.abs(dk.x-it.d.x)<1e-6&&Math.abs(dk.y-it.d.y)<1e-6;const w={x:it.w.x+(PMV.cpv?0:PMV.De.x),y:it.w.y+(PMV.cpv?0:PMV.De.y)};dcAdd(w,it.d,it.o*V.sc+30,on,it)}DIRC.cb=h=>{if(KP&&KP.pmDir)KP.pmDir(h.data)}}
     if(PMV.lock){g.save();g.strokeStyle='rgba(15,157,88,.45)';g.setLineDash([3,4]);g.lineWidth=1.2;g.beginPath();g.arc(H0s.x,H0s.y,PMV.lock*V.sc,0,7);g.stroke();g.restore()}
     const L=Math.hypot(PMV.De.x,PMV.De.y);if(PMV.lock){const an=((Math.round(-Math.atan2(PMV.De.y,PMV.De.x)*180/Math.PI)%360)+360)%360,lx=Math.max(90,Math.min(innerWidth-90,H.x));label(lx,H.y+34,(PMV.copy?'⧉ copia · ':'')+'🔒 '+fmt(PMV.lock)+' cm · '+an+'°','#0f9d58')}}
@@ -1095,7 +1095,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     g.strokeStyle=col;g.lineWidth=3;g.setLineDash([10,6]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.setLineDash([]);
     g.fillStyle=TH.nodeF;g.lineWidth=2;for(const p of [A,B]){g.beginPath();g.arc(p.x,p.y,5,0,7);g.fill();g.stroke()}
     let an=-pv.a*180/Math.PI;an=((an%360)+360)%360;
-    label((A.x+B.x)/2,(A.y+B.y)/2-18,'anteprima · '+fmt(pv.L)+' cm · '+fmt(Math.round(an*10)/10)+'°',col);
+    
   }
   // cursore
   if(cursor&&(tool==='line'||cursor.drag||CMD)){
@@ -6569,7 +6569,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.43.5',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.43.6',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
