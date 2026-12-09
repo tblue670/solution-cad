@@ -1566,7 +1566,7 @@ function closePanel(ok){
   if(P.mode==='vim'){CALM=null;P=null;$('panel').style.display='none';save();render();return}
   if(P.mode==='cal'){CALM=null;P=null;$('panel').style.display='none';save();render();return}
   if(P.mode==='zsc'){P=null;$('panel').style.display='none';return}
-  if(P.mode==='comp'||P.mode==='lay'||P.mode==='dim'){if(P.mode==='dim'){selDim=null;setTimeout(render,0)}P=null;$('panel').style.display='none';return}
+  if(P.mode==='comp'||P.mode==='lay'||P.mode==='dim'){if(P.mode==='dim'){selDim=null;DSEL.clear();setTimeout(render,0)}P=null;$('panel').style.display='none';return}
   if(P.mode==='stair'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
   if(P.mode==='op'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
   if(P.mode==='wfin'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';closeLib();changed();return}
@@ -2259,7 +2259,7 @@ const NEEDSEL=['sposta','copia','ruota','specchia','scala','serie'];
 function startCmd(k){
   if(k==='elimina'&&selCp!=null&&!sel.size&&!selA.size){const id=selCp;if(P&&P.mode==='wa'){P=null;$('panel').style.display='none'}pushUndo();S.wa=(S.wa||[]).filter(w=>w.id!==id);selCp=null;dirty3d=true;changed();updBar();flash('Controparete eliminata');return}
   /* v0.10.41 (Silvio 09/12): il cestino elimina anche la quota o il testo selezionati */
-  if(k==='elimina'&&!sel.size&&!selA.size&&(selDim!=null||selTxt!=null)){const d=selDim,t=selTxt;if(P&&(P.mode==='dim'||P.mode==='txt')){P=null;$('panel').style.display='none'}pushUndo();if(d!=null)S.dims=(S.dims||[]).filter(x=>x.id!==d);if(t!=null)S.txts=(S.txts||[]).filter(x=>x.id!==t);selDim=null;selTxt=null;changed();updBar();flash(d!=null?'Quota eliminata':'Testo eliminato');return}
+  if(k==='elimina'&&!sel.size&&!selA.size&&(selDim!=null||selTxt!=null)){const d=selDim,t=selTxt;if(P&&(P.mode==='dim'||P.mode==='txt')){P=null;$('panel').style.display='none'}pushUndo();const nd=d!=null?1+DSEL.size:0;if(d!=null){S.dims=(S.dims||[]).filter(x=>x.id!==d&&!DSEL.has(x.id));DSEL.clear()}if(t!=null)S.txts=(S.txts||[]).filter(x=>x.id!==t);selDim=null;selTxt=null;changed();updBar();flash(d!=null?(nd>1?nd+' quote eliminate · ↶ le rimette':'Quota eliminata'):'Testo eliminato');return}
   if(k==='divarea'&&EL){elDivStart();return} /* v0.10.9.14 (Silvio): ogni comando vale anche nel prospetto */
   if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();$('menu').classList.remove('show');
   if(k==='tutto'){sel=new Set(S.edges.filter(e=>lyE('e',e)).map(e=>e.id));selA=new Set((S.areas||[]).filter(a=>lyE('a',a)).map(a=>a.id));tool='sel';dirty3d=true;render();updBar();return}
@@ -6038,7 +6038,7 @@ function szLblAt(sx,sy){const b=SZLBL.find(b=>Math.hypot(b.x-sx,b.y-sy)<16);retu
 function tapSelect(sx,sy,touch,shift){SELTAP=toW(sx,sy);{const r=$('cv').getBoundingClientRect();window.__tapP={x:r.left+sx,y:r.top+sy}}if(KP&&editId)kpClose();{const zid=szLblAt(sx,sy);if(zid!=null){szOpen(zid);return}}{const rid=!VO&&roofLblAt(sx,sy);if(rid!=null&&rid!==false){roofEdit(rid);return}}
   {const hadL=selL;selL=null;if(!shift&&!addMode){const lq=lightAt(sx,sy);if(lq){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;selL=lq.id;render();updBar();openLight(lq.id);return}}if(hadL!=null&&P&&P.mode==='luce')closePanel(true)}
   {const hadX=selTxt;selTxt=null;if(!shift&&!addMode){const tq=txtAt(sx,sy);if(tq){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=tq.id;render();updBar();openTxt(tq.id);return}}if(hadX!=null&&P&&P.mode==='txt')closePanel(true)}
-  {const hadD=selDim;selDim=null;if(!shift&&!addMode){const dq=dimAt(sx,sy);if(dq){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=dq.id;render();updBar();openDim(dq.id);return}}if(hadD!=null&&P&&P.mode==='dim')closePanel(true)}
+  {const hadD=selDim;selDim=null;if(!shift&&!addMode){const dq=dimAt(sx,sy);if(dq){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;DSEL.clear();selDim=dq.id;render();updBar();openDim(dq.id);return}}if(hadD!=null&&P&&P.mode==='dim')closePanel(true)}
   selOp=null;selOps.clear();const hadSt=selSt;selSt=null;const hadCp=selCp;selCp=null;
   if(!shift&&!addMode){const cw=(S.wa||[]).some(x=>x.type==='cp')?cpAtW(toW(sx,sy),(touch?8:5)/V.sc):null;if(cw){sel.clear();selA.clear();selCp=cw.w.id;dirty3d=true;render();updBar();openWA(cw.w.id);return}}
   if(hadCp!=null&&P&&P.mode==='wa')closePanel(true);
@@ -6567,7 +6567,7 @@ function scImport(d){const fl=d.currentFloorId||((d.floors||[])[0]||{}).id,onF=o
   return{S:S2,rep}}
 /* ---------- v0.10.8.1 · QUOTE (rel. 8): allineate al muro (∥) / ai punti (⟋) / ↔ / ↕, a catena, del locale, del muro; associative; quota che comanda; 📏 misura veloce ----------
    S.dims=[{id,r:[ref…],dir:'mu'|'al'|'h'|'v',eid,off,tot,ly}]   ref: {f:eid,s:'P'|'M',u:'a'|'b'|cm} · {o:opId,j:-1|1,s} · {n:nodeId} · {x,y}   (cx,cy = ultima posizione nota) */
-let selDim=null;const QDIR={al:'⟋ Libera',mu:'∥ Muro',h:'↔',v:'↕'},QMOD={one:'Singola',ch:'Catena',room:'Locale',wall:'Muro'};
+let selDim=null;const DSEL=new Set(); /* v0.10.42.1 (Silvio 09/12): 🟰 Uguali sulle quote, più quote selezionate insieme */const QDIR={al:'⟋ Libera',mu:'∥ Muro',h:'↔',v:'↕'},QMOD={one:'Singola',ch:'Catena',room:'Locale',wall:'Muro'};
 function faceEndNode(F,u){return F.side==='P'?(u==='a'?F.e.a:F.e.b):(u==='a'?F.e.b:F.e.a)}
 function refPt(r,polys){let p=null;
   if(r.f!=null){const F=faceGeo(r.f,r.s,polys);if(F)p=r.u==='a'?F.A:r.u==='b'?F.B:{x:F.A.x+F.t.x*r.u,y:F.A.y+F.t.y*r.u}}
@@ -6599,7 +6599,7 @@ function drawDimG(G,dm,col,hi){if(!G)return;const sp=q=>toS(q.x,q.y);g.save();g.
 function drawDim(dm,polys,col,hi){const G=dimGeo(dm,polys);if(!G)return;drawDimG(G,dm,col,hi);
   if(dm.tot&&G.P.length>2){const k=(Math.sign(+dm.off||1))*(20/V.sc),d2={...dm,r:[dm.r[G.T.indexOf(Math.min(...G.T))],dm.r[G.T.indexOf(Math.max(...G.T))]],off:(+dm.off||0)+k+(G.s0-(G.P[G.T.indexOf(Math.min(...G.T))].x*G.n.x+G.P[G.T.indexOf(Math.min(...G.T))].y*G.n.y)),tot:false};
     const G2=dimGeo(d2,polys);if(G2)drawDimG(G2,d2,col,hi)}}
-function drawDims(){if(!(S.dims||[]).length)return;const polys=geom();for(const dm of S.dims){if(!lyV('q',dm))continue;lyAl('q',dm);drawDim(dm,polys,selDim===dm.id?'#e8590c':dm.col||(dark?'#7dd3fc':'#0b63c4'),selDim===dm.id)}}
+function drawDims(){if(!(S.dims||[]).length)return;const polys=geom();for(const dm of S.dims){if(!lyV('q',dm))continue;lyAl('q',dm);drawDim(dm,polys,(selDim===dm.id||selDim!=null&&DSEL.has(dm.id))?'#e8590c':dm.col||(dark?'#7dd3fc':'#0b63c4'),selDim===dm.id||selDim!=null&&DSEL.has(dm.id))}}
 /* aggancio per le quote: spigoli delle facce (filo interno), spallette delle aperture, nodi, poi un punto sulla faccia */
 function dimSnap(w){const r0=dimSnap0(w);if(last.nosnap||!(S.guides||[]).length||r0.type!=='free')return r0;const q=gSnap(w.x,w.y,r0,null);return q?{...q,ref:{x:r1(q.x),y:r1(q.y)}}:r0}
 function dimSnap0(w){const tol=16/V.sc,polys=geom();if(last.nosnap)return{x:r1(w.x),y:r1(w.y),type:'free',ref:{x:r1(w.x),y:r1(w.y)}};let best=null,bd=tol;
@@ -6641,7 +6641,23 @@ function dimSet(id,k,val,end){const dm=(S.dims||[]).find(x=>x.id===id),G=dm&&dim
   const sg=Math.sign(G.T[k+1]-G.T[k])||1,i=end?k+1:k,m=end?dv*sg:-dv*sg;pushUndo();const ok=moveRef(dm.r[i],{x:G.d.x*m,y:G.d.y*m},G.d);changed();return ok}
 function dimAt(sx,sy){const polys=geom();let best=null,bd=12;for(const dm of S.dims||[]){if(!lyE('q',dm))continue;const G=dimGeo(dm,polys);if(!G)continue;const i0=G.T.indexOf(Math.min(...G.T)),i1=G.T.indexOf(Math.max(...G.T)),a=toS(G.Q[i0].x,G.Q[i0].y),b=toS(G.Q[i1].x,G.Q[i1].y);
     const L=Math.hypot(b.x-a.x,b.y-a.y)||1,t=Math.max(0,Math.min(1,((sx-a.x)*(b.x-a.x)+(sy-a.y)*(b.y-a.y))/(L*L))),d=Math.hypot(a.x+(b.x-a.x)*t-sx,a.y+(b.y-a.y)*t-sy)-4;if(d<bd){bd=d;best=dm}}return best}
-function openDim(id){const dm=(S.dims||[]).find(x=>x.id===id);if(!dm)return;if(P&&P.mode!=='dim')closePanel(true);P={mode:'dim',id};const G=dimGeo(dm);
+function simDim(btn,d0){const D=(S.dims||[]).filter(d=>lyV('q',d)),ek=d=>(d.end||'tick')+'|'+(d.col||''),L={all:D,st:D.filter(d=>ek(d)===ek(d0)),dir:D.filter(d=>(d.dir||'al')===(d0.dir||'al'))};
+  const opts=[['all',`Tutte le quote visibili (${L.all.length})`],['st',`Stesso colore e fine (${L.st.length})`],['dir',`Stessa direzione: ${QDIR[d0.dir||'al']} (${L.dir.length})`],['one','Solo questa']];
+  pickOpt(btn,opts,null,v=>{DSEL.clear();if(v!=='one')L[v].forEach(d=>{if(d.id!==d0.id)DSEL.add(d.id)});selDim=d0.id;render();openDim(d0.id);if(v!=='one')flash(`${DSEL.size+1} quote selezionate: 🗑 le elimina, le Proprietà le cambiano insieme`)})}
+function openDimMulti(id){const ids=[id,...DSEL],ds=(S.dims||[]).filter(d=>ids.includes(d.id));if(P&&P.mode!=='dim')closePanel(true);P={mode:'dim',id};const d0=ds.find(d=>d.id===id)||ds[0];
+  $('panel').innerHTML=`<div class="hd" id="pHd">📐 ${ds.length} quote selezionate</div><div class="bd"><span class="lbl">Distanza della linea (vale per tutte)</span><div style="display:flex;gap:6px;align-items:center"><input id="dOffM" type="number" inputmode="decimal" placeholder="come sono" style="width:110px;height:36px"> cm <button class="b" id="dOffA">Applica</button></div>
+    <span class="lbl">Fine quota</span><div class="seg wrap">${DIMEND.map(([k,n])=>`<button class="b ${ds.every(d=>(d.end||'tick')===k)?'on':''}" data-qe="${k}">${n}</button>`).join('')}</div>
+    <span class="lbl">Colore</span><div class="seg wrap">${TXCOL.map(([c,n])=>`<button class="b ${ds.every(d=>(d.col||'')===c)?'on':''}" data-qc="${c}" style="gap:6px">${c?`<i style="width:14px;height:14px;border-radius:4px;background:${c};border:1px solid #8888;display:inline-block"></i>`:''}${n}</button>`).join('')}</div>
+    <button class="b" id="qOne" style="width:100%">Solo la quota toccata</button></div>
+    <div class="ft"><button class="b warn" id="qDel">🗑 Elimina tutte (${ds.length})</button><button class="b on" id="pOk">OK</button></div>`;
+  $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;render();openDim(id)};
+  $('panel').querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{pushUndo();ds.forEach(d=>d.end=b.dataset.qe);changed();re()});
+  $('panel').querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>{pushUndo();ds.forEach(d=>{if(b.dataset.qc)d.col=b.dataset.qc;else delete d.col});changed();re()});
+  $('dOffA').onclick=()=>{const v=num($('dOffM').value);if(isNaN(v)){flash('Scrivi la distanza');return}pushUndo();ds.forEach(d=>d.off=v);changed();re()};
+  $('qOne').onclick=()=>{DSEL.clear();render();openDim(id)};
+  $('pOk').onclick=()=>{selDim=null;DSEL.clear();closePanel(true);render()};
+  $('qDel').onclick=()=>{pushUndo();S.dims=S.dims.filter(x=>!ids.includes(x.id));selDim=null;DSEL.clear();closePanel(true);changed();updBar();flash(ids.length+' quote eliminate · ↶ le rimette')}}
+function openDim(id){if(DSEL.size&&selDim===id){openDimMulti(id);return}const dm=(S.dims||[]).find(x=>x.id===id);if(!dm)return;if(P&&P.mode!=='dim')closePanel(true);P={mode:'dim',id};const G=dimGeo(dm);
   const segs=G?G.V.map((v,k)=>`<div style="display:flex;gap:4px;align-items:center;padding:2px 0"><span style="width:22px;opacity:.6">${k+1}</span><input data-dv="${k}" type="number" inputmode="decimal" step="0.1" value="${r1(v)}" style="width:86px;height:36px"> cm
     <button class="b k" data-dm="${k}" data-de="0" title="Sposta l'estremo di inizio">◀</button><button class="b k" data-dm="${k}" data-de="1" title="Sposta l'estremo di fine">▶</button></div>`).join(''):'<div>Quota senza riferimenti</div>';
   $('panel').innerHTML=`<div class="hd" id="pHd">📐 Quota</div><div class="bd"><span class="lbl">Direzione</span><div class="seg wrap">${Object.entries(QDIR).map(([k,n])=>`<button class="b ${dm.dir===k?'on':''}" data-qdir="${k}">${n}</button>`).join('')}</div>
@@ -6649,13 +6665,13 @@ function openDim(id){const dm=(S.dims||[]).find(x=>x.id===id);if(!dm)return;if(P
     ${dm.r.length>2?`<div class="seg"><button class="b ${dm.tot?'on':''}" id="dTot">Totale: ${dm.tot?'sì':'no'}</button></div>`:''}<span class="lbl">Distanza della linea</span><div style="display:flex;gap:6px;align-items:center"><input id="dOff" type="number" inputmode="decimal" value="${r1(+dm.off||0)}" style="width:86px;height:36px"> cm</div>
     <span class="lbl">Fine quota</span><div class="seg wrap">${DIMEND.map(([k,n])=>`<button class="b ${(dm.end||'tick')===k?'on':''}" data-qe="${k}">${n}</button>`).join('')}</div>
     <span class="lbl">Colore</span><div class="seg wrap">${TXCOL.map(([c,n])=>`<button class="b ${(dm.col||'')===c?'on':''}" data-qc="${c}" style="gap:6px">${c?`<i style="width:14px;height:14px;border-radius:4px;background:${c};border:1px solid #8888;display:inline-block"></i>`:''}${n}</button>`).join('')}</div>
-    <button class="b" id="qAll" style="width:100%">Usa fine e colore per tutte le quote</button></div>
+    <button class="b" id="qSim" style="width:100%">🟰 Uguali · seleziona le quote simili</button></div>
     <div class="ft"><button class="b warn" id="qDel">🗑 Elimina</button><button class="b on" id="pOk">OK</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;render();openDim(id)};
   $('panel').querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{pushUndo();dm.end=b.dataset.qe;last.dimend=dm.end;save();changed();re()});
   $('panel').querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>{pushUndo();if(b.dataset.qc)dm.col=b.dataset.qc;else delete dm.col;last.dimcol=dm.col||'';save();changed();re()});
-  $('qAll').onclick=()=>{pushUndo();for(const d of S.dims){d.end=dm.end||'tick';if(dm.col)d.col=dm.col;else delete d.col}changed();flash('Fine e colore applicati a '+S.dims.length+' quote');re()};
-  $('pOk').onclick=()=>{selDim=null;closePanel(true);render()};$('qDel').onclick=()=>{pushUndo();S.dims=S.dims.filter(x=>x.id!==id);selDim=null;closePanel(true);changed()};
+  $('qSim').onclick=()=>simDim($('qSim'),dm);
+  $('pOk').onclick=()=>{selDim=null;closePanel(true);render()};$('qDel').onclick=()=>{pushUndo();S.dims=S.dims.filter(x=>x.id!==id);selDim=null;DSEL.clear();closePanel(true);changed()};
   $('panel').querySelectorAll('[data-qdir]').forEach(b=>b.onclick=()=>{pushUndo();dm.dir=b.dataset.qdir;if(dm.dir==='mu')dm.eid=muEid(dm.r);if(dm.dir==='mu'&&!dm.eid){dm.dir='al';flash('Nessun muro vicino: quota allineata ai punti')}changed();re()});
   $('panel').querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{const k=+b.dataset.dm,inp=$('panel').querySelector(`[data-dv="${k}"]`),v=+String(inp.value).replace(',','.');if(!dimSet(id,k,v,b.dataset.de==='1'))flash('Non riesco a spostare quell\'estremo');else flash(`Misura portata a ${fmt(v)} cm`);re()});
   if($('dTot'))$('dTot').onclick=()=>{pushUndo();dm.tot=!dm.tot;changed();re()};
