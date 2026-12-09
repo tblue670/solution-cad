@@ -177,7 +177,13 @@ input[type=range]{width:100%}
 #efab button.u,#fab button.u{border-color:var(--mut);color:var(--mut);font-size:19px}
 #kp{position:fixed;left:12px;bottom:72px;width:272px;background:var(--surf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:36;display:none;touch-action:none}
 #kp .hd{padding:9px 12px;font-weight:600;font-size:14px;border-bottom:1px solid var(--bd);cursor:move;display:flex;align-items:center}
-#kp .hd span{flex:1}#kp .kpTb{display:flex;gap:4px}#kp .kpTb button{border:0;background:none;padding:6px 12px;border-radius:8px;font:inherit;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer}#kp .kpTb button.on{background:var(--acc);color:#fff}#kp .hd{gap:4px}
+#kp .hd span{flex:1}
+#kp .grip{color:var(--mut);font-size:15px;letter-spacing:-3px;margin-right:4px;flex:0 0 auto!important;cursor:move}
+#kp.min{width:auto;border-radius:24px;background:var(--acc);border-color:var(--acc)}
+#kp .pill{display:flex;align-items:center;gap:8px;padding:9px 16px;color:#fff;font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+#kpIdle{position:fixed;z-index:35;display:none;width:52px;height:38px;border-radius:20px;border:1px solid var(--bd);background:#c9ced6;color:#555;font-size:19px;align-items:center;justify-content:center;opacity:.8;cursor:default}
+#pfab,#fKp,#efKp{display:none!important}
+@media (max-width:599px){#kp:not(.min){left:0!important;right:0!important;width:auto!important;top:auto!important;border-radius:14px 14px 0 0}#kp .keys .b{height:40px}#kp .grip{display:none}#kpIdle{display:none!important}}#kp .kpTb{display:flex;gap:4px}#kp .kpTb button{border:0;background:none;padding:6px 12px;border-radius:8px;font:inherit;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer}#kp .kpTb button.on{background:var(--acc);color:#fff}#kp .hd{gap:4px}
 #kp .x{border:0;background:none;font-size:18px;width:32px;height:28px;cursor:pointer;color:var(--mut)}
 #kp .flds{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0}
 #kp .fld{flex:1 1 88px;min-width:0;border:2px solid var(--bd);border-radius:9px;padding:4px 8px;cursor:pointer;background:var(--surf);color:var(--ink);text-align:left;font-family:inherit}
@@ -528,7 +534,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="mSet" class="dd">
   <div class="mg">Tablet e dito</div>
   <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>
-  <button class="b" id="sLsm">⌨ Misura dopo il tratto <small id="sLsmT"></small></button>
+  <button class="b" id="sLsm" style="display:none">⌨ Misura dopo il tratto <small id="sLsmT"></small></button>
   <button class="b" id="sTop" style="display:none">☰ Barra in alto <small id="sTopT"></small></button>
   <button class="b" id="sUi" style="display:none">▦ Disposizione comandi <small id="sUiT"></small></button>
   <button class="b" id="sBar" style="display:none">▭ Comandi della selezione <small id="sBarT"></small></button>
@@ -570,7 +576,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="mmenu"></div>
 <div id="cbox"></div>
 <div id="lib"></div>
-<div id="kp"></div>
+<div id="kp"></div><div id="kpIdle" title="La bolla dei numeri si accende quando selezioni o disegni">⌨</div>
 
 <script>/* polygon-clipping 0.15.7 · MIT License · Mike Fogel (github.com/mfogel/polygon-clipping) · operazioni booleane sui poligoni */
 !function(t,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):(t="undefined"!=typeof globalThis?globalThis:t||self).polygonClipping=e()}(this,(function(){"use strict";
@@ -616,7 +622,7 @@ const LS='solutioncad_v01';
 
 /* ---------- dati ---------- */
 let S={nodes:[],edges:[],nid:1,eid:1};
-let last={th:30,h:270,chC:'out',chO:'C',chC30:1};
+let last={th:30,h:270,chC:'out',chO:'C',chC30:1,lsm:'kp',bub42:1};
 const gsz=()=>last.grid===0?0.1:(last.grid||1); // v0.10.6.2: griglia spenta = 1 mm
 let tool='line', sel=new Set(), ortho=true, viewMode='split';
 const V={ox:0,oy:0,sc:0.6};          // pixel per cm
@@ -633,9 +639,9 @@ let selA=new Set();
 const NM=()=>{const m={};for(const n of S.nodes)m[n.id]=n;return m};
 const edgeById=id=>S.edges.find(e=>e.id===id);
 function save(){try{localStorage.setItem(LS,JSON.stringify({S,last,ortho,viewMode,dark}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.S){S=d.S;setTimeout(flBtn,0);last=d.last||last;if(!last.chC30){last.chC30=1;if(last.chC==='in')last.chC='out'}ortho=d.ortho!==false;viewMode=d.viewMode||viewMode;dark=!!d.dark;return true}}catch(e){}return false}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.S){S=d.S;setTimeout(flBtn,0);last=d.last||last;if(!last.chC30){last.chC30=1;if(last.chC==='in')last.chC='out'}if(!last.bub42){last.bub42=1;last.lsm='kp'}ortho=d.ortho!==false;viewMode=d.viewMode||viewMode;dark=!!d.dark;return true}}catch(e){}return false}
 function pushUndo(){undo.push(JSON.stringify(S));if(undo.length>150)undo.shift();redo=[]}
-function doUndo(){if(PMV){PMV=null;setTimeout(pfabUpd,0)}if(EL&&EL.dp&&EL.dp.a){EL.dp=null;renderElev();updBar();return}if(EL&&EL.dp&&EL.dp.pts&&EL.dp.pts.length){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null;renderElev();updBar();return}if(CMD&&undo.length<=CMD.undoLen)return;if(draw&&undoPoint())return;const cid=P&&P.mode==='cal'?P.id:null;if(KP)kpClose();if(P&&P.mode!=='print')closePanel(false);if(draw)finishChain(false);if(!undo.length)return;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());sel.clear();selA.clear();changed();if(cid&&calById(cid))openCal(cid)}
+function doUndo(){if(PMV){const z=!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y&&!PMV.det;if(KP&&KP.pmv){KP.onX=null;kpClose()}PMV=null;if(z)undo.pop();setTimeout(pfabUpd,0)}if(EL&&EL.dp&&EL.dp.a){EL.dp=null;renderElev();updBar();return}if(EL&&EL.dp&&EL.dp.pts&&EL.dp.pts.length){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null;renderElev();updBar();return}if(CMD&&undo.length<=CMD.undoLen)return;if(draw&&undoPoint())return;const cid=P&&P.mode==='cal'?P.id:null;if(KP)kpClose();if(P&&P.mode!=='print')closePanel(false);if(draw)finishChain(false);if(!undo.length)return;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());sel.clear();selA.clear();changed();if(cid&&calById(cid))openCal(cid)}
 function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());sel.clear();changed()}
 /* v0.10.30 · un'area legata a un locale che non esiste più (diviso da un tramezzo o da una linea) passa ai locali nati dentro di lei:
    la prima resta, per le altre nasce una copia con gli stessi strati e finiture. Se non c'è nessun locale dentro resta libera dove era. */
@@ -1061,7 +1067,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
         for(const a of S.areas||[]){if(!PMV.A.has(a.id))continue;const p0=PMV.AP0[a.id]||areaPoly(a);const P2=p0.map(q=>toS(q.x+ox,q.y+oy));g.beginPath();P2.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.stroke()}
         const c0=toS(PMV.H0.x+ox,PMV.H0.y+oy);g.setLineDash([]);g.fillStyle='#0f9d58';g.font='700 12px system-ui';g.fillText(String(k),c0.x+10,c0.y-8);g.setLineDash([7,5])}g.restore();
       const Lc=Math.hypot(C.D.x,C.D.y),e1=toS(PMV.H0.x+C.D.x*C.n,PMV.H0.y+C.D.y*C.n);label(Math.max(90,Math.min(innerWidth-90,e1.x)),e1.y+34,'⧉ '+C.n+' × '+fmt(Math.round(Lc*10)/10)+' cm','#0f9d58')}
-    if(KP&&KP.pmv&&!PMV.lock){const dl=pmDirList(PMV),dk=PMV.dir;for(const it of dl){const on=dk&&Math.abs(dk.x-it.d.x)<1e-6&&Math.abs(dk.y-it.d.y)<1e-6;const w={x:it.w.x+(PMV.cpv?0:PMV.De.x),y:it.w.y+(PMV.cpv?0:PMV.De.y)};dcAdd(w,it.d,it.o*V.sc+30,on,it)}DIRC.cb=h=>{if(KP&&KP.pmDir)KP.pmDir(h.data)}}
+    if(false){const dl=pmDirList(PMV),dk=PMV.dir;for(const it of dl){const on=dk&&Math.abs(dk.x-it.d.x)<1e-6&&Math.abs(dk.y-it.d.y)<1e-6;const w={x:it.w.x+(PMV.cpv?0:PMV.De.x),y:it.w.y+(PMV.cpv?0:PMV.De.y)};dcAdd(w,it.d,it.o*V.sc+30,on,it)}DIRC.cb=h=>{if(KP&&KP.pmDir)KP.pmDir(h.data)}}
     if(PMV.lock){g.save();g.strokeStyle='rgba(15,157,88,.45)';g.setLineDash([3,4]);g.lineWidth=1.2;g.beginPath();g.arc(H0s.x,H0s.y,PMV.lock*V.sc,0,7);g.stroke();g.restore()}
     const L=Math.hypot(PMV.De.x,PMV.De.y);if(PMV.lock){const an=((Math.round(-Math.atan2(PMV.De.y,PMV.De.x)*180/Math.PI)%360)+360)%360,lx=Math.max(90,Math.min(innerWidth-90,H.x));label(lx,H.y+34,(PMV.copy?'⧉ copia · ':'')+'🔒 '+fmt(PMV.lock)+' cm · '+an+'°','#0f9d58')}else if(L>0.4){const lx=Math.max(90,Math.min(innerWidth-90,H.x)),ly=H.y+34;label(lx,ly,(PMV.copy?'⧉ copia · ':'provvisorio · ')+fmt(Math.round(L))+' cm','#0f9d58')}}
   setTimeout(pfabUpd,0);
@@ -1273,12 +1279,20 @@ function placeByLen(L,deg){
 
 /* ---------- tastierino ---------- */
 let KP=null,kpPos=null;
+/* v0.10.42 (Silvio 09/12): BOLLA NUMERICA unica e flottante. Si accende da sola quando selezioni o disegni,
+   la sposti dalla maniglia ⠿ (posizione ricordata a parte per tablet verticale e orizzontale), ▾ la riduce a pillola.
+   Sostituisce bollino ⌨, ⌨ vicino al dito, striscia misura, ⌨ del prospetto e cerchi verdi di Sposta. */
+const BUB={sup:null,op:0};
+const kpOr=()=>innerWidth>innerHeight?'h':'v',kpPhone=()=>innerWidth<600;
+function kpPosLoad(){const p=(last.kpP||{})[kpOr()];kpPos=p?{x:Math.max(0,Math.min(innerWidth-80,p.x)),y:Math.max(54,Math.min(innerHeight-80,p.y))}:null}
+function kpIdleUpd(){const el=$('kpIdle');if(!el)return;const on=!KP&&!kpPhone()&&!P&&!VO&&!(typeof SV!=='undefined'&&SV&&SV.on)&&$('cv')&&document.body.contains($('cv'));if(!on){el.style.display='none';return}
+  el.style.display='flex';if(kpPos){el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'}else{el.style.left='12px';el.style.top='auto';el.style.bottom=getComputedStyle($('kp')).bottom}}
 const num=v=>parseFloat(String(v).replace(',','.'));
-function kpOpen(cfg){lsHide();KP=cfg;setTimeout(render,0);KP.act=0;KP.msg='';KP.fields.forEach(f=>f.fresh=!!f.val);renderKp();$('kp').style.display='block';kpPlace()}
+function kpOpen(cfg){lsHide();KP=cfg;kpPosLoad();if(BUB.op)KP.auto=1;setTimeout(render,0);KP.act=0;KP.msg='';KP.fields.forEach(f=>f.fresh=!!f.val);renderKp();$('kp').style.display='block';kpPlace()}
 
 /* tiene in vista, accanto al tastierino, l'elemento su cui si lavora e la sua anteprima */
 function kpKeepVisible(){
-  if(!KP)return;const el=$('kp'),pr=$('plan').getBoundingClientRect(),N=NM(),pts=[];
+  if(!KP||KP.auto)return;const el=$('kp'),pr=$('plan').getBoundingClientRect(),N=NM(),pts=[];
   if(KP.mode==='draw'&&draw&&N[draw.cur])pts.push(N[draw.cur]);
   if(KP.mode==='edit'){const e=edgeById(editId);if(e)pts.push(N[e.a],N[e.b])}
   const pv=kpPreviewSeg();if(pv)pts.push(pv.A,pv.B);
@@ -1301,7 +1315,7 @@ function kpKeepVisible(){
 }
 /* il tastierino si mette dal lato opposto al punto su cui si lavora, per non coprire l'anteprima */
 function kpPlace(){
-  if(kpPos||!KP)return;const el=$('kp'),pr=$('plan').getBoundingClientRect(),N=NM();
+  if(kpPos||!KP)return;const el=$('kp'),pr=$('plan').getBoundingClientRect(),N=NM();if(KP.auto){el.style.left='12px';el.style.top='auto';el.style.bottom='';return}
   let w=null;
   if(KP.mode==='draw'&&draw&&N[draw.cur])w=N[draw.cur];
   else if(KP.mode==='edit'){const e=edgeById(editId);if(e)w={x:(N[e.a].x+N[e.b].x)/2,y:(N[e.a].y+N[e.b].y)/2}}
@@ -1310,35 +1324,40 @@ function kpPlace(){
   el.style.left=left+'px';el.style.top='auto';el.style.bottom='72px';
   kpKeepVisible();
 }
-function kpClose(){KP=null;editId=null;$('kp').style.display='none';render();updBar();if(EL)renderElev()}
+function kpClose(){KP=null;editId=null;$('kp').style.display='none';$('kp').classList.remove('min');render();updBar();if(EL)renderElev();kpIdleUpd()}
+function kpDragOn(hd,el,tap){hd.onpointerdown=ev=>{if(ev.target.closest('#kpX,#kpPr,#kpMin,[data-tab]'))return;if(kpPhone()&&!el.classList.contains('min'))return;const r=el.getBoundingClientRect(),ox=ev.clientX-r.left,oy=ev.clientY-r.top,x0=ev.clientX,y0=ev.clientY;let mv=false;hd.setPointerCapture(ev.pointerId);
+    hd.onpointermove=e2=>{if(!mv&&Math.hypot(e2.clientX-x0,e2.clientY-y0)<6)return;mv=true;kpPos={x:Math.max(0,Math.min(innerWidth-80,e2.clientX-ox)),y:Math.max(54,Math.min(innerHeight-80,e2.clientY-oy))};el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'};
+    hd.onpointerup=()=>{hd.onpointermove=null;hd.onpointerup=null;if(mv&&kpPos){last.kpP=last.kpP||{};last.kpP[kpOr()]={...kpPos};save()}else if(!mv&&tap)tap()}}}
 function renderKp(){
-  if(!KP)return;const el=$('kp');
+  if(!KP)return;const el=$('kp');kpIdleUpd();
+  if(last.kpMin){const f=KP.fields[KP.act]||KP.fields[0],t=KP.tab==='s'||KP.pmv?'Sposta':KP.tab==='m'?'Misura':KP.title;el.classList.add('min');el.innerHTML=`<div class="pill" id="kpHd">⌨ <span>${t}${f&&f.val?' · '+f.val+(/°/.test(f.label)?'°':/cm/.test(f.label)?' cm':''):''}</span><b>▴</b></div>`;
+    if(kpPos){el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'}kpDragOn($('kpHd'),el,()=>{last.kpMin=0;save();renderKp()});render();if(EL)renderElev();return}
+  el.classList.remove('min');
   const tb=KP.tab?kpTabOk():null;
-  let h=`<div class="hd" id="kpHd">${tb?`<span class="kpTb">${tb.map(([k,l])=>`<button class="${KP.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</span><button class="x" id="kpPr" title="Proprietà: tipo, spessore, materiale">☰</button>`:`<span>${KP.title}</span>`}<button class="x" id="kpX" title="Chiudi">✕</button></div><div class="flds ${KP.fcls||''}">`;
+  let h=`<div class="hd" id="kpHd"><span class="grip" title="Trascina per spostare la bolla">⠿⠿</span>${tb?`<span class="kpTb">${tb.map(([k,l])=>`<button class="${KP.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</span><button class="x" id="kpPr" title="Proprietà: tipo, spessore, materiale">☰</button>`:`<span>${KP.title}</span>`}<button class="x" id="kpMin" title="Riduci la bolla">▾</button><button class="x" id="kpX" title="Chiudi">✕</button></div><div class="flds ${KP.fcls||''}">`;
   KP.fields.forEach((f,i)=>{h+=`<button class="fld ${i===KP.act?'on':''}" data-f="${i}"><small>${f.label}</small><b>${f.val||'&nbsp;'}</b></button>`});
   h+=`</div><div class="ext">${KP.extra?KP.extra():''}${KP.msg?`<div class="msg2">${KP.msg}</div>`:''}</div><div class="keys">`;
   for(const k of ['7','8','9','⌫','4','5','6','C','1','2','3','±','0',',','OK'])h+=`<button class="b ${k==='OK'?'ok':''}" data-key="${k}">${k==='OK'?(KP.okLabel||'OK'):k}</button>`;
   h+='</div>';el.innerHTML=h;
   if(kpPos){el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'}
-  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{KP.act=+b.dataset.f;renderKp()});
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const i=+b.dataset.f;if(KP.lazy){KP.lazy();if(!KP)return}KP.act=i;renderKp()});
   el.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>kpKey(b.dataset.key));
-  $('kpX').onclick=()=>{const f=KP&&KP.onX;kpClose();if(f)f()};el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>kpGoTab(b.dataset.tab));if($('kpPr'))$('kpPr').onclick=()=>kpGoTab('p');
+  $('kpX').onclick=()=>{const f=KP&&KP.onX;if(KP&&KP.auto)BUB.sup=KP.supK||null;kpClose();if(f)f()};$('kpMin').onclick=()=>{last.kpMin=1;save();renderKp()};el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>kpGoTab(b.dataset.tab));if($('kpPr'))$('kpPr').onclick=()=>kpGoTab('p');
   if(KP.bind)KP.bind(el);
   render();if(EL)renderElev();if(el.style.display==='block')kpKeepVisible();
-  const hd=$('kpHd');hd.onpointerdown=ev=>{if(ev.target.closest('#kpX,#kpPr,[data-tab]'))return;const r=el.getBoundingClientRect(),ox=ev.clientX-r.left,oy=ev.clientY-r.top;hd.setPointerCapture(ev.pointerId);
-    hd.onpointermove=e2=>{kpPos={x:Math.max(0,Math.min(innerWidth-80,e2.clientX-ox)),y:Math.max(54,Math.min(innerHeight-80,e2.clientY-oy))};el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'};
-    hd.onpointerup=()=>{hd.onpointermove=null}};
+  kpDragOn($('kpHd'),el,null);
 }
 /* v0.10.41 (Silvio 09/12): UN solo tastierino per muro/linea: linguette Misura | Sposta, ☰ apre Proprietà */
 function kpTabOk(){if(sel.size!==1||selA.size||selSt!=null)return null;const e=edgeById([...sel][0]);if(!e)return null;return[['m','Misura'],['s','Sposta']]}
-function kpGoTab(t){if(!KP||KP.tab===t)return;const was=KP.tab,eid=[...sel][0];
+function kpGoTab(t){if(!KP||KP.tab===t)return;const was=KP.tab,eid=[...sel][0],au=KP.auto,sg=KP.selSig;BUB.op=au?1:0;try{kpGoTab0(t,was,eid)}finally{BUB.op=0}if(KP&&au){KP.selSig=sg;KP.supK=sg}pfabUpd();render()}
+function kpGoTab0(t,was,eid){
   if(was==='s'&&PMV){const P=PMV;P.D={x:0,y:0};pmApply();kpClose();pmEnd()}else kpClose();
   if(t==='m')kpEdit(eid);
   else if(t==='s'){const h=pmHandle();if(h){pmStart(h);pmKp()}}
   else if(t==='p'){sel=new Set([eid]);openWhat('edit',null)}
   pfabUpd();render()}
 function kpKey(k){
-  if(!KP)return;const f=KP.fields[KP.act];KP.msg='';
+  if(!KP)return;if(KP.lazy){const g=KP.lazy;g();if(!KP)return;}const f=KP.fields[KP.act];KP.msg='';if(k!=='OK')KP.touched=1;
   if(k==='OK'){KP.ok();return}
   if(k==='C'){f.val='';f.fresh=false}
   else if(k==='⌫'){f.val=f.fresh?'':f.val.slice(0,-1);f.fresh=false}
@@ -1353,9 +1372,9 @@ function kpDraw(nw){
   if(ce){kpCorr(ce.id);return}
   kpAimA=(cursor&&draw&&draw.cur&&NM()[draw.cur]&&!cursor.touch)?Math.atan2(cursor.y-NM()[draw.cur].y,cursor.x-NM()[draw.cur].x):null;
   kpOpen({mode:'draw',title:'Tratto successivo',okLabel:'Metti',
-    fields:[{label:'Lunghezza cm',val:''},{label:'Angolo ° (vuoto = dritto)',val:''}],
-    extra:()=>`${last.lsm==='kp'&&draw&&draw.newEdges.length?'<div class="seg"><button class="b" id="kpToC">✎ Ultimo tratto</button><button class="b on">＋ Tratto nuovo</button></div>':''}<div class="seg">${[[0,'→'],[90,'↑'],[180,'←'],[270,'↓']].map(d=>`<button class="b" data-kd="${d[0]}" title="Metti in questa direzione">${d[1]}</button>`).join('')}</div><div class="seg"><button class="b" id="kpUp">↶ Ultimo punto</button><button class="b" id="kpClose" ${canClose()?'':'disabled'}>🧲 Chiudi</button><button class="b" id="kpEnd">✓ Fine</button></div>`,
-    bind:el=>{if($('kpToC'))$('kpToC').onclick=()=>{const e=edgeById(draw.newEdges[draw.newEdges.length-1]);if(e&&(e.a===draw.cur||e.b===draw.cur))kpCorr(e.id)};el.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>kpDrawOk(+b.dataset.kd));$('kpUp').onclick=()=>{undoPoint();if(KP)renderKp();updBar()};$('kpEnd').onclick=()=>finishChain(true);$('kpClose').onclick=closeFig},
+    fields:[{label:'Lunghezza cm',val:''},{label:'Angolo °',val:''}],
+    extra:()=>`${last.lsm==='kp'&&draw&&draw.newEdges.length?'<div class="seg"><button class="b" id="kpToC">✎ Ultimo tratto</button><button class="b on">＋ Tratto nuovo</button></div>':''}`,
+    bind:el=>{if($('kpToC'))$('kpToC').onclick=()=>{const e=edgeById(draw.newEdges[draw.newEdges.length-1]);if(e&&(e.a===draw.cur||e.b===draw.cur))kpCorr(e.id)};},
     ok:()=>kpDrawOk(null)});
 }
 function kpDrawOk(deg){
@@ -1369,9 +1388,9 @@ function kpDrawOk(deg){
 }
 /* v0.10.28 · tastierino: correggi l'ultimo tratto disegnato (stessa direzione, o angolo scritto) */
 function kpCorr(eid){const e=edgeById(eid);if(!e||!draw)return;const N=NM(),o=N[e.a===draw.cur?e.b:e.a],c=N[draw.cur],L0=Math.hypot(c.x-o.x,c.y-o.y);
-  kpOpen({mode:'draw',title:'Ultimo tratto · lunghezza giusta',okLabel:'Applica',fields:[{label:'Lunghezza cm',val:fmt(Math.round(L0*10)/10)},{label:'Angolo ° (vuoto = com\'è)',val:''}],
+  kpOpen({mode:'draw',title:'Ultimo tratto',okLabel:'Applica',fields:[{label:'Lunghezza cm',val:fmt(Math.round(L0*10)/10)},{label:'Angolo °',val:fmt(Math.round(((-Math.atan2(c.y-o.y,c.x-o.x)*180/Math.PI)+360)%360*10)/10),fresh:true}],
     extra:()=>`<div class="seg"><button class="b on">✎ Ultimo tratto</button><button class="b" id="kpToN">＋ Tratto nuovo</button></div>`,
-    bind:el=>{$('kpToN').onclick=()=>kpDraw(true)},
+    bind:el=>{$('kpToN').onclick=()=>{const k=KP,au=k&&k.auto,ds=k&&k.dsig;kpDraw(true);if(KP&&au){KP.auto=1;KP.dsig='n:x';KP.keepN=ds;KP.supK='draw'}}},
     ok:()=>{const L=num(KP.fields[0].val),Av=KP.fields[1].val;if(!(L>0)){KP.msg='Scrivi la lunghezza';renderKp();return}
       if(draw.cur===draw.start||!draw.own.includes(draw.cur)){KP.msg='Questo punto è attaccato a un altro: non si sposta';renderKp();return}
       const a=(Av!==''&&!isNaN(num(Av)))?-num(Av)*Math.PI/180:Math.atan2(c.y-o.y,c.x-o.x);
@@ -3441,6 +3460,9 @@ function renderElev(){if(!EL)return;const f=elFace();if(!f)return;const r=ecv.ge
 /* v0.10.34.4: ⌨ e ↶ tondi vicino all'ultimo punto anche nel prospetto */
 function efabUpd(r){const fb=$('efab');if(!fb)return;const d=EL&&EL.dp,q=d&&(d.pts&&d.pts.length?d.pts[d.pts.length-1]:d.a);
   const on=!!(q&&q.u!=null&&['poly','rect','op'].includes(EL.tool)&&lastPT!=='mouse');document.body.classList.toggle('efab-on',on);
+  {const dr=!!(q&&q.u!=null&&['poly','rect','op'].includes(EL.tool)),sk='el:'+EL.tool;if(!dr&&BUB.sup&&BUB.sup.startsWith('el:'))BUB.sup=null;
+   if(dr&&!KP&&BUB.sup!==sk&&!fb._bub){fb._bub=1;setTimeout(()=>{fb._bub=0;if(!KP&&EL&&EL.dp){BUB.op=1;try{$('eKp').click()}finally{BUB.op=0}if(KP){KP.auto=1;KP.supK=sk}}},0)}
+   if(!dr&&KP&&KP.auto&&KP.supK&&KP.supK.startsWith('el:'))setTimeout(()=>{if(KP&&KP.auto&&KP.supK&&KP.supK.startsWith('el:'))kpClose()},0)}
   if(!on){if(fb.style.display!=='none'){fb.style.display='none';updBar()}return}const was=fb.style.display==='flex';fb.style.display='flex';const p=eS(q.u,q.v),w=fb.offsetWidth||98,h=fb.offsetHeight||46;
   let x=p.x+28,y=p.y+28;if(x+w>r.width-4)x=p.x-28-w;if(y+h>r.height-4)y=p.y-28-h;fb.style.left=Math.max(4,x)+'px';fb.style.top=Math.max(4,y)+'px';if(!was)updBar()}
 function drawElev0(f,r,dpr){
@@ -3621,9 +3643,8 @@ function kpCampo(f){return{extra:()=>zoneList(f).length>1?`<div class="seg"><but
   bind:()=>{const b=$('kpCmp');if(b)b.onclick=()=>slPick(b,zoneList(f).map((c,i)=>({c,t:campoName(f,c),on:Math.abs(c.a-KP.cmp.a)<0.01&&Math.abs(c.b-KP.cmp.b)<0.01})),it=>{KP.cmp=it.c;if(EL)EL.cmp=it.c;renderKp();renderElev()})}}}
 function kpRect(){const f=elFace();const C=zoneList(f),c0=EL.cmp&&C.find(c=>Math.abs(c.a-EL.cmp.a)<0.01&&Math.abs(c.b-EL.cmp.b)<0.01);const dz=EL.dp&&EL.dp.a?zoneFor(f,EL.dp.a.u,EL.dp.a.u):null;kpOpen({mode:'erect',cmp:dz||c0||C.filter(c=>c.z&&!c.op).sort((p,q)=>(q.b-q.a)-(p.b-p.a))[0]||C[0],...kpCampo(f),title:(EL.mk==='nic'?'Nicchia':'Rettangolo')+' · misure (cm) · vuoto = non conta',okLabel:'Crea',fields:[{label:'Larghezza',val:''},{label:'Altezza',val:''},{label:'Sinistra',val:''},{label:'Destra',val:''},{label:'Terra',val:''},{label:'Soffitto',val:''}],
   ok:()=>{const R=kpRectVals(f);if(!R){KP.msg=KP.why||'Misure non valide o fuori dalla parete';renderKp();return}kpClose();addWA(rectPts(R),EL.mk==='nic'?'nic':undefined)}})}
-function kpPoly(){kpOpen({mode:'fld',title:'Tratto successivo',okLabel:'Metti',fields:[{label:'Lunghezza cm',val:''},{label:'Angolo ° (vuoto = dritto)',val:''}],
-  extra:()=>`<div class="seg">${[[0,'→'],[90,'↑'],[180,'←'],[270,'↓']].map(d=>`<button class="b" data-ekd="${d[0]}">${d[1]}</button>`).join('')}</div><div class="seg"><button class="b" id="kpEEnd">✓ Fine</button></div>`,
-  bind:el=>{el.querySelectorAll('[data-ekd]').forEach(b=>b.onclick=()=>kpPolyOk(+b.dataset.ekd));$('kpEEnd').onclick=elFinishPoly},ok:()=>kpPolyOk(null)})}
+function kpPoly(){kpOpen({mode:'fld',title:'Tratto successivo',okLabel:'Metti',fields:[{label:'Lunghezza cm',val:''},{label:'Angolo °',val:''}],
+  ok:()=>kpPolyOk(null)})}
 function kpPolyOk(deg){const L=num(KP.fields[0].val),Av=KP.fields[1].val,P2=EL.dp&&EL.dp.pts;
   if(!(L>0)){KP.msg='Scrivi la lunghezza';KP.act=0;renderKp();return}if(!P2||!P2.length){KP.msg='Prima tocca il punto di partenza sulla parete';renderKp();return}
   if(deg==null&&Av!==''&&!isNaN(num(Av)))deg=num(Av);let a=0;if(deg!=null)a=deg*Math.PI/180;else if(P2.length>1){const p=P2[P2.length-2],q=P2[P2.length-1];a=Math.atan2(q.v-p.v,q.u-p.u)}
@@ -4051,8 +4072,8 @@ cv.addEventListener('pointermove',ev=>{
     setCursor(sx,sy,act.touch,null,true);a.pts[act.i]={x:Math.round(cursor.x*10)/10,y:Math.round(cursor.y*10)/10};dirty3d=true;render();
   }
   else if(act.k==='pmv'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;
-    if(!act.started){act.started=true;if(!PMV)pmStart(toW(act.sx,act.sy));act.cw0=toW(act.sx,act.sy);act.D0={...PMV.D};pfabUpd()}
-    const c=fpos(sx,sy,act.touch),w=toW(c.x,c.y),T={x:PMV.H0.x+act.D0.x+(w.x-act.cw0.x),y:PMV.H0.y+act.D0.y+(w.y-act.cw0.y)},q=PMV.lock?pmLock(T):pmSnap(T);PMV.D={x:q.x-PMV.H0.x,y:q.y-PMV.H0.y};pmApply();
+    if(!act.started){act.started=true;const lz=KP&&KP.lazy;if(KP&&!KP.pmv)kpClose();if(!PMV)pmStart(toW(act.sx,act.sy));act.cw0=toW(act.sx,act.sy);act.D0={...PMV.D};if(!KP&&BUB.sup!==bubSig()){BUB.op=1;try{pmKp()}finally{BUB.op=0}if(KP){KP.auto=1;KP.selSig=bubSig();KP.supK=KP.selSig}}pfabUpd()}
+    const c=fpos(sx,sy,act.touch),w=toW(c.x,c.y),T={x:PMV.H0.x+act.D0.x+(w.x-act.cw0.x),y:PMV.H0.y+act.D0.y+(w.y-act.cw0.y)},q=PMV.lock?pmLock(T):pmSnap(T);PMV.D={x:q.x-PMV.H0.x,y:q.y-PMV.H0.y};pmApply();bubLive();
     cursor={x:q.x,y:q.y,type:q.type,touch:act.touch,fx:sx,fy:sy,drag:true};dirty3d=true;render()}
   else if(act.k==='wmove'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;if(!act.started){pushUndo();act.started=true;act.M=wmPlan()}
     const w=toW(sx,sy);wmApply(act.M,w.x-act.w0.x,w.y-act.w0.y,sx,sy);dirty3d=true;render()}
@@ -5073,7 +5094,7 @@ function pmEnd(){if(!PMV)return;if(KP&&KP.pmv){KP.onX=null;kpClose()}PMV.cpv=nul
   if(PMV.copy&&(Math.abs(PMV.De.x)>0.05||Math.abs(PMV.De.y)>0.05)){const P=PMV,Dk={...P.De};P.D={x:0,y:0};pmApply();PMV=null;applyTf(q=>({x:q.x+Dk.x,y:q.y+Dk.y}),true,false,0,{e:P.E,a:P.A});changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}if(!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y){if(PMV.det)mergeNear(PMV.ns);PMV=null;undo.pop();pfabUpd();render();return}const ns=PMV.ns;PMV=null;try{mergeNear(ns)}catch(err){}changed();pfabUpd()}
 function pfabUpd(){const el=$('pfab');if(!el)return;
   if(PMV&&(CMD||tool!=='sel'||sel.size!==PMV.E.size||[...PMV.E].some(id=>!sel.has(id))||selA.size!==PMV.A.size||[...PMV.A].some(id=>!selA.has(id)))){setTimeout(pmEnd,0);el.style.display='none';return}
-  if(!(PMV||pmSelOk())||(act&&act.k==='pmv'&&act.started)||KP){el.style.display='none';return}
+  el.style.display='none';bubAuto();return;
   const h=pmHandle();if(!h){el.style.display='none';return}const H=toS(h.x,h.y),r=$('cv').getBoundingClientRect();let x=r.left+H.x-82,y=r.top+H.y-86;if(x<8)x=r.left+H.x+30;if(y<60)y=r.top+H.y+36;x=Math.min(innerWidth-60,Math.max(8,x));y=Math.min(innerHeight-150,Math.max(60,y));
   el.style.left=x+'px';el.style.top=y+'px';el.style.display='flex'}
 /* v0.10.41 (Silvio 09/12): tastierino leggero = una riga di icone (← ↑ ↓ → 🔒 ⧉); «Copie» solo con ⧉; dopo OK con ⧉ il tastierino resta con gli stessi valori: ogni OK ripete la copia (al posto di Serie) */
@@ -5083,24 +5104,55 @@ function pmDet(on){const P=PMV;if(!P)return;const D=P.D,cp=P.copy,rep=P.rep,lk=P
   if(on){const done=new Set();for(const id of P.E){const e=edgeById(id);if(!e)continue;for(const end of['a','b']){const nid=e[end];if(done.has(nid))continue;done.add(nid);detachEnd(e,end,P.E)}}}
   else mergeNear(P.ns);
   const dir0=P.dir;PMV=null;pmStart(H0);undo.pop();const nw=PMV;for(const k in P)delete P[k];P.dir=dir0;Object.assign(P,nw,{copy:cp,rep,lock:lk,det:on,dir:P.dir});PMV=P;P.D=D;pmApply();changed()}
+const dirDeg=d=>Math.round(((-Math.atan2(d.y,d.x)*180/Math.PI)+360)%360*10)/10,degDir=a=>({x:Math.cos(-a*Math.PI/180),y:Math.sin(-a*Math.PI/180)});
+/* v0.10.42: il verso lo danno il trascinamento o l'angolo scritto (0° = destra, antiorario), come l'angolo del muro */
 function pmKp(pre){const P=PMV;if(!P)return;P.lock=null;const D=P.De,L=Math.round(Math.hypot(D.x,D.y)*10)/10;
   if(pre){P.copy=true;P.rep=true;P.dir=pre.dir}else P.dir=L>0.4?{x:D.x/Math.hypot(D.x,D.y),y:D.y/Math.hypot(D.x,D.y)}:null;
-  const F=[{label:'Distanza cm',val:pre?pre.d:(L>0.4?fmt(L):'')}];if(P.copy)F.push({label:'Copie',val:pre?pre.n:'1'});
-  const nC=()=>P.copy&&KP.fields[1]?Math.max(1,Math.min(200,Math.round(num(KP.fields[1].val)||1))):1;
-  const prev=()=>{const d=num(KP.fields[0].val);if(P.dir&&d>0){const Dk={x:P.dir.x*d,y:P.dir.y*d};if(P.copy){P.D={x:0,y:0};pmApply();P.cpv={D:Dk,n:nC()}}else{P.cpv=null;P.D=Dk;pmApply()}}else{P.cpv=null;P.D={x:0,y:0};pmApply()}dirty3d=true};
-  kpOpen({title:P.rep?'⧉ Ripeti la copia':'Sposta',okLabel:'OK',fields:F,tab:P.rep?null:'s',pmv:1,
-    pmDir:it=>{if(!KP)return;P.dir={x:it.d.x,y:it.d.y};const f=KP.fields[0];if(!(num(f.val)>0)&&it.k>0){f.val=fmt(Math.round(it.k*10)/10);f.fresh=true}KP.act=0;renderKp()},
+  const F=[{label:'Distanza cm',val:pre?pre.d:(L>0.4?fmt(L):'')},{label:'Angolo °',val:P.dir?fmt(dirDeg(P.dir)):''}];if(P.copy)F.push({label:'Copie',val:pre?pre.n:'1'});
+  const nC=()=>P.copy&&KP.fields[2]?Math.max(1,Math.min(200,Math.round(num(KP.fields[2].val)||1))):1;
+  const dirNow=()=>{const v=KP.fields[1].val;if(v!==''&&!isNaN(num(v))){P.dir=degDir(num(v))}return P.dir};
+  const prev=()=>{if(KP.live)return;const d=num(KP.fields[0].val),dr=dirNow();if(dr&&d>0){const Dk={x:dr.x*d,y:dr.y*d};if(P.copy){P.D={x:0,y:0};pmApply();P.cpv={D:Dk,n:nC()}}else{P.cpv=null;P.D=Dk;pmApply()}}else{P.cpv=null;P.D={x:0,y:0};pmApply()}dirty3d=true};
+  kpOpen({title:P.rep?'⧉ Ripeti la copia':'Sposta',okLabel:'OK',fields:F,fcls:P.copy?'f3':'',tab:P.rep?null:'s',pmv:1,
     onX:P.rep?()=>{if(!PMV)return;P.cpv=null;P.D={x:0,y:0};pmApply();PMV=null;undo.pop();pfabUpd();render();flash('Copie finite')}:null,
-    extra:()=>`<div class="seg kpI"><button class="b ${P.copy?'on':''}" id="kpCopy" title="Copia: l'originale resta">⧉</button><button class="b" id="kpLock" title="Blocca la distanza e scegli il verso col dito">🔒</button>${!P.copy&&pmAtt(P)?`<button class="b ${P.det?'on':''}" id="kpDet" title="Stacca dai muri attaccati">⛓</button>`:''}</div>${P.dir?'':'<div class="hint" style="font-size:12px;color:#0f9d58;font-weight:600">Tocca una freccia verde sul disegno</div>'}`,
-    bind:el2=>{const lk=el2.querySelector('#kpLock');if(lk)lk.onclick=()=>{const d=num(KP.fields[0].val);if(!(d>0)){KP.msg='Prima scrivi la distanza';renderKp();return}P.cpv=null;P.lock=d;P.rep=false;kpClose();pfabUpd();render();flash('Distanza bloccata a '+fmt(d)+' cm: trascina la maniglia verso dove vuoi')};
+    extra:()=>`<div class="seg kpI"><button class="b ${P.copy?'on':''}" id="kpCopy" title="Copia: l'originale resta">⧉</button><button class="b ${P.lock?'on':''}" id="kpLock" title="Blocca la distanza e scegli il verso col dito">🔒</button>${!P.copy&&pmAtt(P)?`<button class="b ${P.det?'on':''}" id="kpDet" title="Stacca dai muri attaccati">⛓</button>`:''}</div>${P.lock?`<div class="hint" style="font-size:12px;color:#0f9d58;font-weight:600">🔒 ${fmt(P.lock)} cm: trascina per girare</div>`:''}`,
+    bind:el2=>{const lk=el2.querySelector('#kpLock');if(lk)lk.onclick=()=>{if(P.lock){P.lock=null;renderKp();return}const d=num(KP.fields[0].val);if(!(d>0)){KP.msg='Prima scrivi la distanza';renderKp();return}P.cpv=null;P.lock=d;P.rep=false;renderKp();flash('Distanza bloccata a '+fmt(d)+' cm: trascina verso dove vuoi')};
       const dt=el2.querySelector('#kpDet');if(dt)dt.onclick=()=>{pmDet(!P.det);flash(PMV.det?'Staccato: i muri attaccati restano fermi':'Riattaccato');renderKp()};
-      const cb=el2.querySelector('#kpCopy');if(cb)cb.onclick=()=>{if(!P.copy&&P.det)pmDet(false);P.copy=!P.copy;if(P.copy){if(!KP.fields[1])KP.fields.push({label:'Copie',val:'1',fresh:true})}else{P.cpv=null;KP.fields.length=1;KP.act=0;if(P.rep){P.rep=false;KP.onX=null;KP.title='Sposta';KP.tab='s'}}renderKp()};prev()},
-    ok:()=>{const d=num(KP.fields[0].val);if(!P.dir){KP.msg='Tocca una freccia verde sul disegno';renderKp();return}if(!(d>0)){KP.msg='Scrivi la distanza';renderKp();return}const Dk={x:P.dir.x*d,y:P.dir.y*d};
-      if(P.copy){const n=nC(),sv={d:KP.fields[0].val,n:String(n),dir:{...P.dir}};kpClose();P.cpv=null;P.D={x:0,y:0};pmApply();const E=P.E,A=P.A,H0=P.H0;PMV=null;let r=null;
+      const cb=el2.querySelector('#kpCopy');if(cb)cb.onclick=()=>{if(!P.copy&&P.det)pmDet(false);P.copy=!P.copy;if(P.copy){if(!KP.fields[2])KP.fields.push({label:'Copie',val:'1',fresh:true});KP.fcls='f3'}else{P.cpv=null;KP.fields.length=2;KP.fcls='';if(KP.act>1)KP.act=0;if(P.rep){P.rep=false;KP.onX=null;KP.title='Sposta';KP.tab='s'}}renderKp()};prev()},
+    ok:()=>{const d=num(KP.fields[0].val),dr=dirNow();if(!dr){KP.msg='Trascina verso dove vuoi o scrivi l\'angolo';KP.act=1;renderKp();return}if(!(d>0)){KP.msg='Scrivi la distanza';KP.act=0;renderKp();return}const Dk={x:dr.x*d,y:dr.y*d};
+      if(P.copy){const n=nC(),sv={d:KP.fields[0].val,n:String(n),dir:{...dr}},au=KP.auto,sk=KP.supK;kpClose();P.cpv=null;P.D={x:0,y:0};pmApply();const E=P.E,A=P.A,H0=P.H0;PMV=null;let r=null;
         for(let k=1;k<=n;k++)r=applyTf(q=>({x:q.x+Dk.x*k,y:q.y+Dk.y*k}),true,false,0,{e:E,a:A});changed();
-        if(r&&(r.e.size||r.a.size)){sel.clear();selA.clear();r.e.forEach(id=>sel.add(id));r.a.forEach(id=>selA.add(id));const h={x:H0.x+Dk.x*n,y:H0.y+Dk.y*n};SELTAP=h;pmStart(h);pmKp(sv)}else pfabUpd();
+        if(r&&(r.e.size||r.a.size)){sel.clear();selA.clear();r.e.forEach(id=>sel.add(id));r.a.forEach(id=>selA.add(id));const h={x:H0.x+Dk.x*n,y:H0.y+Dk.y*n};SELTAP=h;pmStart(h);pmKp(sv);if(KP){KP.auto=au;KP.selSig=bubSig();KP.supK=KP.selSig}}else pfabUpd();
         flash((n>1?n+' copie':'Copiato')+' a '+fmt(d)+' cm · OK = ancora, ✕ = basta');return}
       kpClose();P.D=Dk;pmApply();pmEnd();flash('Spostato di '+fmt(d)+' cm')}})}
+/* durante il trascinamento la bolla mostra distanza e angolo veri, senza ricalcolare */
+function bubLive(){if(!KP||!KP.pmv||!PMV)return;const D=PMV.De,L=Math.hypot(D.x,D.y);if(L<0.05)return;const el=$('kp');
+  if(!PMV.lock)KP.fields[0].val=fmt(Math.round(L*10)/10);PMV.dir={x:D.x/L,y:D.y/L};KP.fields[1].val=fmt(dirDeg(PMV.dir));KP.fields[0].fresh=KP.fields[1].fresh=true;
+  const bs=el.querySelectorAll('[data-f] b');if(bs[0])bs[0].textContent=KP.fields[0].val;if(bs[1])bs[1].textContent=KP.fields[1].val;if(el.classList.contains('min')){const sp=el.querySelector('.pill span');if(sp)sp.textContent='Sposta · '+KP.fields[KP.act===1?1:0].val+(KP.act===1?'°':' cm')}}
+/* ---------- accensione automatica della bolla ---------- */
+function bubSig(){return [...sel].join(',')+'|'+[...selA].join(',')}
+function bubLazy(sig){/* aree o più oggetti: la bolla è pronta, lo spostamento parte solo quando la usi (così ↶ resta pulito) */
+  const ats=()=>{const ns=pmNodes(sel);return S.edges.some(e=>!sel.has(e.id)&&(ns.has(e.a)||ns.has(e.b)))};
+  const go=()=>{const k=KP,a=k?k.act:0,cp=k&&k.cp;kpClose();const h=pmHandle();if(!h)return;pmStart(h);BUB.op=1;try{pmKp()}finally{BUB.op=0}if(!KP)return;KP.auto=1;KP.selSig=sig;KP.supK=sig;KP.act=a;if(cp){const b=$('kpCopy');if(b)b.click()}};
+  kpOpen({title:'Sposta',okLabel:'OK',fields:[{label:'Distanza cm',val:''},{label:'Angolo °',val:''}],tab:null,auto:1,selSig:sig,supK:sig,lazy:go,
+    extra:()=>`<div class="seg kpI"><button class="b" id="kpCopy" title="Copia: l'originale resta">⧉</button><button class="b" id="kpLock" title="Blocca la distanza e scegli il verso col dito">🔒</button>${sel.size&&ats()?'<button class="b" id="kpDet" title="Stacca dai muri attaccati">⛓</button>':''}</div>`,
+    bind:el=>{for(const id of['kpLock','kpDet']){const b=el.querySelector('#'+id);if(b)b.onclick=()=>{go();const b2=$(id);if(b2)b2.click()}}const c=el.querySelector('#kpCopy');if(c)c.onclick=()=>{KP.cp=1;go()}},
+    ok:()=>{go();if(KP&&KP.ok)KP.ok()}})}
+function bubAuto(){if(EL||VO||(typeof SV!=='undefined'&&SV&&SV.on)){kpIdleUpd();return}
+  if(tool==='line'&&draw&&draw.cur!=null&&!CMD){if(BUB.sup==='draw'){kpIdleUpd();return}
+    const le=draw.newEdges.length?edgeById(draw.newEdges[draw.newEdges.length-1]):null,lastE=le&&(le.a===draw.cur||le.b===draw.cur)?le:null,want=(lastE?'c'+lastE.id:'n')+':'+draw.cur+':'+draw.newEdges.length;
+    if(KP&&!KP.auto&&KP.mode!=='draw'){return}
+    if(KP&&KP.auto&&KP.dsig===want)return;if(KP&&KP.auto&&KP.mode==='draw'&&KP.dsig&&KP.dsig.startsWith('n:')&&KP.keepN===want)return;
+    BUB.op=1;try{if(lastE)kpCorr(lastE.id);else kpDraw(true)}finally{BUB.op=0}if(KP){KP.auto=1;KP.dsig=want;KP.supK='draw'}return}
+  if(BUB.sup==='draw')BUB.sup=null;
+  if(KP&&KP.auto&&KP.mode==='draw'){kpClose();return}
+  const ok=tool==='sel'&&(PMV||pmSelOk()),sig=ok?bubSig():null;
+  if(KP&&KP.auto&&KP.selSig&&KP.selSig!==sig){if(PMV&&KP.pmv){KP.onX=null}kpClose()}
+  if(!ok){BUB.sup=null;kpIdleUpd();return}
+  if(BUB.sup&&BUB.sup!==sig)BUB.sup=null;
+  if(KP||BUB.sup===sig||(act&&act.k==='pmv'&&act.started)){kpIdleUpd();return}
+  if(PMV){BUB.op=1;try{pmKp()}finally{BUB.op=0}if(KP){KP.auto=1;KP.selSig=sig;KP.supK=sig}return}
+  if(kpTabOk()){BUB.op=1;try{kpEdit([...sel][0])}finally{BUB.op=0}if(KP){KP.auto=1;KP.selSig=sig;KP.supK=sig}return}
+  bubLazy(sig)}
 function wmPlan(){const N=NM(),SE=S.edges.filter(e=>sel.has(e.id)&&N[e.a]&&N[e.b]),ids=new Set();SE.forEach(e=>{ids.add(e.a);ids.add(e.b)});
   const P0={};ids.forEach(id=>P0[id]={x:N[id].x,y:N[id].y});const M={P0,ids:[...ids],one:null};
   if(SE.length===1){const e=SE[0],A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,t={x:(B.x-A.x)/L,y:(B.y-A.y)/L},sl={};let att=false;
@@ -6894,11 +6946,11 @@ document.addEventListener('keydown',e=>{
   if(KP){const k=e.key;
     if(/^[0-9]$/.test(k)){kpKey(k);e.preventDefault();return}
     if(k===','||k==='.'){kpKey(',');e.preventDefault();return}
-    if(k==='Backspace'||k==='Delete'){kpKey('⌫');e.preventDefault();return}
+    if((k==='Backspace'||k==='Delete'||k==='Enter')&&KP.auto&&!KP.touched){}else if(k==='Backspace'||k==='Delete'){kpKey('⌫');e.preventDefault();return}
     if(k==='-'){kpKey('±');e.preventDefault();return}
-    if(k==='Enter'){kpKey('OK');e.preventDefault();return}
+    if(k==='Enter'&&!(KP.auto&&!KP.touched)){kpKey('OK');e.preventDefault();return}
     if(k==='Tab'){KP.act=(KP.act+1)%KP.fields.length;renderKp();e.preventDefault();return}
-    if(k==='Escape'){kpClose();e.preventDefault();return}}
+    if(k==='Escape'){const au=KP.auto;if(au)BUB.sup=KP.supK||null;kpClose();e.preventDefault();if(!au)return}}
   if((e.key==='Backspace')&&tool==='line'&&draw){e.preventDefault();undoPoint();updBar();return}
   if(LSTR&&!KP&&tool==='line'&&draw&&last.lsm!=='kp'){const k=e.key;
     if(/^[0-9]$/.test(k)){lsKey(k);e.preventDefault();return}
@@ -6918,8 +6970,8 @@ document.addEventListener('keydown',e=>{
     if((e.key==='w'||e.key==='W')&&!e.ctrlKey){closeElev();return}
     if(!e.ctrlKey&&!e.metaKey)return}
   if(CMD&&!KP){if(e.key==='Escape'){cmdBack();return}if(e.key==='Enter'){$('cbOk').click();return}}
-  if((e.ctrlKey||e.metaKey)&&!KP&&!P){const k=e.key.toLowerCase();if(k==='s'){e.preventDefault();$('bSave').click();return}if(k==='o'){e.preventDefault();$('bOpen').click();return}if(k==='a'){e.preventDefault();startCmd('tutto');return}}
-  if(!CMD&&!KP&&!P&&!e.ctrlKey&&!e.metaKey){const sc={m:'sposta',c:'copia',r:'ruota',t:'taglia',e:'estendi',o:'offset'}[e.key];if(sc){startCmd(sc);return}
+  if((e.ctrlKey||e.metaKey)&&(!KP||KP.auto)&&!P){const k=e.key.toLowerCase();if(k==='s'){e.preventDefault();$('bSave').click();return}if(k==='o'){e.preventDefault();$('bOpen').click();return}if(k==='a'){e.preventDefault();startCmd('tutto');return}}
+  if(!CMD&&(!KP||KP.auto&&!KP.touched)&&!P&&!e.ctrlKey&&!e.metaKey){const sc={m:'sposta',c:'copia',r:'ruota',t:'taglia',e:'estendi',o:'offset'}[e.key];if(sc){startCmd(sc);return}
     const op={p:'bat',f:'f1',v:'vano'}[e.key];if(op){startOp(op);return}
     if(e.key==='w'||e.key==='W'){openElev();return}
     if(!(tool==='line'&&draw)){const vw={'1':'plan','2':'split','3':'3d'}[e.key];if(vw){setView(vw);return}if(e.key==='0'){fit();fit3d();return}}}
@@ -6930,7 +6982,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='l'||e.key==='L')setTool('line');
   else if(e.key==='s'||e.key==='S')setTool('sel');
 });
-addEventListener('resize',()=>{render();resize3d();barOvf();if(EL)layoutElev(false);if(SZ.open){document.body.classList.toggle('sz-col',innerHeight>innerWidth);requestAnimationFrame(()=>{render();SZ.view=null;szRender()})}});
+addEventListener('resize',()=>{kpPosLoad();if(KP)renderKp();kpIdleUpd();render();resize3d();barOvf();if(EL)layoutElev(false);if(SZ.open){document.body.classList.toggle('sz-col',innerHeight>innerWidth);requestAnimationFrame(()=>{render();SZ.view=null;szRender()})}});
 document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return; /* v0.10.20.1: i campi di testo (nome del piano, cartiglio) usano la tastiera normale */
   e.preventDefault();i.blur();const lbl=(i.previousElementSibling&&i.previousElementSibling.textContent)||'Valore';
   kpOpen({mode:'fld',title:lbl,okLabel:'OK',fields:[{label:lbl,val:i.value}],ok:()=>{i.value=KP.fields[0].val;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));kpClose()}})},true);
