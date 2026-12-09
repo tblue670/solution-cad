@@ -371,7 +371,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.36</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.36.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -865,7 +865,7 @@ function rooms(){
     if(CPF){const eds=new Set(cyc.map(c=>c.e.id)),cps=CPF.filter(c=>c.low&&eds.has(c.w.eid));if(cps.length){const rg=Q=>{const r=Q.map(q=>[q.x,q.y]);r.push(r[0]);return[r]};
       const D=pcDiff([rg(net)],cps.map(c=>rg(c.pts)));const r0=res[res.length-1];r0.area=mpArea(D)/10000;r0.cpA=Math.abs(An)/10000-r0.area;
       if(D.length===1&&D[0].length===1)r0.netCp=D[0][0].slice(0,-1).map(([x,y])=>({x,y}))}}
-    /* v0.10.36 (Silvio 08/12): sotto i vani liberi il pavimento del locale continua fino a metà spessore del muro */
+    /* v0.10.36.1 (Silvio 08/12): sotto i vani liberi il pavimento del locale continua fino a metà spessore del muro */
     {const r0=res[res.length-1],VO=(S.ops||[]).filter(o=>o.ty==='vano');if(VO.length){const strips=[];
       cyc.forEach((c,k)=>{if(c.e.kind!=='wall')return;const ln=lines[k],e=c.e,L=Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y),fwd=e.a===c.u;
         for(const o of VO){if(o.eid!==e.id)continue;const w=Math.min(+o.w,L),dd=Math.max(w/2,Math.min(L-w/2,+o.d)),sc=fwd?dd:L-dd,s0=sc-w/2,s1=sc+w/2,d0=ln.d+1,d1=ln.d-e.th/2;
@@ -1387,7 +1387,7 @@ function kpPreviewSeg(){
   }
   return null;
 }
-/* v0.10.36 (Silvio 09/12): Lunghezza e Angolo anche in Proprietà (1 muro o linea) */
+/* v0.10.36.1 (Silvio 09/12): Lunghezza e Angolo anche in Proprietà (1 muro o linea) */
 function edSetLA(q){const eid=q.mId,e=edgeById(eid);if(!e)return;const T0=num(q.mL),an=num(q.mA);
   if(!(T0>0)||isNaN(an)||(Math.abs(T0-q.mL0)<0.05&&Math.abs(an-q.mA0)<0.05))return;
   const N0=NM(),L00=Math.hypot(N0[e.b].x-N0[e.a].x,N0[e.b].y-N0[e.a].y),M0=edgeMeas(e)[0],off=L00-M0.L,fs=M0.f?M0.f.side:null,fx=q.mF||'a',L=T0+off;if(!(L>0))return;
@@ -2289,6 +2289,10 @@ function flash(t){const el=$('cbox');if(CMD){CMD.msg=t;CMD.msgT=Date.now();showC
   el.innerHTML=`<div class="cs">${t}</div>`;el.style.display='flex';clearTimeout(flash.t);flash.t=setTimeout(()=>{if(!CMD)el.style.display='none'},1800)}
 function endCmd(ok){
   if(!CMD)return;if(KP)kpClose();
+  /* v0.10.36.1.1 (Silvio 09/12): le quote fatte restano sempre; con 2 punti segnati e senza posizione la quota si mette da sola a 40 cm, verso l'interno del locale */
+  if(CMD.k==='quota'){const c=CMD,n=c.pts.length;if(n>=2&&(c.step==='qoff'||(c.qm==='ch'&&c.step==='q2'))){const t=qTarget(c),dm={r:c.pts.map(p=>p.ref),dir:t.dir,eid:t.eid,tot:c.qm==='ch'&&n>2};const G=dimGeo({...dm,off:0});
+      if(G){const A=c.pts[0],B=c.pts[n-1],m={x:(A.x+B.x)/2,y:(A.y+B.y)/2},RMq=rooms(),inR=o=>RMq.some(r=>pip(m.x+G.n.x*o,m.y+G.n.y*o,r.net));dm.off=inR(40)?40:inR(-40)?-40:40;pushUndo();newDim(dm);flash('Quota messa a 40 cm dai punti: toccala per cambiare la distanza')}}
+    CMD=null;cursor=null;$('cbox').style.display='none';changed();return}
   if(!ok){S=JSON.parse(CMD.snap);undo.length=Math.min(undo.length,CMD.undoLen??undo.length)}
   CMD=null;cursor=null;$('cbox').style.display='none';changed();
 }
@@ -4909,7 +4913,7 @@ function fzRun(fn,force){if(FZON)return fn();const F=force||FZFORCE,fz=F?F.fz||'
 function fzPrune(){const fz=fzCur();if(fz==='cmp')return;for(const id of [...sel]){const e=edgeById(id);if(e&&!fzKeepE(e,fz))sel.delete(id)}
   const hid=new Set((S.ops||[]).filter(o=>!fzKeepO(o,fz)).map(o=>o.id));if(selOp!=null&&hid.has(selOp))selOp=null;for(const id of [...selOps])if(hid.has(id))selOps.delete(id)}
 function render(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();return r}
-/* v0.10.36 (Silvio 09/12): muro selezionato trascinato col dito o col mouse = SPOSTA senza deformarlo.
+/* v0.10.36.1 (Silvio 09/12): muro selezionato trascinato col dito o col mouse = SPOSTA senza deformarlo.
    1 muro attaccato ad altri: si sposta parallelo a sé stesso e i muri attaccati si allungano/accorciano nella loro direzione.
    1 muro libero o più muri selezionati: si spostano in blocco dove vuoi. */
 let WMV=null;
@@ -6279,7 +6283,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.36',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.36.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
