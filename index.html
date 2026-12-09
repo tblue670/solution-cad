@@ -371,7 +371,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.36.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.37</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -865,7 +865,7 @@ function rooms(){
     if(CPF){const eds=new Set(cyc.map(c=>c.e.id)),cps=CPF.filter(c=>c.low&&eds.has(c.w.eid));if(cps.length){const rg=Q=>{const r=Q.map(q=>[q.x,q.y]);r.push(r[0]);return[r]};
       const D=pcDiff([rg(net)],cps.map(c=>rg(c.pts)));const r0=res[res.length-1];r0.area=mpArea(D)/10000;r0.cpA=Math.abs(An)/10000-r0.area;
       if(D.length===1&&D[0].length===1)r0.netCp=D[0][0].slice(0,-1).map(([x,y])=>({x,y}))}}
-    /* v0.10.36.1 (Silvio 08/12): sotto i vani liberi il pavimento del locale continua fino a metà spessore del muro */
+    /* v0.10.37 (Silvio 08/12): sotto i vani liberi il pavimento del locale continua fino a metà spessore del muro */
     {const r0=res[res.length-1],VO=(S.ops||[]).filter(o=>o.ty==='vano');if(VO.length){const strips=[];
       cyc.forEach((c,k)=>{if(c.e.kind!=='wall')return;const ln=lines[k],e=c.e,L=Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y),fwd=e.a===c.u;
         for(const o of VO){if(o.eid!==e.id)continue;const w=Math.min(+o.w,L),dd=Math.max(w/2,Math.min(L-w/2,+o.d)),sc=fwd?dd:L-dd,s0=sc-w/2,s1=sc+w/2,d0=ln.d+1,d1=ln.d-e.th/2;
@@ -1387,7 +1387,7 @@ function kpPreviewSeg(){
   }
   return null;
 }
-/* v0.10.36.1 (Silvio 09/12): Lunghezza e Angolo anche in Proprietà (1 muro o linea) */
+/* v0.10.37 (Silvio 09/12): Lunghezza e Angolo anche in Proprietà (1 muro o linea) */
 function edSetLA(q){const eid=q.mId,e=edgeById(eid);if(!e)return;const T0=num(q.mL),an=num(q.mA);
   if(!(T0>0)||isNaN(an)||(Math.abs(T0-q.mL0)<0.05&&Math.abs(an-q.mA0)<0.05))return;
   const N0=NM(),L00=Math.hypot(N0[e.b].x-N0[e.a].x,N0[e.b].y-N0[e.a].y),M0=edgeMeas(e)[0],off=L00-M0.L,fs=M0.f?M0.f.side:null,fx=q.mF||'a',L=T0+off;if(!(L>0))return;
@@ -2208,6 +2208,8 @@ function selNodes(){const s=new Set();S.edges.forEach(e=>{if(sel.has(e.id)){s.ad
 const NEEDSEL=['sposta','copia','ruota','specchia','scala','serie'];
 function startCmd(k){
   if(k==='elimina'&&selCp!=null&&!sel.size&&!selA.size){const id=selCp;if(P&&P.mode==='wa'){P=null;$('panel').style.display='none'}pushUndo();S.wa=(S.wa||[]).filter(w=>w.id!==id);selCp=null;dirty3d=true;changed();updBar();flash('Controparete eliminata');return}
+  /* v0.10.37 (Silvio 09/12): il cestino elimina anche la quota o il testo selezionati */
+  if(k==='elimina'&&!sel.size&&!selA.size&&(selDim!=null||selTxt!=null)){const d=selDim,t=selTxt;if(P&&(P.mode==='dim'||P.mode==='txt')){P=null;$('panel').style.display='none'}pushUndo();if(d!=null)S.dims=(S.dims||[]).filter(x=>x.id!==d);if(t!=null)S.txts=(S.txts||[]).filter(x=>x.id!==t);selDim=null;selTxt=null;changed();updBar();flash(d!=null?'Quota eliminata':'Testo eliminato');return}
   if(k==='divarea'&&EL){elDivStart();return} /* v0.10.9.14 (Silvio): ogni comando vale anche nel prospetto */
   if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();$('menu').classList.remove('show');
   if(k==='tutto'){sel=new Set(S.edges.filter(e=>lyE('e',e)).map(e=>e.id));selA=new Set((S.areas||[]).filter(a=>lyE('a',a)).map(a=>a.id));tool='sel';dirty3d=true;render();updBar();return}
@@ -2247,8 +2249,19 @@ function cmdText(){const c=CMD;if(c.k==='quota'||c.k==='mis')return qText(c);if(
   if(c.k==='misura')t='Tocca la linea o il muro da misurare';
   if(c.k==='scala'&&c.step==='base')t='Tocca il punto fisso della scala';
   return t}
+/* v0.10.37 (Silvio 09/12): Annulla nel riquadro del comando toglie solo quello che stai facendo, il comando resta acceso; Fine lo chiude */
+const CMDKEEP=['k','ic','n','qm','qd','ft','ty','st','copy','keep','perp','chain','ns','copies','snap','undoLen','init','mv'];
+function cmdBack(){const c=CMD;if(!c)return;if(KP)kpClose();let I={};try{I=JSON.parse(c.init||'{}')}catch(err){}
+  const now=(()=>{const o={};for(const k in c)if(!CMDKEEP.includes(k)&&k!=='msg'&&k!=='msgT'&&k!=='hov')o[k]=c[k];return JSON.stringify(o)})(),ini=(()=>{const o={};for(const k in I)if(!CMDKEEP.includes(k)&&k!=='msg'&&k!=='msgT'&&k!=='hov')o[k]=I[k];return JSON.stringify(o)})();
+  const selOk=I.step==='sel'&&(sel.size||selA.size)&&c.step!=='sel';
+  if(now!==ini&&!(selOk&&c.step===(c.k==='scala'?'base':firstStep(c.k))&&!(c.pts&&c.pts.length)&&!c.base&&!c.center&&!c.p1)){
+    for(const k of Object.keys(c))if(!CMDKEEP.includes(k))delete c[k];for(const k in I)if(!CMDKEEP.includes(k))c[k]=JSON.parse(JSON.stringify(I[k]));
+    if(c.k==='quota')qStep();if(selOk)c.step=c.k==='scala'?'base':firstStep(c.k);cursor=null;showCbox();render();return}
+  if(undo.length>(c.undoLen??undo.length)){doUndo();if(c.copies)c.copies--;showCbox();render();return}
+  flash('Niente da annullare: Fine chiude il comando')}
 function showCbox(){
   const c=CMD,el=$('cbox');if(!c){el.style.display='none';return}
+  if(!c.init){try{const{snap,...r}=c;c.init=JSON.stringify(r)}catch(err){c.init='{}'}}
   let o='';
   if(['dest'].includes(c.step))o+=`<button class="b" id="cbKp">⌨ Distanza</button>`;
   if(c.step==='ang')o+=`<button class="b" id="cbKp">⌨ Angolo</button>`;
@@ -2271,7 +2284,7 @@ function showCbox(){
   el.style.display='flex';if(cbPos){el.style.left=cbPos.x+'px';el.style.top=cbPos.y+'px';el.style.bottom='auto';el.style.transform='none'}
   {const hd=el.querySelector('.ct');hd.onpointerdown=ev=>{const r=el.getBoundingClientRect(),ox=ev.clientX-r.left,oy=ev.clientY-r.top;hd.setPointerCapture(ev.pointerId);
     hd.onpointermove=e2=>{cbPos={x:Math.max(0,Math.min(innerWidth-120,e2.clientX-ox)),y:Math.max(54,Math.min(innerHeight-80,e2.clientY-oy))};el.style.left=cbPos.x+'px';el.style.top=cbPos.y+'px';el.style.bottom='auto';el.style.transform='none'};hd.onpointerup=()=>{hd.onpointermove=null}}}
-  $('cbNo').onclick=()=>endCmd(false);$('cbOk').onclick=()=>{if(c.step==='sel'){if(!sel.size&&!selA.size){flash('Prima tocca qualcosa');return}c.step=firstStep(c.k);if(c.k==='scala')c.step='base';showCbox();if(c.step==='vals')askVals();render();return}endCmd(true)};
+  $('cbNo').onclick=()=>cmdBack();$('cbOk').onclick=()=>{if(c.step==='sel'){if(!sel.size&&!selA.size){flash('Prima tocca qualcosa');return}c.step=firstStep(c.k);if(c.k==='scala')c.step='base';showCbox();if(c.step==='vals')askVals();render();return}endCmd(true)};
   if($('cbKp'))$('cbKp').onclick=()=>askVals();
   if(c.k==='quota')qBind(c,el);
   if(c.k==='pil')pilBind(el);if(c.k==='luce')lBind(el);if($('cbTsA'))$('cbTsA').onclick=()=>{pushUndo();delete S.tourS;CMD=null;cursor=null;$('cbox').style.display='none';changed();flash('Partenza del tour automatica: dal locale più grande')};
@@ -2289,7 +2302,7 @@ function flash(t){const el=$('cbox');if(CMD){CMD.msg=t;CMD.msgT=Date.now();showC
   el.innerHTML=`<div class="cs">${t}</div>`;el.style.display='flex';clearTimeout(flash.t);flash.t=setTimeout(()=>{if(!CMD)el.style.display='none'},1800)}
 function endCmd(ok){
   if(!CMD)return;if(KP)kpClose();
-  /* v0.10.36.1.1 (Silvio 09/12): le quote fatte restano sempre; con 2 punti segnati e senza posizione la quota si mette da sola a 40 cm, verso l'interno del locale */
+  /* v0.10.37.1 (Silvio 09/12): le quote fatte restano sempre; con 2 punti segnati e senza posizione la quota si mette da sola a 40 cm, verso l'interno del locale */
   if(CMD.k==='quota'){const c=CMD,n=c.pts.length;if(n>=2&&(c.step==='qoff'||(c.qm==='ch'&&c.step==='q2'))){const t=qTarget(c),dm={r:c.pts.map(p=>p.ref),dir:t.dir,eid:t.eid,tot:c.qm==='ch'&&n>2};const G=dimGeo({...dm,off:0});
       if(G){const A=c.pts[0],B=c.pts[n-1],m={x:(A.x+B.x)/2,y:(A.y+B.y)/2},RMq=rooms(),inR=o=>RMq.some(r=>pip(m.x+G.n.x*o,m.y+G.n.y*o,r.net));dm.off=inR(40)?40:inR(-40)?-40:40;pushUndo();newDim(dm);flash('Quota messa a 40 cm dai punti: toccala per cambiare la distanza')}}
     CMD=null;cursor=null;$('cbox').style.display='none';changed();return}
@@ -4913,7 +4926,7 @@ function fzRun(fn,force){if(FZON)return fn();const F=force||FZFORCE,fz=F?F.fz||'
 function fzPrune(){const fz=fzCur();if(fz==='cmp')return;for(const id of [...sel]){const e=edgeById(id);if(e&&!fzKeepE(e,fz))sel.delete(id)}
   const hid=new Set((S.ops||[]).filter(o=>!fzKeepO(o,fz)).map(o=>o.id));if(selOp!=null&&hid.has(selOp))selOp=null;for(const id of [...selOps])if(hid.has(id))selOps.delete(id)}
 function render(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();return r}
-/* v0.10.36.1 (Silvio 09/12): muro selezionato trascinato col dito o col mouse = SPOSTA senza deformarlo.
+/* v0.10.37 (Silvio 09/12): muro selezionato trascinato col dito o col mouse = SPOSTA senza deformarlo.
    1 muro attaccato ad altri: si sposta parallelo a sé stesso e i muri attaccati si allungano/accorciano nella loro direzione.
    1 muro libero o più muri selezionati: si spostano in blocco dove vuoi. */
 let WMV=null;
@@ -6283,7 +6296,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.36.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.37',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6331,7 +6344,7 @@ function scImport(d){const fl=d.currentFloorId||((d.floors||[])[0]||{}).id,onF=o
   return{S:S2,rep}}
 /* ---------- v0.10.8.1 · QUOTE (rel. 8): allineate al muro (∥) / ai punti (⟋) / ↔ / ↕, a catena, del locale, del muro; associative; quota che comanda; 📏 misura veloce ----------
    S.dims=[{id,r:[ref…],dir:'mu'|'al'|'h'|'v',eid,off,tot,ly}]   ref: {f:eid,s:'P'|'M',u:'a'|'b'|cm} · {o:opId,j:-1|1,s} · {n:nodeId} · {x,y}   (cx,cy = ultima posizione nota) */
-let selDim=null;const QDIR={mu:'∥ Muro',al:'⟋ Punti',h:'↔',v:'↕'},QMOD={one:'Singola',ch:'Catena',room:'Locale',wall:'Muro'};
+let selDim=null;const QDIR={al:'⟋ Libera',mu:'∥ Muro',h:'↔',v:'↕'},QMOD={one:'Singola',ch:'Catena',room:'Locale',wall:'Muro'};
 function faceEndNode(F,u){return F.side==='P'?(u==='a'?F.e.a:F.e.b):(u==='a'?F.e.b:F.e.a)}
 function refPt(r,polys){let p=null;
   if(r.f!=null){const F=faceGeo(r.f,r.s,polys);if(F)p=r.u==='a'?F.A:r.u==='b'?F.B:{x:F.A.x+F.t.x*r.u,y:F.A.y+F.t.y*r.u}}
@@ -6413,12 +6426,12 @@ function openDim(id){const dm=(S.dims||[]).find(x=>x.id===id);if(!dm)return;if(P
     <span class="lbl">Fine quota</span><div class="seg wrap">${DIMEND.map(([k,n])=>`<button class="b ${(dm.end||'tick')===k?'on':''}" data-qe="${k}">${n}</button>`).join('')}</div>
     <span class="lbl">Colore</span><div class="seg wrap">${TXCOL.map(([c,n])=>`<button class="b ${(dm.col||'')===c?'on':''}" data-qc="${c}" style="gap:6px">${c?`<i style="width:14px;height:14px;border-radius:4px;background:${c};border:1px solid #8888;display:inline-block"></i>`:''}${n}</button>`).join('')}</div>
     <button class="b" id="qAll" style="width:100%">Usa fine e colore per tutte le quote</button></div>
-    <div class="ft"><button class="b warn" id="dDel">🗑 Elimina</button><button class="b on" id="pOk">OK</button></div>`;
+    <div class="ft"><button class="b warn" id="qDel">🗑 Elimina</button><button class="b on" id="pOk">OK</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;render();openDim(id)};
   $('panel').querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{pushUndo();dm.end=b.dataset.qe;last.dimend=dm.end;save();changed();re()});
   $('panel').querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>{pushUndo();if(b.dataset.qc)dm.col=b.dataset.qc;else delete dm.col;last.dimcol=dm.col||'';save();changed();re()});
   $('qAll').onclick=()=>{pushUndo();for(const d of S.dims){d.end=dm.end||'tick';if(dm.col)d.col=dm.col;else delete d.col}changed();flash('Fine e colore applicati a '+S.dims.length+' quote');re()};
-  $('pOk').onclick=()=>{selDim=null;closePanel(true);render()};$('dDel').onclick=()=>{pushUndo();S.dims=S.dims.filter(x=>x.id!==id);selDim=null;closePanel(true);changed()};
+  $('pOk').onclick=()=>{selDim=null;closePanel(true);render()};$('qDel').onclick=()=>{pushUndo();S.dims=S.dims.filter(x=>x.id!==id);selDim=null;closePanel(true);changed()};
   $('panel').querySelectorAll('[data-qdir]').forEach(b=>b.onclick=()=>{pushUndo();dm.dir=b.dataset.qdir;if(dm.dir==='mu')dm.eid=muEid(dm.r);if(dm.dir==='mu'&&!dm.eid){dm.dir='al';flash('Nessun muro vicino: quota allineata ai punti')}changed();re()});
   $('panel').querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{const k=+b.dataset.dm,inp=$('panel').querySelector(`[data-dv="${k}"]`),v=+String(inp.value).replace(',','.');if(!dimSet(id,k,v,b.dataset.de==='1'))flash('Non riesco a spostare quell\'estremo');else flash(`Misura portata a ${fmt(v)} cm`);re()});
   if($('dTot'))$('dTot').onclick=()=>{pushUndo();dm.tot=!dm.tot;changed();re()};
@@ -6426,7 +6439,7 @@ function openDim(id){const dm=(S.dims||[]).find(x=>x.id===id);if(!dm)return;if(P
 /* comando Quota e Misura veloce */
 function startQuota(k){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();if(CMD)endCmd(true);tool='sel';selOp=null;$('mDis').classList.remove('show');
   if(k==='mis'){CMD={k:'mis',ic:'📏',n:'Misura veloce',step:'m1',pts:[],snap:JSON.stringify(S),undoLen:undo.length,copies:0,keepS:1}}
-  else CMD={k:'quota',ic:'📐',n:'Quota',qm:last.qm2||'one',qd:last.qd||'mu',step:'q1',pts:[],snap:JSON.stringify(S),undoLen:undo.length,copies:0,keepS:1};
+  else{if(!last.qdAl37){last.qd='al';last.qdAl37=1;save()}}if(k!=='mis')CMD={k:'quota',ic:'📐',n:'Quota',qm:last.qm2||'one',qd:last.qd||'al',step:'q1',pts:[],snap:JSON.stringify(S),undoLen:undo.length,copies:0,keepS:1};
   qStep();showCbox();render();updBar()}
 function qStep(){const c=CMD;if(!c||c.k!=='quota')return;c.pts=[];c.step=c.qm==='room'?'qroom':c.qm==='wall'?'qwall':'q1'}
 function qText(c){if(c.k==='mis')return c.res||(c.step==='m1'?'Tocca il primo punto':'Tocca il secondo punto');
@@ -6447,10 +6460,17 @@ function qPoint(cur,a){const c=CMD;
   if(c.step==='qwall'){const id=hitEdge(a.sx,a.sy,a.touch),e=id!=null&&edgeById(id);if(!e||e.kind!=='wall'){flash('Tocca un muro');return}pushUndo();if(dimWall(id,toW(a.sx,a.sy)))c.copies++;else undo.pop();changed();return}}
 function qCbox(c){if(c.k==='mis')return '';let o=Object.entries(QMOD).map(([k,n])=>`<button class="b ${c.qm===k?'on':''}" data-qm="${k}">${n}</button>`).join('');
   if(c.qm==='one'||c.qm==='ch')o+='<span style="width:8px"></span>'+Object.entries(QDIR).map(([k,n])=>`<button class="b ${c.qd===k?'on':''}" data-qd="${k}">${n}</button>`).join('');
+  if((c.qm==='one'||c.qm==='ch')&&c.step==='q2'&&c.pts.length)o+=`<button class="b" id="cbQL">⌨ Lunghezza</button>`;
+  if(c.step==='qoff')o+=`<button class="b" id="cbQD">⌨ Distanza</button>`;
   if(c.qm==='ch'&&c.step==='q2'&&c.pts.length>=2)o+=`<button class="b on" id="cbPos">Posiziona ▶</button>`;return o}
 function qBind(c,el){el.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{c.qm=b.dataset.qm;last.qm2=c.qm;save();qStep();showCbox();render()});
   el.querySelectorAll('[data-qd]').forEach(b=>b.onclick=()=>{c.qd=b.dataset.qd;last.qd=c.qd;save();showCbox();render()});
-  if($('cbPos'))$('cbPos').onclick=()=>{c.step='qoff';showCbox();render()}}
+  if($('cbPos'))$('cbPos').onclick=()=>{c.step='qoff';showCbox();render()}
+  /* v0.10.37 (Silvio 09/12): quota libera col tastierino: secondo punto a lunghezza e angolo dal primo, poi distanza della linea */
+  if($('cbQL'))$('cbQL').onclick=()=>kpOpen({title:'Quota · secondo punto',okLabel:'OK',fields:[{label:'Lunghezza cm',val:''},{label:'Angolo ° (0 = →, 90 = ↑)',val:'0'}],ok:()=>{const L=num(KP.fields[0].val),an=num(KP.fields[1].val)||0;if(!(L>0)){KP.msg='Scrivi la lunghezza';renderKp();return}
+    const p0=c.pts[c.pts.length-1],a=-an*Math.PI/180,x=r1(p0.x+Math.cos(a)*L),y=r1(p0.y+Math.sin(a)*L);kpClose();qPoint({x,y,ref:{x,y}},{});showCbox();render()}});
+  if($('cbQD'))$('cbQD').onclick=()=>kpOpen({title:'Quota · distanza della linea',okLabel:'OK',fields:[{label:'Distanza dai punti cm (− = altro lato)',val:'40'}],ok:()=>{const d=num(KP.fields[0].val);if(isNaN(d)){KP.msg='Scrivi la distanza';renderKp();return}
+    const t=qTarget(c),dm={r:c.pts.map(p=>p.ref),dir:t.dir,eid:t.eid,tot:c.qm==='ch'&&c.pts.length>2};kpClose();if(!dimGeo({...dm,off:0}))return;dm.off=r1(d);pushUndo();newDim(dm);c.copies++;changed();qStep();showCbox();render()}})}
 function drawQPrev(){const c=CMD;if(!c||(c.k!=='quota'&&c.k!=='mis'))return;const col='#0f9d58';
   if(c.k==='mis'){const P2=c.last||(c.pts[0]&&cursor?[c.pts[0],cursor]:null);if(P2){const a=toS(P2[0].x,P2[0].y),b=toS(P2[1].x,P2[1].y);g.save();g.strokeStyle=col;g.lineWidth=2;g.setLineDash([6,4]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([]);
     g.font='700 13px system-ui,sans-serif';g.fillStyle=col;g.textAlign='center';g.fillText(fmt(Math.hypot(P2[1].x-P2[0].x,P2[1].y-P2[0].y))+' cm',(a.x+b.x)/2,(a.y+b.y)/2-8);g.restore()}return}
@@ -6485,7 +6505,7 @@ function openTxt(id,isNew){const t=(S.txts||[]).find(x=>x.id===id);if(!t)return;
     ${t.k!=='r'?`<span class="lbl">Rotazione</span><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input id="xR" type="number" inputmode="decimal" value="${+t.rot||0}" style="width:80px;height:36px">° <button class="b" id="xWall">∥ muro vicino</button><button class="b" id="x0">0°</button></div>`:''}
     <span class="lbl">Colore</span><div class="seg wrap">${TXCOL.map(([c,n])=>`<button class="b ${(t.col||'')===c?'on':''}" data-xc="${c}" style="gap:6px">${c?`<i style="width:14px;height:14px;border-radius:4px;background:${c};border:1px solid #8888;display:inline-block"></i>`:''}${n}</button>`).join('')}</div>
     ${t.k==='n'?`<span class="lbl">Larghezza del riquadro</span><div style="display:flex;gap:6px;align-items:center"><input id="xW" type="number" inputmode="decimal" value="${r1(+t.w||200)}" style="width:80px;height:36px"> cm</div>`:''}</div>
-    <div class="ft"><button class="b warn" id="xDel">🗑</button><button class="b" id="xMv">✥ Sposta</button><button class="b on" id="pOk">OK</button></div>`;
+    <div class="ft"><button class="b warn" id="tDel">🗑</button><button class="b" id="xMv">✥ Sposta</button><button class="b on" id="pOk">OK</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{render()};
   if(!P.snap0)P.snap0=JSON.stringify(S);
   $('xT').oninput=()=>{t.txt=$('xT').value;re()};setTimeout(()=>{try{$('xT').focus()}catch(e){}},50);
@@ -6496,7 +6516,7 @@ function openTxt(id,isNew){const t=(S.txts||[]).find(x=>x.id===id);if(!t)return;
   if($('xWall'))$('xWall').onclick=()=>{const a=wallAngAt(t);if(a==null){flash('Nessun muro vicino');return}t.rot=a;re();openTxt(id)};
   if($('x0'))$('x0').onclick=()=>{t.rot=0;re();openTxt(id)};
   if($('xW'))$('xW').onchange=()=>{t.w=Math.max(10,+String($('xW').value).replace(',','.')||200);re()};
-  $('xDel').onclick=()=>{S.txts=S.txts.filter(x=>x.id!==id);selTxt=null;P.del=1;closePanel(true)};
+  $('tDel').onclick=()=>{pushUndo();S.txts=S.txts.filter(x=>x.id!==id);selTxt=null;P.del=1;closePanel(true)};
   $('xMv').onclick=()=>{closePanel(true);startTxt(t.k,t.id)};
   $('pOk').onclick=()=>closePanel(true)}
 function closeTxt(){const t=(S.txts||[]).find(x=>x.id===P.id);if(t&&!String(t.txt||'').trim()){S.txts=S.txts.filter(x=>x.id!==t.id)}selTxt=null;
@@ -6725,7 +6745,7 @@ document.addEventListener('keydown',e=>{
     if(e.key==='ArrowLeft'){elStep(-1);return}if(e.key==='ArrowRight'){elStep(1);return}
     if((e.key==='w'||e.key==='W')&&!e.ctrlKey){closeElev();return}
     if(!e.ctrlKey&&!e.metaKey)return}
-  if(CMD&&!KP){if(e.key==='Escape'){endCmd(false);return}if(e.key==='Enter'){$('cbOk').click();return}}
+  if(CMD&&!KP){if(e.key==='Escape'){cmdBack();return}if(e.key==='Enter'){$('cbOk').click();return}}
   if((e.ctrlKey||e.metaKey)&&!KP&&!P){const k=e.key.toLowerCase();if(k==='s'){e.preventDefault();$('bSave').click();return}if(k==='o'){e.preventDefault();$('bOpen').click();return}if(k==='a'){e.preventDefault();startCmd('tutto');return}}
   if(!CMD&&!KP&&!P&&!e.ctrlKey&&!e.metaKey){const sc={m:'sposta',c:'copia',r:'ruota',t:'taglia',e:'estendi',o:'offset'}[e.key];if(sc){startCmd(sc);return}
     const op={p:'bat',f:'f1',v:'vano'}[e.key];if(op){startOp(op);return}
