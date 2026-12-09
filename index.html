@@ -371,7 +371,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.34.7</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.35</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -865,7 +865,7 @@ function rooms(){
     if(CPF){const eds=new Set(cyc.map(c=>c.e.id)),cps=CPF.filter(c=>c.low&&eds.has(c.w.eid));if(cps.length){const rg=Q=>{const r=Q.map(q=>[q.x,q.y]);r.push(r[0]);return[r]};
       const D=pcDiff([rg(net)],cps.map(c=>rg(c.pts)));const r0=res[res.length-1];r0.area=mpArea(D)/10000;r0.cpA=Math.abs(An)/10000-r0.area;
       if(D.length===1&&D[0].length===1)r0.netCp=D[0][0].slice(0,-1).map(([x,y])=>({x,y}))}}
-    /* v0.10.34.7 (Silvio 08/12): sotto i vani liberi il pavimento del locale continua fino a metà spessore del muro */
+    /* v0.10.35 (Silvio 08/12): sotto i vani liberi il pavimento del locale continua fino a metà spessore del muro */
     {const r0=res[res.length-1],VO=(S.ops||[]).filter(o=>o.ty==='vano');if(VO.length){const strips=[];
       cyc.forEach((c,k)=>{if(c.e.kind!=='wall')return;const ln=lines[k],e=c.e,L=Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y),fwd=e.a===c.u;
         for(const o of VO){if(o.eid!==e.id)continue;const w=Math.min(+o.w,L),dd=Math.max(w/2,Math.min(L-w/2,+o.d)),sc=fwd?dd:L-dd,s0=sc-w/2,s1=sc+w/2,d0=ln.d+1,d1=ln.d-e.th/2;
@@ -1386,6 +1386,20 @@ function kpPreviewSeg(){
   }
   return null;
 }
+/* v0.10.35 (Silvio 09/12): Lunghezza e Angolo anche in Proprietà (1 muro o linea) */
+function edSetLA(q){const eid=q.mId,e=edgeById(eid);if(!e)return;const T0=num(q.mL),an=num(q.mA);
+  if(!(T0>0)||isNaN(an)||(Math.abs(T0-q.mL0)<0.05&&Math.abs(an-q.mA0)<0.05))return;
+  const N0=NM(),L00=Math.hypot(N0[e.b].x-N0[e.a].x,N0[e.b].y-N0[e.a].y),M0=edgeMeas(e)[0],off=L00-M0.L,fs=M0.f?M0.f.side:null,fx=q.mF||'a',L=T0+off;if(!(L>0))return;
+  const fixPt=fx;
+  if(last.lenFree)for(const end of fixPt==='a'?['b']:fixPt==='b'?['a']:['a','b'])detachEnd(e,end);
+  const N=NM(),A=N[e.a],B=N[e.b],a=-an*Math.PI/180,d={x:Math.cos(a),y:Math.sin(a)},r=v=>Math.round(v*10)/10;
+  if(fixPt==='a'){B.x=r(A.x+d.x*L);B.y=r(A.y+d.y*L)}
+  else if(fixPt==='b'){A.x=r(B.x-d.x*L);A.y=r(B.y-d.y*L)}
+  else{const mx=(A.x+B.x)/2,my=(A.y+B.y)/2;A.x=r(mx-d.x*L/2);A.y=r(my-d.y*L/2);B.x=r(mx+d.x*L/2);B.y=r(my+d.y*L/2)}
+  /* la misura interna dipende anche dalle giunzioni: piccola correzione finché torna */
+  if(off&&fs)for(let k=0;k<4;k++){const f=faceGeo(eid,fs);if(!f)break;const err=T0-f.L;if(Math.abs(err)<0.05)break;
+    if(fx==='a'){B.x=r(B.x+d.x*err);B.y=r(B.y+d.y*err)}else if(fx==='b'){A.x=r(A.x-d.x*err);A.y=r(A.y-d.y*err)}else{A.x=r(A.x-d.x*err/2);A.y=r(A.y-d.y*err/2);B.x=r(B.x+d.x*err/2);B.y=r(B.y+d.y*err/2)}}
+}
 function applyEdit(eid){
   const e=edgeById(eid);if(!e){kpClose();return}
   const T0=num(KP.fields[0].val),L=T0+editOff,an=num(KP.fields[1].val),fx=fixPt,fs=editFace,off=editOff;
@@ -1413,14 +1427,16 @@ function openWhat(mode,startHint){
      wst:w?(w.st||'es'):(fzCur()==='prog'?'new':fzCur()==='sdf'?'es':(last.wst||'es')),wmat:w?(w.mat||'lat'):(last.wmat||'lat'),
      lw:(es.find(e=>e.lt)||{lt:{}}).lt.w,ld:(es.find(e=>e.lt)||{lt:{}}).lt.d,lsu:(es.find(e=>e.lt)||{lt:{}}).lt.su||'muro',th:w?w.th:last.th,h:w?w.h:last.h,
      chC:w&&['in','out','C'].includes(w.ch)?w.ch:last.chC,chO:w&&['sx','dx','C'].includes(w.ch)?w.ch:last.chO,atype:last.aty||'pav',allLines:!w,seg:es.length===1&&!w&&!cs.some(c=>c.closed)};{const F=figOfSel();if(F)P.fig={t:F.t,r:r1(F.O.r)}}if(mode==='new'&&areaIntent&&P.hasC)P.kind='area';areaIntent=false;
+  if(mode!=='new'&&sel.size===1&&es.length===1&&['wall','line'].includes(P.kind)){const e=es[0],N0=NM(),A=N0[e.a],B=N0[e.b];let an=-Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI;if(an<0)an+=360;an=Math.round(an*10)/10;const L=r1(edgeMeas(e)[0].L);Object.assign(P,{mId:e.id,mL:L,mL0:L,mA:an,mA0:an,mF:fixPt||'a',mInt:!!edgeMeas(e)[0].f})}
   P.sel0=[...sel];renderPanel();$('panel').style.display='flex';render();
 }
 function renderPanel(){
   const q=P,n=sel.size;
   const qs=`Muri come l'ultima volta: ${fmt(last.th)} cm · h ${fmt(last.h)} · ${q.hasC?CH[last.chC]:''}${q.hasC&&q.hasO?' / ':''}${q.hasO?CH[last.chO]:''}`;
-  let h=`<div class="hd" id="pHd">Tipo · ${n} ${n===1?'elemento':'elementi'}</div><div class="bd">`;
+  let h=`<div class="hd" id="pHd">${q.mode==='new'?'Tipo':'Proprietà'} · ${n} ${n===1?'elemento':'elementi'}</div><div class="bd">`;
   if(q.mode==='new')h+=`<button class="b quick" id="pQuick">▣ ${qs}</button>`;
   h+=`<div class="seg"><button class="b ${q.kind==='line'?'on':''}" data-k="line">／ Linee</button><button class="b ${q.kind==='wall'?'on':''}" data-k="wall">▣ Muri</button><button class="b ${q.kind==='area'?'on':''}" data-k="area" ${q.hasC?'':'disabled title="Serve una forma chiusa"'}>▦ Aree</button></div>`;
+  if(q.mId!=null){h+=`<div class="row"><div><span class="lbl">Lunghezza${q.mInt?' interna':''} (cm)</span><input class="num" id="pML" inputmode="decimal" value="${fmt(q.mL)}"></div><div><span class="lbl">Angolo (°)</span><input class="num" id="pMA" inputmode="decimal" value="${fmt(q.mA)}"></div></div><span class="lbl">Resta fermo</span><div class="seg">${[['a','Inizio A'],['c','Centro'],['b','Fine B']].map(([k,v])=>`<button class="b ${q.mF===k?'on':''}" data-mfx="${k}">${v}</button>`).join('')}</div><span class="lbl">Gli altri muri attaccati</span><div class="seg"><button class="b ${last.lenFree?'':'on'}" data-mlf="0">Seguono</button><button class="b ${last.lenFree?'on':''}" data-mlf="1">Restano fermi</button></div>`}
   if(q.fig)h+=`<div class="row"><div><span class="lbl">${FIGI[q.fig.t]} Raggio (cm)</span><input class="num" id="pFr" inputmode="decimal" value="${fmt(q.fr||q.fig.r)}"></div><div><span class="lbl">Diametro</span><b style="font-size:16px">${fmt(2*(q.fr||q.fig.r))} cm</b></div></div>`;
   if(q.hasC)h+=`<button class="b ${q.kind==='wallarea'?'on':''}" data-k="wallarea" style="width:100%">▣ + ▦ Muri e pavimento</button>`;
   h+=`<div class="seg"><button class="b ${q.kind==='trac'?'on':''}" data-k="trac">⌇ Traccia</button><button class="b ${q.kind==='scav'?'on':''}" data-k="scav">⛏ Scavo</button></div>`;
@@ -1443,6 +1459,8 @@ function renderPanel(){
   el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if((k==='trac'||k==='scav')&&P.kind!==k){const d=last['lt_'+k]||(k==='trac'?{w:4,d:4}:{w:60,d:80});P.lw=d.w;P.ld=d.d}P.kind=k;preview();renderPanel()});
   el.querySelectorAll('[data-wst]').forEach(b=>b.onclick=()=>{P.wst=b.dataset.wst;if(fzCur()==='sdf'&&P.wst==='new')flash('Da costruire: in Stato di fatto non si vede, lo trovi in Progetto e Comparativa');if(fzCur()==='prog'&&P.wst==='dem')flash('Da demolire: in Progetto resta solo la traccia grigia, giallo nella Comparativa');preview();renderPanel()});
   el.querySelectorAll('[data-wdm]').forEach(b=>b.onclick=()=>{last.wdm=b.dataset.wdm;if(typeof wdmTxt==='function')wdmTxt();save();render();renderPanel()});
+  if($('pML')){$('pML').oninput=()=>{P.mL=$('pML').value};$('pMA').oninput=()=>{P.mA=$('pMA').value}}
+  el.querySelectorAll('[data-mfx]').forEach(b=>b.onclick=()=>{P.mF=fixPt=b.dataset.mfx;renderPanel()});el.querySelectorAll('[data-mlf]').forEach(b=>b.onclick=()=>{last.lenFree=b.dataset.mlf==='1';save();renderPanel()});
   el.querySelectorAll('[data-wmat]').forEach(b=>b.onclick=()=>{P.wmat=b.dataset.wmat;preview();renderPanel()});
   el.querySelectorAll('[data-su]').forEach(b=>b.onclick=()=>{P.lsu=b.dataset.su;preview();renderPanel()});
   if($('pAty'))$('pAty').onchange=()=>{P.atype=$('pAty').value;last.aty=P.atype;renderPanel()};
@@ -1508,6 +1526,7 @@ function closePanel(ok){
     S.edges=S.edges.filter(x=>x.id!==e.id);S.nodes=S.nodes.filter(m=>!((m.id===e.a||m.id===e.b)&&!S.edges.some(x=>x.a===m.id||x.b===m.id)));sel.clear();tool='sel';updBar();changed();szMake(A,B,pr);return}
   let openA=null;
   if(ok&&(P.kind==='area'||P.kind==='wallarea'))openA=createAreasFromSel(P.kind==='area'?P.atype:'pav',P.kind==='area'&&P.allLines);
+  if(ok&&P.mId!=null&&(P.kind==='wall'||P.kind==='line'))edSetLA(P);
   if(ok){if(P.kind==='wall'||P.kind==='wallarea')Object.assign(last,{th:P.th,h:P.h,chC:P.chC,chO:P.chO,wst:P.wst,wmat:P.wmat});if(P.kind==='trac'||P.kind==='scav')last['lt_'+P.kind]={w:+P.lw||0,d:+P.ld||0};if(P.mode==='edit'&&P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}
   else S=JSON.parse(P.snap);
   const dk=ok&&['wall','wallarea','line'].includes(P.kind)?(P.dk||0):0;
@@ -6238,7 +6257,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.34.7',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.35',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
