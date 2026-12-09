@@ -380,7 +380,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.43.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.43.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -5103,7 +5103,8 @@ function pmOnSel(sx,sy,touch){const w=toW(sx,sy),N=NM();if(sel.size===1&&!addMod
     if(selA.size===1&&!a.fig){for(let i=0;i<P2.length;i++){const q=toS(P2[i].x,P2[i].y),q2=P2[(i+1)%P2.length],m=toS((P2[i].x+q2.x)/2,(P2[i].y+q2.y)/2);if(Math.hypot(q.x-sx,q.y-sy)<(touch?28:12)||Math.hypot(m.x-sx,m.y-sy)<(touch?22:9))return false}}
     if(pip(w.x,w.y,P2))return true}
   return false}
-function pmStart(w0){pushUndo();const E=new Set(sel),A=new Set(selA),N=NM(),ns=pmNodes(E),NP0={},AP0={},SO0={};let H0=null,bd=1e18;
+function pmStart(w0){pmStart0(w0);const P=PMV;if(P&&last.lenFree&&!P.copy&&!P.det&&P.E.size&&pmAtt(P))pmDet(true)}
+function pmStart0(w0){pushUndo();const E=new Set(sel),A=new Set(selA),N=NM(),ns=pmNodes(E),NP0={},AP0={},SO0={};let H0=null,bd=1e18;
   const cand=p=>{const d=(p.x-w0.x)**2+(p.y-w0.y)**2;if(d<bd){bd=d;H0={x:p.x,y:p.y}}};
   for(const id of ns){NP0[id]={x:N[id].x,y:N[id].y};cand(N[id])}
   for(const a of S.areas||[]){if(!A.has(a.id))continue;const keep=a.link&&a.link.every(id=>E.has(id));if(!keep){a.pts=areaPoly(a).map(q=>({x:q.x,y:q.y}));a.link=null;delete a.fig}
@@ -5149,7 +5150,7 @@ function pmAtt(P){if(P.det)return true;for(const e of S.edges)if(!P.E.has(e.id)&
 function pmDet(on){const P=PMV;if(!P)return;const D=P.D,cp=P.copy,rep=P.rep,lk=P.lock,H0=P.H0;P.D={x:0,y:0};pmApply();
   if(on){const done=new Set();for(const id of P.E){const e=edgeById(id);if(!e)continue;for(const end of['a','b']){const nid=e[end];if(done.has(nid))continue;done.add(nid);detachEnd(e,end,P.E)}}}
   else mergeNear(P.ns);
-  const dir0=P.dir;PMV=null;pmStart(H0);undo.pop();const nw=PMV;for(const k in P)delete P[k];P.dir=dir0;Object.assign(P,nw,{copy:cp,rep,lock:lk,det:on,dir:P.dir});PMV=P;P.D=D;pmApply();changed()}
+  const dir0=P.dir;PMV=null;pmStart0(H0);undo.pop();const nw=PMV;for(const k in P)delete P[k];P.dir=dir0;Object.assign(P,nw,{copy:cp,rep,lock:lk,det:on,dir:P.dir});PMV=P;P.D=D;pmApply();changed()}
 const dirDeg=d=>Math.round(((-Math.atan2(d.y,d.x)*180/Math.PI)+360)%360*10)/10,degDir=a=>({x:Math.cos(-a*Math.PI/180),y:Math.sin(-a*Math.PI/180)});
 /* v0.10.42: il verso lo danno il trascinamento o l'angolo scritto (0° = destra, antiorario), come l'angolo del muro */
 function pmKp(pre){const P=PMV;if(!P)return;P.lock=null;const D=P.De,L=Math.round(Math.hypot(D.x,D.y)*10)/10;
@@ -5162,12 +5163,12 @@ function pmKp(pre){const P=PMV;if(!P)return;P.lock=null;const D=P.De,L=Math.roun
     onX:P.rep?()=>{if(!PMV)return;P.cpv=null;P.D={x:0,y:0};pmApply();PMV=null;undo.pop();pfabUpd();render();flash('Copie finite')}:null,
     extra:()=>`<div class="seg kpI"><button class="b ${P.copy?'on':''}" id="kpCopy" title="Copia: l'originale resta">⧉</button><button class="b ${P.lock?'on':''}" id="kpLock" title="Blocca la distanza e scegli il verso col dito">🔒</button>${!P.copy&&pmAtt(P)?`<button class="b ${P.det?'on':''}" id="kpDet" title="Stacca dai muri attaccati">⛓</button>`:''}</div>${P.lock?`<div class="hint" style="font-size:12px;color:#0f9d58;font-weight:600">🔒 ${fmt(P.lock)} cm: trascina per girare</div>`:''}`,
     bind:el2=>{const lk=el2.querySelector('#kpLock');if(lk)lk.onclick=()=>{if(P.lock){P.lock=null;renderKp();return}const d=num(KP.fields[0].val);if(!(d>0)){KP.msg='Prima scrivi la distanza';renderKp();return}P.cpv=null;P.lock=d;P.rep=false;renderKp();flash('Distanza bloccata a '+fmt(d)+' cm: trascina verso dove vuoi')};
-      const dt=el2.querySelector('#kpDet');if(dt)dt.onclick=()=>{pmDet(!P.det);flash(PMV.det?'Staccato: i muri attaccati restano fermi':'Riattaccato');renderKp()};
+      const dt=el2.querySelector('#kpDet');if(dt)dt.onclick=()=>{pmDet(!P.det);last.lenFree=!!PMV.det;save();flash(PMV.det?'Staccato: i muri attaccati restano fermi':'Riattaccato');renderKp()};
       const cb=el2.querySelector('#kpCopy');if(cb)cb.onclick=()=>{if(!P.copy&&P.det)pmDet(false);P.copy=!P.copy;if(P.copy){if(!KP.fields[2])KP.fields.push({label:'Copie',val:'1',fresh:true});KP.fcls='f3'}else{P.cpv=null;KP.fields.length=2;KP.fcls='';if(KP.act>1)KP.act=0;if(P.rep){P.rep=false;KP.onX=null;KP.title='Sposta';KP.tab='s'}}renderKp()};prev()},
     ok:()=>{const d=num(KP.fields[0].val),dr=dirNow();if(!dr){KP.msg='Trascina verso dove vuoi o scrivi l\'angolo';KP.act=1;renderKp();return}if(!(d>0)){KP.msg='Scrivi la distanza';KP.act=0;renderKp();return}const Dk={x:dr.x*d,y:dr.y*d};
       if(P.copy){const n=nC(),sv={d:KP.fields[0].val,n:String(n),dir:{...dr}},au=KP.auto,sk=KP.supK;kpClose();P.cpv=null;P.D={x:0,y:0};pmApply();const E=P.E,A=P.A,H0=P.H0;PMV=null;let r=null;
         for(let k=1;k<=n;k++)r=applyTf(q=>({x:q.x+Dk.x*k,y:q.y+Dk.y*k}),true,false,0,{e:E,a:A});changed();
-        if(r&&(r.e.size||r.a.size)){sel.clear();selA.clear();r.e.forEach(id=>sel.add(id));r.a.forEach(id=>selA.add(id));const h={x:H0.x+Dk.x*n,y:H0.y+Dk.y*n};SELTAP=h;pmStart(h);pmKp(sv);if(KP){KP.auto=au;KP.selSig=bubSig();KP.supK=KP.selSig}}else pfabUpd();
+        if(r&&(r.e.size||r.a.size)){sel.clear();selA.clear();r.e.forEach(id=>sel.add(id));r.a.forEach(id=>selA.add(id));const h={x:H0.x+Dk.x*n,y:H0.y+Dk.y*n};SELTAP=h;pmStart0(h);pmKp(sv);if(KP){KP.auto=au;KP.selSig=bubSig();KP.supK=KP.selSig}}else pfabUpd();
         flash((n>1?n+' copie':'Copiato')+' a '+fmt(d)+' cm · OK = ancora, ✕ = basta');return}
       kpClose();P.D=Dk;pmApply();pmEnd();flash('Spostato di '+fmt(d)+' cm')}})}
 /* durante il trascinamento la bolla mostra distanza e angolo veri, senza ricalcolare */
@@ -6568,7 +6569,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.43.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.43.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
