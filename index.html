@@ -371,7 +371,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.39.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small>v 0.10.39.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -866,7 +866,7 @@ function rooms(){
     if(CPF){const eds=new Set(cyc.map(c=>c.e.id)),cps=CPF.filter(c=>c.low&&eds.has(c.w.eid));if(cps.length){const rg=Q=>{const r=Q.map(q=>[q.x,q.y]);r.push(r[0]);return[r]};
       const D=pcDiff([rg(net)],cps.map(c=>rg(c.pts)));const r0=res[res.length-1];r0.area=mpArea(D)/10000;r0.cpA=Math.abs(An)/10000-r0.area;
       if(D.length===1&&D[0].length===1)r0.netCp=D[0][0].slice(0,-1).map(([x,y])=>({x,y}))}}
-    /* v0.10.39.2 (Silvio 08/12): sotto i vani liberi il pavimento del locale continua fino a metà spessore del muro */
+    /* v0.10.39.3 (Silvio 08/12): sotto i vani liberi il pavimento del locale continua fino a metà spessore del muro */
     {const r0=res[res.length-1],VO=(S.ops||[]).filter(o=>o.ty==='vano');if(VO.length){const strips=[];
       cyc.forEach((c,k)=>{if(c.e.kind!=='wall')return;const ln=lines[k],e=c.e,L=Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y),fwd=e.a===c.u;
         for(const o of VO){if(o.eid!==e.id)continue;const w=Math.min(+o.w,L),dd=Math.max(w/2,Math.min(L-w/2,+o.d)),sc=fwd?dd:L-dd,s0=sc-w/2,s1=sc+w/2,d0=ln.d+1,d1=ln.d-e.th/2;
@@ -1049,8 +1049,10 @@ function render0(){try{sbUpd()}catch(_){}
   if(PMV){const H=toS(PMV.H0.x+PMV.De.x,PMV.H0.y+PMV.De.y),H0s=toS(PMV.H0.x,PMV.H0.y);g.save();g.strokeStyle='#0f9d58';g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();g.moveTo(H0s.x,H0s.y);g.lineTo(H.x,H.y);g.stroke();g.setLineDash([]);g.fillStyle='#0f9d58';g.beginPath();g.arc(H.x,H.y,8,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();g.restore();
     {const N2=NM();g.save();g.strokeStyle='#0f9d58';g.setLineDash([8,5]);g.lineWidth=2.5;for(const e of S.edges){if(!PMV.E.has(e.id)||!N2[e.a]||!N2[e.b])continue;const A=toS(N2[e.a].x,N2[e.a].y),B=toS(N2[e.b].x,N2[e.b].y),L2=Math.hypot(B.x-A.x,B.y-A.y)||1,o=Math.max(4,(+e.th||0)*V.sc/2+4),nx=-(B.y-A.y)/L2*o,ny=(B.x-A.x)/L2*o;g.beginPath();g.moveTo(A.x+nx,A.y+ny);g.lineTo(B.x+nx,B.y+ny);g.moveTo(A.x-nx,A.y-ny);g.lineTo(B.x-nx,B.y-ny);g.stroke()}
       for(const a of S.areas||[]){if(!PMV.A.has(a.id))continue;const P2=areaPoly(a).map(q=>toS(q.x,q.y));g.beginPath();P2.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.stroke()}g.restore()}
+    if(PMV.copy){const N0=PMV.NP0;g.save();g.strokeStyle='rgba(120,130,140,.8)';g.setLineDash([4,4]);g.lineWidth=2;for(const e of S.edges){if(!PMV.E.has(e.id)||!N0[e.a]||!N0[e.b])continue;const A=toS(N0[e.a].x,N0[e.a].y),B=toS(N0[e.b].x,N0[e.b].y);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
+      for(const a of S.areas||[]){const p0=PMV.AP0[a.id];if(!p0)continue;const P2=p0.map(q=>toS(q.x,q.y));g.beginPath();P2.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.stroke()}g.restore()}
     if(PMV.lock){g.save();g.strokeStyle='rgba(15,157,88,.45)';g.setLineDash([3,4]);g.lineWidth=1.2;g.beginPath();g.arc(H0s.x,H0s.y,PMV.lock*V.sc,0,7);g.stroke();g.restore()}
-    const L=Math.hypot(PMV.De.x,PMV.De.y);if(PMV.lock){const an=((Math.round(-Math.atan2(PMV.De.y,PMV.De.x)*180/Math.PI)%360)+360)%360,lx=Math.max(90,Math.min(innerWidth-90,H.x));label(lx,H.y+34,'🔒 '+fmt(PMV.lock)+' cm · '+an+'°','#0f9d58')}else if(L>0.4){const lx=Math.max(90,Math.min(innerWidth-90,H.x)),ly=H.y+34;label(lx,ly,'provvisorio · '+fmt(Math.round(L))+' cm','#0f9d58')}}
+    const L=Math.hypot(PMV.De.x,PMV.De.y);if(PMV.lock){const an=((Math.round(-Math.atan2(PMV.De.y,PMV.De.x)*180/Math.PI)%360)+360)%360,lx=Math.max(90,Math.min(innerWidth-90,H.x));label(lx,H.y+34,(PMV.copy?'⧉ copia · ':'')+'🔒 '+fmt(PMV.lock)+' cm · '+an+'°','#0f9d58')}else if(L>0.4){const lx=Math.max(90,Math.min(innerWidth-90,H.x)),ly=H.y+34;label(lx,ly,(PMV.copy?'⧉ copia · ':'provvisorio · ')+fmt(Math.round(L))+' cm','#0f9d58')}}
   setTimeout(pfabUpd,0);
   // linea elastica
   if(tool==='line'&&draw&&draw.cur&&cursor&&N[draw.cur]&&!(KP&&KP.mode==='draw'&&kpPreviewSeg())){
@@ -1396,7 +1398,7 @@ function kpPreviewSeg(){
   }
   return null;
 }
-/* v0.10.39.2 (Silvio 09/12): Lunghezza e Angolo anche in Proprietà (1 muro o linea) */
+/* v0.10.39.3 (Silvio 09/12): Lunghezza e Angolo anche in Proprietà (1 muro o linea) */
 function edSetLA(q){const eid=q.mId,e=edgeById(eid);if(!e)return;const T0=num(q.mL),an=num(q.mA);
   if(!(T0>0)||isNaN(an)||(Math.abs(T0-q.mL0)<0.05&&Math.abs(an-q.mA0)<0.05))return;
   const N0=NM(),L00=Math.hypot(N0[e.b].x-N0[e.a].x,N0[e.b].y-N0[e.a].y),M0=edgeMeas(e)[0],off=L00-M0.L,fs=M0.f?M0.f.side:null,fx=q.mF||'a',L=T0+off;if(!(L>0))return;
@@ -2217,7 +2219,7 @@ function selNodes(){const s=new Set();S.edges.forEach(e=>{if(sel.has(e.id)){s.ad
 const NEEDSEL=['sposta','copia','ruota','specchia','scala','serie'];
 function startCmd(k){
   if(k==='elimina'&&selCp!=null&&!sel.size&&!selA.size){const id=selCp;if(P&&P.mode==='wa'){P=null;$('panel').style.display='none'}pushUndo();S.wa=(S.wa||[]).filter(w=>w.id!==id);selCp=null;dirty3d=true;changed();updBar();flash('Controparete eliminata');return}
-  /* v0.10.39.2 (Silvio 09/12): il cestino elimina anche la quota o il testo selezionati */
+  /* v0.10.39.3 (Silvio 09/12): il cestino elimina anche la quota o il testo selezionati */
   if(k==='elimina'&&!sel.size&&!selA.size&&(selDim!=null||selTxt!=null)){const d=selDim,t=selTxt;if(P&&(P.mode==='dim'||P.mode==='txt')){P=null;$('panel').style.display='none'}pushUndo();if(d!=null)S.dims=(S.dims||[]).filter(x=>x.id!==d);if(t!=null)S.txts=(S.txts||[]).filter(x=>x.id!==t);selDim=null;selTxt=null;changed();updBar();flash(d!=null?'Quota eliminata':'Testo eliminato');return}
   if(k==='divarea'&&EL){elDivStart();return} /* v0.10.9.14 (Silvio): ogni comando vale anche nel prospetto */
   if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();$('menu').classList.remove('show');
@@ -2258,9 +2260,9 @@ function cmdText(){const c=CMD;if(c.k==='guida')return gText(c);if(c.k==='quota'
   if(c.k==='misura')t='Tocca la linea o il muro da misurare';
   if(c.k==='scala'&&c.step==='base')t='Tocca il punto fisso della scala';
   return t}
-/* v0.10.39.2 (Silvio 09/12): Annulla nel riquadro del comando toglie solo quello che stai facendo, il comando resta acceso; Fine lo chiude */
+/* v0.10.39.3 (Silvio 09/12): Annulla nel riquadro del comando toglie solo quello che stai facendo, il comando resta acceso; Fine lo chiude */
 const CMDKEEP=['k','gm','ic','n','qm','qd','ft','ty','st','copy','keep','perp','chain','ns','copies','snap','undoLen','init','mv'];
-/* v0.10.39.2 (Silvio 09/12) · GUIDE: linee di riferimento infinite (S.guides {id,a,t}), tratteggiate, agganciabili, mai in stampa né nel computo.
+/* v0.10.39.3 (Silvio 09/12) · GUIDE: linee di riferimento infinite (S.guides {id,a,t}), tratteggiate, agganciabili, mai in stampa né nel computo.
    ∥ da un muro (dalla sua faccia, verso dove tocchi) o da una linea; ↔ / ↕ da un punto. Distanza col cursore (stacchi il dito) o col ⌨. */
 const GMN={par:'∥ Parallela',h:'↔ Orizzontale',v:'↕ Verticale'};
 function startGuida(){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();if(CMD)endCmd(true);tool='sel';selOp=null;
@@ -2489,7 +2491,7 @@ function figScaleSel(r){const F=figOfSel();if(!F||!(r>0))return;const k=r/F.O.r;
 function askVals(){
   const c=CMD;if(!c)return;let cfg=null;
   if(c.k==='sposta'||c.k==='copia')cfg={title:c.n+' · spostamento',okLabel:'Applica',fields:[{label:'Distanza cm',val:''},{label:'Angolo ° (0 → · 90 ↑ · 180 ← · 270 ↓)',val:'0'}],
-    /* v0.10.39.2 (Silvio 09/12): verso scelto con le frecce, anteprima tratteggiata mentre scrivi, Applica la rende definitiva */
+    /* v0.10.39.3 (Silvio 09/12): verso scelto con le frecce, anteprima tratteggiata mentre scrivi, Applica la rende definitiva */
     extra:()=>`<span class="hint" style="font-size:12px">Verso</span><div class="seg">${[[180,'←'],[90,'↑'],[270,'↓'],[0,'→']].map(([v,t])=>`<button class="b ${(num(KP.fields[1].val)||0)%360===v?'on':''}" data-sd="${v}" style="font-size:20px">${t}</button>`).join('')}</div>`,
     bind:el2=>el2.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{KP.fields[1].val=b.dataset.sd;renderKp()}),ok:()=>{const d=num(KP.fields[0].val),an=num(KP.fields[1].val)||0;if(!(d>0)){KP.msg='Scrivi la distanza';renderKp();return}if(!c.base){KP.msg='Prima tocca il punto base';renderKp();return}const a=-an*Math.PI/180;kpClose();doTf({x:c.base.x+Math.cos(a)*d,y:c.base.y+Math.sin(a)*d})}};
   else if(c.k==='ruota')cfg={title:'Ruota · angolo',okLabel:'Applica',fields:[{label:'Angolo ° (antiorario)',val:''}],ok:()=>{const an=num(KP.fields[0].val);if(isNaN(an)){KP.msg='Scrivi l\'angolo';renderKp();return}if(!c.center){KP.msg='Prima tocca il centro';renderKp();return}c.angle=an;kpClose();doTf(null)}};
@@ -4989,15 +4991,15 @@ function fzRun(fn,force){if(FZON)return fn();const F=force||FZFORCE,fz=F?F.fz||'
 function fzPrune(){const fz=fzCur();if(fz==='cmp')return;for(const id of [...sel]){const e=edgeById(id);if(e&&!fzKeepE(e,fz))sel.delete(id)}
   const hid=new Set((S.ops||[]).filter(o=>!fzKeepO(o,fz)).map(o=>o.id));if(selOp!=null&&hid.has(selOp))selOp=null;for(const id of [...selOps])if(hid.has(id))selOps.delete(id)}
 function render(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();return r}
-/* v0.10.39.2 (Silvio 09/12): muro selezionato trascinato col dito o col mouse = SPOSTA senza deformarlo.
+/* v0.10.39.3 (Silvio 09/12): muro selezionato trascinato col dito o col mouse = SPOSTA senza deformarlo.
    1 muro attaccato ad altri: si sposta parallelo a sé stesso e i muri attaccati si allungano/accorciano nella loro direzione.
    1 muro libero o più muri selezionati: si spostano in blocco dove vuoi. */
 let WMV=null;
-/* v0.10.39.2 (Silvio 09/12): QUALUNQUE selezione (muri, linee, aree) si sposta trascinando: la maniglia è lo spigolo più vicino al dito, segue il cursore staccato
+/* v0.10.39.3 (Silvio 09/12): QUALUNQUE selezione (muri, linee, aree) si sposta trascinando: la maniglia è lo spigolo più vicino al dito, segue il cursore staccato
    e si aggancia a spigoli, facce dei muri, muri e guide. Al rilascio resta PROVVISORIA (verde): ⌨ tondo = cm nel verso del trascinamento (frecce, Copia), Invio;
    tocco nel vuoto = confermata; ↶ la toglie. Il comando Sposta/Copia non è più nel menu. */
 let PMV=null,SELTAP=null;
-/* v0.10.39.2 (Silvio 09/12): maniglia e ⌨ tondo compaiono SUBITO alla selezione (anche senza trascinare) */
+/* v0.10.39.3 (Silvio 09/12): maniglia e ⌨ tondo compaiono SUBITO alla selezione (anche senza trascinare) */
 function pmHandle(){if(PMV)return{x:PMV.H0.x+PMV.De.x,y:PMV.H0.y+PMV.De.y};const N=NM(),w0=SELTAP;let H=null,bd=1e18,cx=0,cy=0,n=0;
   const cand=p=>{cx+=p.x;cy+=p.y;n++;if(!w0)return;const d=(p.x-w0.x)**2+(p.y-w0.y)**2;if(d<bd){bd=d;H={x:p.x,y:p.y}}};
   for(const id of pmNodes(sel))if(N[id])cand(N[id]);for(const a of S.areas||[])if(selA.has(a.id))(areaPoly(a)||[]).forEach(cand);
@@ -5032,13 +5034,15 @@ function pmSnap(T){const tol=16/V.sc,P=PMV,N=NM();const rnd=()=>({x:P.H0.x+Math.
   const gq=(S.guides||[]).length?gSnap(T.x,T.y,{x:T.x,y:T.y,type:'free'},null):null;if(gq)return gq;
   for(const e of S.edges){if(P.E.has(e.id)||!lyV('e',e)||!N[e.a]||!N[e.b])continue;const pr=proj(T.x,T.y,N[e.a],N[e.b]);if(pr.t>0&&pr.t<1)cand({x:pr.x,y:pr.y},'edge')}
   return best||rnd()}
-/* v0.10.39.2 (Silvio 09/12): distanza bloccata dal ⌨, col dito si sceglie solo la direzione (scatti su 90°, 45° e direzioni dei muri) */
+/* v0.10.39.3 (Silvio 09/12): distanza bloccata dal ⌨, col dito si sceglie solo la direzione (scatti su 90°, 45° e direzioni dei muri) */
 function pmLock(T){const P=PMV,d=P.lock,vx=T.x-P.H0.x,vy=T.y-P.H0.y;let a=Math.atan2(vy,vx);if(!isFinite(a))a=0;const N=NM(),dirs=[];
   for(let k=0;k<8;k++)dirs.push({a:k*Math.PI/4,w:k%2?0.07:0.14});
   for(const e of S.edges){if(P.E.has(e.id)||!N[e.a]||!N[e.b]||!lyV('e',e))continue;const b=Math.atan2(N[e.b].y-N[e.a].y,N[e.b].x-N[e.a].x);for(let k=0;k<4;k++)dirs.push({a:b+k*Math.PI/2,w:0.05})}
   if(angM()===90){a=Math.round(a/(Math.PI/2))*(Math.PI/2)}else{let best=null,bd=1;for(const q of dirs){let df=Math.abs(Math.atan2(Math.sin(a-q.a),Math.cos(a-q.a)));if(df<q.w&&df<bd){bd=df;best=q.a}}if(best!=null)a=best;else a=Math.round(a*180/Math.PI)*Math.PI/180}
   return{x:P.H0.x+Math.cos(a)*d,y:P.H0.y+Math.sin(a)*d,type:'lock'}}
-function pmEnd(){if(!PMV)return;if(!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y){PMV=null;undo.pop();pfabUpd();render();return}const ns=PMV.ns;PMV=null;try{mergeNear(ns)}catch(err){}changed();pfabUpd()}
+function pmEnd(){if(!PMV)return;
+  /* v0.10.39.3 (Silvio 09/12): «Copia» acceso vale anche confermando col tocco nel vuoto: l'originale torna al suo posto e si aggiunge la copia */
+  if(PMV.copy&&(Math.abs(PMV.De.x)>0.05||Math.abs(PMV.De.y)>0.05)){const P=PMV,Dk={...P.De};P.D={x:0,y:0};pmApply();PMV=null;applyTf(q=>({x:q.x+Dk.x,y:q.y+Dk.y}),true,false,0,{e:P.E,a:P.A});changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}if(!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y){PMV=null;undo.pop();pfabUpd();render();return}const ns=PMV.ns;PMV=null;try{mergeNear(ns)}catch(err){}changed();pfabUpd()}
 function pfabUpd(){const el=$('pfab');if(!el)return;
   if(PMV&&(CMD||tool!=='sel'||sel.size!==PMV.E.size||[...PMV.E].some(id=>!sel.has(id))||selA.size!==PMV.A.size||[...PMV.A].some(id=>!selA.has(id)))){setTimeout(pmEnd,0);el.style.display='none';return}
   if(!(PMV||pmSelOk())||(act&&act.k==='pmv'&&act.started)||KP){el.style.display='none';return}
@@ -6418,7 +6422,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.39.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.39.3',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -6589,7 +6593,7 @@ function qCbox(c){if(c.k==='mis')return '';let o=Object.entries(QMOD).map(([k,n]
 function qBind(c,el){el.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{c.qm=b.dataset.qm;last.qm2=c.qm;save();qStep();showCbox();render()});
   el.querySelectorAll('[data-qd]').forEach(b=>b.onclick=()=>{c.qd=b.dataset.qd;last.qd=c.qd;save();showCbox();render()});
   if($('cbPos'))$('cbPos').onclick=()=>{c.step='qoff';showCbox();render()}
-  /* v0.10.39.2 (Silvio 09/12): quota libera col tastierino: secondo punto a lunghezza e angolo dal primo, poi distanza della linea */
+  /* v0.10.39.3 (Silvio 09/12): quota libera col tastierino: secondo punto a lunghezza e angolo dal primo, poi distanza della linea */
   if($('cbQL'))$('cbQL').onclick=()=>kpOpen({title:'Quota · secondo punto',okLabel:'OK',fields:[{label:'Lunghezza cm',val:''},{label:'Angolo ° (0 = →, 90 = ↑)',val:'0'}],ok:()=>{const L=num(KP.fields[0].val),an=num(KP.fields[1].val)||0;if(!(L>0)){KP.msg='Scrivi la lunghezza';renderKp();return}
     const p0=c.pts[c.pts.length-1],a=-an*Math.PI/180,x=r1(p0.x+Math.cos(a)*L),y=r1(p0.y+Math.sin(a)*L);kpClose();qPoint({x,y,ref:{x,y}},{});showCbox();render()}});
   if($('cbQD'))$('cbQD').onclick=()=>kpOpen({title:'Quota · distanza della linea',okLabel:'OK',fields:[{label:'Distanza dai punti cm (− = altro lato)',val:'40'}],ok:()=>{const d=num(KP.fields[0].val);if(isNaN(d)){KP.msg='Scrivi la distanza';renderKp();return}
