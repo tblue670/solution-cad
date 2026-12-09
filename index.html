@@ -178,7 +178,10 @@ input[type=range]{width:100%}
 #kp{position:fixed;left:12px;bottom:72px;width:272px;background:var(--surf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:36;display:none;touch-action:none}
 #kp .hd{padding:9px 12px;font-weight:600;font-size:14px;border-bottom:1px solid var(--bd);cursor:move;display:flex;align-items:center}
 #kp .hd span{flex:1}
-#kp .grip{color:var(--mut);font-size:15px;letter-spacing:-3px;margin-right:4px;flex:0 0 auto!important;cursor:move}
+#kp .hd{min-height:46px;padding:6px 8px 6px 10px;touch-action:none}
+#kp .kpTb button{font-size:12px!important;padding:4px 8px!important;font-weight:600}
+#kp .hd>span:first-of-type:not(.grip):not(.kpTb){font-size:13px}
+#kp .grip{color:var(--mut);font-size:18px;letter-spacing:-3px;margin-right:4px;flex:0 0 auto!important;cursor:move}
 #kp.min{width:auto;border-radius:24px;background:var(--acc);border-color:var(--acc)}
 #kp .pill{display:flex;align-items:center;gap:8px;padding:9px 16px;color:#fff;font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
 #kpIdle{position:fixed;z-index:35;display:none;width:52px;height:38px;border-radius:20px;border:1px solid var(--bd);background:#c9ced6;color:#555;font-size:19px;align-items:center;justify-content:center;opacity:.8;cursor:default}
@@ -377,7 +380,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.43.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.43.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -6564,7 +6567,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.43.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.43.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
