@@ -241,7 +241,7 @@ body.bar-m #pal.has{display:block}
 #ppull .v{border:none;background:transparent;color:#fff;font:700 14px system-ui,sans-serif;padding:0 9px;min-height:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;cursor:pointer;white-space:nowrap}
 #ppull .v small{font-weight:500;font-size:10.5px;opacity:.75}
 #ppull .pr.sm .g{width:30px;font-size:17px}#ppull .pr.sm .v{min-height:32px;font-size:13px}
-#bhint{position:fixed;left:10px;bottom:66px;z-index:9;background:var(--surf);border:1px solid var(--bd);border-radius:9px;padding:3px 10px;font-size:12px;color:var(--mut);max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.08);display:none}
+#bhint.ist{color:var(--ink);font-weight:600}#bhint{position:fixed;left:10px;bottom:66px;z-index:9;background:var(--surf);border:1px solid var(--bd);border-radius:9px;padding:3px 10px;font-size:12px;color:var(--mut);max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.08);display:none}
 #tourUI{display:none;position:absolute;inset:0;pointer-events:none;z-index:3}#v3.tour .tools{display:none}
 #joy{position:absolute;left:24px;bottom:24px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(0,0,0,.25);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:var(--acc);opacity:.85;pointer-events:none}
@@ -380,7 +380,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.45.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.46</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1438,6 +1438,11 @@ function drawKpSide(){if(!KP||KP.mode!=='edit'||!KP.side||editId==null)return;co
   const L2=kpSides(e.id),EA=toS(N[e.a].x,N[e.a].y),EB=toS(N[e.b].x,N[e.b].y),EL=Math.hypot(EB.x-EA.x,EB.y-EA.y)||1,tx=(EB.x-EA.x)/EL,ty=(EB.y-EA.y)/EL,badge=(t,x,y,on)=>{g.fillStyle=on?'#1c7ed6':'#868e96';g.beginPath();g.arc(x,y,10,0,7);g.fill();g.fillStyle='#fff';g.font='700 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)};
   for(const x of L2){const on=x.k===KP.side;if(x.k==='ax'){const m={x:EA.x+tx*EL*.3,y:EA.y+ty*EL*.3};badge('C',m.x,m.y,on);continue}const fa=toS(x.f.A.x,x.f.A.y),fb=toS(x.f.B.x,x.f.B.y),mx=fa.x+(fb.x-fa.x)*.3,my=fa.y+(fb.y-fa.y)*.3,cx=(EA.x+EB.x)/2,cy=(EA.y+EB.y)/2,fm={x:(fa.x+fb.x)/2,y:(fa.y+fb.y)/2},ox=fm.x-cx,oy=fm.y-cy,ol=Math.hypot(ox,oy)||1;badge(kpSideLet(L2,x),mx+ox/ol*14,my+oy/ol*14,on)}
   if(FULC&&FULC.e===e.id)for(const[k,q]of[['a',EA],['b',EB]])if(FULC[k]){g.fillStyle='#e03131';g.strokeStyle='#e03131';g.lineWidth=3;g.beginPath();g.arc(q.x,q.y,15,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,4,0,7);g.fill()}g.restore()}
+function compFor(nid){if(!FULC||!(FULC.a||FULC.b)||editId==null||FULC.e!==editId||!KP||KP.mode!=='edit')return null;const e=edgeById(editId);if(!e)return null;
+  const f=FULC.a?e.a:e.b,o=FULC.a?e.b:e.a;return nid===o?{f,o}:null}
+/* dopo aver tirato un pallino la bolla del muro rilegge misura e angolo (prima restavano quelli vecchi) */
+function kpEditRef(){if(!KP||KP.mode!=='edit'||editId==null)return;const id=editId,sd=KP.side,au=KP.auto;if(!edgeById(id))return;if(sd)KPSL={e:id,k:sd};kpClose();if(au)bubAuto();else kpEdit(id)}
+function compSnap(an){const near=(st,tol)=>{const k=Math.round(an/st)*st;return Math.abs(an-k)<=tol?k:null};let k=near(90,5);if(k!=null)return k;k=near(45,3);if(k!=null)return k;return Math.round(an)}
 let FULC=null;function fulcFix(){fixPt=!FULC?'c':FULC.a&&FULC.b?'ab':FULC.a?'a':FULC.b?'b':'c'}
 function fulcTap(nid){if(!KP||KP.mode!=='edit'||!KP.side||editId==null)return false;const e=edgeById(editId);if(!e||(e.a!==nid&&e.b!==nid))return false;if(!FULC||FULC.e!==e.id)FULC={e:e.id,a:false,b:false};const k=e.a===nid?'a':'b',o=k==='a'?'b':'a';FULC[k]=!FULC[k];if(FULC[k])FULC[o]=false;fulcFix();KP.msg='';
   flash(FULC[k]?'Fulcro: questo estremo resta fermo':'Fulcro tolto'+(fixPt==='c'?': resta fermo il centro':''));renderKp();render();return true}
@@ -2415,7 +2420,7 @@ function showCbox(){
   if($('cbOrtho'))$('cbOrtho').onclick=()=>{setAng(ortho?15:90);showCbox()};
 }
 function flash(t){const el=$('cbox');if(CMD){CMD.msg=t;CMD.msgT=Date.now();showCbox();setTimeout(()=>{if(CMD&&CMD.msg&&Date.now()-CMD.msgT>=1700){CMD.msg=null;showCbox()}},1800);return}
-  el.innerHTML=`<div class="cs">${t}</div>`;el.style.display='flex';clearTimeout(flash.t);flash.t=setTimeout(()=>{if(!CMD)el.style.display='none'},1800)}
+  el.innerHTML=`<div class="cs">${t}</div>`;el.style.display='flex';clearTimeout(flash.t);flash.t=setTimeout(()=>{if(!CMD)el.style.display='none';hintUpd()},1800);hintUpd()}
 function endCmd(ok){
   if(!CMD)return;if(KP)kpClose();
   /* v0.10.37.1 (Silvio 09/12): le quote fatte restano sempre; con 2 punti segnati e senza posizione la quota si mette da sola a 40 cm, verso l'interno del locale */
@@ -3850,7 +3855,7 @@ function dupOpE(){const op=(S.ops||[]).find(o=>o.id===EL.op),f=elFace();if(!op||
   pushUndo();const n={...JSON.parse(JSON.stringify(op)),id:S.oid++};S.ops.push(n);opSetU0(n,f,u0);EL.op=n.id;changed();flash('Copia creata: trascinala dove serve')}
 function delOpE(){if(!EL||EL.op==null)return;{const o=S.ops.find(x=>x.id===EL.op);if(o&&fzDelOps([o]))return}pushUndo();S.ops=S.ops.filter(o=>o.id!==EL.op);EL.op=null;changed()}
 /* ---------- barra del prospetto ---------- */
-function elBar(){elBar0();const h=document.querySelector('#bot .grp.show .hint'),bh=$('bhint');bh.textContent=h?h.textContent:'';bh.style.display=h&&h.textContent?'block':'none';for(const id of ['bGrid','eGrid'])$(id).querySelector('span').textContent=last.grid===0?'Griglia off':gsz()+' cm';$('bGrid').classList.toggle('on',last.grid!==0);for(const id of ['bSnap','eSnap']){const b=$(id);if(b){b.classList.toggle('on',!last.nosnap);b.classList.toggle('snoff',!!last.nosnap);b.querySelector('span').textContent=last.nosnap?'Aggancio off':'Aggancio'}}$('eGrid').classList.toggle('on',last.grid!==0)}
+function elBar(){elBar0();const h=document.querySelector('#bot .grp.show .hint'),bh=$('bhint');bh.dataset.g=h?h.textContent:'';hintUpd();for(const id of ['bGrid','eGrid'])$(id).querySelector('span').textContent=last.grid===0?'Griglia off':gsz()+' cm';$('bGrid').classList.toggle('on',last.grid!==0);for(const id of ['bSnap','eSnap']){const b=$(id);if(b){b.classList.toggle('on',!last.nosnap);b.classList.toggle('snoff',!!last.nosnap);b.querySelector('span').textContent=last.nosnap?'Aggancio off':'Aggancio'}}$('eGrid').classList.toggle('on',last.grid!==0)}
 function elBar0(){
   const on=!!EL;for(const id of ['gEl','gElD','gElS'])$(id).classList.remove('show');
   if(!on)return;for(const id of ['gLine','gSel','gArea','gOp','gNone'])$(id).classList.remove('show');
@@ -4122,7 +4127,11 @@ cv.addEventListener('pointermove',ev=>{
   else if(act.k==='node'){
     if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;
     if(!act.started){pushUndo();act.started=true}
-    setCursor(sx,sy,act.touch,act.id,true);const n=NM()[act.id];n.x=cursor.x;n.y=cursor.y;dirty3d=true;render();
+    setCursor(sx,sy,act.touch,act.id,true);const n=NM()[act.id];
+    {const F=compFor(act.id);if(F){if(!act.comp){const N0=NM();act.comp={f:F.f,L:Math.hypot(N0[act.id].x-N0[F.f].x,N0[act.id].y-N0[F.f].y),a0:Math.atan2(N0[act.id].y-N0[F.f].y,N0[act.id].x-N0[F.f].x)*180/Math.PI}}
+      const N0=NM(),q=N0[act.comp.f];let an=Math.atan2(cursor.y-q.y,cursor.x-q.x)*180/Math.PI;an=compSnap(an);act.comp.an=an;
+      n.x=r1(q.x+Math.cos(an*Math.PI/180)*act.comp.L);n.y=r1(q.y+Math.sin(an*Math.PI/180)*act.comp.L);cursor=null;dirty3d=true;render();return}}
+    n.x=cursor.x;n.y=cursor.y;dirty3d=true;render();
   }
   else if(act.k==='aside'){ /* v0.10.9.14: pallino a metà lato = sposta il lato parallelo (o aggiunge un vertice, da Impostazioni) */
     if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;const a=S.areas.find(x=>x.id===act.id);if(!a)return;
@@ -4176,9 +4185,10 @@ function endPtr(ev,cancel){
   if(a.k==='caldrag'){if(a.moved){undo.push(a.snap);redo=[];save();renderCalPanel()}return}
   if(a.k==='line'){if(cursor){placePoint(cursor);lsOpen()}if(a.touch)cursor=null;render()}
   else if(a.k==='node'){
-    if(a.started){if(cursor.type==='node'&&cursor.id!==a.id)mergeNodes(cursor.id,a.id);
+    if(a.started&&a.comp){cursor=null;changed();flash('Ruotato di '+fmt(r1(Math.abs(((a.comp.an-(a.comp.a0??a.comp.an))+540)%360-180)))+'° attorno al pallino rosso');kpEditRef()}
+    else if(a.started){if(cursor.type==='node'&&cursor.id!==a.id)mergeNodes(cursor.id,a.id);
       else if(cursor.type==='edge'){const e=edgeById(cursor.id);if(e){const nid=splitEdge(e,cursor.x,cursor.y);mergeNodes(nid,a.id)}}
-      cursor=null;changed()}
+      cursor=null;changed();kpEditRef()}
     else if(!fulcTap(a.id))tapSelect(a.sx,a.sy,a.touch,false);
   }
   else if(a.k==='tap'&&a.pmv&&!a.moved){pmEnd();flash('Posizione confermata')}
@@ -5101,7 +5111,38 @@ function fzRun(fn,force){if(FZON)return fn();const F=force||FZFORCE,fz=F?F.fz||'
 /* a schermo: niente selezionato che la fase nasconde */
 function fzPrune(){const fz=fzCur();if(fz==='cmp')return;for(const id of [...sel]){const e=edgeById(id);if(e&&!fzKeepE(e,fz))sel.delete(id)}
   const hid=new Set((S.ops||[]).filter(o=>!fzKeepO(o,fz)).map(o=>o.id));if(selOp!=null&&hid.has(selOp))selOp=null;for(const id of [...selOps])if(hid.has(id))selOps.delete(id)}
-function render(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();return r}
+function render(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();hintUpd();return r}
+/* v0.10.46 (Silvio 10/12): riga di istruzioni in basso: una frase corta che dice cosa puoi fare adesso, a ogni passo */
+function hintTxt(){try{
+  if(VO||CMD)return null;
+  if(act&&act.k==='node'&&act.comp)return 'Il muro gira attorno al pallino rosso e tiene la lunghezza · stacca il dito per finire';
+  if(act&&act.k==='node'&&act.started)return 'Porta il pallino dove vuoi · su un altro pallino si attacca';
+  if(PMV)return 'Tocca nel vuoto = confermi · ↶ = annulli · nella bolla i cm esatti';
+  if(EL){if(EL.tool!=='sel')return null;
+    if(EL.op!=null)return 'Trascina = sposti sulla parete · bolla = misure esatte';
+    if(EL.sel!=null||(EL.ss&&EL.ss.size))return 'Trascina = sposti · pallini = deformi · bolla = misure esatte';return null}
+  if(tool!=='sel')return null;
+  if(selDim!=null)return 'Tocca di nuovo = Proprietà · 🗑 = elimini';
+  const po=poCur();if(po)return 'Trascina = sposti · bolla = misure · tocca di nuovo = Proprietà';
+  if(selOp!=null)return 'Trascina = sposti lungo il muro · pallini = larghezza · bolla = misure';
+  if(selA.size&&!sel.size)return 'Trascina = sposti · pallini = deformi · bolla = misure esatte';
+  if(sel.size>1&&!selA.size&&/m²/.test($('bhint').dataset.g||''))return $('bhint').dataset.g+' · trascina = sposti';
+  if(sel.size>1||selA.size)return 'Trascina = sposti tutto insieme · bolla = distanza esatta';
+  if(sel.size===1){const e=edgeById([...sel][0]);if(!e)return null;
+    if(KP&&KP.mode==='edit'&&KP.side&&editId===e.id){
+      if(KP.tab==='s')return 'Trascina o scrivi la distanza · tocca nel vuoto = confermi';
+      if(FULC&&FULC.e===e.id&&(FULC.a||FULC.b))return 'Pallino rosso = resta fermo · trascina l\'altro = ruoti · ritocca = togli';
+      return 'Trascina = sposti · tocca un pallino = fulcro · A C B = lato da misurare'}
+    return e.kind==='wall'?'Trascina = sposti · pallini = deformi · bolla = misure esatte':'Trascina = sposti · pallini = deformi · bolla = lunghezza'}
+  return null}catch(_){return null}}
+function hintUpd(){const bh=$('bhint');if(!bh)return;const t=hintTxt(),g=bh.dataset.g||'',cb=$('cbox'),fl=!CMD&&cb&&cb.offsetWidth>0,x=fl?'':t||g;
+  if(bh.textContent!==x)bh.textContent=x;bh.style.display=x?'block':'none';bh.classList.toggle('ist',!!t);if(!x)return;
+  /* la bolla e la pillola del tastierino non devono coprire la riga: la riga si sposta accanto (o sopra, se accanto non ci sta) */
+  bh.style.left='';bh.style.bottom='';bh.style.maxWidth='';const r=bh.getBoundingClientRect();let L=r.left,B=null;
+  for(const id of ['kp','kpIdle']){const k=$(id);if(!k||k.style.display==='none'||!k.offsetWidth)continue;const q=k.getBoundingClientRect();
+    if(q.bottom<r.top-2||q.top>r.bottom+2||q.right<L||q.left>r.right)continue;
+    if(innerWidth-q.right-18>=260)L=Math.max(L,q.right+8);else B=Math.max(B||0,innerHeight-q.top+6)}
+  if(L!==r.left){bh.style.left=L+'px';bh.style.maxWidth=(innerWidth-L-10)+'px'}if(B!=null)bh.style.bottom=B+'px'}
 /* v0.10.41 (Silvio 09/12): muro selezionato trascinato col dito o col mouse = SPOSTA senza deformarlo.
    1 muro attaccato ad altri: si sposta parallelo a sé stesso e i muri attaccati si allungano/accorciano nella loro direzione.
    1 muro libero o più muri selezionati: si spostano in blocco dove vuoi. */
@@ -6636,7 +6677,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.45.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.46',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
