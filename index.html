@@ -380,7 +380,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.45.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.45.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1439,8 +1439,8 @@ function drawKpSide(){if(!KP||KP.mode!=='edit'||!KP.side||editId==null)return;co
   for(const x of L2){const on=x.k===KP.side;if(x.k==='ax'){const m={x:EA.x+tx*EL*.3,y:EA.y+ty*EL*.3};badge('C',m.x,m.y,on);continue}const fa=toS(x.f.A.x,x.f.A.y),fb=toS(x.f.B.x,x.f.B.y),mx=fa.x+(fb.x-fa.x)*.3,my=fa.y+(fb.y-fa.y)*.3,cx=(EA.x+EB.x)/2,cy=(EA.y+EB.y)/2,fm={x:(fa.x+fb.x)/2,y:(fa.y+fb.y)/2},ox=fm.x-cx,oy=fm.y-cy,ol=Math.hypot(ox,oy)||1;badge(kpSideLet(L2,x),mx+ox/ol*14,my+oy/ol*14,on)}
   if(FULC&&FULC.e===e.id)for(const[k,q]of[['a',EA],['b',EB]])if(FULC[k]){g.fillStyle='#e03131';g.strokeStyle='#e03131';g.lineWidth=3;g.beginPath();g.arc(q.x,q.y,15,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,4,0,7);g.fill()}g.restore()}
 let FULC=null;function fulcFix(){fixPt=!FULC?'c':FULC.a&&FULC.b?'ab':FULC.a?'a':FULC.b?'b':'c'}
-function fulcTap(nid){if(!KP||KP.mode!=='edit'||!KP.side||editId==null)return false;const e=edgeById(editId);if(!e||(e.a!==nid&&e.b!==nid))return false;if(!FULC||FULC.e!==e.id)FULC={e:e.id,a:false,b:false};const k=e.a===nid?'a':'b';FULC[k]=!FULC[k];fulcFix();KP.msg='';
-  flash(FULC[k]?'Fulcro: questo estremo resta fermo'+(FULC.a&&FULC.b?' · con due fulcri la lunghezza non cambia':''):'Fulcro tolto'+(fixPt==='c'?': resta fermo il centro':''));renderKp();render();return true}
+function fulcTap(nid){if(!KP||KP.mode!=='edit'||!KP.side||editId==null)return false;const e=edgeById(editId);if(!e||(e.a!==nid&&e.b!==nid))return false;if(!FULC||FULC.e!==e.id)FULC={e:e.id,a:false,b:false};const k=e.a===nid?'a':'b',o=k==='a'?'b':'a';FULC[k]=!FULC[k];if(FULC[k])FULC[o]=false;fulcFix();KP.msg='';
+  flash(FULC[k]?'Fulcro: questo estremo resta fermo':'Fulcro tolto'+(fixPt==='c'?': resta fermo il centro':''));renderKp();render();return true}
 function kpPreviewSeg(){
   if(!KP)return null;const N=NM();
   if(KP.mode==='draw'){
@@ -6636,7 +6636,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.45.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.45.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
