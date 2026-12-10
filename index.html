@@ -380,7 +380,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.44.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.45</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1085,7 +1085,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     g.font='15px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';hText('🧲',s.x+18,s.y-18);if(on)label(s.x,s.y-40,'chiudi la figura','#0f9d58');g.restore()}
   drawVerOverlay();lyRst();drawABC();drawCalMarks();drawDims();lyRst();drawLights();lyRst();drawTxts();lyRst();drawRoofs();drawSecs();if(PRT)return;drawGLines();drawNorthPlan();drawRuler();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();drawLPrev();drawTourS();rwDraw();drawBox();drawPrintFrame();
   // anteprima del tastierino
-  const pv=kpPreviewSeg();
+  drawKpSide();const pv=kpPreviewSeg();
   if(pv){
     const A=toS(pv.A.x,pv.A.y),B=toS(pv.B.x,pv.B.y),col=KP.mode==='edit'?'#0f9d58':'#0b6bcb';
     if(pv.th){const L=Math.hypot(pv.B.x-pv.A.x,pv.B.y-pv.A.y)||1,nx=-(pv.B.y-pv.A.y)/L,ny=(pv.B.x-pv.A.x)/L;
@@ -1344,7 +1344,7 @@ function renderKp(){
   for(const k of ['7','8','9','⌫','4','5','6','C','1','2','3','±','0',',','OK'])h+=`<button class="b ${k==='OK'?'ok':''}" data-key="${k}">${k==='OK'?(KP.okLabel||'OK'):k}</button>`;
   h+='</div>';el.innerHTML=h;
   if(kpPos){el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'}
-  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const i=+b.dataset.f;if(KP.lazy){KP.lazy();if(!KP)return}KP.act=i;renderKp()});
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const i=+b.dataset.f;if(KP.lazy){KP.lazy();if(!KP)return}if(i===KP.act&&KP.fields[i]&&KP.fields[i].cyc){KP.fields[i].cyc();return}KP.act=i;renderKp()});
   el.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>kpKey(b.dataset.key));
   $('kpX').onclick=()=>{const f=KP&&KP.onX;if(KP&&KP.auto)BUB.sup=KP.supK||null;kpClose();if(f)f()};$('kpMin').onclick=()=>{last.kpMin=1;save();renderKp()};el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>kpGoTab(b.dataset.tab));if($('kpPr'))$('kpPr').onclick=()=>kpGoTab('p');
   if(KP.bind)KP.bind(el);
@@ -1418,12 +1418,22 @@ function kpEdit(eid){
   sel=new Set([eid]);editId=eid;
   kpOpen({mode:'edit',title:e.kind==='wall'?'Misura del muro':'Misura della linea',okLabel:'OK',
     fields:[{label:e.kind==='wall'&&M0.f?`Lungh. ${QMN[last.qm||'int'].replace('interne','interna').replace('esterne','esterna')}`:'Lunghezza cm',val:fmt(L)},{label:'Angolo °',val:fmt(Math.round(an*10)/10)}],
-    tab:'m',extra:()=>`<div class="seg kpI">${[['a','A','Resta fermo l\'inizio A'],['c','C','Resta fermo il centro'],['b','B','Resta fermo la fine B']].map(q=>`<button class="b ${fixPt===q[0]?'on':''}" data-fx="${q[0]}" title="${q[2]}" style="font-size:16px;font-weight:700">${q[1]}</button>`).join('')}<button class="b ${last.lenFree?'on':''}" data-lf="1" title="Stacca: gli altri muri attaccati restano fermi">⛓</button></div>`,
+    tab:'m',side:M0.f?M0.f.side:(e.kind==='wall'?'ax':null),extra:()=>`<div class="seg kpI">${[['a','A','Resta fermo l\'inizio A'],['c','C','Resta fermo il centro'],['b','B','Resta fermo la fine B']].map(q=>`<button class="b ${fixPt===q[0]?'on':''}" data-fx="${q[0]}" title="${q[2]}" style="font-size:16px;font-weight:700">${q[1]}</button>`).join('')}<button class="b ${last.lenFree?'on':''}" data-lf="1" title="Stacca: gli altri muri attaccati restano fermi">⛓</button></div>`,
     bind:el=>{el.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{fixPt=b.dataset.fx;renderKp()});el.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{last.lenFree=!last.lenFree;save();renderKp()})},
     ok:()=>applyEdit(eid)});
+  if(KP&&e.kind==='wall'&&KP.side){if(KPSL&&KPSL.e===eid)KP.side=KPSL.k;KP.fields[0].cyc=()=>kpSideNext(eid);kpSideSet(eid,KP.side,true);renderKp()}
   render();updBar();
 }
 let editId=null,editOff=0,editFace=null;
+function kpSides(eid){const e=edgeById(eid),RM=rooms(),fs=['P','M'].map(s2=>({k:s2,f:faceGeo(eid,s2)})).filter(x=>x.f);fs.forEach(x=>x.nm=faceName(x.f,RM));fs.sort((a,b)=>(a.nm==='esterno')-(b.nm==='esterno'));return fs.length===2?[fs[0],{k:'ax'},fs[1]]:[...fs,{k:'ax'}]}
+function kpSideSet(eid,k,keep){const e=edgeById(eid);if(!e||!KP)return;const N=NM(),A=N[e.a],B=N[e.b],L0=Math.hypot(B.x-A.x,B.y-A.y),L2=kpSides(eid),i=Math.max(0,L2.findIndex(x=>x.k===k)),sd=L2[i];
+  const L=sd.k==='ax'?L0:sd.f.L;KP.side=sd.k;editFace=sd.k==='ax'?null:sd.k;editOff=L0-L;const f0=KP.fields[0];if(!keep||!f0.val||f0.fresh){f0.val=fmt(Math.round(L*10)/10);f0.fresh=true}
+  f0.label=(sd.k==='ax'?'Asse':L2.filter(x=>x.k!=='ax').length===2?'Lato '+(L2.indexOf(sd)===0?1:2)+' · '+sd.nm:'Lato · '+sd.nm)+' ⇄';if(!keep)renderKp()}
+let KPSL=null;function kpSideNext(eid){const L2=kpSides(eid),i=L2.findIndex(x=>x.k===KP.side);kpSideSet(eid,L2[(i+1)%L2.length].k);KPSL={e:eid,k:KP.side};flash(KP.fields[0].label.replace(' ⇄','')+': '+KP.fields[0].val+' cm · tocca ancora per cambiare')}
+function drawKpSide(){if(!KP||KP.mode!=='edit'||!KP.side||editId==null)return;const e=edgeById(editId),N=NM();if(!e||!N[e.a]||!N[e.b])return;let P1,P2;
+  if(KP.side==='ax'){P1=N[e.a];P2=N[e.b]}else{const f=faceGeo(e.id,KP.side);if(!f)return;P1=f.A;P2=f.B}
+  const a=toS(P1.x,P1.y),b=toS(P2.x,P2.y),L=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/L*7,ny=(b.x-a.x)/L*7;g.save();g.strokeStyle='#1c7ed6';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+  g.lineWidth=2.5;g.beginPath();g.moveTo(a.x-nx,a.y-ny);g.lineTo(a.x+nx,a.y+ny);g.moveTo(b.x-nx,b.y-ny);g.lineTo(b.x+nx,b.y+ny);g.stroke();g.restore()}
 function kpPreviewSeg(){
   if(!KP)return null;const N=NM();
   if(KP.mode==='draw'){
@@ -6618,7 +6628,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.44.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.45',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
