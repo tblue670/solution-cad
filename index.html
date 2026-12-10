@@ -380,7 +380,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.45</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.45.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1056,7 +1056,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   if(sel.size&&sel.size<=40){const RMq=rooms();for(const e of S.edges){if(!sel.has(e.id))continue;const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y);
     for(const M of edgeMeas(e,RMq)){if(M.f){const f=M.f,m=toS((f.A.x+f.B.x)/2,(f.A.y+f.B.y)/2),off=14;label(m.x+f.n.x*off*1,m.y+f.n.y*off,fmt(M.L)+' cm','#c2410c');lblHits.push({id:e.id,...labelBox});continue}
       const m=toS((A.x+B.x)/2,(A.y+B.y)/2);let nx=-(B.y-A.y)/(L||1),ny=(B.x-A.x)/(L||1);const off=(e.kind==='wall'?e.th/2*V.sc:0)+16;label(m.x+nx*off,m.y+ny*off,fmt(M.L)+' cm','#c2410c');lblHits.push({id:e.id,...labelBox})}}}
-  if(sel.size===1){const e=S.edges.find(x=>sel.has(x.id));if(e){for(const[k,id]of[['A',e.a],['B',e.b]]){const n=N[id],o=N[k==='A'?e.b:e.a];const L=Math.hypot(n.x-o.x,n.y-o.y)||1;const p=toS(n.x,n.y);const ux=(n.x-o.x)/L,uy=(n.y-o.y)/L;
+  if(sel.size===1&&!(KP&&KP.mode==='edit'&&KP.side)){const e=S.edges.find(x=>sel.has(x.id));if(e){for(const[k,id]of[['A',e.a],['B',e.b]]){const n=N[id],o=N[k==='A'?e.b:e.a];const L=Math.hypot(n.x-o.x,n.y-o.y)||1;const p=toS(n.x,n.y);const ux=(n.x-o.x)/L,uy=(n.y-o.y)/L;
     const q={x:p.x+ux*18,y:p.y+uy*18};g.fillStyle='#c2410c';g.beginPath();g.arc(q.x,q.y,9,0,7);g.fill();g.fillStyle='#fff';g.font='700 11px system-ui';g.textAlign='center';g.textBaseline='middle';hText(k,q.x,q.y+0.5)}}}
   if(WMV)label(WMV.sx,WMV.sy-46,WMV.t,'#0f766e');
   if(!PMV&&pmSelOk()&&!PRT){const h=pmHandle();if(h){const H=toS(h.x,h.y);g.save();g.fillStyle='#0f9d58';g.beginPath();g.arc(H.x,H.y,8,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();g.restore()}}
@@ -1418,22 +1418,29 @@ function kpEdit(eid){
   sel=new Set([eid]);editId=eid;
   kpOpen({mode:'edit',title:e.kind==='wall'?'Misura del muro':'Misura della linea',okLabel:'OK',
     fields:[{label:e.kind==='wall'&&M0.f?`Lungh. ${QMN[last.qm||'int'].replace('interne','interna').replace('esterne','esterna')}`:'Lunghezza cm',val:fmt(L)},{label:'Angolo °',val:fmt(Math.round(an*10)/10)}],
-    tab:'m',side:M0.f?M0.f.side:(e.kind==='wall'?'ax':null),extra:()=>`<div class="seg kpI">${[['a','A','Resta fermo l\'inizio A'],['c','C','Resta fermo il centro'],['b','B','Resta fermo la fine B']].map(q=>`<button class="b ${fixPt===q[0]?'on':''}" data-fx="${q[0]}" title="${q[2]}" style="font-size:16px;font-weight:700">${q[1]}</button>`).join('')}<button class="b ${last.lenFree?'on':''}" data-lf="1" title="Stacca: gli altri muri attaccati restano fermi">⛓</button></div>`,
-    bind:el=>{el.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{fixPt=b.dataset.fx;renderKp()});el.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{last.lenFree=!last.lenFree;save();renderKp()})},
+    tab:'m',side:M0.f?M0.f.side:(e.kind==='wall'?'ax':null),extra:()=>`<div class="seg kpI">${e.kind==='wall'?kpSides(eid).map((x,i,L2)=>`<button class="b ${KP.side===x.k?'on':''}" data-sd="${x.k}" title="${x.k==='ax'?'Asse del muro':'Lato verso '+x.nm}" style="font-size:16px;font-weight:700">${kpSideLet(L2,x)}</button>`).join(''):[['a','A','Resta fermo l\'inizio A'],['c','C','Resta fermo il centro'],['b','B','Resta fermo la fine B']].map(q=>`<button class="b ${fixPt===q[0]?'on':''}" data-fx="${q[0]}" title="${q[2]}" style="font-size:16px;font-weight:700">${q[1]}</button>`).join('')}<button class="b ${last.lenFree?'on':''}" data-lf="1" title="Stacca: gli altri muri attaccati restano fermi">⛓</button></div>`,
+    bind:el=>{el.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{fixPt=b.dataset.fx;renderKp()});el.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{kpSideSet(eid,b.dataset.sd);KPSL={e:eid,k:KP.side};render()});el.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{last.lenFree=!last.lenFree;save();renderKp()})},
     ok:()=>applyEdit(eid)});
-  if(KP&&e.kind==='wall'&&KP.side){if(KPSL&&KPSL.e===eid)KP.side=KPSL.k;KP.fields[0].cyc=()=>kpSideNext(eid);kpSideSet(eid,KP.side,true);renderKp()}
+  if(KP&&e.kind==='wall'&&KP.side){if(KPSL&&KPSL.e===eid)KP.side=KPSL.k;if(!FULC||FULC.e!==eid)FULC={e:eid,a:false,b:false};fulcFix();kpSideSet(eid,KP.side,true);renderKp()}
   render();updBar();
 }
 let editId=null,editOff=0,editFace=null;
 function kpSides(eid){const e=edgeById(eid),RM=rooms(),fs=['P','M'].map(s2=>({k:s2,f:faceGeo(eid,s2)})).filter(x=>x.f);fs.forEach(x=>x.nm=faceName(x.f,RM));fs.sort((a,b)=>(a.nm==='esterno')-(b.nm==='esterno'));return fs.length===2?[fs[0],{k:'ax'},fs[1]]:[...fs,{k:'ax'}]}
 function kpSideSet(eid,k,keep){const e=edgeById(eid);if(!e||!KP)return;const N=NM(),A=N[e.a],B=N[e.b],L0=Math.hypot(B.x-A.x,B.y-A.y),L2=kpSides(eid),i=Math.max(0,L2.findIndex(x=>x.k===k)),sd=L2[i];
   const L=sd.k==='ax'?L0:sd.f.L;KP.side=sd.k;editFace=sd.k==='ax'?null:sd.k;editOff=L0-L;const f0=KP.fields[0];if(!keep||!f0.val||f0.fresh){f0.val=fmt(Math.round(L*10)/10);f0.fresh=true}
-  f0.label=(sd.k==='ax'?'Asse':L2.filter(x=>x.k!=='ax').length===2?'Lato '+(L2.indexOf(sd)===0?1:2)+' · '+sd.nm:'Lato · '+sd.nm)+' ⇄';if(!keep)renderKp()}
+  f0.label=sd.k==='ax'?'C · Asse':kpSideLet(L2,sd)+' · '+sd.nm;if(!keep)renderKp()}
+function kpSideLet(L2,x){return x.k==='ax'?'C':L2.filter(y=>y.k!=='ax').indexOf(x)===0?'A':'B'}
 let KPSL=null;function kpSideNext(eid){const L2=kpSides(eid),i=L2.findIndex(x=>x.k===KP.side);kpSideSet(eid,L2[(i+1)%L2.length].k);KPSL={e:eid,k:KP.side};flash(KP.fields[0].label.replace(' ⇄','')+': '+KP.fields[0].val+' cm · tocca ancora per cambiare')}
 function drawKpSide(){if(!KP||KP.mode!=='edit'||!KP.side||editId==null)return;const e=edgeById(editId),N=NM();if(!e||!N[e.a]||!N[e.b])return;let P1,P2;
   if(KP.side==='ax'){P1=N[e.a];P2=N[e.b]}else{const f=faceGeo(e.id,KP.side);if(!f)return;P1=f.A;P2=f.B}
   const a=toS(P1.x,P1.y),b=toS(P2.x,P2.y),L=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/L*7,ny=(b.x-a.x)/L*7;g.save();g.strokeStyle='#1c7ed6';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
-  g.lineWidth=2.5;g.beginPath();g.moveTo(a.x-nx,a.y-ny);g.lineTo(a.x+nx,a.y+ny);g.moveTo(b.x-nx,b.y-ny);g.lineTo(b.x+nx,b.y+ny);g.stroke();g.restore()}
+  g.lineWidth=2.5;g.beginPath();g.moveTo(a.x-nx,a.y-ny);g.lineTo(a.x+nx,a.y+ny);g.moveTo(b.x-nx,b.y-ny);g.lineTo(b.x+nx,b.y+ny);g.stroke();
+  const L2=kpSides(e.id),EA=toS(N[e.a].x,N[e.a].y),EB=toS(N[e.b].x,N[e.b].y),EL=Math.hypot(EB.x-EA.x,EB.y-EA.y)||1,tx=(EB.x-EA.x)/EL,ty=(EB.y-EA.y)/EL,badge=(t,x,y,on)=>{g.fillStyle=on?'#1c7ed6':'#868e96';g.beginPath();g.arc(x,y,10,0,7);g.fill();g.fillStyle='#fff';g.font='700 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)};
+  for(const x of L2){const on=x.k===KP.side;if(x.k==='ax'){const m={x:EA.x+tx*EL*.3,y:EA.y+ty*EL*.3};badge('C',m.x,m.y,on);continue}const fa=toS(x.f.A.x,x.f.A.y),fb=toS(x.f.B.x,x.f.B.y),mx=fa.x+(fb.x-fa.x)*.3,my=fa.y+(fb.y-fa.y)*.3,cx=(EA.x+EB.x)/2,cy=(EA.y+EB.y)/2,fm={x:(fa.x+fb.x)/2,y:(fa.y+fb.y)/2},ox=fm.x-cx,oy=fm.y-cy,ol=Math.hypot(ox,oy)||1;badge(kpSideLet(L2,x),mx+ox/ol*14,my+oy/ol*14,on)}
+  if(FULC&&FULC.e===e.id)for(const[k,q]of[['a',EA],['b',EB]])if(FULC[k]){g.fillStyle='#e03131';g.strokeStyle='#e03131';g.lineWidth=3;g.beginPath();g.arc(q.x,q.y,15,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,4,0,7);g.fill()}g.restore()}
+let FULC=null;function fulcFix(){fixPt=!FULC?'c':FULC.a&&FULC.b?'ab':FULC.a?'a':FULC.b?'b':'c'}
+function fulcTap(nid){if(!KP||KP.mode!=='edit'||!KP.side||editId==null)return false;const e=edgeById(editId);if(!e||(e.a!==nid&&e.b!==nid))return false;if(!FULC||FULC.e!==e.id)FULC={e:e.id,a:false,b:false};const k=e.a===nid?'a':'b';FULC[k]=!FULC[k];fulcFix();KP.msg='';
+  flash(FULC[k]?'Fulcro: questo estremo resta fermo'+(FULC.a&&FULC.b?' · con due fulcri la lunghezza non cambia':''):'Fulcro tolto'+(fixPt==='c'?': resta fermo il centro':''));renderKp();render();return true}
 function kpPreviewSeg(){
   if(!KP)return null;const N=NM();
   if(KP.mode==='draw'){
@@ -1442,7 +1449,7 @@ function kpPreviewSeg(){
     const deg=(Av!==''&&!isNaN(num(Av)))?num(Av):null;const a=drawDir(deg),c=N[draw.cur];
     return{A:{x:c.x,y:c.y},B:{x:c.x+Math.cos(a)*L,y:c.y+Math.sin(a)*L},L,a};
   }
-  if(KP.mode==='edit'){
+  if(KP.mode==='edit'){if(fixPt==='ab')return null;
     const e=edgeById(editId);if(!e)return null;const A=N[e.a],B=N[e.b];
     const L=num(KP.fields[0].val)+editOff,an=num(KP.fields[1].val);if(!(L>0)||isNaN(an))return null;
     const a=-an*Math.PI/180,d={x:Math.cos(a),y:Math.sin(a)};let P,Q;
@@ -1469,6 +1476,7 @@ function edSetLA(q){const eid=q.mId,e=edgeById(eid);if(!e)return;const T0=num(q.
 }
 function applyEdit(eid){
   const e=edgeById(eid);if(!e){kpClose();return}
+  if(KP&&KP.side)KPSL={e:eid,k:KP.side};if(fixPt==='ab'){KP.msg='Due fulcri rossi: il muro non può cambiare. Tocca un pallino rosso per toglierlo';renderKp();return}
   const T0=num(KP.fields[0].val),L=T0+editOff,an=num(KP.fields[1].val),fx=fixPt,fs=editFace,off=editOff;
   if(!(T0>0)||!(L>0)){KP.msg='Lunghezza non valida';KP.act=0;renderKp();return}
   if(isNaN(an)){KP.msg='Angolo non valido';KP.act=1;renderKp();return}
@@ -4171,7 +4179,7 @@ function endPtr(ev,cancel){
     if(a.started){if(cursor.type==='node'&&cursor.id!==a.id)mergeNodes(cursor.id,a.id);
       else if(cursor.type==='edge'){const e=edgeById(cursor.id);if(e){const nid=splitEdge(e,cursor.x,cursor.y);mergeNodes(nid,a.id)}}
       cursor=null;changed()}
-    else tapSelect(a.sx,a.sy,a.touch,false);
+    else if(!fulcTap(a.id))tapSelect(a.sx,a.sy,a.touch,false);
   }
   else if(a.k==='tap'&&a.pmv&&!a.moved){pmEnd();flash('Posizione confermata')}
   else if(a.k==='tap'&&!a.moved){tapSelect(a.sx,a.sy,a.touch,a.shift);if(a.touch)LTAP={t:Date.now(),x:a.sx,y:a.sy}}
@@ -6628,7 +6636,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.45',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.45.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
