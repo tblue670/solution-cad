@@ -380,7 +380,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.44</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.44.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -436,7 +436,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   </div>
   <div class="grp" id="gSt">
     <span class="hint" id="hSt"></span>
-    <button class="b k big" id="bSProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bSMv"><i>✥</i><span>Sposta</span></button><button class="b k " id="bSRot"><i>⟳</i><span>Ruota 90°</span></button><button class="b k warn" id="bSDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bSDesel"><i>✕</i><span>Deseleziona</span></button>
+    <button class="b k big" id="bSProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bSMv" style="display:none"><i>✥</i><span>Sposta</span></button><button class="b k " id="bSRot"><i>⟳</i><span>Ruota 90°</span></button><button class="b k warn" id="bSDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bSDesel"><i>✕</i><span>Deseleziona</span></button>
   </div>
   <div class="grp" id="gOp">
     <span class="hint" id="hOp"></span>
@@ -2895,6 +2895,7 @@ function stairAnchor(s,maxD){const G=geom(),cs=[];for(const e of S.edges)if(e.ki
   for(const b of cand){if(inner.some(q=>WP.some(P2=>pip(q.x+b.dx,q.y+b.dy,P2))))continue;s.x=r1(s.x+b.dx);s.y=r1(s.y+b.dy);s.anc=b.qi;s.ax=r1(b.c.x);s.ay=r1(b.c.y);return b}
   return null}
 /* cambiando tipo e misure lo spigolo agganciato resta fermo */
+function stRot(s,rad){const c0=stairW2(s,0,0);s.rot=rad;stairSync(s);const c1=stairW2(s,0,0);s.x=r1(s.x+c0.x-c1.x);s.y=r1(s.y+c0.y-c1.y);delete s.anc}
 function stairKeep(s){if(s.anc==null)return;const L=stairLayout(s),hw=L.bw/2,hd=L.bd/2,q=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]][s.anc],w=stairW2(s,q[0],q[1]);s.x=r1(s.x+s.ax-w.x);s.y=r1(s.y+s.ay-w.y)}
 function startStair(){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();if(CMD)endCmd(true);tool='sel';selOp=null;
   CMD={k:'stair',ic:'𝄜',n:'Inserisci: scala',snap:JSON.stringify(S),undoLen:undo.length,step:'stp',copies:0};showCbox();render();updBar()}
@@ -2936,12 +2937,12 @@ function renderStair(){const s=(S.stairs||[]).find(x=>x.id===P.id);if(!s){closeP
   bind('stW',v=>{if(v>=30){if(k==='straight')s.w=v/100;else s.W=v/100;last.stW=v/100}},true);bind('stD',v=>{if(v>=30)s.d=v/100},true);bind('stG',v=>{if(v>=10){s.g=v/100;last.stG=v/100}},true);
   bind('stN1',v=>{s.n1=Math.round(v)},true);bind('stLp',v=>{if(v>=30)s.Lp=v/100},true);bind('stGap',v=>{if(v>=0)s.gap=v/100},true);
   bind('stRo',v=>{if(v>=40)s.ro=v/100},true);bind('stRi',v=>{if(v>=5)s.ri=v/100},true);bind('stA',v=>{if(v>=5&&v<=90)s.ang=v},true);
-  bind('stZ',v=>{s.z=v},true);bind('stR',v=>{s.rot=-v*Math.PI/180},true);bind('stSol',v=>{if(v>0)s.sol=v},true);
+  bind('stZ',v=>{s.z=v},true);bind('stR',v=>{stRot(s,-v*Math.PI/180)},true);bind('stSol',v=>{if(v>0)s.sol=v},true);
   el.querySelectorAll('[data-stt]').forEach(b=>b.onclick=()=>{s.turn=b.dataset.stt;upd(true)});
   el.querySelectorAll('[data-std]').forEach(b=>b.onclick=()=>{s.dir=b.dataset.std;upd(true)});
   el.querySelectorAll('[data-stm]').forEach(b=>b.onclick=()=>{s.mat=b.dataset.stm;last.stM=s.mat;upd(true)});
   el.querySelectorAll('[data-stp]').forEach(b=>b.onclick=()=>{s.profile=b.dataset.stp;last.stPr=s.profile;upd(true)});
-  $('stRot').onclick=()=>{s.rot=((s.rot||0)-Math.PI/2)%(2*Math.PI);upd(true)};
+  $('stRot').onclick=()=>{stRot(s,((s.rot||0)-Math.PI/2)%(2*Math.PI));upd(true)};
   /* numero di alzate per stare vicino a 17,5 cm, poi pedata per Blondel 63 */
   $('stFix').onclick=()=>{const H=+s.H||300,n=Math.max(STAIR_MIN[k],Math.round(H/17.5));s.steps=n;const a=H/n,t=Math.max(25,Math.min(32,63-2*a));if(k==='straight')s.d=r1(n*t)/100;else if(!stairCurved(s))s.g=t/100;upd(true)};
   $('stDel').onclick=()=>{selSt=s.id;P=null;$('panel').style.display='none';delStair()};
@@ -5114,7 +5115,7 @@ function poOpen(o){if(KP)kpClose();if(o.k==='st')openStair(o.id);else if(o.k==='
 function kpPO(){const o=poCur(),ob=poObj(o);if(!ob)return;const cm=v=>fmt(Math.round(v*1000)/10);let F,ok;
   if(o.k==='st'){const p=stairP(ob),st=stairKindOf(ob)==='straight';F=[{label:'Larghezza cm',val:cm(p.W)}];if(st)F.push({label:'Lunghezza cm',val:cm(+ob.d||p.n*0.25)});F.push({label:'Rotazione °',val:fmt(Math.round(-(ob.rot||0)*1800/Math.PI)/10)});
     ok=()=>{const w=num(KP.fields[0].val),d=st?num(KP.fields[1].val):null,a=num(KP.fields[st?2:1].val);if(!(w>=30)||(st&&!(d>=30))||isNaN(a)){KP.msg='Misure non valide (minimo 30 cm)';renderKp();return}
-      pushUndo();if(st){ob.w=w/100;ob.d=d/100}else ob.W=w/100;last.stW=w/100;ob.rot=-a*Math.PI/180;stairSync(ob);if(typeof stairKeep==='function')stairKeep(ob);changed();kpPOre();flash('Scala '+fmt(w)+' cm')}}
+      pushUndo();if(st){ob.w=w/100;ob.d=d/100}else ob.W=w/100;last.stW=w/100;stairSync(ob);stairKeep(ob);const nr=-a*Math.PI/180;if(Math.abs(nr-(ob.rot||0))>1e-6)stRot(ob,nr);changed();kpPOre();flash('Scala '+fmt(w)+' cm')}}
   else if(o.k==='tx'){const rr=ob.k!=='r';F=[{label:'Altezza mm',val:fmt(+ob.mm||2.5)}];if(rr)F.push({label:'Rotazione °',val:fmt(+ob.rot||0)});
     ok=()=>{const m=num(KP.fields[0].val),a=rr?num(KP.fields[1].val):0;if(!(m>0)||isNaN(a)){KP.msg='Misure non valide';renderKp();return}pushUndo();
       for(const it of poItems(o)){const t=S.txts.find(x=>x.id===it.id);if(!t)continue;t.mm=m;if(rr&&t.k!=='r')t.rot=a}last.txmm=m;changed();kpPOre();flash(TSEL.size?(TSEL.size+1)+' testi cambiati':'Testo '+fmt(m)+' mm')}}
@@ -6398,7 +6399,7 @@ $('bMkArea').onclick=makeAreaFromRoom;
 $('bAProp').onclick=()=>{const id=[...selA][0];if(id!=null)openArea(id)};
 $('bADel').onclick=delAreas;
 $('bAAdd').onclick=()=>{addMode=!addMode;updBar()};
-$('bSProp').onclick=()=>openStair(selSt);$('bSRot').onclick=()=>{const s0=(S.stairs||[]).find(x=>x.id===selSt);if(!s0)return;pushUndo();s0.rot=((s0.rot||0)-Math.PI/2)%(2*Math.PI);stairKeep(s0);changed();if(P&&P.mode==='stair')renderStair()};
+$('bSProp').onclick=()=>openStair(selSt);$('bSRot').onclick=()=>{const s0=(S.stairs||[]).find(x=>x.id===selSt);if(!s0)return;pushUndo();stRot(s0,((s0.rot||0)-Math.PI/2)%(2*Math.PI));changed();if(P&&P.mode==='stair')renderStair()};
 $('bSDel').onclick=()=>delStair();$('bSDesel').onclick=()=>{if(P&&P.mode==='stair')closePanel(true);selSt=null;dirty3d=true;render();updBar()};
 $('bADesel').onclick=()=>{if(P&&P.mode==='area')closePanel(true);selA.clear();addMode=false;dirty3d=true;render();updBar()};
 $('bDesel').onclick=()=>{if(KP)kpClose();sel.clear();addMode=false;dirty3d=true;render();updBar()};
@@ -6617,7 +6618,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.44',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.44.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
