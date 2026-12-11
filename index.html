@@ -381,7 +381,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.49.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.49.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2364,13 +2364,13 @@ function cmdText(){const c=CMD;if(c.k==='guida')return gText(c);if(c.k==='quota'
   if(c.k==='scala'&&c.step==='base')t='Tocca il punto fisso della scala';
   return t}
 /* v0.10.41 (Silvio 09/12): Annulla nel riquadro del comando toglie solo quello che stai facendo, il comando resta acceso; Fine lo chiude */
-const CMDKEEP=['gs','gNew','k','gm','ic','n','qm','qd','ft','ty','st','copy','keep','perp','chain','ns','copies','snap','undoLen','init','mv'];
+const CMDKEEP=['gs','gNew','gPick','k','gm','ic','n','qm','qd','ft','ty','st','copy','keep','perp','chain','ns','copies','snap','undoLen','init','mv'];
 /* v0.10.41 (Silvio 09/12) · GUIDE: linee di riferimento infinite (S.guides {id,a,t}), tratteggiate, agganciabili, mai in stampa né nel computo.
    ∥ da un muro (dalla sua faccia, verso dove tocchi) o da una linea; ↔ / ↕ da un punto. Distanza col cursore (stacchi il dito) o col ⌨. */
 const GMN={par:'∥ Parallela',h:'↔ Orizzontale',v:'↕ Verticale'};
 function startGuida(){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();if(CMD)endCmd(true);tool='sel';selOp=null;
   CMD={k:'guida',ic:'┆',n:'Guida',step:'g1',snap:JSON.stringify(S),undoLen:undo.length,copies:0};showCbox();render();updBar()}
-function gText(c){return c.pv?'Guida provvisoria: trascinala ancora, ⌨ per la misura, tocco nel vuoto = la metti':'Premi su un muro, una linea o uno spigolo e trascina: la guida segue il dito'}
+function gText(c){return c.pv?'Guida provvisoria: trascinala ancora, ⌨ per la misura, tocco nel vuoto = la metti':c.ref?'Ora trascina il dito verso dove vuoi la guida':'Porta il cursore su un muro, una linea o uno spigolo e stacca il dito (o premi lì e trascina)'}
 function gCbox(c){let o='';if((S.guides||[]).length)o+=`<button class="b" id="cbGX">✕ Togli guide (${S.guides.length})</button>`;return o}
 function gBind(c,el){if($('cbGX'))$('cbGX').onclick=()=>{if(KP)kpClose();pushUndo();S.guides=[];c.ref=null;c.pv=null;changed();showCbox();flash('Guide tolte')}}
 /* v0.10.49 (Silvio 11/12): Guida col gesto di Sposta. Premi su muro/linea/guida e trascini = parallela dal filo del muro verso il lato del dito;
@@ -2405,21 +2405,30 @@ function gGeo(c,pv){const R=c&&c.ref;if(!R||!pv)return null;
   if(R.k==='p'){const r=pv.ang*Math.PI/180;return{a:{x:R.o.x,y:R.o.y},t:{x:Math.cos(r),y:-Math.sin(r)}}}
   const o=(pv.side>0?R.hi:R.lo)+pv.side*pv.d;return{a:{x:R.A.x+R.n.x*o,y:R.A.y+R.n.y*o},t:{x:R.t.x,y:R.t.y}}}
 function gPvShow(c){if(!c||!c.pv)return null;let pv=c.pv;if(KP&&KP.mode==='gd'){const v=num(KP.fields[0].val);if(isFinite(v))pv=pv.k==='p'?{...pv,ang:((v%180)+180)%180}:{...pv,d:Math.abs(v),side:v<0?-pv.side:pv.side}}return pv}
-function gDown(sx,sy,touch){const c=CMD,f=fpos(sx,sy,touch),w=toW(f.x,f.y);c.gs={sx,sy,mv:0};c.gNew=0;
+/* v0.10.49.2 (Silvio 11/12): come nel disegno il punto si sceglie al RILASCIO col cursore staccato: premi anche nel vuoto, porti il cursore
+   su muro/linea/spigolo e stacchi = riferimento scelto (arancione); poi trascini da dove vuoi e la guida segue. Premi sopra e trascini = subito la guida. */
+function gDown(sx,sy,touch){const c=CMD,f=fpos(sx,sy,touch),w=toW(f.x,f.y);c.gs={sx,sy,mv:0};c.gNew=0;c.gPick=0;
   cursor={x:w.x,y:w.y,type:'free',touch,fx:sx,fy:sy,drag:true};
   if(c.pv){const G=gGeo(c,gPvShow(c));if(G&&Math.abs((w.x-G.a.x)*-G.t.y+(w.y-G.a.y)*G.t.x)*V.sc<=24){if(KP&&KP.mode==='gd'){c.pv=gPvShow(c)}return true}}
-  const T=gFind(w,last.nosnap?snap0(w.x,w.y):snap(w.x,w.y),toW(sx,sy));if(!T){return false}
+  if(c.ref&&!c.pv)return true;
+  const T=gFind(w,last.nosnap?snap0(w.x,w.y):snap(w.x,w.y),toW(sx,sy));
+  if(!T){c.gPick=1;setCursor(sx,sy,touch,null,true);return true}
   if(c.pv){if(KP&&KP.mode==='gd'){c.pv=gPvShow(c);kpClose()}gAdd(c)}
   c.ref=T;c.gNew=1;return true}
 function gMove(sx,sy,touch){const c=CMD,f=fpos(sx,sy,touch),w=toW(f.x,f.y);
   if(c.gs&&!c.gs.mv&&Math.hypot(sx-c.gs.sx,sy-c.gs.sy)>7)c.gs.mv=1;
+  if(c.gPick||!c.gs){setCursor(sx,sy,touch,null,true);return}
   let q={x:w.x,y:w.y};
-  if(!last.nosnap&&c.gs&&c.gs.mv){const sp=snap(w.x,w.y);if(['node','mid','gx'].includes(sp.type)&&!(c.ref&&c.ref.k==='p'&&Math.hypot(sp.x-c.ref.o.x,sp.y-c.ref.o.y)<0.5))q={x:sp.x,y:sp.y,hit:1}}
+  if(!last.nosnap&&c.gs.mv){const sp=snap(w.x,w.y);if(['node','mid','gx'].includes(sp.type)&&!(c.ref&&c.ref.k==='p'&&Math.hypot(sp.x-c.ref.o.x,sp.y-c.ref.o.y)<0.5))q={x:sp.x,y:sp.y,hit:1}}
   cursor={x:q.x,y:q.y,type:q.hit?'node':'free',touch,fx:sx,fy:sy,drag:true};
-  if(c.gs&&c.gs.mv&&c.ref){const pv=gFromPt(c,q);if(pv){c.pv=pv;if(KP&&KP.mode==='gd'){KP.fields[0].val=fmt(pv.k==='p'?pv.ang:pv.d);KP.fields[0].fresh=true}}}}
-function gUp(cur,a){const c=CMD,mv=c.gs&&c.gs.mv,nw=c.gNew;delete c.gs;delete c.gNew;cursor=null;
-  if(!a||!a.pt){if(c.pv){if(KP&&KP.mode==='gd'){c.pv=gPvShow(c);kpClose()}gAdd(c)}else flash('Premi su un muro, una linea o uno spigolo e trascina verso dove vuoi la guida');return}
-  if(!mv){if(nw){c.ref=null;flash('Trascina il dito verso il lato dove vuoi la guida')}else if(c.pv){if(KP&&KP.mode==='gd'){c.pv=gPvShow(c);kpClose()}gAdd(c)}return}
+  if(c.gs.mv&&c.ref){const pv=gFromPt(c,q);if(pv){c.pv=pv;if(KP&&KP.mode==='gd'){KP.fields[0].val=fmt(pv.k==='p'?pv.ang:pv.d);KP.fields[0].fresh=true}}}}
+function gPick(c,cur){const T=cur?gFind({x:cur.x,y:cur.y},cur,null):null;return T}
+function gUp(cur,a){const c=CMD,mv=c.gs&&c.gs.mv,nw=c.gNew,pk=c.gPick;delete c.gs;delete c.gNew;delete c.gPick;const cu=cursor;cursor=null;
+  const commit=()=>{if(c.pv){if(KP&&KP.mode==='gd'){c.pv=gPvShow(c);kpClose()}gAdd(c);return true}return false};
+  if(pk){if(!mv){if(!commit())flash('Porta il cursore su un muro, una linea o uno spigolo e stacca il dito');return}
+    const T=gPick(c,cu);if(!T){flash('Lì non c\'è niente: stacca il dito con il cursore su un muro, una linea o uno spigolo');return}
+    commit();c.ref=T;c.pv=null;return}
+  if(!mv){if(nw)return;if(c.pv){commit();return}if(c.ref){const T=gPick(c,cu);c.ref=T||null;return}return}
   if(KP&&KP.mode==='gd')renderKp()}
 function gKp(){const c=CMD;if(!c||c.k!=='guida'||!c.pv)return;const isP=c.pv.k==='p';BUB.op=1;
   try{kpOpen({mode:'gd',title:'Guida',okLabel:'Metti',fields:[{label:isP?'Angolo °':'Distanza cm',val:fmt(isP?c.pv.ang:c.pv.d)}],
@@ -6768,7 +6777,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.49.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.49.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
