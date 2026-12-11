@@ -381,7 +381,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.49</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.49.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2375,12 +2375,21 @@ function gCbox(c){let o='';if((S.guides||[]).length)o+=`<button class="b" id="cb
 function gBind(c,el){if($('cbGX'))$('cbGX').onclick=()=>{if(KP)kpClose();pushUndo();S.guides=[];c.ref=null;c.pv=null;changed();showCbox();flash('Guide tolte')}}
 /* v0.10.49 (Silvio 11/12): Guida col gesto di Sposta. Premi su muro/linea/guida e trascini = parallela dal filo del muro verso il lato del dito;
    premi su uno spigolo e trascini = guida che passa dallo spigolo nella direzione del dito. Angolo (90°/45°/15°/libero), Aggancio e griglia della riga in basso valgono anche qui. */
-function gFind(w,sp){const N=NM();
-  if(sp&&['node','gx'].includes(sp.type)){const a=toS(sp.x,sp.y),b=toS(w.x,w.y);if(Math.hypot(a.x-b.x,a.y-b.y)<=22)return{k:'p',o:{x:sp.x,y:sp.y}}}
-  let be=null,bd=24/V.sc;for(const e of S.edges){if(!lyV('e',e)||!N[e.a]||!N[e.b])continue;const pr=proj(w.x,w.y,N[e.a],N[e.b]);let d=pr.d;if(e.kind==='wall'&&pr.t>=0&&pr.t<=1)d=Math.max(0,d-(+e.th||0)/2);if(d<bd){bd=d;be=e}}
-  for(const gq of S.guides||[]){const d=Math.abs((w.x-gq.a.x)*-gq.t.y+(w.y-gq.a.y)*gq.t.x);if(d<bd){bd=d;be={gq}}}
+function gFind(w,sp,w2){const N=NM(),tp=28/V.sc;
+  /* v0.10.49.1: spigoli = nodi, incroci di guide e angoli delle facce dei muri (quelli che si vedono); il dito copre: si prova anche il punto sotto il dito (w2) */
+  const pts=[];if(sp&&['node','gx'].includes(sp.type))pts.push({x:sp.x,y:sp.y});
+  for(const n of S.nodes)if(S.edges.some(e=>(e.a===n.id||e.b===n.id)&&lyV('e',e)))pts.push(n);
+  for(const e of S.edges){if(e.kind!=='wall'||!lyV('e',e))continue;for(const s2 of ['P','M']){const F=faceGeo(e.id,s2);if(F){pts.push(F.A,F.B)}}}
+  for(const W of [w,w2]){if(!W)continue;let bp=null,bd=tp;for(const q of pts){const d=Math.hypot(q.x-W.x,q.y-W.y);if(d<bd){bd=d;bp=q}}if(bp)return{k:'p',o:{x:bp.x,y:bp.y}}}
+  const te=32/V.sc;let be=null,bd=te,bA=null;
+  for(const W of [w,w2]){if(!W)continue;
+    for(const e of S.edges){if(!lyV('e',e)||!N[e.a]||!N[e.b])continue;const pr=proj(W.x,W.y,N[e.a],N[e.b]);let d=pr.d;if(e.kind==='wall')d=Math.max(0,d-(+e.th||0)/2);if(d<bd){bd=d;be=e;bA=null}}
+    for(const gq of S.guides||[]){const d=Math.abs((W.x-gq.a.x)*-gq.t.y+(W.y-gq.a.y)*gq.t.x);if(d<bd){bd=d;be={gq};bA=null}}
+    for(const a of S.areas||[]){if(!lyV('a',a))continue;const P=areaPoly(a)||[];for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];const pr=proj(W.x,W.y,A,B);if(pr.d<bd){bd=pr.d;be={ar:1};bA=[A,B]}}}
+    if(be)break}
   if(!be)return null;
   if(be.gq)return{k:'l',A:{x:be.gq.a.x,y:be.gq.a.y},t:{x:be.gq.t.x,y:be.gq.t.y},n:{x:-be.gq.t.y,y:be.gq.t.x},lo:0,hi:0};
+  if(bA){const[A,B]=bA,L=Math.hypot(B.x-A.x,B.y-A.y)||1,t={x:(B.x-A.x)/L,y:(B.y-A.y)/L};return{k:'l',A:{x:A.x,y:A.y},t,n:{x:-t.y,y:t.x},lo:0,hi:0}}
   const P0=N[be.a],P1=N[be.b],L=Math.hypot(P1.x-P0.x,P1.y-P0.y)||1,t={x:(P1.x-P0.x)/L,y:(P1.y-P0.y)/L},n={x:-t.y,y:t.x};let offs=[0];
   if(be.kind==='wall'){offs=[];for(const s2 of ['P','M']){const F=faceGeo(be.id,s2);if(F)offs.push((F.A.x-P0.x)*n.x+(F.A.y-P0.y)*n.y)}if(!offs.length)offs=[0]}
   return{k:'l',A:{x:P0.x,y:P0.y},t,n,lo:Math.min(...offs),hi:Math.max(...offs),eid:be.id}}
@@ -2399,7 +2408,7 @@ function gPvShow(c){if(!c||!c.pv)return null;let pv=c.pv;if(KP&&KP.mode==='gd'){
 function gDown(sx,sy,touch){const c=CMD,f=fpos(sx,sy,touch),w=toW(f.x,f.y);c.gs={sx,sy,mv:0};c.gNew=0;
   cursor={x:w.x,y:w.y,type:'free',touch,fx:sx,fy:sy,drag:true};
   if(c.pv){const G=gGeo(c,gPvShow(c));if(G&&Math.abs((w.x-G.a.x)*-G.t.y+(w.y-G.a.y)*G.t.x)*V.sc<=24){if(KP&&KP.mode==='gd'){c.pv=gPvShow(c)}return true}}
-  const T=gFind(w,last.nosnap?snap0(w.x,w.y):snap(w.x,w.y));if(!T){return false}
+  const T=gFind(w,last.nosnap?snap0(w.x,w.y):snap(w.x,w.y),toW(sx,sy));if(!T){return false}
   if(c.pv){if(KP&&KP.mode==='gd'){c.pv=gPvShow(c);kpClose()}gAdd(c)}
   c.ref=T;c.gNew=1;return true}
 function gMove(sx,sy,touch){const c=CMD,f=fpos(sx,sy,touch),w=toW(f.x,f.y);
@@ -6759,7 +6768,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.49',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.49.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
