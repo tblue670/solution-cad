@@ -399,7 +399,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.61</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.62</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -849,6 +849,8 @@ function aSide(e){if(e.al&&e.al!=='C'&&e.ch&&e.ch!=='C')return (e.ch==='in'||e.c
 function refK(e){const al=e.al||'C';return al==='C'?'ax':(al==='P'?'M':'P')}
 function wallRefSet(ws,kf){const old=new Map(),tg=[];for(const e of ws){const k=kf(e);if(!k||k===refK(e))continue;let ch='C';if(k!=='ax'){const L2=kpSides(e.id),x=L2.find(y=>y.k===k);ch=x&&ksName(L2,x)==='esterno'?'in':'out'}tg.push([e,k,ch]);old.set(e.id,{al:e.al||'C',th:e.th})}
   for(const[e,k,ch]of tg){e.al=k==='ax'?'C':(k==='P'?'M':'P');e.ch=ch}if(old.size)wallShift(old);return old.size}
+function wallRefDefInt(ids){const ws=S.edges.filter(e=>ids.has(e.id)&&e.kind==='wall'&&refK(e)==='ax');if(!ws.length)return 0;
+  return wallRefSet(ws,e=>{const L2=kpSides(e.id),F=L2.filter(x=>x.k!=='ax');if(F.length<2)return null;const nm=F.map(x=>ksName(L2,x)),i=nm.findIndex(t=>t!=='esterno'&&!/^lato /.test(t));if(i<0)return null;if(nm.every(t=>t!=='esterno'&&!/^lato /.test(t)))return null;return F[i].k})}
 function wallAxLen(e){const fs=['P','M'].map(s2=>faceGeo(e.id,s2)).filter(Boolean),N=NM();if(fs.length===2)return(fs[0].L+fs[1].L)/2;return Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y)}
 function wallRefLen(e){const k=refK(e);if(k==='ax')return wallAxLen(e);const f=faceGeo(e.id,k);return f?f.L:edgeMeas(e)[0].L}
 function refSync(){if(KP&&KP.mode==='edit'&&editId!=null){const e=edgeById(editId);if(e&&e.kind==='wall'){kpSideSet(editId,refK(e));KPSL={e:editId,k:KP.side}}}}
@@ -1726,7 +1728,7 @@ function closePanel(ok){
   let openA=null;
   if(ok&&(P.kind==='area'||P.kind==='wallarea'))openA=createAreasFromSel(P.kind==='area'?P.atype:'pav',P.kind==='area'&&P.allLines);
   if(ok&&P.mId!=null&&(P.kind==='wall'||P.kind==='line'))edSetLA(P);
-  if(ok){if(P.kind==='wall'||P.kind==='wallarea')Object.assign(last,{th:P.th,h:P.h,chC:P.chC,chO:P.chO,wst:P.wst,wmat:P.wmat});if(P.kind==='trac'||P.kind==='scav')last['lt_'+P.kind]={w:+P.lw||0,d:+P.ld||0};if(P.mode==='edit'&&P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}
+  if(ok){if(P.kind==='wall'||P.kind==='wallarea'){Object.assign(last,{th:P.th,h:P.h,chC:P.chC,chO:P.chO,wst:P.wst,wmat:P.wmat});if(P.mode==='new'&&!(P.chTouched&&P.chO==='C'))try{wallRefDefInt(sel)}catch(err){}}if(P.kind==='trac'||P.kind==='scav')last['lt_'+P.kind]={w:+P.lw||0,d:+P.ld||0};if(P.mode==='edit'&&P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}
   else S=JSON.parse(P.snap);
   const dk=ok&&['wall','wallarea','line'].includes(P.kind)?(P.dk||0):0;
   P=null;$('panel').style.display='none';changed();
@@ -7064,7 +7066,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.61',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.62',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
