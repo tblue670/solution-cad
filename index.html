@@ -399,7 +399,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -847,7 +847,11 @@ function aSide(e){if(e.al&&e.al!=='C'&&e.ch&&e.ch!=='C')return (e.ch==='in'||e.c
 /* v0.10.60 (Silvio 12/12, come ArchiCAD): cambiando il lato di riferimento il corpo del muro resta fermo, si sposta la linea; gli estremi scorrono sui muri vicini */
 /* v0.10.61 (Silvio 12/12): la linea di riferimento È il lato misurato: riga Int/Asse/Est ed etichette sul muro sono la stessa scelta */
 function refK(e){const al=e.al||'C';return al==='C'?'ax':(al==='P'?'M':'P')}
-function wallRefSet(ws,kf){const old=new Map(),tg=[];for(const e of ws){const k=kf(e);if(!k||k===refK(e))continue;let ch='C';if(k!=='ax'){const L2=kpSides(e.id),x=L2.find(y=>y.k===k);ch=x&&ksName(L2,x)==='esterno'?'in':'out'}tg.push([e,k,ch]);old.set(e.id,{al:e.al||'C',th:e.th})}
+function wallRefSet(ws,kf){{const add=[],seen=new Set(ws.map(e=>e.id)),N=NM(),dir=e=>{const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1;return{x:(B.x-A.x)/L,y:(B.y-A.y)/L}},q=ws.map(e=>[e,null]);
+    while(q.length){const[e,par]=q.shift();const d=dir(e);for(const nid of[e.a,e.b])for(const o of S.edges){if(seen.has(o.id)||o.kind!=='wall'||(o.a!==nid&&o.b!==nid)||Math.abs((o.th||0)-(e.th||0))>0.01)continue;const od=dir(o),dt=d.x*od.x+d.y*od.y;if(Math.abs(dt)<0.999)continue;
+      const sameAl=dt>0?(o.al||'C')===(e.al||'C'):((o.al||'C')==='C'?(e.al||'C')==='C':(o.al!==(e.al||'C')&&(e.al||'C')!=='C'));if(!sameAl)continue;seen.add(o.id);const root=par||e;add.push([o,root,dt>0===(dir(root).x*d.x+dir(root).y*d.y>0)]);q.push([o,root])}}
+    if(add.length){const kf0=kf;const mp=new Map(add.map(([o,r])=>[o.id,r]));kf=e=>{const r=mp.get(e.id);if(!r)return kf0(e);const k=kf0(r);if(!k||k==='ax')return k;const d1=dir(e),d2=dir(r);return d1.x*d2.x+d1.y*d2.y>0?k:(k==='P'?'M':'P')};ws=ws.concat(add.map(x=>x[0]))}}
+  const old=new Map(),tg=[];for(const e of ws){const k=kf(e);if(!k||k===refK(e))continue;let ch='C';if(k!=='ax'){const L2=kpSides(e.id),x=L2.find(y=>y.k===k);ch=x&&ksName(L2,x)==='esterno'?'in':'out'}tg.push([e,k,ch]);old.set(e.id,{al:e.al||'C',th:e.th})}
   for(const[e,k,ch]of tg){e.al=k==='ax'?'C':(k==='P'?'M':'P');e.ch=ch}if(old.size)wallShift(old);return old.size}
 function wallRefDefInt(ids){const ws=S.edges.filter(e=>ids.has(e.id)&&e.kind==='wall'&&refK(e)==='ax');if(!ws.length)return 0;
   return wallRefSet(ws,e=>{const L2=kpSides(e.id),F=L2.filter(x=>x.k!=='ax');if(F.length<2)return null;const nm=F.map(x=>ksName(L2,x)),i=nm.findIndex(t=>t!=='esterno'&&!/^lato /.test(t));if(i<0)return null;if(nm.every(t=>t!=='esterno'&&!/^lato /.test(t)))return null;return F[i].k})}
@@ -1357,7 +1361,7 @@ setTimeout(uiApply,0);function msrRiga(){return last.msr!=='bolla'}
 function sbIWalls(){if(selA.size||EL)return[];const es=S.edges.filter(e=>sel.has(e.id));return es.length&&es.every(e=>e.kind==='wall')?es:[]}
 function sbIAb(t){return /^interno/.test(t)?'Int':t==='esterno'?'Est':t==='asse'?'Asse':/^lato (\d)/.test(t)?'L'+t.slice(5):(t.length>6?t.slice(0,5)+'.':t)}
 function sbIFace(e,o){if(o==='ax')return 'ax';const L2=kpSides(e.id).filter(x=>x.k!=='ax');if(L2.length<2)return null;const ex=L2.find(x=>ksName(L2.concat([{k:'ax'}]),x)==='esterno');if(o==='est')return ex?ex.k:null;const it=L2.find(x=>x!==ex);return it?it.k:null}
-function sbIRef(ws){if(ws.length===1){const e=ws[0],L2=kpSides(e.id);if(L2.length<3)return null;return{one:1,opts:L2.map(x=>[x.k,sbIAb(ksName(L2,x))]),cur:refK(e)}}
+function sbIRef(ws){if(ws.length===1){const e=ws[0],L2=kpSides(e.id);if(L2.length<3)return null;const nm=L2.map(x=>ksName(L2,x)),fc=nm.filter((t,i)=>L2[i].k!=='ax'),ie=fc.includes('esterno')&&fc.some(t=>/^interno/.test(t));let j=0;return{one:1,opts:L2.map((x,i)=>{if(x.k==='ax')return[x.k,'Asse'];j++;return[x.k,ie?(nm[i]==='esterno'?'Est':'Int'):'L'+j]}),cur:refK(e)}}
   const opts=[['int','Int'],['ax','Asse'],['est','Est']],cur=(opts.find(([o])=>ws.every(e=>sbIFace(e,o)===refK(e)))||[null])[0];return{one:0,opts,cur}}
 function sbIOn(){if(!msrRiga()||VO||(typeof SV!=='undefined'&&SV&&SV.on))return false;if(EL)return !!bubKey()||pillPropOk();return tool==='sel'&&!CMD&&(sel.size>0||selA.size>0||!!bubKey()||pillPropOk())}
 function sbINum(k,lab,v){const ws=sbIWalls();if(!ws.length)return;kpOpen({mode:'val',title:lab,okLabel:'OK',fields:[{label:lab+' cm',val:v==null?'':fmt(v)}],ok:()=>{const x=num(KP.fields[0].val);if(!(x>0)){KP.msg='Scrivi un numero';renderKp();return}undo.push(JSON.stringify(S));redo=[];ws.forEach(e=>{e[k]=x});if(k==='th')last.th=x;else last.h=x;kpClose();changed();render();updBar();flash(lab+' '+fmt(x)+' cm')}})}
@@ -1537,7 +1541,7 @@ function drawKpSide(){KSLB=[];if(!KP||KP.mode!=='edit'||!KP.side||editId==null)r
   if(KP.side==='ax'){P1=N[e.a];P2=N[e.b]}else{const f=faceGeo(e.id,KP.side);if(!f)return;P1=f.A;P2=f.B}
   const a=toS(P1.x,P1.y),b=toS(P2.x,P2.y),L=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/L*7,ny=(b.x-a.x)/L*7;g.save();g.strokeStyle='#1c7ed6';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
   g.lineWidth=2.5;g.beginPath();g.moveTo(a.x-nx,a.y-ny);g.lineTo(a.x+nx,a.y+ny);g.moveTo(b.x-nx,b.y-ny);g.lineTo(b.x+nx,b.y+ny);g.stroke();
-  const L2=kpSides(e.id),EA=toS(N[e.a].x,N[e.a].y),EB=toS(N[e.b].x,N[e.b].y),EL=Math.hypot(EB.x-EA.x,EB.y-EA.y)||1,tx=(EB.x-EA.x)/EL,ty=(EB.y-EA.y)/EL,badge=(t,x,y,on)=>{g.fillStyle=on?'#1c7ed6':'#868e96';g.beginPath();g.arc(x,y,10,0,7);g.fill();g.fillStyle='#fff';g.font='700 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)};
+  const L2=kpSides(e.id),AX=(()=>{const F=L2.filter(x=>x.k!=='ax'&&x.f);if(F.length!==2)return[N[e.a],N[e.b]];const d=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y),f0=F[0].f,f1=F[1].f,sw=d(f0.A,f1.A)>d(f0.A,f1.B),b1=sw?f1.B:f1.A,b2=sw?f1.A:f1.B,m=(p,q)=>({x:(p.x+q.x)/2,y:(p.y+q.y)/2}),P1=m(f0.A,b1),P2=m(f0.B,b2),dn=(N[e.b].x-N[e.a].x)*(P2.x-P1.x)+(N[e.b].y-N[e.a].y)*(P2.y-P1.y);return dn>=0?[P1,P2]:[P2,P1]})(),EA=toS(AX[0].x,AX[0].y),EB=toS(AX[1].x,AX[1].y),EL=Math.hypot(EB.x-EA.x,EB.y-EA.y)||1,tx=(EB.x-EA.x)/EL,ty=(EB.y-EA.y)/EL,badge=(t,x,y,on)=>{g.fillStyle=on?'#1c7ed6':'#868e96';g.beginPath();g.arc(x,y,10,0,7);g.fill();g.fillStyle='#fff';g.font='700 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)};
   const pill=(t,x,y,on,k,nx,ny)=>{g.font=(on?'700 ':'600 ')+'13px system-ui,sans-serif';const w=g.measureText(t).width+18,h=26;if(nx!=null){const ex=Math.abs(nx)*w/2+Math.abs(ny)*h/2+6;x+=nx*ex;y+=ny*ex}const x0=x-w/2,y0=y-h/2;KSLB.push({k,x:x0,y:y0,w,h,t,on,cx:x,cy:y})};
   const L0w=Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y),cx=(EA.x+EB.x)/2,cy=(EA.y+EB.y)/2,hs=(e.th||0)/2*V.sc;
   for(const x of L2){const on=x.k===KP.side;if(x.k==='ax'){const m={x:EA.x+tx*EL*.22,y:EA.y+ty*EL*.22};pill(fmt(r1(wallAxLen(e)))+' · asse',m.x,m.y,on,'ax');continue}
@@ -1728,7 +1732,7 @@ function closePanel(ok){
   let openA=null;
   if(ok&&(P.kind==='area'||P.kind==='wallarea'))openA=createAreasFromSel(P.kind==='area'?P.atype:'pav',P.kind==='area'&&P.allLines);
   if(ok&&P.mId!=null&&(P.kind==='wall'||P.kind==='line'))edSetLA(P);
-  if(ok){if(P.kind==='wall'||P.kind==='wallarea'){Object.assign(last,{th:P.th,h:P.h,chC:P.chC,chO:P.chO,wst:P.wst,wmat:P.wmat});if(P.mode==='new'){try{const ns=new Set();S.edges.forEach(e=>{if(sel.has(e.id)){ns.add(e.a);ns.add(e.b)}});if(autoJoin(ns))flash('Estremi attaccati ai muri')}catch(err){}}if(P.mode==='new'&&!(P.chTouched&&P.chO==='C'))try{wallRefDefInt(sel)}catch(err){}}if(P.kind==='trac'||P.kind==='scav')last['lt_'+P.kind]={w:+P.lw||0,d:+P.ld||0};if(P.mode==='edit'&&P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}
+  if(ok){if(P.kind==='wall'||P.kind==='wallarea'){Object.assign(last,{th:P.th,h:P.h,chC:P.chC,chO:P.chO,wst:P.wst,wmat:P.wmat});if(P.mode==='new'){try{const ns=new Set();S.edges.forEach(e=>{if(sel.has(e.id)){ns.add(e.a);ns.add(e.b)}});autoJoin(ns)}catch(err){}}if(P.mode==='new'&&!(P.chTouched&&P.chO==='C'))try{wallRefDefInt(sel)}catch(err){}}if(P.kind==='trac'||P.kind==='scav')last['lt_'+P.kind]={w:+P.lw||0,d:+P.ld||0};if(P.mode==='edit'&&P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}
   else S=JSON.parse(P.snap);
   const dk=ok&&['wall','wallarea','line'].includes(P.kind)?(P.dk||0):0;
   P=null;$('panel').style.display='none';changed();
@@ -4457,7 +4461,7 @@ function endPtr(ev,cancel){
     if(a.started&&a.comp){cursor=null;changed();flash('Ruotato di '+fmt(r1(Math.abs(((a.comp.an-(a.comp.a0??a.comp.an))+540)%360-180)))+'° attorno al pallino rosso');kpEditRef()}
     else if(a.started){if(cursor.type==='node'&&cursor.id!==a.id)mergeNodes(cursor.id,a.id);
       else if(cursor.type==='edge'){const e=edgeById(cursor.id);if(e){const nid=splitEdge(e,cursor.x,cursor.y);mergeNodes(nid,a.id)}}
-      else{try{if(autoJoin([a.id]))flash('Estremo attaccato al muro')}catch(err){}}
+      else{try{autoJoin([a.id])}catch(err){}}
       cursor=null;changed();kpEditRef()}
     else if(!fulcTap(a.id))tapSelect(a.sx,a.sy,a.touch,false);
   }
@@ -5578,7 +5582,7 @@ function pmLock(T){const P=PMV,d=P.lock,vx=T.x-P.H0.x,vy=T.y-P.H0.y;let a=Math.a
   return{x:P.H0.x+Math.cos(a)*d,y:P.H0.y+Math.sin(a)*d,type:'lock'}}
 function pmEnd(){if(!PMV)return;if(KP&&KP.pmv){KP.onX=null;kpClose()}PMV.cpv=null;
   /* v0.10.41 (Silvio 09/12): «Copia» acceso vale anche confermando col tocco nel vuoto: l'originale torna al suo posto e si aggiunge la copia */
-  if(PMV.copy&&(Math.abs(PMV.De.x)>0.05||Math.abs(PMV.De.y)>0.05)){const P=PMV,Dk={...P.De};P.D={x:0,y:0};pmApply();PMV=null;if(P.O){poCopy(P.O,Dk,1);changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}applyTf(q=>({x:q.x+Dk.x,y:q.y+Dk.y}),true,false,0,{e:P.E,a:P.A});changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}if(!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y){if(PMV.det)mergeNear(PMV.ns);PMV=null;undo.pop();pfabUpd();render();return}const ns=PMV.ns;PMV=null;try{mergeNear(ns);if(autoJoin(ns))flash('Estremo attaccato al muro')}catch(err){}changed();pfabUpd()}
+  if(PMV.copy&&(Math.abs(PMV.De.x)>0.05||Math.abs(PMV.De.y)>0.05)){const P=PMV,Dk={...P.De};P.D={x:0,y:0};pmApply();PMV=null;if(P.O){poCopy(P.O,Dk,1);changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}applyTf(q=>({x:q.x+Dk.x,y:q.y+Dk.y}),true,false,0,{e:P.E,a:P.A});changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}if(!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y){if(PMV.det)mergeNear(PMV.ns);PMV=null;undo.pop();pfabUpd();render();return}const ns=PMV.ns;PMV=null;try{mergeNear(ns);autoJoin(ns)}catch(err){}changed();pfabUpd()}
 function pfabUpd(){const el=$('pfab');if(!el)return;
   if(PMV&&(CMD||tool!=='sel'||sel.size!==PMV.E.size||[...PMV.E].some(id=>!sel.has(id))||selA.size!==PMV.A.size||[...PMV.A].some(id=>!selA.has(id))||(PMV.O?PMV.O.k+PMV.O.id:'')!==(poCur()?poCur().k+poCur().id:''))){setTimeout(pmEnd,0);el.style.display='none';return}
   el.style.display='none';bubAuto();return;
@@ -7077,7 +7081,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
