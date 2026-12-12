@@ -345,7 +345,17 @@ body.bar-u #gFix .b.k span{display:none}body.bar-u #gFix .b.k{min-width:46px;pad
 #bot .b.k i svg.ic{width:19px!important;height:19px!important}#bot .b.k i{font-size:17px;line-height:21px}#sbSc{color:#8f97a3;margin-right:8px}#zm{display:flex;align-items:center;gap:4px}#zPc{min-width:58px;text-align:center}
 @media (max-width:560px){#sbSc,#zm .zl{display:none}}
 #bsh{position:fixed;left:0;right:0;bottom:60px;max-height:60vh;overflow:auto;background:#2a2e35;border-top:1px solid #444a53;border-radius:12px 12px 0 0;z-index:45;padding:8px 12px 14px;box-shadow:0 -8px 24px rgba(0,0,0,.35);color:#d7dbe0;display:none}
-#bsh.show{display:block}#bsh .sh-h{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;padding:0 2px 6px;border-bottom:1px solid #3a4048}
+#bsh.show{display:block}
+#bcu{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:#2a2e35;border-top:1px solid #444a53;border-radius:12px 12px 0 0;z-index:48;padding:8px 12px 16px;box-shadow:0 -8px 24px rgba(0,0,0,.4);color:#d7dbe0;display:none}
+#bcu.show{display:block}#bcu .sh-h{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;padding:0 2px 8px;border-bottom:1px solid #3a4048}
+#bcu .b{height:36px;min-width:36px;background:#33383f;border:1px solid #4a5059;color:#e6e9ee;border-radius:6px;font-size:13px;padding:0 8px}
+#bcu .b.on{border-color:var(--acc);background:#1f4e79;color:#fff}#bcu .b:disabled{opacity:.35}
+#bcu .bc-ch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#bcu .bc-t{font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#8f97a3;margin:12px 2px 4px}
+#bcu .bc-i{display:flex;align-items:center;gap:6px;padding:4px 2px;border-bottom:1px solid #353a42}#bcu .bc-i .ic{width:26px;text-align:center;font-size:17px}#bcu .bc-i .n{flex:1;font-size:14px;min-width:0}#bcu .bc-i .n small{display:block;color:#8f97a3;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bcu .bc-e{color:#8f97a3;font-size:13px;padding:6px 2px}#bcu .bc-f{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#bcu .bc-f .b{flex:1;height:42px}
+#bcu input{width:100%;height:40px;border-radius:6px;border:1px solid #4a5059;background:#1f2328;color:#fff;font-size:15px;padding:0 10px;margin:8px 0}
+#bot .b.k.cuh{display:none!important}
+#bsh .sh-h{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;padding:0 2px 6px;border-bottom:1px solid #3a4048}
 #bsh .sh-h .b{height:30px;min-width:34px;background:transparent;border:1px solid #4a5059;color:#fff;border-radius:4px}
 #bsh .sh-t{font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#8f97a3;margin:10px 2px 4px}#bsh .sh-r{display:flex;flex-wrap:wrap;gap:6px}
 #bsh .sh-r .b{width:88px;height:60px;flex-direction:column;gap:3px;background:#33383f;border:1px solid #444a53;border-radius:6px;color:#e6e9ee;font-size:12px;white-space:normal;line-height:1.1;text-align:center;padding:2px}
@@ -382,7 +392,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.53</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.54</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -466,6 +476,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="ppull"></div>
 <div id="pal"><div class="ph" id="palH"><span class="grip" title="Trascina per spostare">⠿</span><button class="b" id="palRot" title="Gira: in orizzontale / in verticale">⇄</button><button class="b" id="palX" title="Riduci a pallino">✕</button></div><div class="pc" id="palC"></div><button id="palDot" title="Apri i comandi">⠿</button></div>
 <div id="mAlt" class="dd"></div>
+<div id="bcu"><div class="sh-h"><span id="bcuT">✎ Personalizza</span><button class="b" id="bcuX">✓ Fatto</button></div><div id="bcuB"></div></div>
 <div id="bsh"><div class="sh-h"><span id="bshT">Altri comandi</span><button class="b" id="bshX">✕</button></div><div id="bshG"></div></div>
 
 <div id="menu" class="dd">
@@ -539,6 +550,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="mSet" class="dd">
   <div class="mg">Tablet e dito</div>
   <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>
+  <button class="b" id="sBcu">✎ Personalizza riga e Altro <small>comandi che usi di più</small></button>
   <button class="b" id="sLsm" style="display:none">⌨ Misura dopo il tratto <small id="sLsmT"></small></button>
   <button class="b" id="sTop" style="display:none">☰ Barra in alto <small id="sTopT"></small></button>
   <button class="b" id="sUi" style="display:none">▦ Disposizione comandi <small id="sUiT"></small></button>
@@ -6609,14 +6621,67 @@ $('xKp').onclick=()=>{if(EL){if(EL.tool==='sel'){flash('Scegli prima cosa disegn
 $('xDel').onclick=()=>{if(xsN()){xsDelete();return}const b=[...document.querySelectorAll('#pal .grp.show .b.warn, #bot .grp.show .b.warn')].find(x=>x.id!=='xDel'&&x.style.display!=='none'&&/Elimina|🗑/.test(x.textContent));if(b){b.click();return}if(EL){flash('Tocca prima cosa eliminare');return}startCmd('elimina')};
 $('xFit').onclick=()=>{if(EL){$('eFit').click();return}fit();render()};
 function bshOpen(btn){const sh=$('bsh');if(sh.classList.contains('show')&&sh.dataset.g===btn.closest('.grp').id){bshClose();return}closeDD();const G=btn.closest('.grp'),full=barMode()==='f';
-  const bs=[...G.querySelectorAll('.b.k')].filter(b=>!b.classList.contains('more')&&(b.classList.contains('alt')||(!full&&b.classList.contains('sec')))&&b.style.display!=='none'&&!['bDel','bADel','bODel','bSDel','eDel'].includes(b.id));
+  const bs=[...G.querySelectorAll('.b.k')].filter(b=>!b.classList.contains('more')&&(b.classList.contains('alt')||(!full&&b.classList.contains('sec')))&&b.style.display!=='none'&&!b.classList.contains('cuh')&&!['bDel','bADel','bODel','bSDel','eDel'].includes(b.id));
   sh.dataset.g=G.id;$('bshT').textContent=(($(G.querySelector('.hint')?G.querySelector('.hint').id:'x')||{}).textContent||'Altri comandi')+' · altri comandi';const box=$('bshG');box.innerHTML='';
   const used=new Set();const add=(t,list)=>{if(!list.length)return;const h=document.createElement('div');h.className='sh-t';h.textContent=t;const r=document.createElement('div');r.className='sh-r';
     for(const b of list){used.add(b);const c=document.createElement('button');c.className='b'+(b.classList.contains('on')?' on':'')+(b.classList.contains('warn')?' warn':'');c.innerHTML=b.innerHTML;c.title=b.title||'';c.onclick=ev=>{ev.stopPropagation();bshClose();b.click()};r.appendChild(c)}box.append(h,r)};
-  for(const[t,ids]of BSHG)add(t,bs.filter(b=>ids.includes(b.id)&&!used.has(b)));add('Altro',bs.filter(b=>!used.has(b)));sh.classList.add('show')}
+  if(BCN[G.id])$('bshT').textContent=BCN[G.id]+' · altri comandi';
+  if((last.bcu||{})[G.id])add('Comandi',bs);else{for(const[t,ids]of BSHG)add(t,bs.filter(b=>ids.includes(b.id)&&!used.has(b)));add('Altro',bs.filter(b=>!used.has(b)))}
+  if(!bs.length){const e=document.createElement('div');e.className='sh-t';e.textContent='Nessun comando: aggiungili con ✎ Personalizza';box.appendChild(e)}
+  {const r=document.createElement('div');r.className='sh-r';r.style.marginTop='10px';const c=document.createElement('button');c.className='b';c.id='bshCu';c.innerHTML='<i>✎</i><span>Personalizza</span>';c.onclick=ev=>{ev.stopPropagation();bshClose();bcuOpen(G.id)};r.appendChild(c);box.appendChild(r)}
+  sh.classList.add('show')}
 function bshClose(){$('bsh').classList.remove('show')}
 $('bshX').onclick=()=>bshClose();
 for(const id of ['bMoreS','bMoreA','bMoreO'])$(id).onclick=e=>{e.stopPropagation();bshOpen($(id))};
+/* v0.10.54 (Silvio 12/12): riga in basso e Altro personalizzabili per ogni situazione. Togliere non cancella: il comando resta nel suo menu e nella ricerca ❓.
+   last.bcu[gruppo] = {r:[riga], a:[Altro], h:[nascosti]}; chiave = id del pulsante, 'm:id' comando di un menu, 'c:k' comando di Modifica */
+const BCN={gNone:'Niente selezionato',gSel:'Muro / linea',gArea:'Area',gOp:'Porta / finestra',gSt:'Scala',gElS:'Prospetto · selezione'};
+const BCX=new Set(['bDel','bADel','bODel','bSDel','eDel','bLen','bOMis','bOMv','bSMv','bAMv','bWhat','bAProp','bSProp','bOProp','eProp']),BCMAX=5;let BCDEF={},BCG='gNone',BCADD=null;
+function bcuNat(G){return [...G.querySelectorAll('.b.k')].filter(b=>b.id&&!b.classList.contains('more')&&!b.classList.contains('prop')&&!b.classList.contains('cua')&&!BCX.has(b.id))}
+function bcuInit(){document.querySelectorAll('#bot .grp [data-qc]').forEach(b=>{if(!b.id)b.id='bQc_'+b.dataset.qc});
+  for(const[g,id]of[['gSt','bMoreT'],['gNone','bMoreN'],['gElS','bMoreES']]){const G=$(g);if(!G||$(id))continue;const b=document.createElement('button');b.className='b k more';b.id=id;b.innerHTML='<i>⋯</i><span>Altro</span>';G.appendChild(b);b.onclick=e=>{e.stopPropagation();bshOpen(b)}}
+  for(const g in BCN){const G=$(g);if(!G)continue;const r=[],a=[];for(const b of bcuNat(G)){if(b.classList.contains('alt')){b.classList.remove('alt');b.classList.add('sec')}(b.classList.contains('sec')?a:r).push(b.id)}BCDEF[g]={r,a,h:[]};bcuApply(g)}}
+function bcuCfg(g){const D=BCDEF[g]||{r:[],a:[],h:[]},c=(last.bcu||{})[g];if(!c)return JSON.parse(JSON.stringify(D));const o={r:[...(c.r||[])],a:[...(c.a||[])],h:[...(c.h||[])]},all=new Set([...o.r,...o.a,...o.h]),cat=new Set(bcuCat().map(x=>x.k));
+  for(const k of['r','a','h'])o[k]=o[k].filter(x=>x.includes(':')?cat.has(x):!!$(x));for(const k of['r','a'])for(const x of D[k])if(!all.has(x))o[k].push(x);return o}
+function bcuSet(g,c){last.bcu=last.bcu||{};last.bcu[g]=c;save();bcuApply(g);try{updBar()}catch(e){}}
+function bcuKid(g,k){return 'bcu_'+g+'_'+k.replace(/[^a-z0-9]/gi,'_')}
+function bcuInfo(k){if(k.includes(':'))return bcuCat().find(x=>x.k===k)||{k,ic:'•',n:k};const b=$(k);if(!b)return{k,ic:'•',n:k};const i=b.querySelector('i'),sp=b.querySelector('span');return{k,ic:i?i.textContent.trim():'•',n:sp?sp.textContent.trim():b.textContent.trim()}}
+function bcuRun(k){closeDD();bshClose();if(k.startsWith('c:')){startCmd(k.slice(2));return}const b=$(k.slice(2));if(b)b.click()}
+function bcuApply(g){const G=$(g);if(!G)return;const c=bcuCfg(g),more=G.querySelector('.more');
+  for(const b of bcuNat(G)){b.classList.toggle('cuh',c.h.includes(b.id));b.classList.toggle('sec',c.a.includes(b.id))}
+  const want=new Set([...c.r,...c.a].filter(k=>k.includes(':')).map(k=>bcuKid(g,k)));G.querySelectorAll('.cua').forEach(b=>{if(!want.has(b.id))b.remove()});
+  for(const k of[...c.r,...c.a]){let b;if(k.includes(':')){const id=bcuKid(g,k);b=$(id);if(!b){const I=bcuInfo(k);b=document.createElement('button');b.className='b k cua';b.id=id;b.innerHTML=`<i>${I.ic}</i><span>${I.n}</span>`;b.title=I.n;b.onclick=e=>{e.stopPropagation();bcuRun(k)}}b.classList.toggle('sec',c.a.includes(k))}else b=$(k);if(b)G.insertBefore(b,more||null)}
+  try{barOvf()}catch(e){}}
+let BCCAT=null;function bcuCat(){if(BCCAT)return BCCAT;const out=[];
+  for(const[id,t]of[['menu','File'],['mDis','Inserisci'],['mQ','Annota'],['mVis','Vista'],['m3d','3D'],['mCal','Calcoli'],['mSet','Impostazioni']]){const M=$(id);if(!M)continue;
+    M.querySelectorAll('button.b[id]').forEach(b=>{if(b.style.display==='none'||b.closest('#legacy')||b.id==='sBcu')return;const sm=b.querySelector('small');let tx='';for(const n of b.childNodes)if(n!==sm)tx+=n.textContent;tx=tx.replace(/\s+/g,' ').trim();if(!tx)return;
+      const m=tx.match(/^(\S+)\s+(.+)$/);let ic='•',n=tx;if(m&&!/[A-Za-zÀ-ÿ0-9]/.test(m[1])){ic=m[1];n=m[2]}out.push({k:'m:'+b.id,ic,n,g:t,d:sm&&!sm.id?sm.textContent.trim():''})})}
+  for(const c of CMDL)if(!c.hid)out.push({k:'c:'+c.k,ic:c.ic,n:c.n,g:'Modifica',d:c.d||''});return BCCAT=out}
+function bcuOpen(g){closeDD();bshClose();if(!g){const G=[...document.querySelectorAll('#bot .grp.show')].find(x=>BCN[x.id]);g=G?G.id:'gNone'}BCG=g;BCADD=null;$('bcu').classList.add('show');bcuR()}
+function bcuR(){const B=$('bcuB'),g=BCG,c=bcuCfg(g);$('bcuT').textContent=BCADD?'＋ Aggiungi comando · '+BCN[g]:'✎ Personalizza · '+BCN[g];
+  if(BCADD){const q=(BCADD.q||'').toLowerCase(),have=new Set([...c.r,...c.a]),L=bcuCat().filter(x=>!q||(x.n+' '+x.d+' '+x.g).toLowerCase().includes(q));let h=`<button class="b" id="bcuBk">← Indietro</button><input id="bcuQ" placeholder="Cerca un comando…" value="${(BCADD.q||'').replace(/"/g,'&quot;')}">`,gr='';
+    for(const x of L){if(x.g!==gr){gr=x.g;h+=`<div class="bc-t">${gr}</div>`}h+=`<div class="bc-i"><span class="ic">${x.ic}</span><span class="n">${x.n}${x.d?`<small>${x.d}</small>`:''}</span>${have.has(x.k)?'<span class="bc-e">✓ c\'è già</span>':`<button class="b" data-ad="r" data-k="${x.k}" ${c.r.length>=BCMAX?'disabled':''}>Riga</button><button class="b" data-ad="a" data-k="${x.k}">Altro</button>`}</div>`}
+    if(!L.length)h+='<div class="bc-e">Nessun comando trovato</div>';B.innerHTML=h;
+    $('bcuBk').onclick=()=>{BCADD=null;bcuR()};const Q=$('bcuQ');Q.oninput=()=>{BCADD.q=Q.value;const p=Q.selectionStart;bcuR();const Q2=$('bcuQ');Q2.focus();try{Q2.setSelectionRange(p,p)}catch(e){}};
+    B.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{const c2=bcuCfg(g),k=b.dataset.k;if(b.dataset.ad==='r'){if(c2.r.length>=BCMAX){flash('La riga ha già '+BCMAX+' comandi: mettilo in Altro o togline uno');return}c2.r.push(k)}else c2.a.push(k);bcuSet(g,c2);flash(bcuInfo(k).n+(b.dataset.ad==='r'?' messo nella riga':' messo in Altro'));bcuR()});return}
+  let h='<div class="bc-ch">'+Object.keys(BCN).filter(x=>$(x)).map(x=>`<button class="b ${x===g?'on':''}" data-g="${x}">${BCN[x]}</button>`).join('')+'</div>';
+  const it=(k,L,i)=>{const I=bcuInfo(k);return `<div class="bc-i"><span class="ic">${I.ic}</span><span class="n">${I.n}</span>`+(L==='h'?`<button class="b" data-mv="a" data-k="${k}">Rimetti in Altro</button>`:
+    `<button class="b" data-up="${L}" data-i="${i}" ${i?'':'disabled'} title="Prima">▲</button><button class="b" data-dn="${L}" data-i="${i}" ${i<c[L].length-1?'':'disabled'} title="Dopo">▼</button>`+(L==='r'?`<button class="b" data-mv="a" data-k="${k}">In Altro</button>`:`<button class="b" data-mv="r" data-k="${k}" ${c.r.length>=BCMAX?'disabled':''}>Nella riga</button>`)+`<button class="b" data-rm="${k}" title="Togli">✕</button>`)+'</div>'};
+  h+=`<div class="bc-t">Nella riga (${c.r.length} di ${BCMAX})</div>`+(c.r.length?c.r.map((k,i)=>it(k,'r',i)).join(''):'<div class="bc-e">Vuota</div>');
+  h+=`<div class="bc-t">In Altro</div>`+(c.a.length?c.a.map((k,i)=>it(k,'a',i)).join(''):'<div class="bc-e">Vuoto</div>');
+  if(c.h.length)h+=`<div class="bc-t">Tolti (restano nei menu in alto)</div>`+c.h.map(k=>it(k,'h',0)).join('');
+  h+=`<div class="bc-f"><button class="b" id="bcuAdd">＋ Aggiungi comando</button><button class="b" id="bcuRs">↺ Ripristina</button></div>`;B.innerHTML=h;
+  B.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{BCG=b.dataset.g;bcuR()});
+  const mut=f=>{const c2=bcuCfg(g);f(c2);bcuSet(g,c2);bcuR()};
+  B.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>mut(c2=>{const L=c2[b.dataset.up],i=+b.dataset.i;[L[i-1],L[i]]=[L[i],L[i-1]]}));
+  B.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>mut(c2=>{const L=c2[b.dataset.dn],i=+b.dataset.i;[L[i+1],L[i]]=[L[i],L[i+1]]}));
+  B.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>mut(c2=>{const k=b.dataset.k,to=b.dataset.mv;if(to==='r'&&c2.r.length>=BCMAX){flash('La riga ha già '+BCMAX+' comandi');return}for(const L of['r','a','h'])c2[L]=c2[L].filter(x=>x!==k);c2[to].push(k)}));
+  B.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>mut(c2=>{const k=b.dataset.rm;for(const L of['r','a','h'])c2[L]=c2[L].filter(x=>x!==k);if(!k.includes(':'))c2.h.push(k);flash(bcuInfo(k).n+' tolto: resta nel suo menu in alto')}));
+  $('bcuAdd').onclick=()=>{BCADD={q:''};bcuR()};
+  $('bcuRs').onclick=()=>{if(last.bcu)delete last.bcu[g];save();bcuApply(g);try{updBar()}catch(e){}flash(BCN[g]+': comandi come all\'inizio');bcuR()}}
+$('bcuX').onclick=()=>{$('bcu').classList.remove('show');BCADD=null};
+$('sBcu').onclick=()=>bcuOpen(null);
+
 document.addEventListener('pointerdown',e=>{if($('bsh').classList.contains('show')&&!e.target.closest('#bsh')&&!e.target.closest('.more'))bshClose()},true);
 function pillPlace(){if(barMode()!=='p')return;const G=[...document.querySelectorAll('#bot .grp.pill.show')][0];if(!G)return;const p=window.__tapP||{x:innerWidth/2,y:innerHeight/2},w=G.offsetWidth,h=G.offsetHeight;
   const sb=$('sb').getBoundingClientRect().top||innerHeight-94;let y=p.y+34;if(y+h>sb-6)y=p.y-34-h;const x=Math.max(6,Math.min(innerWidth-w-6,p.x-w/2));G.style.setProperty('--px',x+'px');G.style.setProperty('--py',Math.max(54,y)+'px')}
@@ -6921,7 +6986,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.53',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.54',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7684,7 +7749,7 @@ window.SCtest={cmp:fl=>cmpAll(fl==null?flCur().id:fl).map(r=>({k:r.k,cat:r.cat,l
 const had=load();if(!last.fing2){if(last.fing==='sx'||last.fing==='dx')last.fing='fix';last.fing2=1;try{fingUpd()}catch(e){}}try{qmTxt()}catch(err){}
 if(had&&S.edges.length)tool='sel';
 if(innerWidth<760&&!had)viewMode='plan';
-setTheme(dark);setView(viewMode);
+setTheme(dark);setView(viewMode);try{bcuInit()}catch(e){console.error(e)}
 requestAnimationFrame(()=>{fit();updBar()});
 init3d();
 /* ===================== RILIEVO (schizzo + misure → pianta in scala) · algoritmi portati da SimplyCAD v34.17 ===================== */
