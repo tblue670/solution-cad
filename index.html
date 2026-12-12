@@ -382,7 +382,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.52.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.53</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -530,7 +530,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <button class="b" id="dQuota">📐 Quota <small>muro, punti, catena, locale</small></button>
   <button class="b" id="dMis">📏 Misura veloce <small>non resta nel disegno</small></button>
   <button class="b" id="dGuida">┆ Guida <small>linea di riferimento a distanza, non si stampa</small></button>
-  <button class="b" id="qLen">📐 Lunghezza e angolo <small>dell'elemento selezionato</small></button>
+  <button class="b" id="qLen" style="display:none">📐 Lunghezza e angolo <small>dell'elemento selezionato</small></button>
   <div class="mg">Testi</div>
   <button class="b" id="dTxt">A Testo <small>una riga: titoli, etichette</small></button>
   <button class="b" id="dNote">¶ Nota <small>più righe nel riquadro</small></button>
@@ -3206,7 +3206,7 @@ function drawOps(){
     const l1=lp(G,-(G.d)/2-G.w/4,out),l2=lp(G,(G.L-G.d)/2+G.w/4,out);const a=toS(l1.x,l1.y),b=toS(l2.x,l2.y),m=toS(G.c.x-G.n.x*(G.dO+18/V.sc),G.c.y-G.n.y*(G.dO+18/V.sc));
     const mq=opMeas(op);label(a.x,a.y,'A '+fmt(mq.dA)+' cm','#c2410c');opHits.push({k:'a',id:op.id,...labelBox});label(b.x,b.y,'B '+fmt(mq.dB)+' cm','#c2410c');opHits.push({k:'b',id:op.id,...labelBox});
     label(m.x,m.y,`${fmt(G.w)}×${fmt(+op.h)}${+op.sill?` · dav. ${fmt(+op.sill)}`:''}`,'#c2410c');opHits.push({k:'m',id:op.id,...labelBox});
-    if(opGrp().length===1){OPJ=[];for(const sg of[-1,1]){const q=toS(G.c.x+G.u.x*sg*G.w/2,G.c.y+G.u.y*sg*G.w/2);g.beginPath();g.arc(q.x,q.y,7,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#c2410c';g.lineWidth=2.5;g.stroke();OPJ.push({x:q.x,y:q.y,sg,id:op.id})}}}}
+    if(opGrp().length===1){OPJ=[];for(const sg of[-1,1]){const q=toS(G.c.x+G.u.x*sg*G.w/2,G.c.y+G.u.y*sg*G.w/2);const rd=OPFU&&OPFU.id===op.id&&OPFU.sg===sg;g.beginPath();g.arc(q.x,q.y,rd?8:7,0,7);g.fillStyle=rd?'#e03131':'#fff';g.fill();g.strokeStyle=rd?'#fff':'#c2410c';g.lineWidth=rd?2:2.5;g.stroke();OPJ.push({x:q.x,y:q.y,sg,id:op.id})}}}}
 }
 /* faccia su cui si misurano le distanze di un'apertura e distanze dagli estremi A (lato nodo a) e B */
 function opMeas(op){const G=opGeom(op);if(!G)return null;const qm=last.qm||'int';
@@ -3223,7 +3223,7 @@ function opSetDist(op,which,v){const m=opMeas(op);if(!m)return false;const{G,f}=
   const left=(which==='a')===m.aFirst,sc=left?v+G.w/2:f.L-v-G.w/2;if(sc-G.w/2<-0.01||sc+G.w/2>f.L+0.01)return false;opSetU0(op,f,sc-G.w/2);return true}
 /* v0.10.43 (Silvio 09/12): REGOLA UNICA anche per porte e finestre: stessa bolla, Misura | Sposta, ☰ Proprietà.
    Misura = Larghezza, Altezza, Davanzale + A C B (quale stipite resta fermo). Sposta = distanza da A e da B (niente verso da scegliere: si scrive dove va), ⧉ copie lungo il muro. */
-let opFix='c';
+let opFix='c',OPFU=null;function opFixCur(id){return OPFU&&OPFU.id===id?(OPFU.sg<0?'a':'b'):'c'}
 function kpOpB(id,tab,act){const op=(S.ops||[]).find(o=>o.id===id);if(!op||!opGeom(op))return;const au=BUB.op;
   if(tab==='s'){const m0=opMeas(op),A0=fmt(r1(m0.dA)),B0=fmt(r1(m0.dB));
     kpOpen({mode:'opb',opId:id,title:'Sposta',okLabel:'OK',tab:'s',fields:[{label:'Distanza da A cm',val:A0},{label:'Distanza da B cm',val:B0}],
@@ -3240,10 +3240,8 @@ function kpOpB(id,tab,act){const op=(S.ops||[]).find(o=>o.id===id);if(!op||!opGe
     if(KP&&act!=null){KP.act=act;renderKp()}return}
   kpOpen({mode:'opb',opId:id,title:opName(op),okLabel:'OK',tab:'m',fields:[{label:'Larghezza cm',val:fmt(+op.w)},{label:'Altezza cm',val:fmt(+op.h)},{label:'Davanzale cm',val:fmt(+op.sill||0)}],fcls:'f3',
     refresh:()=>{if(!KP)return;KP.fields[0].val=fmt(r1(+op.w));KP.fields[1].val=fmt(+op.h);KP.fields[2].val=fmt(+op.sill||0);KP.fields.forEach(f=>f.fresh=true);renderKp()},
-    extra:()=>`<div class="seg kpI">${[['a','A','Resta fermo lo stipite verso A'],['c','C','Resta fermo il centro'],['b','B','Resta fermo lo stipite verso B']].map(q=>`<button class="b ${opFix===q[0]?'on':''}" data-ofx="${q[0]}" title="${q[2]}" style="font-size:16px;font-weight:700">${q[1]}</button>`).join('')}</div>`,
-    bind:el=>{el.querySelectorAll('[data-ofx]').forEach(b=>b.onclick=()=>{opFix=b.dataset.ofx;renderKp()})},
-    ok:()=>{const G=opGeom(op),w=num(KP.fields[0].val),h=num(KP.fields[1].val),sl=num(KP.fields[2].val)||0;if(!(w>5&&h>5&&sl>=0)){KP.msg='Misure non valide';renderKp();return}if(w>G.L+0.01){KP.msg='Più larga del muro ('+fmt(r1(G.L))+' cm)';renderKp();return}
-      const d=opFix==='a'?G.d-G.w/2+w/2:opFix==='b'?G.d+G.w/2-w/2:G.d;if(d<w/2-0.01||d>G.L-w/2+0.01){KP.msg='Così esce dal muro: prova un\'altra lettera';renderKp();return}
+    ok:()=>{opFix=opFixCur(id);const G=opGeom(op),w=num(KP.fields[0].val),h=num(KP.fields[1].val),sl=num(KP.fields[2].val)||0;if(!(w>5&&h>5&&sl>=0)){KP.msg='Misure non valide';renderKp();return}if(w>G.L+0.01){KP.msg='Più larga del muro ('+fmt(r1(G.L))+' cm)';renderKp();return}
+      const d=opFix==='a'?G.d-G.w/2+w/2:opFix==='b'?G.d+G.w/2-w/2:G.d;if(d<w/2-0.01||d>G.L-w/2+0.01){KP.msg='Così esce dal muro: tocca l\'altro pallino o toglilo';renderKp();return}
       pushUndo();op.w=w;op.h=h;op.sill=sl;op.d=r1(d);changed();KP.refresh();flash(`${opName(op)} ${fmt(w)}×${fmt(h)}`)}});
   if(KP&&act!=null){KP.act=act;renderKp()}}
 function opKp(id,which){if(!BUB.old){BUB.op=1;try{kpOpB(id,which==='m'?'m':'s',which==='a'?0:which==='b'?1:null)}finally{BUB.op=0}if(KP&&selOp===id){KP.selSig='op'+id;KP.supK=KP.selSig}return}
@@ -4370,7 +4368,7 @@ function endPtr(ev,cancel){
   else if(a.k==='cmd'){if(a.pt){if(cursor)cmdPoint(cursor,a);if(a.touch)cursor=null;render()}else if(!a.moved)cmdPoint(null,a);if(CMD&&a.touch)CMD.hov=null}
   else if(a.k==='oplbl')opKp(a.id,a.which);
   else if(a.k==='optap'){selOp=a.id;sel.clear();selA.clear();dirty3d=true;render();updBar()}
-  else if(a.k==='opjamb'){if(a.started){cursor=null;changed();const o=S.ops.find(x=>x.id===a.id);if(o)flash('Larghezza '+fmt(+o.w)+' cm')}}
+  else if(a.k==='opjamb'){if(a.started){cursor=null;changed();const o=S.ops.find(x=>x.id===a.id);if(o)flash('Larghezza '+fmt(+o.w)+' cm')}else{if(OPFU&&OPFU.id===a.id&&OPFU.sg===a.sg)OPFU=null;else OPFU={id:a.id,sg:a.sg};render();flash(OPFU?'Pallino rosso: questo stipite resta fermo':'Resta fermo il centro')}}
   else if(a.k==='opdrag'){if(a.started){cursor=null;changed()}else{selOp=a.id;sel.clear();selA.clear();selSt=null;dirty3d=true;render();updBar()}}
   else if(a.k==='label')kpEdit(a.id);
   else if(a.k==='pick'){const ar=S.areas.find(x=>x.id===pick.aid);
@@ -5336,7 +5334,7 @@ function hintTxt(){try{
   if(tool!=='sel')return null;
   if(selDim!=null)return KP&&KP.mode==='qb'?(KP.tab==='s'?'Trascina la quota o scrivi la distanza della linea':'Pallino rosso = resta fermo · tocca l\'altro per cambiarlo'):'Trascina = sposti la linea · ⌨ = misura · ☰ o tocca di nuovo = proprietà';
   const po=poCur();if(po)return 'Trascina = sposti · ⌨ = misure · ☰ = proprietà';
-  if(selOp!=null)return 'Trascina = sposti lungo il muro · pallini = larghezza · ⌨ = misure';
+  if(selOp!=null)return OPFU&&OPFU.id===selOp?'Pallino rosso = stipite fermo · ritocca = togli · ⌨ = misure':'Trascina = sposti lungo il muro · tocca un pallino = resta fermo · ⌨ = misure';
   if(selA.size&&!sel.size)return 'Trascina = sposti · pallini = deformi · ⌨ = misure esatte';
   if(sel.size>1&&!selA.size&&/m²/.test($('bhint').dataset.g||''))return $('bhint').dataset.g+' · trascina = sposti';
   if(sel.size>1||selA.size)return 'Trascina = sposti tutto insieme · ⌨ = distanza esatta';
@@ -5849,7 +5847,7 @@ bSkLib:{s:'skin finiture materiali piastrelle pittura texture libreria',p:['Inse
 /* ---------- Quote ---------- */
 dQuota:{s:'quota misura dimensione catena locale muro quotare',p:['Annota › 📐 Quota.','Scegli il modo: Singola, Catena, Locale (lati interni) o Muro (spalla · apertura · spalla).','Tocca i punti: si agganciano a spigoli, spallette e nodi. Le quote sono interne di base.','Tocca una quota per scriverne la misura: sposta il muro o l\'apertura collegati.']},
 dMis:{s:'misura veloce distanza metro misurare',p:['Annota › 📏 Misura veloce.','Tocca due punti: vedi la distanza. Non resta nel disegno.']},
-qLen:{s:'lunghezza angolo muro linea misura scrivere',p:['Seleziona un muro o una linea.','Annota › 📐 Lunghezza e angolo (o 📏 Misura nella barra della selezione).','Scrivi la misura; scegli se gli altri muri attaccati seguono o restano fermi.']},
+qLen:{s:'lunghezza angolo muro linea misura scrivere',p:['Seleziona un muro o una linea.','Tocca la pillola ⌨ in basso: scrivi la lunghezza o l\'angolo.','Tocca un pallino del muro: diventa rosso e resta fermo; senza pallino rosso resta fermo il centro.']},
 bQm:{s:'quote interne esterne filo muro',p:['⚙ › 📐 Quote: interne o esterne.','Di base le misure sono interne (filo muro interno); passa a esterne solo quando servono.']},
 /* ---------- Vista ---------- */
 xFit:{s:'inquadra zoom tutto adatta vista 0',p:['⤢ Inquadra nella riga in basso (tasto 0).','Il disegno riempie lo schermo.']},
@@ -6923,7 +6921,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.52.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.53',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
