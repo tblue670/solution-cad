@@ -399,7 +399,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -868,7 +868,9 @@ function wallShift(old){const dP=(al,t)=>al==='P'?t:al==='C'?t/2:0,sh=new Map();
   for(const nid of nodes){const es=S.edges.filter(e=>(e.a===nid||e.b===nid)&&e.a!==e.b&&N[e.a]&&N[e.b]),mv=es.filter(e=>sh.has(e.id));if(!mv.length)continue;const L1=line(mv[0]);let best=null;
     for(const o of es){if(o===mv[0])continue;const L2=line(o),cr=L1.d.x*L2.d.y-L1.d.y*L2.d.x;if(Math.abs(cr)<0.05)continue;const t=((L2.p.x-L1.p.x)*L2.d.y-(L2.p.y-L1.p.y)*L2.d.x)/cr;best={x:L1.p.x+L1.d.x*t,y:L1.p.y+L1.d.y*t};if(sh.has(o.id))break}
     if(!best){const q=N[nid];best={x:q.x+L1.n.x*L1.v,y:q.y+L1.n.y*L1.v}}np.set(nid,best)}
-  for(const[nid,p]of np){const q=N[nid];q.x=Math.round(p.x*100)/100;q.y=Math.round(p.y*100)/100}}
+  const mv=new Set(np.keys()),keepOp=(S.ops||[]).map(o=>{const e=edgeById(o.eid);if(!e||!(mv.has(e.a)||mv.has(e.b)))return null;const G=opGeom(o);return G?{o,c:G.c}:null}).filter(Boolean);
+  for(const[nid,p]of np){const q=N[nid];q.x=Math.round(p.x*100)/100;q.y=Math.round(p.y*100)/100}
+  for(const{o,c}of keepOp){const e=edgeById(o.eid),A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1;o.d=Math.round(((c.x-A.x)*(B.x-A.x)+(c.y-A.y)*(B.y-A.y))/L*100)/100}}
 function applyWalls(ids,th,h,chC,chO,startHint){
   const N=NM();
   for(const c of comps(ids)){
@@ -1394,7 +1396,7 @@ function kpOpen(cfg){lsHide();KP=cfg;kpPosLoad();if(msrRiga())kpPos=null;if(BUB.
 
 /* tiene in vista, accanto al tastierino, l'elemento su cui si lavora e la sua anteprima */
 function kpKeepVisible(){
-  if(!KP||KP.auto)return;const el=$('kp'),pr=$('plan').getBoundingClientRect(),N=NM(),pts=[];
+  if(!KP||KP.auto)return;if(KP.mode==='edit'){if(window.__kvId===editId)return;window.__kvId=editId}const el=$('kp'),pr=$('plan').getBoundingClientRect(),N=NM(),pts=[];
   if(KP.mode==='draw'&&draw&&N[draw.cur])pts.push(N[draw.cur]);
   if(KP.mode==='edit'){const e=edgeById(editId);if(e)pts.push(N[e.a],N[e.b])}
   const pv=kpPreviewSeg();if(pv)pts.push(pv.A,pv.B);
@@ -1447,7 +1449,7 @@ function renderKp(){
   el.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>kpKey(b.dataset.key));
   $('kpX').onclick=()=>{const f=KP&&KP.onX;if(!(KP&&KP.corr))BUB.want=null;kpClose();if(f)f()};$('kpMin').onclick=()=>{last.kpMin=1;save();renderKp()};el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>kpGoTab(b.dataset.tab));if($('kpPr'))$('kpPr').onclick=()=>kpGoTab('p');
   if(KP.bind)KP.bind(el);
-  render();if(EL)renderElev();if(el.style.display==='block')kpKeepVisible();kpClamp();
+  render();if(EL)renderElev();kpClamp();
   kpDragOn($('kpHd'),el,null);
 }
 /* v0.10.41 (Silvio 09/12): UN solo tastierino per muro/linea: linguette Misura | Sposta, ☰ apre Proprietà */
@@ -7082,7 +7084,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.3',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
