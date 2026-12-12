@@ -399,7 +399,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.6</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.7</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -5492,7 +5492,14 @@ let WMV=null;
    tocco nel vuoto = confermata; ↶ la toglie. Il comando Sposta/Copia non è più nel menu. */
 let PMV=null,SELTAP=null;
 /* v0.10.41 (Silvio 09/12): maniglia e ⌨ tondo compaiono SUBITO alla selezione (anche senza trascinare) */
-function pmMid(){if(sel.size!==1||selA.size)return null;const e=edgeById([...sel][0]),N=NM();if(!e||!N[e.a]||!N[e.b])return null;return{x:(N[e.a].x+N[e.b].x)/2,y:(N[e.a].y+N[e.b].y)/2}}
+function pmMid(){if(sel.size!==1||selA.size)return null;const e=edgeById([...sel][0]),N=NM();if(!e||!N[e.a]||!N[e.b])return null;
+  const a=toS(N[e.a].x,N[e.a].y),b=toS(N[e.b].x,N[e.b].y),L=Math.hypot(b.x-a.x,b.y-a.y);if(L<1)return{x:N[e.a].x,y:N[e.a].y};const ux=(b.x-a.x)/L,uy=(b.y-a.y)/L;
+  const boxes=[...(typeof lblHits!=='undefined'?lblHits:[]),...(typeof KSLB!=='undefined'&&KSLB?KSLB:[])].filter(q=>q&&q.w>0);
+  const free=(x,y)=>boxes.every(q=>{const dx=Math.max(q.x-x,0,x-(q.x+q.w)),dy=Math.max(q.y-y,0,y-(q.y+q.h));return Math.hypot(dx,dy)>=16});
+  let dir=1;if(SELTAP){const t=toS(SELTAP.x,SELTAP.y);if((t.x-a.x)*ux+(t.y-a.y)*uy<L/2)dir=-1}
+  const at=t=>{const x=a.x+ux*t,y=a.y+uy*t;return toW(x,y)};
+  for(const sd of [dir,-dir])for(let k=0;k<=L/2-34;k+=4){const t=L/2+sd*k,x=a.x+ux*t,y=a.y+uy*t;if(free(x,y))return at(t)}
+  return at(dir>0?L+46:-46)}
 function pmHandle(){if(PMV)return{x:PMV.H0.x+PMV.De.x,y:PMV.H0.y+PMV.De.y};{const m=pmMid();if(m)return m}const N=NM(),w0=SELTAP;let H=null,bd=1e18,cx=0,cy=0,n=0;
   const cand=p=>{cx+=p.x;cy+=p.y;n++;if(!w0)return;const d=(p.x-w0.x)**2+(p.y-w0.y)**2;if(d<bd){bd=d;H={x:p.x,y:p.y}}};
   for(const id of pmNodes(sel))if(N[id])cand(N[id]);for(const a of S.areas||[])if(selA.has(a.id))(areaPoly(a)||[]).forEach(cand);
@@ -5542,6 +5549,7 @@ function pmSelOk(){return tool==='sel'&&!CMD&&!EL&&(sel.size||selA.size||poCur()
 function pmNodes(E){const ns=new Set();for(const e of S.edges)if(E.has(e.id)){ns.add(e.a);ns.add(e.b)}return ns}
 function pmOnSel(sx,sy,touch){const w=toW(sx,sy),N=NM();if(xsN()){if(PMV){const H=toS(PMV.H0.x+PMV.De.x,PMV.H0.y+PMV.De.y);if(Math.hypot(H.x-sx,H.y-sy)<(touch?34:16))return true}for(const q of xsPts()){const p=toS(q.x,q.y);if(Math.hypot(p.x-sx,p.y-sy)<(touch?30:16))return true}const so=stairAt(w);if(so&&XS.st.has(so.id))return true;for(const gq of S.guides||[])if(XS.gd.has(gq.id)&&Math.abs((w.x-gq.a.x)*-gq.t.y+(w.y-gq.a.y)*gq.t.x)*V.sc<(touch?24:10))return true;if(!sel.size&&!selA.size)return false}{const o=poCur();if(o){if(PMV){const H=toS(PMV.H0.x+PMV.De.x,PMV.H0.y+PMV.De.y);if(Math.hypot(H.x-sx,H.y-sy)<(touch?34:16))return true}const h=o.k==='st'?stairAt(w):o.k==='tx'?txtAt(sx,sy):lightAt(sx,sy);if(h&&(h.id===o.id||(o.k==='tx'&&TSEL.has(h.id))))return true;if(o.k==='li'){const ob=poObj(o);if(ob){const p=toS(ob.x,ob.y);if(Math.hypot(p.x-sx,p.y-sy)<(touch?26:16))return true}}return false}}if(sel.size===1&&!addMode&&lblHits.some(b=>sx>=b.x-6&&sx<=b.x+b.w+6&&sy>=b.y-6&&sy<=b.y+b.h+6)){const e=edgeById([...sel][0]);if(e&&N[e.a]&&N[e.b]){const pr=proj(w.x,w.y,N[e.a],N[e.b]);if(Math.hypot(pr.x-w.x,pr.y-w.y)>(e.kind==='wall'?(e.th||0)/2:0)+3/V.sc)return false}}
   if(PMV){const H=toS(PMV.H0.x+PMV.De.x,PMV.H0.y+PMV.De.y);if(Math.hypot(H.x-sx,H.y-sy)<(touch?34:16))return true}
+  if(!PMV){const m=pmMid();if(m){const H=toS(m.x,m.y);if(Math.hypot(H.x-sx,H.y-sy)<(touch?20:10))return true}}
   const nd=hitNode(sx,sy,touch?28:12);if(nd!=null&&pmNodes(sel).has(nd))return false;
   if(sel.size){const he=hitEdge(sx,sy,touch);if(he!=null&&sel.has(he))return true}
   for(const a of S.areas||[]){if(!selA.has(a.id))continue;const P2=areaPoly(a);if(!P2||P2.length<3)continue;
@@ -6681,7 +6689,7 @@ if(!framed){try{history.pushState({sc:1},'');let lastBack=0;
 for(const id of ['top','bot']){const el=$(id);el.addEventListener('scroll',barOvf);el.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){el.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}
 $('botAr').onclick=()=>{const el=$('bot');el.scrollBy({left:el.clientWidth*0.7,behavior:'smooth'})};
 $('botArL').onclick=()=>{const el=$('bot');el.scrollBy({left:-el.clientWidth*0.7,behavior:'smooth'})};
-$('bEnd').onclick=()=>finishChain(true);
+$('bEnd').onclick=()=>{if(draw){finishChain(true);return}if(P&&P.mode==='new'){closePanel(true);updBar();render();return}const x=$('xSel');if(x)x.click()};
 $('bKp').onclick=()=>{if(KP)kpClose();else kpDraw()};
 $('fKp').onclick=()=>{if(KP)kpClose();else kpDraw();render()};
 $('fUp').onclick=()=>{undoPoint();updBar()};$('bUp').onclick=()=>{undoPoint();updBar()};
@@ -7092,7 +7100,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.6',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.7',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
