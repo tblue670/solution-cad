@@ -392,7 +392,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.58.4</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.58.5</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -942,7 +942,7 @@ const haloFor=c=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c||
 function hText(t,x,y){g.save();g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle=HALO||haloC();g.strokeText(t,x,y);g.restore();g.fillText(t,x,y)}
 function hStroke(){g.save();g.strokeStyle=HALO||haloC();g.lineWidth=g.lineWidth+2.5;g.stroke();g.restore();g.stroke()}
 /* lettere A/B/C sui muri selezionati: dove va lo spessore rispetto alla linea disegnata */
-function drawABC(){if(!sel.size||(P&&P.mode!=='new'&&P.mode!=='edit'))return;if(P&&P.kind!=='wall'&&P.kind!=='wallarea')return;const N=NM();let n=0;
+function drawABC(){if(!sel.size||!P||(P&&P.mode!=='new'&&P.mode!=='edit'))return;if(P&&P.kind!=='wall'&&P.kind!=='wallarea')return;const N=NM();let n=0;
   for(const id of sel){const e=edgeById(id);if(!e||e.kind!=='wall'||n++>80)continue;const sA=aSide(e);if(!sA)continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L*V.sc<50)continue;
     const nx=-(B.y-A.y)/L,ny=(B.x-A.x)/L,mx=A.x+(B.x-A.x)*0.3,my=A.y+(B.y-A.y)*0.3,dP=e.al==='P'?e.th:e.al==='C'?e.th/2:0,dM=e.th-dP,o=13/V.sc;
     const badge=(x,y,t,on)=>{const p=toS(x,y);g.save();g.beginPath();g.arc(p.x,p.y,10,0,7);g.fillStyle=on?'#0b62c4':(dark?'#2a3340':'#fff');g.fill();g.lineWidth=1.5;g.strokeStyle='#0b62c4';g.stroke();g.fillStyle=on?'#fff':'#0b62c4';g.font='700 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,p.x,p.y+0.5);g.restore()};
@@ -7007,7 +7007,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.58.4',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.58.5',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
