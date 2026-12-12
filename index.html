@@ -399,7 +399,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.5</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.6</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1335,7 +1335,8 @@ let KP=null,kpPos=null;
    Sostituisce bollino ⌨, ⌨ vicino al dito, striscia misura, ⌨ del prospetto e cerchi verdi di Sposta. */
 const BUB={sup:null,op:0};
 const kpOr=()=>innerWidth>innerHeight?'h':'v',kpPhone=()=>innerWidth<600;
-function kpPosLoad(){const p=(last.kpP||{})[kpOr()];kpPos=p?{x:Math.max(0,Math.min(innerWidth-80,p.x)),y:Math.max(54,Math.min(innerHeight-80,p.y))}:null}
+function kpPK(){return msrRiga()?'kpPR':'kpP'}
+function kpPosLoad(){const p=(last[kpPK()]||{})[kpOr()];kpPos=p?{x:Math.max(0,Math.min(innerWidth-80,p.x)),y:Math.max(54,Math.min(innerHeight-80,p.y))}:null}
 setTimeout(()=>{const el=$('kpIdle');if(el)kpDragOn(el,el,ev=>pillTap(ev&&ev.target&&ev.target.closest&&ev.target.closest('.pp')?'p':'k'))},0);
 setTimeout(()=>{for(const id of ['bWhat','bAProp','bSProp','bOProp','eProp']){const b=$(id);if(b)b.classList.add('prop')}if(last.kpMin){last.kpMin=0;save()}},0);
 function bubKey(){if(VO||(typeof SV!=='undefined'&&SV&&SV.on))return null;
@@ -1392,7 +1393,7 @@ function kpClamp(){const el=$('kp');if(!el||el.style.display!=='block'||el.class
   let lim=innerHeight-6;for(const id of ['sb','bot']){const x=$(id);if(x&&x.offsetHeight){const q=x.getBoundingClientRect();if(q.top>innerHeight*0.5)lim=Math.min(lim,q.top-6)}}
   if(r.bottom>lim){el.style.top=Math.max(54,lim-r.height)+'px';el.style.bottom='auto'}if(r.top<54){el.style.top='54px';el.style.bottom='auto'}
   if(r.right>innerWidth-4)el.style.left=Math.max(0,innerWidth-4-r.width)+'px';if(r.left<0)el.style.left='0px'}
-function kpOpen(cfg){lsHide();KP=cfg;kpPosLoad();if(msrRiga())kpPos=null;if(BUB.op)KP.auto=1;setTimeout(render,0);KP.act=0;KP.msg='';KP.fields.forEach(f=>f.fresh=!!f.val);renderKp();$('kp').style.display='block';kpPlace();kpClamp();kpIdleUpd()}
+function kpOpen(cfg){lsHide();KP=cfg;kpPosLoad();if(BUB.op)KP.auto=1;setTimeout(render,0);KP.act=0;KP.msg='';KP.fields.forEach(f=>f.fresh=!!f.val);renderKp();$('kp').style.display='block';kpPlace();kpClamp();kpIdleUpd()}
 
 /* tiene in vista, accanto al tastierino, l'elemento su cui si lavora e la sua anteprima */
 function kpKeepVisible(){
@@ -1431,7 +1432,7 @@ function kpPlace(){
 function kpClose(){KP=null;editId=null;$('kp').style.display='none';$('kp').classList.remove('min');render();updBar();if(EL)renderElev();kpIdleUpd()}
 function kpDragOn(hd,el,tap){hd.onpointerdown=ev=>{if(ev.target.closest('#kpX,#kpPr,#kpMin,[data-tab]'))return;if(kpPhone()&&el.id==='kp'&&!el.classList.contains('min'))return;const r=el.getBoundingClientRect(),ox=ev.clientX-r.left,oy=ev.clientY-r.top,x0=ev.clientX,y0=ev.clientY;let mv=false;hd.setPointerCapture(ev.pointerId);
     hd.onpointermove=e2=>{if(!mv&&Math.hypot(e2.clientX-x0,e2.clientY-y0)<6)return;mv=true;kpPos={x:Math.max(0,Math.min(innerWidth-80,e2.clientX-ox)),y:Math.max(54,Math.min(innerHeight-80,e2.clientY-oy))};el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto';if(el.id==='kp')kpIdleUpd()};
-    hd.onpointerup=()=>{hd.onpointermove=null;hd.onpointerup=null;if(mv&&kpPos){last.kpP=last.kpP||{};last.kpP[kpOr()]={...kpPos};save()}else if(!mv&&tap)tap(ev)}}}
+    hd.onpointerup=()=>{hd.onpointermove=null;hd.onpointerup=null;if(mv&&kpPos){const K=kpPK();last[K]=last[K]||{};last[K][kpOr()]={...kpPos};save()}else if(!mv&&tap)tap(ev)}}}
 function renderKp(){
   if(!KP)return;const el=$('kp');kpIdleUpd();
   if(last.kpMin){const f=KP.fields[KP.act]||KP.fields[0],t=KP.tab==='s'||KP.pmv?'Sposta':KP.tab==='m'?'Misura':KP.title;el.classList.add('min');el.innerHTML=`<div class="pill" id="kpHd">⌨ <span>${t}${f&&f.val?' · '+f.val+(/°/.test(f.label)?'°':/cm/.test(f.label)?' cm':''):''}</span><b>▴</b></div>`;
@@ -5491,7 +5492,8 @@ let WMV=null;
    tocco nel vuoto = confermata; ↶ la toglie. Il comando Sposta/Copia non è più nel menu. */
 let PMV=null,SELTAP=null;
 /* v0.10.41 (Silvio 09/12): maniglia e ⌨ tondo compaiono SUBITO alla selezione (anche senza trascinare) */
-function pmHandle(){if(PMV)return{x:PMV.H0.x+PMV.De.x,y:PMV.H0.y+PMV.De.y};const N=NM(),w0=SELTAP;let H=null,bd=1e18,cx=0,cy=0,n=0;
+function pmMid(){if(sel.size!==1||selA.size)return null;const e=edgeById([...sel][0]),N=NM();if(!e||!N[e.a]||!N[e.b])return null;return{x:(N[e.a].x+N[e.b].x)/2,y:(N[e.a].y+N[e.b].y)/2}}
+function pmHandle(){if(PMV)return{x:PMV.H0.x+PMV.De.x,y:PMV.H0.y+PMV.De.y};{const m=pmMid();if(m)return m}const N=NM(),w0=SELTAP;let H=null,bd=1e18,cx=0,cy=0,n=0;
   const cand=p=>{cx+=p.x;cy+=p.y;n++;if(!w0)return;const d=(p.x-w0.x)**2+(p.y-w0.y)**2;if(d<bd){bd=d;H={x:p.x,y:p.y}}};
   for(const id of pmNodes(sel))if(N[id])cand(N[id]);for(const a of S.areas||[])if(selA.has(a.id))(areaPoly(a)||[]).forEach(cand);
   if(!n){const ob=poObj(poCur());if(ob)return{x:ob.x,y:ob.y}}
@@ -5550,6 +5552,7 @@ function pmStart(w0){pmStart0(w0);const P=PMV;if(P&&last.lenFree&&!P.copy&&!P.de
 function pmStart0(w0){pushUndo();const E=new Set(sel),A=new Set(selA),N=NM(),ns=pmNodes(E),NP0={},AP0={},SO0={};let H0=null,bd=1e18;
   const cand=p=>{const d=(p.x-w0.x)**2+(p.y-w0.y)**2;if(d<bd){bd=d;H0={x:p.x,y:p.y}}};
   for(const id of ns){NP0[id]={x:N[id].x,y:N[id].y};cand(N[id])}
+  {const m=pmMid();if(m)cand(m)}
   for(const a of S.areas||[]){if(!A.has(a.id))continue;const keep=a.link&&a.link.every(id=>E.has(id));if(!keep){a.pts=areaPoly(a).map(q=>({x:q.x,y:q.y}));a.link=null;delete a.fig}
     a.pts.forEach(cand);if(!keep)AP0[a.id]=a.pts.map(q=>({...q}));if(a.so&&a.so.ox!=null)SO0[a.id]={ox:a.so.ox,oy:a.so.oy}}
   let XP=null;if(xsN()){const X=XS;XP={st:[],tx:[],li:[],dm:[],gd:[]};const it=(o)=>({id:o.id,x0:o.x,y0:o.y,t0:o.tip?{...o.tip}:null});for(const o of S.stairs||[])if(X.st.has(o.id)){XP.st.push(it(o));cand(o)}for(const o of S.txts||[])if(X.tx.has(o.id)){XP.tx.push(it(o));cand(o)}for(const o of S.lights||[])if(X.li.has(o.id)){XP.li.push(it(o));cand(o)}
@@ -7089,7 +7092,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.5',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.6',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
