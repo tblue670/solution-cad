@@ -399,7 +399,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.62</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1728,7 +1728,7 @@ function closePanel(ok){
   let openA=null;
   if(ok&&(P.kind==='area'||P.kind==='wallarea'))openA=createAreasFromSel(P.kind==='area'?P.atype:'pav',P.kind==='area'&&P.allLines);
   if(ok&&P.mId!=null&&(P.kind==='wall'||P.kind==='line'))edSetLA(P);
-  if(ok){if(P.kind==='wall'||P.kind==='wallarea'){Object.assign(last,{th:P.th,h:P.h,chC:P.chC,chO:P.chO,wst:P.wst,wmat:P.wmat});if(P.mode==='new'&&!(P.chTouched&&P.chO==='C'))try{wallRefDefInt(sel)}catch(err){}}if(P.kind==='trac'||P.kind==='scav')last['lt_'+P.kind]={w:+P.lw||0,d:+P.ld||0};if(P.mode==='edit'&&P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}
+  if(ok){if(P.kind==='wall'||P.kind==='wallarea'){Object.assign(last,{th:P.th,h:P.h,chC:P.chC,chO:P.chO,wst:P.wst,wmat:P.wmat});if(P.mode==='new'){try{const ns=new Set();S.edges.forEach(e=>{if(sel.has(e.id)){ns.add(e.a);ns.add(e.b)}});if(autoJoin(ns))flash('Estremi attaccati ai muri')}catch(err){}}if(P.mode==='new'&&!(P.chTouched&&P.chO==='C'))try{wallRefDefInt(sel)}catch(err){}}if(P.kind==='trac'||P.kind==='scav')last['lt_'+P.kind]={w:+P.lw||0,d:+P.ld||0};if(P.mode==='edit'&&P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}
   else S=JSON.parse(P.snap);
   const dk=ok&&['wall','wallarea','line'].includes(P.kind)?(P.dk||0):0;
   P=null;$('panel').style.display='none';changed();
@@ -2613,6 +2613,16 @@ function tfOf(c,cur){
   return null;
 }
 function flipSide(e){e.al=e.al==='P'?'M':e.al==='M'?'P':'C';if(e.fin){const t=e.fin.P;e.fin.P=e.fin.M;e.fin.M=t;if(!e.fin.P)delete e.fin.P;if(!e.fin.M)delete e.fin.M}}
+/* v0.10.63 (Silvio 12/12): l'estremo libero di un muro che finisce DENTRO lo spessore di un altro muro si attacca da solo:
+   vicino a un capo (entro lo spessore) = angolo sul suo pallino, altrimenti = T sulla sua linea. Con l'aggancio spento non fa niente. */
+function autoJoin(nids){if(last.nosnap)return 0;let k=0;
+  for(const nid of [...nids]){const N=NM(),q=N[nid];if(!q)continue;const my=S.edges.filter(e=>e.a===nid||e.b===nid);if(my.length!==1||my[0].kind!=='wall')continue;const me=my[0],oth=me.a===nid?me.b:me.a;
+    let best=null;for(const w of S.edges){if(w===me||w.kind!=='wall'||w.a===nid||w.b===nid||w.a===oth||w.b===oth)continue;const A=N[w.a],B=N[w.b];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L<1)continue;
+      const ux=(B.x-A.x)/L,uy=(B.y-A.y)/L,t=(q.x-A.x)*ux+(q.y-A.y)*uy,sn=-(q.x-A.x)*uy+(q.y-A.y)*ux,th=w.th||0,dP=w.al==='P'?th:w.al==='C'||!w.al?th/2:0,dM=th-dP;
+      if(t<-1||t>L+1||sn<-dM-1||sn>dP+1)continue;const d=Math.abs(sn-(dP-dM)/2);if(!best||d<best.d)best={w,t,L,ux,uy,A,B,d}}
+    if(!best)continue;const{w,t,L,A}=best,th=w.th||0;
+    if(t<=th)mergeNodes(w.a,nid);else if(t>=L-th)mergeNodes(w.b,nid);else{const x=A.x+best.ux*t,y=A.y+best.uy*t,m=splitEdge(w,x,y);mergeNodes(m,nid)}k++}
+  return k}
 function mergeNear(ids){const N=NM();for(const id of [...ids]){const n=N[id];if(!n)continue;const o=S.nodes.find(m=>m.id!==id&&!ids.has(m.id)&&Math.hypot(m.x-n.x,m.y-n.y)<0.6);if(o)mergeNodes(o.id,id)}}
 function applyTf(tf,copy,flip,rotDeg,src){
   const N=NM(),eS=src?src.e:sel,aS=src?src.a:selA,nodes=new Set();S.edges.forEach(e=>{if(eS.has(e.id)){nodes.add(e.a);nodes.add(e.b)}});
@@ -4447,6 +4457,7 @@ function endPtr(ev,cancel){
     if(a.started&&a.comp){cursor=null;changed();flash('Ruotato di '+fmt(r1(Math.abs(((a.comp.an-(a.comp.a0??a.comp.an))+540)%360-180)))+'° attorno al pallino rosso');kpEditRef()}
     else if(a.started){if(cursor.type==='node'&&cursor.id!==a.id)mergeNodes(cursor.id,a.id);
       else if(cursor.type==='edge'){const e=edgeById(cursor.id);if(e){const nid=splitEdge(e,cursor.x,cursor.y);mergeNodes(nid,a.id)}}
+      else{try{if(autoJoin([a.id]))flash('Estremo attaccato al muro')}catch(err){}}
       cursor=null;changed();kpEditRef()}
     else if(!fulcTap(a.id))tapSelect(a.sx,a.sy,a.touch,false);
   }
@@ -5567,7 +5578,7 @@ function pmLock(T){const P=PMV,d=P.lock,vx=T.x-P.H0.x,vy=T.y-P.H0.y;let a=Math.a
   return{x:P.H0.x+Math.cos(a)*d,y:P.H0.y+Math.sin(a)*d,type:'lock'}}
 function pmEnd(){if(!PMV)return;if(KP&&KP.pmv){KP.onX=null;kpClose()}PMV.cpv=null;
   /* v0.10.41 (Silvio 09/12): «Copia» acceso vale anche confermando col tocco nel vuoto: l'originale torna al suo posto e si aggiunge la copia */
-  if(PMV.copy&&(Math.abs(PMV.De.x)>0.05||Math.abs(PMV.De.y)>0.05)){const P=PMV,Dk={...P.De};P.D={x:0,y:0};pmApply();PMV=null;if(P.O){poCopy(P.O,Dk,1);changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}applyTf(q=>({x:q.x+Dk.x,y:q.y+Dk.y}),true,false,0,{e:P.E,a:P.A});changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}if(!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y){if(PMV.det)mergeNear(PMV.ns);PMV=null;undo.pop();pfabUpd();render();return}const ns=PMV.ns;PMV=null;try{mergeNear(ns)}catch(err){}changed();pfabUpd()}
+  if(PMV.copy&&(Math.abs(PMV.De.x)>0.05||Math.abs(PMV.De.y)>0.05)){const P=PMV,Dk={...P.De};P.D={x:0,y:0};pmApply();PMV=null;if(P.O){poCopy(P.O,Dk,1);changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}applyTf(q=>({x:q.x+Dk.x,y:q.y+Dk.y}),true,false,0,{e:P.E,a:P.A});changed();pfabUpd();flash('Copiato a '+fmt(Math.round(Math.hypot(Dk.x,Dk.y)))+' cm');return}if(!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y){if(PMV.det)mergeNear(PMV.ns);PMV=null;undo.pop();pfabUpd();render();return}const ns=PMV.ns;PMV=null;try{mergeNear(ns);if(autoJoin(ns))flash('Estremo attaccato al muro')}catch(err){}changed();pfabUpd()}
 function pfabUpd(){const el=$('pfab');if(!el)return;
   if(PMV&&(CMD||tool!=='sel'||sel.size!==PMV.E.size||[...PMV.E].some(id=>!sel.has(id))||selA.size!==PMV.A.size||[...PMV.A].some(id=>!selA.has(id))||(PMV.O?PMV.O.k+PMV.O.id:'')!==(poCur()?poCur().k+poCur().id:''))){setTimeout(pmEnd,0);el.style.display='none';return}
   el.style.display='none';bubAuto();return;
@@ -7066,7 +7077,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.62',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
