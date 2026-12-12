@@ -381,7 +381,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.49.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.49.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1150,7 +1150,7 @@ function drawRuler(){drawGuides();setTimeout(pullPlace,0);lsPlace();if(!RULG||to
   if(cursor){const pc=toS(cursor.x,cursor.y);guideTag(pc.x+14,pc.y-30,RULG.k?'⊥ a squadra':'∥ parallela',GC)}
   g.save();g.strokeStyle=GC;g.lineWidth=1;g.setLineDash([8,5]);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();
   const e=S.edges.find(x=>x.id===RULG.ref);if(e&&N[e.a]&&N[e.b]){const a=toS(N[e.a].x,N[e.a].y),b=toS(N[e.b].x,N[e.b].y);g.setLineDash([]);g.lineWidth=4;g.globalAlpha=.35;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}g.restore()}
-function snap(wx,wy,excl){const r0=snap0(wx,wy,excl);if(last.nosnap||!(S.guides||[]).length||['node','edge','mid'].includes(r0.type))return r0;const N=NM(),c=draw&&draw.cur&&N[draw.cur]?N[draw.cur]:null;return gSnap(wx,wy,r0,c)||r0}
+function snap(wx,wy,excl){const r0=snap0(wx,wy,excl);if(!last.nosnap&&r0.type==='edge'&&(S.guides||[]).some(g=>g.m)){const tol=16/V.sc;for(const gq of S.guides)if(gq.m&&Math.hypot(gq.m.x-wx,gq.m.y-wy)<tol)return{x:gq.m.x,y:gq.m.y,type:'gx'}}if(last.nosnap||!(S.guides||[]).length||['node','edge','mid'].includes(r0.type))return r0;const N=NM(),c=draw&&draw.cur&&N[draw.cur]?N[draw.cur]:null;return gSnap(wx,wy,r0,c)||r0}
 function snap0(wx,wy,excl){
   const tol=16/V.sc,N=NM(),NS=!!last.nosnap;RULG=null;ALG=null;
   if(!NS&&draw&&draw.newEdges.length>=2&&N[draw.start]&&draw.cur!==draw.start){const s0=N[draw.start];if(Math.hypot(s0.x-wx,s0.y-wy)<30/V.sc)return{x:s0.x,y:s0.y,type:'node',id:s0.id,mag:true}}
@@ -1303,7 +1303,7 @@ function pillProp(){if(KP)kpClose();if(EL){const b=$('eProp');if(b)b.click();ret
   const b=document.querySelector('#bot .grp.show .b.prop');if(b)b.click()}
 function pillTap(w){window.__kpBlk=Date.now();if(w==='p'&&pillPropOk()){pillProp();return}const k=bubKey();if(!k){flash(pillPropOk()?'Tocca ☰ per le proprietà':'Seleziona o disegna qualcosa: la bolla mostra le sue misure');return}
   BUB.want=k;BUB.sup=null;if(EL)renderElev();else bubAuto();if(!KP)flash('Per questo oggetto non ci sono misure da scrivere')}
-function pillVal(){try{if(EL)return '';if(CMD&&CMD.k==='guida'){const pv=CMD.pv;return pv?(pv.k==='p'?fmt(pv.ang)+'°':fmt(pv.d)+' cm'):''}if(PMV){const D=PMV.De||PMV.D;return D?fmt(Math.round(Math.hypot(D.x,D.y)*10)/10)+' cm':''}
+function pillVal(){try{if(EL)return '';if(CMD&&CMD.k==='guida'){const pv=CMD.pv;return pv?(pv.k==='p'?fmt(pv.ang)+'° · '+fmt(pv.dist||0)+' cm':fmt(pv.d)+' cm'):''}if(PMV){const D=PMV.De||PMV.D;return D?fmt(Math.round(Math.hypot(D.x,D.y)*10)/10)+' cm':''}
   if(tool==='line'&&draw&&draw.newEdges&&draw.newEdges.length){const e=edgeById(draw.newEdges[draw.newEdges.length-1]);if(e){const M=edgeMeas(e)[0];return fmt(r1(M.L))+' cm'}}
   if(tool!=='sel')return '';if(selDim!=null){const dm=(S.dims||[]).find(x=>x.id===selDim),G=dm&&dimGeo(dm);if(G&&QSEG&&QSEG.id===selDim&&G.V[QSEG.k]!=null)return fmt(r1(G.V[QSEG.k]))+' cm';return ''}
   if(sel.size===1&&!selA.size){const e=edgeById([...sel][0]);if(e){const M=edgeMeas(e)[0];return fmt(r1(M.L))+' cm'}}
@@ -2396,7 +2396,8 @@ function gFind(w,sp,w2){const N=NM(),tp=28/V.sc;
 function gFromPt(c,q){const R=c.ref;if(!R)return null;
   if(R.k==='p'){const dx=q.x-R.o.x,dy=q.y-R.o.y;if(Math.hypot(dx,dy)<0.5)return c.pv;let a=-Math.atan2(dy,dx)*180/Math.PI;
     if(!q.hit){const am=angM();if(am===90||am===45)a=Math.round(a/am)*am;else if(am===15&&!last.nosnap&&Math.abs(a-Math.round(a/15)*15)<4)a=Math.round(a/15)*15;else a=Math.round(a)}
-    a=((a%180)+180)%180;return{k:'p',ang:Math.round(a*10)/10}}
+    a=((a%360)+360)%360;const r=a*Math.PI/180,L0=dx*Math.cos(r)-dy*Math.sin(r);let dist;if(q.hit)dist=r1(Math.max(0,L0));else{const st=last.grid!==0&&typeof gsz==='function'?gsz():1;dist=Math.max(0,Math.round(L0/st)*st)}
+    return{k:'p',ang:Math.round(a*10)/10,dist}}
   const sd=(q.x-R.A.x)*R.n.x+(q.y-R.A.y)*R.n.y;let side,d;
   if(sd>=R.hi){side=1;d=sd-R.hi}else if(sd<=R.lo){side=-1;d=R.lo-sd}else{side=(sd-R.lo<R.hi-sd)?-1:1;d=0}
   if(q.hit)d=r1(d);else{const st=last.grid!==0&&typeof gsz==='function'?gsz():1;d=Math.round(d/st)*st}
@@ -2404,7 +2405,8 @@ function gFromPt(c,q){const R=c.ref;if(!R)return null;
 function gGeo(c,pv){const R=c&&c.ref;if(!R||!pv)return null;
   if(R.k==='p'){const r=pv.ang*Math.PI/180;return{a:{x:R.o.x,y:R.o.y},t:{x:Math.cos(r),y:-Math.sin(r)}}}
   const o=(pv.side>0?R.hi:R.lo)+pv.side*pv.d;return{a:{x:R.A.x+R.n.x*o,y:R.A.y+R.n.y*o},t:{x:R.t.x,y:R.t.y}}}
-function gPvShow(c){if(!c||!c.pv)return null;let pv=c.pv;if(KP&&KP.mode==='gd'){const v=num(KP.fields[0].val);if(isFinite(v))pv=pv.k==='p'?{...pv,ang:((v%180)+180)%180}:{...pv,d:Math.abs(v),side:v<0?-pv.side:pv.side}}return pv}
+function gPvShow(c){if(!c||!c.pv)return null;let pv=c.pv;if(KP&&KP.mode==='gd'){const v=num(KP.fields[0].val);if(pv.k==='p'){const v2=KP.fields[1]?num(KP.fields[1].val):NaN;pv={...pv};if(isFinite(v))pv.ang=((v%360)+360)%360;if(isFinite(v2))pv.dist=Math.abs(v2)}else if(isFinite(v))pv={...pv,d:Math.abs(v),side:v<0?-pv.side:pv.side}}return pv}
+function gMark(c,pv){const R=c&&c.ref;if(!R||R.k!=='p'||!pv||!(pv.dist>0))return null;const r=pv.ang*Math.PI/180;return{x:R.o.x+Math.cos(r)*pv.dist,y:R.o.y-Math.sin(r)*pv.dist}}
 /* v0.10.49.2 (Silvio 11/12): come nel disegno il punto si sceglie al RILASCIO col cursore staccato: premi anche nel vuoto, porti il cursore
    su muro/linea/spigolo e stacchi = riferimento scelto (arancione); poi trascini da dove vuoi e la guida segue. Premi sopra e trascini = subito la guida. */
 function gDown(sx,sy,touch){const c=CMD,f=fpos(sx,sy,touch),w=toW(f.x,f.y);c.gs={sx,sy,mv:0};c.gNew=0;c.gPick=0;
@@ -2421,7 +2423,7 @@ function gMove(sx,sy,touch){const c=CMD,f=fpos(sx,sy,touch),w=toW(f.x,f.y);
   let q={x:w.x,y:w.y};
   if(!last.nosnap&&c.gs.mv){const sp=snap(w.x,w.y);if(['node','mid','gx'].includes(sp.type)&&!(c.ref&&c.ref.k==='p'&&Math.hypot(sp.x-c.ref.o.x,sp.y-c.ref.o.y)<0.5))q={x:sp.x,y:sp.y,hit:1}}
   cursor={x:q.x,y:q.y,type:q.hit?'node':'free',touch,fx:sx,fy:sy,drag:true};
-  if(c.gs.mv&&c.ref){const pv=gFromPt(c,q);if(pv){c.pv=pv;if(KP&&KP.mode==='gd'){KP.fields[0].val=fmt(pv.k==='p'?pv.ang:pv.d);KP.fields[0].fresh=true}}}}
+  if(c.gs.mv&&c.ref){const pv=gFromPt(c,q);if(pv){c.pv=pv;if(KP&&KP.mode==='gd'){KP.fields[0].val=fmt(pv.k==='p'?pv.ang:pv.d);KP.fields[0].fresh=true;if(pv.k==='p'&&KP.fields[1]){KP.fields[1].val=fmt(pv.dist||0);KP.fields[1].fresh=true}}}}}
 function gPick(c,cur){const T=cur?gFind({x:cur.x,y:cur.y},cur,null):null;return T}
 function gUp(cur,a){const c=CMD,mv=c.gs&&c.gs.mv,nw=c.gNew,pk=c.gPick;delete c.gs;delete c.gNew;delete c.gPick;const cu=cursor;cursor=null;
   const commit=()=>{if(c.pv){if(KP&&KP.mode==='gd'){c.pv=gPvShow(c);kpClose()}gAdd(c);return true}return false};
@@ -2431,11 +2433,12 @@ function gUp(cur,a){const c=CMD,mv=c.gs&&c.gs.mv,nw=c.gNew,pk=c.gPick;delete c.g
   if(!mv){if(nw)return;if(c.pv){commit();return}if(c.ref){const T=gPick(c,cu);c.ref=T||null;return}return}
   if(KP&&KP.mode==='gd')renderKp()}
 function gKp(){const c=CMD;if(!c||c.k!=='guida'||!c.pv)return;const isP=c.pv.k==='p';BUB.op=1;
-  try{kpOpen({mode:'gd',title:'Guida',okLabel:'Metti',fields:[{label:isP?'Angolo °':'Distanza cm',val:fmt(isP?c.pv.ang:c.pv.d)}],
+  try{kpOpen({mode:'gd',title:'Guida',okLabel:'Metti',fields:isP?[{label:'Angolo °',val:fmt(c.pv.ang)},{label:'Distanza cm',val:fmt(c.pv.dist||0)}]:[{label:'Distanza cm',val:fmt(c.pv.d)}],
     ok:()=>{const v=num(KP.fields[0].val);if(!isFinite(v)){KP.msg='Scrivi un numero';renderKp();return}c.pv=gPvShow(c);kpClose();gAdd(c);showCbox();render()}})}finally{BUB.op=0}}
-function gAdd(c){const G=gGeo(c,c.pv);if(!G)return;S.guides=S.guides||[];S.gid=S.gid||1;pushUndo();S.guides.push({id:S.gid++,a:{x:r1(G.a.x),y:r1(G.a.y)},t:{x:G.t.x,y:G.t.y}});c.copies++;const pv=c.pv;c.ref=null;c.pv=null;changed();flash(pv.k==='p'?`Guida a ${fmt(pv.ang)}°`:`Guida a ${fmt(pv.d)} cm`)}
+function gAdd(c){const G=gGeo(c,c.pv);if(!G)return;S.guides=S.guides||[];S.gid=S.gid||1;pushUndo();const M=gMark(c,c.pv),gq={id:S.gid++,a:{x:r1(G.a.x),y:r1(G.a.y)},t:{x:G.t.x,y:G.t.y}};if(M)gq.m={x:r1(M.x),y:r1(M.y)};S.guides.push(gq);c.copies++;const pv=c.pv;c.ref=null;c.pv=null;changed();flash(pv.k==='p'?`Guida a ${fmt(pv.ang)}°`+(M?` · punto a ${fmt(pv.dist)} cm`:''):`Guida a ${fmt(pv.d)} cm`)}
 function gLines(){return S.guides||[]}
 function gSnap(wx,wy,r0,c){const tol=16/V.sc,G=gLines();if(!G.length)return null;const N=NM();let best=null,bd=tol;
+  for(const gq of G)if(gq.m){const d=Math.hypot(gq.m.x-wx,gq.m.y-wy);if(d<bd*1.5){bd=d;best={x:gq.m.x,y:gq.m.y,type:'gx'}}}if(best)return{x:best.x,y:best.y,type:'gx'};bd=tol;
   const X=(a,t,b,u)=>{const den=t.x*u.y-t.y*u.x;if(Math.abs(den)<1e-6)return null;const k=((b.x-a.x)*u.y-(b.y-a.y)*u.x)/den;return{x:a.x+t.x*k,y:a.y+t.y*k}};
   for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const q=X(G[i].a,G[i].t,G[j].a,G[j].t);if(q){const d=Math.hypot(q.x-wx,q.y-wy);if(d<bd){bd=d;best={x:q.x,y:q.y,type:'gx'}}}}
   for(const gq of G)for(const e of S.edges){if(!lyV('e',e)||!N[e.a]||!N[e.b])continue;const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,q=X(gq.a,gq.t,A,{x:(B.x-A.x)/L,y:(B.y-A.y)/L});if(!q)continue;const pr=proj(q.x,q.y,A,B);if(pr.t<-0.001||pr.t>1.001)continue;const d=Math.hypot(q.x-wx,q.y-wy);if(d<bd){bd=d;best={x:q.x,y:q.y,type:'gx'}}}
@@ -2446,11 +2449,14 @@ function gSnap(wx,wy,r0,c){const tol=16/V.sc,G=gLines();if(!G.length)return null
 function drawGLines(){const G=gLines(),c=CMD&&CMD.k==='guida'?CMD:null;if(!G.length&&!(c&&c.ref))return;const W=innerWidth,H=innerHeight,p0=toW(0,0),p1=toW(W,H),cx=(p0.x+p1.x)/2,cy=(p0.y+p1.y)/2,R=Math.hypot(p1.x-p0.x,p1.y-p0.y);
   const line=(a,t,col,dash,lw)=>{const s2=(cx-a.x)*t.x+(cy-a.y)*t.y,m={x:a.x+t.x*s2,y:a.y+t.y*s2},A=toS(m.x-t.x*R,m.y-t.y*R),B=toS(m.x+t.x*R,m.y+t.y*R);g.save();g.strokeStyle=col;g.lineWidth=lw;g.setLineDash(dash);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.restore()};
   for(const gq of G)line(gq.a,gq.t,dark?'rgba(56,189,248,.8)':'rgba(2,132,199,.75)',[7,5],1.2);
+  const cross=(m,col)=>{const q=toS(m.x,m.y);g.save();g.strokeStyle=col;g.lineWidth=2;g.setLineDash([]);g.beginPath();g.moveTo(q.x-7,q.y-7);g.lineTo(q.x+7,q.y+7);g.moveTo(q.x+7,q.y-7);g.lineTo(q.x-7,q.y+7);g.stroke();g.restore()};
+  for(const gq of G)if(gq.m)cross(gq.m,dark?'#38bdf8':'#0284c7');
   if(c&&c.ref){const R2=c.ref;
     if(R2.k==='p'){const q=toS(R2.o.x,R2.o.y);g.save();g.fillStyle='#e8590c';g.beginPath();g.arc(q.x,q.y,6,0,7);g.fill();g.restore()}
     else if(R2.eid!=null){const e=edgeById(R2.eid),N=NM();if(e&&N[e.a]&&N[e.b]){const A=toS(N[e.a].x,N[e.a].y),B=toS(N[e.b].x,N[e.b].y);g.save();g.strokeStyle='rgba(232,89,12,.55)';g.lineWidth=4;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.restore()}}
     else line(R2.A,R2.t,'rgba(232,89,12,.55)',[],3);
-    const pv=gPvShow(c),Gq=pv&&gGeo(c,pv);if(Gq)line(Gq.a,Gq.t,'#0f9d58',[7,5],2)}}
+    const pv=gPvShow(c),Gq=pv&&gGeo(c,pv);if(Gq)line(Gq.a,Gq.t,'#0f9d58',[7,5],2);
+    const M=gMark(c,pv);if(M){const a=toS(R2.o.x,R2.o.y),b=toS(M.x,M.y);g.save();g.strokeStyle='#0f9d58';g.lineWidth=3;g.setLineDash([]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.restore();cross(M,'#0f9d58')}}}
 function cmdBack(){const c=CMD;if(!c)return;if(KP)kpClose();let I={};try{I=JSON.parse(c.init||'{}')}catch(err){}
   const now=(()=>{const o={};for(const k in c)if(!CMDKEEP.includes(k)&&k!=='msg'&&k!=='msgT'&&k!=='hov'&&c[k]!=null)o[k]=c[k];return JSON.stringify(o)})(),ini=(()=>{const o={};for(const k in I)if(!CMDKEEP.includes(k)&&k!=='msg'&&k!=='msgT'&&k!=='hov'&&I[k]!=null)o[k]=I[k];return JSON.stringify(o)})();
   const selOk=I.step==='sel'&&(sel.size||selA.size)&&c.step!=='sel';
@@ -6777,7 +6783,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.49.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.49.3',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
