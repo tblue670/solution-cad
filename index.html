@@ -82,6 +82,7 @@ html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-a
 #mmenu .b{justify-content:flex-start;height:auto;min-height:42px;padding:5px 10px;text-align:left;white-space:normal;flex:none}#mmenu .b .ic{width:24px;font-size:18px;text-align:center;flex:none}#mmenu .b small{display:block;font-size:11px;color:var(--mut)}#mmenu .b .ky{margin-left:auto;font-size:11px;color:var(--mut);padding-left:8px}#mmenu .b>span:nth-child(2){flex:1}#mmenu .b:disabled{opacity:.4}
 #cbox{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--surf);border:2px solid #0f9d58;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:33;display:none;flex-direction:column;gap:8px;padding:10px 12px;width:min(440px,94vw)}
 #cbox .ct{font-weight:700;display:flex;align-items:center;gap:8px;cursor:move;touch-action:none}#cbox .ct span{flex:1}#cbox .ct small{font-weight:400;color:var(--mut)}
+#cbox.cmdh{display:none!important}#bhint.ist{white-space:normal;max-height:3.2em}#bhint.warn{color:#b42318;font-weight:600;border-color:#f0a8a0}#gCmd .b.k span{white-space:nowrap}
 #cbox .cs{font-size:14px}#cbox .cs.warn{color:#b42318;font-weight:600}#cbox .co{display:flex;gap:6px;flex-wrap:wrap}#cbox .co .b{height:36px}#cbox .cb{display:flex;gap:8px}#cbox .cb .b{flex:1}
 #panel .bd>*,#lib .bd>*{flex-shrink:0}
 details.sec{border:1px solid var(--bd);border-radius:10px;padding:6px 10px}details.sec>summary{font-size:13px;font-weight:600;cursor:pointer;padding:4px 0}details.sec[open]>summary{margin-bottom:8px}details.sec>div{display:flex;flex-direction:column;gap:8px}
@@ -381,7 +382,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.51.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.52</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2508,7 +2509,7 @@ function showCbox(){
   if($('cbChain'))$('cbChain').onclick=()=>{c.chain=!c.chain;showCbox();render()};
   if($('cbOrtho'))$('cbOrtho').onclick=()=>{setAng(ortho?15:90);showCbox()};
 }
-function flash(t){const el=$('cbox');if(CMD){CMD.msg=t;CMD.msgT=Date.now();showCbox();setTimeout(()=>{if(CMD&&CMD.msg&&Date.now()-CMD.msgT>=1700){CMD.msg=null;showCbox()}},1800);return}
+function flash(t){const el=$('cbox');el.classList.remove('cmdh');if(CMD){CMD.msg=t;CMD.msgT=Date.now();showCbox();setTimeout(()=>{if(CMD&&CMD.msg&&Date.now()-CMD.msgT>=1700){CMD.msg=null;showCbox()}},1800);return}
   el.innerHTML=`<div class="cs">${t}</div>`;el.style.display='flex';clearTimeout(flash.t);flash.t=setTimeout(()=>{if(!CMD)el.style.display='none';hintUpd()},1800);hintUpd()}
 function endCmd(ok){
   if(!CMD)return;if(CMD.k==='guida'){const c=CMD;if(KP&&KP.mode==='gd')c.pv=gPvShow(c);if(KP)kpClose();if(c.pv)gAdd(c);CMD=null;cursor=null;$('cbox').style.display='none';changed();return}if(KP)kpClose();
@@ -5320,13 +5321,14 @@ function fzPrune(){const fz=fzCur();if(fz==='cmp')return;for(const id of [...sel
 function render(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();hintUpd();return r}
 /* v0.10.46 (Silvio 10/12): riga di istruzioni in basso: una frase corta che dice cosa puoi fare adesso, a ogni passo */
 function hintTxt(){try{
-  if(VO||CMD)return null;
+  if(VO)return null;if(CMD)return CMDH?CMDH.t:null;
   if(act&&act.k==='node'&&act.comp)return 'Il muro gira attorno al pallino rosso e tiene la lunghezza · stacca il dito per finire';
   if(act&&act.k==='node'&&act.started)return 'Porta il pallino dove vuoi · su un altro pallino si attacca';
   if(PMV)return 'Tocca nel vuoto = confermi · ↶ = annulli · ⌨ = cm esatti';
   if(EL){if(EL.tool!=='sel')return null;if(EMV&&EMV.pushed)return 'Tocca nel vuoto = confermi · ↶ = annulli · ⌨ = cm esatti';
     if(EL.op!=null)return 'Trascina = sposti sulla parete · ⌨ = misure esatte';
     if(EL.sel!=null||(EL.ss&&EL.ss.size))return 'Trascina = sposti · pallini = deformi · ⌨ = misure esatte';return null}
+  if(tool==='line'&&areaIntent)return '▦ Disegna il contorno dell\'area · chiuso il contorno scegli il tipo';
   if(tool!=='sel')return null;
   if(selDim!=null)return KP&&KP.mode==='qb'?(KP.tab==='s'?'Trascina la quota o scrivi la distanza della linea':'Pallino rosso = resta fermo · tocca l\'altro per cambiarlo'):'Trascina = sposti la linea · ⌨ = misura · ☰ o tocca di nuovo = proprietà';
   const po=poCur();if(po)return 'Trascina = sposti · ⌨ = misure · ☰ = proprietà';
@@ -5342,8 +5344,25 @@ function hintTxt(){try{
     if(!KP)return 'Trascina = sposti · pallini = deformi · ⌨ = misure · ☰ = proprietà';
     return e.kind==='wall'?'Trascina = sposti · pallini = deformi · ⌨ = misure esatte':'Trascina = sposti · pallini = deformi · ⌨ = lunghezza'}
   return null}catch(_){return null}}
+var CMDH=null;
+function cmdRow(){const bot=$('bot'),el=$('cbox');if(!bot||!el)return;let g=$('gCmd');if(!g){g=document.createElement('div');g.className='grp';g.id='gCmd';bot.appendChild(g)}
+  if(!CMD||EL||el.style.display==='none'){g.classList.remove('show');if(g.innerHTML)g.innerHTML='';el.classList.remove('cmdh');if(CMDH){CMDH=null;hintUpd()}return}
+  el.classList.add('cmdh');const cs=el.querySelector('.cs'),sm=el.querySelector('.ct small');
+  CMDH={t:(CMD.ic?CMD.ic+' ':'')+(cs?cs.textContent.trim():'')+(sm?' · '+sm.textContent.trim():''),w:!!(cs&&cs.classList.contains('warn'))};
+  bot.querySelectorAll('.grp.show').forEach(x=>{if(x!==g&&x.id!=='gFix')x.classList.remove('show')});g.classList.add('show');g.innerHTML='';
+  const mk=(lab,on,big)=>{const m=lab.match(/^(\S+)\s+(.+)$/),sym=m&&!/[A-Za-zÀ-ÿ0-9]/.test(m[1]);const x=document.createElement('button');x.className='b k'+(on?' on':'')+(big?' big':'');
+    x.innerHTML=sym?`<i>${m[1]}</i><span>${m[2]}</span>`:/^[^A-Za-zÀ-ÿ0-9]+$/.test(lab)?`<i>${lab}</i><span></span>`:`<span>${lab}</span>`;g.appendChild(x);return x};
+  const groups={},items=[];for(const b of el.querySelectorAll('.co > button')){const da=[...b.attributes].find(a=>a.name.startsWith('data-'));if(da){if(!groups[da.name]){groups[da.name]=[];items.push({g:da.name})}groups[da.name].push(b)}else items.push({b})}
+  const lb=b=>{const t=b.textContent.trim();return b.dataset&&b.dataset.cft&&typeof FIGN!=='undefined'?(FIGI[b.dataset.cft]||'')+' '+FIGN[b.dataset.cft]:t};
+  for(const it of items){const L=it.b?[it.b]:groups[it.g];
+    if(L.length===1){const b=L[0],x=mk(lb(b),b.classList.contains('on'));b._px=x;x.onclick=()=>b.click();continue}
+    const cur=L.find(b=>b.classList.contains('on'))||L[0],x=mk(lb(cur)+' ▾',false);L.forEach(b=>b._px=x);x.onclick=()=>pickOpt(x,L.map((b,i)=>[i,lb(b)]),L.indexOf(cur),v=>L[v].click())}
+  if(items.length){const sp=document.createElement('span');sp.className='sep';g.appendChild(sp)}
+  const no=$('cbNo'),ok=$('cbOk');if(no){const x=mk('✕ Annulla');x.onclick=()=>no.click()}if(ok){const x=mk('✓ '+ok.textContent.trim(),false,true);x.onclick=()=>ok.click()}
+  hintUpd();setTimeout(barOvf,0)}
+{const f0=showCbox;showCbox=function(){f0.apply(this,arguments);try{cmdRow()}catch(e){}}}{const u0=updBar;updBar=function(){u0.apply(this,arguments);try{cmdRow()}catch(e){}}}{const p0=pickOpt;pickOpt=function(btn,...a){return p0(btn&&btn._px&&document.body.contains(btn._px)?btn._px:btn,...a)}}
 function hintUpd(){try{kpIdleUpd()}catch(_){}const bh=$('bhint');if(!bh)return;const t=hintTxt(),g=bh.dataset.g||'',cb=$('cbox'),fl=!CMD&&cb&&cb.offsetWidth>0,x=fl?'':t||g;
-  if(bh.textContent!==x)bh.textContent=x;bh.style.display=x?'block':'none';bh.classList.toggle('ist',!!t);if(!x)return;
+  if(bh.textContent!==x)bh.textContent=x;bh.style.display=x?'block':'none';bh.classList.toggle('ist',!!t);bh.classList.toggle('warn',!!(CMD&&CMDH&&CMDH.w&&t));if(!x)return;
   /* la bolla e la pillola del tastierino non devono coprire la riga: la riga si sposta accanto (o sopra, se accanto non ci sta) */
   bh.style.left='';bh.style.bottom='';bh.style.maxWidth='';const r=bh.getBoundingClientRect();let L=r.left,B=null;
   for(const id of ['kp','kpIdle']){const k=$(id);if(!k||k.style.display==='none'||!k.offsetWidth)continue;const q=k.getBoundingClientRect();
@@ -6550,7 +6569,7 @@ $('fKp').onclick=()=>{if(KP)kpClose();else kpDraw();render()};
 $('fUp').onclick=()=>{undoPoint();updBar()};$('bUp').onclick=()=>{undoPoint();updBar()};
 ['fKp','fUp'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
 $('bElev').onclick=()=>openElev();$('eSh').onclick=shFromElev;$('bDetach').onclick=detachSel;
-$('dArea').onclick=()=>{setTool('line');areaIntent=true;updBar();flash('Disegna il contorno: chiuso il contorno scegli il tipo di area')};
+$('dArea').onclick=()=>{setTool('line');areaIntent=true;updBar();hintUpd()};
 $('bClose').onclick=closeFig;$('fClose').onclick=()=>closeFig();$('fClose').addEventListener('pointerdown',e=>e.stopPropagation());
 for(const id of ['bSnap','eSnap'])$(id).onclick=()=>{last.nosnap=!last.nosnap;save();updBar();render();if(EL)renderElev();flash(last.nosnap?'Aggancio spento: il punto non si attacca a nodi, muri e oggetti (restano 90° e griglia). Attento: i muri vicini non si collegano':'Aggancio acceso')};
 const GRIDS=[1,5,10,25,50,0];for(const id of ['bGrid','eGrid'])$(id).onclick=()=>pickOpt($(id),GRIDS.map(v=>[v,v?'# Passo '+v+' cm':'Griglia spenta']),last.grid==null?1:last.grid,v=>{last.grid=v;save();updBar();render();if(EL)renderElev();flash(last.grid===0?'Griglia spenta: il punto va dove lo porti (al millimetro), restano gli agganci a nodi e muri':last.grid>1?`Aggancio alla griglia ogni ${last.grid} cm (le misure scritte restano esatte)`:'Griglia di 1 cm')});
@@ -6900,7 +6919,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.51.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.52',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7305,7 +7324,7 @@ function openLay(){if(P&&P.mode!=='lay')closePanel(true);P={mode:'lay'};lyList()
 {const bs=document.querySelector('#brand small');$('menu').insertAdjacentHTML('afterbegin',`<div class="mg" style="opacity:.7">Solution CAD · ${bs?bs.textContent:''}</div>`)}
 $('zPc').onclick=()=>zscPanel();$('zIn').onclick=()=>zoomBy(1.25);$('zOut').onclick=()=>zoomBy(0.8);$('zFit').onclick=()=>{fit();render()};$('bFz').onclick=()=>fzPick($('bFz'));$('vFz').onclick=()=>{closeDD();setTimeout(()=>fzPick($('bFz')),0)};$('bLay').onclick=()=>{if(P&&P.mode==='lay'){closePanel(true);return}openLay()};$('qLen').onclick=()=>{$('mQ').classList.remove('show');startCmd('misura')};
 $('dTxt').onclick=()=>startTxt('t');$('dNote').onclick=()=>startTxt('n');$('dLead').onclick=()=>startTxt('r');
-function scaleLbl(){$('bScaleT').textContent='1:'+prScale()}$('bScale').onclick=()=>pickOpt($('bScale'),SCALE_L.map(v=>[v,'Scala di stampa 1:'+v]),prScale(),v=>{pushUndo();S.scala=v;changed();scaleLbl();flash(`Scala di stampa 1:${S.scala}: testi alti ${fmt(2.5*S.scala/10)} cm veri (2,5 mm sul foglio)`)});$('dQuota').onclick=()=>{$('mQ').classList.remove('show');startQuota('quota')};$('dGuida').onclick=()=>{$('mQ').classList.remove('show');startGuida()};$('dMis').onclick=()=>{$('mQ').classList.remove('show');startQuota('mis')};
+function scaleLbl(){$('bScaleT').textContent='1:'+prScale()}$('bScale').onclick=()=>pickOpt($('bScale'),SCALE_L.map(v=>[v,'Scala di stampa 1:'+v]),prScale(),v=>{pushUndo();S.scala=v;changed();scaleLbl();flash(`Scala di stampa 1:${S.scala}: testi alti ${fmt(2.5*S.scala/10)} cm veri (2,5 mm sul foglio)`)});$('dQuota').onclick=()=>{$('mQ').classList.remove('show');startQuota('quota')};$('dGuida').onclick=()=>{$('mQ').classList.remove('show');startGuida()};$('dMis').onclick=()=>{$('mQ').classList.remove('show');if(EL){elTool('mis');return}startQuota('mis')};
 function scReport(r){const sk=Object.entries(r.skip).map(([k,v])=>`${k} ${v}`).join(', ');if(P)closePanel(true);P={mode:'comp',snap:JSON.stringify(S)};
   const li=[`${r.walls} muri`,`${r.doors} porte`,`${r.wins} finestre`,`${r.zones} zone → pavimenti`,`${r.ceils} controsoffitti`,`${r.pil} pilastri`,`${r.stairs} scale`];
   const no=[sk?'arredi, sanitari e punti impianto ('+sk+')':'',r.impianti?r.impianti+' linee impianti':'',r.images?r.images+' immagini di sfondo (arriveranno con l\'import delle planimetrie)':'',r.floors>1?'piani oltre a quello aperto':''].filter(Boolean);
