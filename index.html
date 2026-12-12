@@ -399,7 +399,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1699,13 +1699,13 @@ function nearMiss(ids){const mine=new Set();S.edges.forEach(e=>{if(ids.has(e.id)
 function dupLines(ids){const N=NM();let k=0;for(const e of S.edges){if(!ids.has(e.id))continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;
   for(const o of S.edges){if(o===e||ids.has(o.id))continue;const C=N[o.a],D=N[o.b];if(!C||!D)continue;if(proj(A.x,A.y,C,D).d<1&&proj(B.x,B.y,C,D).d<1){k++;break}}}return k}
 function preview(){
-  S=JSON.parse(P.snap);if(P.fr)figScaleSel(P.fr);S.edges.forEach(e=>{if(sel.has(e.id)&&e.imp){delete e.imp;if(e.ly==='cal')delete e.ly}});
+  S=JSON.parse(P.snap);if(P.fr)figScaleSel(P.fr);if(P.kind!=='line')S.edges.forEach(e=>{if(sel.has(e.id)&&e.imp){e.imp0=e.imp;delete e.imp;if(e.ly==='cal'){e.ly0=e.ly;delete e.ly}}});
   if(['wall','wallarea','line'].includes(P.kind)){P.dk=dupLines(sel);connectSel(sel);if(last.nosnap&&!P.nmW){const k=nearMiss(sel);if(k){P.nmW=1;flash(`Aggancio spento: ${k} estremi a meno di 2 cm da un muro o nodo restano staccati (riaccendi l'aggancio e ridisegna se devono collegarsi)`)}}}
   if(P.kind==='wall'||P.kind==='wallarea'){
     /* v0.10.6: modificando muri esistenti senza toccare il lato, si cambiano solo spessore, altezza, stato e materiale (prima un muro singolo di un locale finiva in asse) */
     const keep=P.mode==='edit'&&!P.chTouched&&S.edges.every(e=>!sel.has(e.id)||e.kind==='wall');
     if(keep)S.edges.forEach(e=>{if(sel.has(e.id)){e.th=P.th;e.h=P.h}});else if(P.mode==='edit')applyWallsK(sel,P.th,P.h,P.chC,P.chO,P.startHint);else applyWalls(sel,P.th,P.h,P.chC,P.chO,P.startHint);S.edges.forEach(e=>{if(sel.has(e.id)&&e.kind==='wall'){if(P.wst&&P.wst!=='es')e.st=P.wst;else delete e.st;if(P.wmat&&P.wmat!=='lat')e.mat=P.wmat;else delete e.mat}})}
-  else if(P.kind==='line')S.edges.forEach(e=>{if(sel.has(e.id)){e.kind='line';delete e.lt}});
+  else if(P.kind==='line')S.edges.forEach(e=>{if(sel.has(e.id)){e.kind='line';delete e.lt;lnBack(e)}});
   else if(P.kind==='trac'||P.kind==='scav')S.edges.forEach(e=>{if(sel.has(e.id)){e.kind='line';e.lt={t:P.kind==='trac'?'tr':'sc',w:+P.lw||0,d:+P.ld||0};if(P.kind==='trac')e.lt.su=P.lsu||'muro'}});
   changed();
 }
@@ -4265,10 +4265,11 @@ function chainAll(){const adj=adjOf(S.edges),st=[...sel],seen=new Set(st);
   while(st.length){const e=edgeById(st.pop());for(const n of [e.a,e.b])for(const y of adj[n])if(!seen.has(y.id)){seen.add(y.id);st.push(y.id)}}
   sel=seen;render();updBar();dirty3d=true}
 function delSel(){if(!sel.size)return;if(fzDelEdges())return;pushUndo();S.edges=S.edges.filter(e=>!sel.has(e.id));cleanOrphans();sel.clear();changed()}
+function lnBack(e){if(e.imp0){e.imp=e.imp0;delete e.imp0}if(e.ly0){e.ly=e.ly0;delete e.ly0}}
 function swapSel(){
   if(!sel.size)return;pushUndo();
   const es=S.edges.filter(e=>sel.has(e.id));
-  if(es.some(e=>e.kind==='wall'))es.forEach(e=>e.kind='line');
+  if(es.some(e=>e.kind==='wall'))es.forEach(e=>{e.kind='line';lnBack(e)});
   else{const fresh=new Set();es.forEach(e=>{if(e.ch)e.kind='wall';else fresh.add(e.id)});if(fresh.size)applyWalls(fresh,last.th,last.h,last.chC,last.chO,null)}
   changed();
 }
@@ -7084,7 +7085,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
