@@ -185,6 +185,12 @@ input[type=range]{width:100%}
 #kp .grip{color:var(--mut);font-size:18px;letter-spacing:-3px;margin-right:4px;flex:0 0 auto!important;cursor:move}
 #kp.min{width:auto;border-radius:24px;background:var(--acc);border-color:var(--acc)}
 #kp .pill{display:flex;align-items:center;gap:8px;padding:9px 16px;color:#fff;font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.ui-fine svg.ic{stroke-width:1.15!important}body.ui-fine,body.ui-fine .b,body.ui-fine button{font-weight:400}body.ui-fine #top .b,body.ui-fine #top button{font-size:13px}
+body.ui-fine .b{border-color:transparent;border-radius:6px;box-shadow:none}body.ui-fine #sb,body.ui-fine #bot{border-top:1px solid rgba(127,140,155,.25)}
+body.ui-fine #sb .b,body.ui-fine #bot .b,body.ui-fine #top .b{background:transparent}body.ui-fine #sb .b.on,body.ui-fine #sbI .b.on,body.ui-fine #bot .b.on{background:rgba(28,126,214,.18);color:#4ea1ff;border-color:#1c7ed6}
+body.ui-fine #sbI .b{border-color:rgba(160,170,180,.35)}body.ui-fine #kp{border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12)}body.ui-fine #kp .keys .b{font-size:18px;font-weight:300;border-color:rgba(127,140,155,.3)}body.ui-fine #kp .fld{border-width:1px;border-color:rgba(127,140,155,.35)}body.ui-fine #kp .fld.on{border-color:var(--acc)}body.ui-fine #kp .fld b{font-weight:500}body.ui-fine #kp .keys .ok{font-weight:500;border-color:var(--acc)}
+body.ui-fine .dd .b,body.ui-fine #panel .b{border-color:rgba(127,140,155,.3)}body.ui-fine #panel .b.on{border-color:var(--acc)}
+body.ui-pc #sb .b,body.ui-pc #bot .b,body.ui-pc #top .b{height:28px;min-height:28px;min-width:28px;font-size:12px;padding:0 6px}body.ui-pc #bot .b svg.ic,body.ui-pc #sb .b svg.ic{width:16px;height:16px}body.ui-pc #kp{width:252px}body.ui-pc #kp .keys .b{height:36px;min-height:36px;font-size:15px}body.ui-pc #kp .fld b{font-size:16px}
 #sbI{display:none;align-items:center;gap:4px}body.sbI #sbI{display:flex}body.sbI #bFloor,body.sbI #bFz,body.sbI #zOut,body.sbI #zIn,body.sbI #sbSc{display:none!important}body.sbI #bLay .lyT{display:none}#sbI .b{display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}#sbI .b b{font-weight:700}#sbI .sg{display:flex}#sbI .sg .b{border-radius:0;margin:0}#sbI .sg .b:first-child{border-radius:7px 0 0 7px}#sbI .sg .b:last-child{border-radius:0 7px 7px 0}#sbI .b.on{background:var(--acc,#1c7ed6);color:#fff;border-color:var(--acc,#1c7ed6)}#sbI .b.ed{outline:2px solid var(--acc,#1c7ed6)}
 #kpIdle{position:fixed;z-index:35;display:none;min-width:52px;height:42px;border-radius:21px;border:1px solid var(--bd);background:#c9ced6;color:#555;font-size:19px;align-items:stretch;justify-content:center;opacity:.8;cursor:move;touch-action:none;overflow:hidden;user-select:none}#kpIdle span{display:flex;align-items:center;gap:6px;padding:0 14px}#kpIdle b{font-size:15px;font-variant-numeric:tabular-nums}#kpIdle .pp{border-left:1px solid rgba(0,0,0,.25);padding:0 14px}#kpIdle.act{background:var(--acc,#1c7ed6);color:#fff;opacity:1;border-color:transparent;box-shadow:0 3px 10px rgba(0,0,0,.25)}#kpIdle.act .pp{border-left-color:rgba(255,255,255,.45)}#kpIdle .on{background:rgba(0,0,0,.22)}#bot .b.prop{display:none!important}#kp .x#kpMin{display:none}
 #pfab,#fKp,#efKp{display:none!important}
@@ -393,7 +399,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.59</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.60</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -553,6 +559,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
   <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>
   <button class="b" id="sBcu">✎ Personalizza riga e Altro <small>comandi che usi di più</small></button>
   <button class="b" id="sMsr">⌨ Misure <small id="sMsrT"></small></button>
+  <button class="b" id="sUiM">🖥 Interfaccia <small id="sUiMT"></small></button>
   <button class="b" id="sLsm" style="display:none">⌨ Misura dopo il tratto <small id="sLsmT"></small></button>
   <button class="b" id="sTop" style="display:none">☰ Barra in alto <small id="sTopT"></small></button>
   <button class="b" id="sUi" style="display:none">▦ Disposizione comandi <small id="sUiT"></small></button>
@@ -837,6 +844,17 @@ function walk(c,start){
 /* v0.10.8.9: lato A di ogni muro ('P' = verso +n, 'M' = verso -n), per scrivere A/B/C sul disegno */
 const ABSIDE=new Map();
 function aSide(e){if(e.al&&e.al!=='C'&&e.ch&&e.ch!=='C')return (e.ch==='in'||e.ch==='sx')?e.al:(e.al==='P'?'M':'P');return ABSIDE.get(e.id)||null}
+/* v0.10.60 (Silvio 12/12, come ArchiCAD): cambiando il lato di riferimento il corpo del muro resta fermo, si sposta la linea; gli estremi scorrono sui muri vicini */
+function applyWallsK(ids,th,h,chC,chO,hint){const old=new Map();S.edges.forEach(e=>{if(ids.has(e.id)&&e.kind==='wall')old.set(e.id,{al:e.al||'C',th:e.th})});
+  applyWalls(ids,th,h,chC,chO,hint);const dP=(al,t)=>al==='P'?t:al==='C'?t/2:0,sh=new Map();
+  for(const[id,o]of old){const e=edgeById(id);if(!e)continue;const v=dP(o.al,o.th)-dP(e.al||'C',o.th);if(Math.abs(v)>0.01)sh.set(id,v)}
+  if(!sh.size)return;const N=NM();
+  const line=e=>{const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,n={x:-(B.y-A.y)/L,y:(B.x-A.x)/L},v=sh.get(e.id)||0;return{p:{x:A.x+n.x*v,y:A.y+n.y*v},d:{x:(B.x-A.x)/L,y:(B.y-A.y)/L},n,v}};
+  const nodes=new Set();for(const id of sh.keys()){const e=edgeById(id);nodes.add(e.a);nodes.add(e.b)}const np=new Map();
+  for(const nid of nodes){const es=S.edges.filter(e=>(e.a===nid||e.b===nid)&&e.a!==e.b&&N[e.a]&&N[e.b]),mv=es.filter(e=>sh.has(e.id));if(!mv.length)continue;const L1=line(mv[0]);let best=null;
+    for(const o of es){if(o===mv[0])continue;const L2=line(o),cr=L1.d.x*L2.d.y-L1.d.y*L2.d.x;if(Math.abs(cr)<0.05)continue;const t=((L2.p.x-L1.p.x)*L2.d.y-(L2.p.y-L1.p.y)*L2.d.x)/cr;best={x:L1.p.x+L1.d.x*t,y:L1.p.y+L1.d.y*t};if(sh.has(o.id))break}
+    if(!best){const q=N[nid];best={x:q.x+L1.n.x*L1.v,y:q.y+L1.n.y*L1.v}}np.set(nid,best)}
+  for(const[nid,p]of np){const q=N[nid];q.x=Math.round(p.x*100)/100;q.y=Math.round(p.y*100)/100}}
 function applyWalls(ids,th,h,chC,chO,startHint){
   const N=NM();
   for(const c of comps(ids)){
@@ -1322,7 +1340,10 @@ function pillVal(){try{if(EL)return elPillVal();if(CMD&&CMD.k==='guida'){const p
   if(sel.size===1&&!selA.size){const e=edgeById([...sel][0]);if(e){const M=edgeMeas(e)[0];return fmt(r1(M.L))+' cm'}}
   if(selOp!=null&&!sel.size){const op=(S.ops||[]).find(o=>o.id===selOp),G=op&&opGeom(op);if(G)return fmt(G.w)+'×'+fmt(+op.h)}return ''}catch(_){return ''}}
 /* v0.10.59 (Silvio 12/12, come la Info Box di ArchiCAD): le misure della selezione stanno nella riga in basso */
-const MSRN={riga:'nella riga in basso',bolla:'bolla mobile'};function msrRiga(){return last.msr!=='bolla'}
+const MSRN={riga:'nella riga in basso',bolla:'bolla mobile'};
+const UIMN={auto:'automatica (dito o mouse)',tab:'tablet (pulsanti grandi)',pc:'PC (pulsanti piccoli)'};
+function uiApply(){const m=last.ui||'auto',pc=m==='pc'||(m==='auto'&&matchMedia('(pointer:fine)').matches&&!matchMedia('(any-pointer:coarse)').matches);document.body.classList.add('ui-fine');document.body.classList.toggle('ui-pc',pc);try{render()}catch(e){}}
+setTimeout(uiApply,0);function msrRiga(){return last.msr!=='bolla'}
 function sbIWalls(){if(selA.size||EL)return[];const es=S.edges.filter(e=>sel.has(e.id));return es.length&&es.every(e=>e.kind==='wall')?es:[]}
 function sbIRef(ws){const cs=comps(new Set(ws.map(e=>e.id))),cl=cs.some(c=>c.closed),op=cs.some(c=>!c.closed);if(cl&&op)return null;
   if(cl)return{cl:1,opts:[['out','Int'],['C','Asse'],['in','Est']],cur:ws[0].ch||'C'};
@@ -1336,13 +1357,13 @@ function sbIUpd(){const box=$('sbI');if(!box)return;const on=sbIOn();document.bo
   if(k)h+=`<button class="b${KP&&KP.mode!=='val'?' ed':''}" data-i="k" title="Misure: tastierino">↔ <b>${v?v.replace(' cm',''):'⌨'}</b></button>`;
   if(ws.length){const same=f=>ws.every(e=>e[f]===ws[0][f])?ws[0][f]:null,th=same('th'),hh=same('h');
     h+=`<button class="b${KP&&KP.mode==='val'&&/Spess/.test(KP.title)?' ed':''}" data-i="th" title="Spessore">▭ <b>${th==null?'—':fmt(th)}</b></button><button class="b${KP&&KP.mode==='val'&&/Alt/.test(KP.title)?' ed':''}" data-i="h" title="Altezza">↕ <b>${hh==null?'—':fmt(hh)}</b></button>`;
-    const R=sbIRef(ws);if(R){const cur=R.cl?(ws.every(e=>(e.ch||'C')===R.cur)?R.cur:null):(ws.length===1?R.cur:null);h+=`<span class="sg">${R.opts.map(([c,l])=>`<button class="b${cur===c?' on':''}" data-r="${c}" data-cl="${R.cl}" title="Lato di riferimento: la linea blu resta ferma">${l}</button>`).join('')}</span>`}}
+    const R=sbIRef(ws);if(R){const cur=R.cl?(ws.every(e=>(e.ch||'C')===R.cur)?R.cur:null):(ws.length===1?R.cur:null);h+=`<span class="sg">${R.opts.map(([c,l])=>`<button class="b${cur===c?' on':''}" data-r="${c}" data-cl="${R.cl}" title="Lato di riferimento: il muro resta dov'è, la linea blu passa sul lato scelto">${l}</button>`).join('')}</span>`}}
   else if(pillPropOk()){let nm='';try{const a=selA.size?S.areas.find(x=>selA.has(x.id)):null;if(a)nm=ATY[a.type]||'';else{const m=document.querySelector('#bot .grp.show [id^=bMore] span');nm=m?m.textContent.replace('▾','').trim():''}}catch(_){}h+=`<button class="b" data-i="p" title="Proprietà">☰${nm?' '+nm:''}</button>`}
   if(box._h===h)return;box._h=h;box.innerHTML=h;
   box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=b.dataset.i;if(i==='k'){pillTap('k');return}if(i==='p'){pillTap('p');return}
     const ws2=sbIWalls();if(!ws2.length)return;if(KP)kpClose();const same=f=>ws2.every(e=>e[f]===ws2[0][f])?ws2[0][f]:null;if(i==='th')sbINum('th','Spessore',same('th'));else sbINum('h','Altezza',same('h'))});
   box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ws2=sbIWalls();if(!ws2.length)return;const c=b.dataset.r,cl=b.dataset.cl==='1';if(KP)kpClose();undo.push(JSON.stringify(S));redo=[];
-    const ids=new Set(ws2.map(e=>e.id)),w0=ws2[0],keep=new Map(ws2.map(e=>[e.id,[e.th,e.h]]));applyWalls(ids,w0.th,w0.h,cl?c:(last.chC||'out'),cl?(last.chO||'C'):c,null);S.edges.forEach(e=>{const q=keep.get(e.id);if(q){e.th=q[0];e.h=q[1]}});sel=ids;changed();render();updBar();kpIdleUpd()})}
+    const ids=new Set(ws2.map(e=>e.id)),w0=ws2[0],keep=new Map(ws2.map(e=>[e.id,[e.th,e.h]]));applyWallsK(ids,w0.th,w0.h,cl?c:(last.chC||'out'),cl?(last.chO||'C'):c,null);S.edges.forEach(e=>{const q=keep.get(e.id);if(q){e.th=q[0];e.h=q[1]}});sel=ids;changed();render();updBar();kpIdleUpd()})}
 var PPM=['edit','area','op','dim','txt','luce','stair','wa'];function pPr(){return !!(P&&PPM.includes(P.mode))}
 function kpIdleUpd(){try{sbIUpd()}catch(err){}const el=$('kpIdle');if(!el)return;const on=!msrRiga()&&!(KP&&last.kpMin)&&(!P||(pPr()&&innerWidth>=600))&&!VO&&!(typeof SV!=='undefined'&&SV&&SV.on)&&$('cv')&&document.body.contains($('cv'));if(!on){el.style.display='none';return}
   {const v=pillVal(),pp=pillPropOk(),k=!!bubKey()||pp,h=`<span class="pk${KP?' on':''}">⌨${v&&!KP?' <b>'+v+'</b>':''}</span>${pp||pPr()?`<span class="pp${pPr()?' on':''}">☰</span>`:''}`;if(el._h!==h){el._h=h;el.innerHTML=h}el.classList.toggle('act',k||!!KP||pPr())}
@@ -1617,11 +1638,11 @@ function renderPanel(){
   if(q.kind==='area'){h+=`<span class="lbl">Tipo di area</span><select id="pAty">${Object.keys(ATY).map(t=>`<option value="${t}" ${q.atype===t?'selected':''}>${AIC[t]} ${ATY[t]}</option>`).join('')}</select><span class="hint" style="font-size:12px">${{pav:'Massetto + finitura',ria:'Riempimento + massetto + finitura, con altezza del rialzo',sop:'Struttura e pavimento alla quota del soppalco',cso:'Orditura, isolante e lastra alla quota del controsoffitto',lib:'Pittura, decoro, rivestimento o altro',sol:'Pieno con altezza e quota di partenza: pilastro, colonna, plinto, trave (c.a., muratura, legno)'}[q.atype]}</span><span class="hint" style="font-size:12px">${q.allLines?'Le linee chiuse diventano l\'area.':'I muri restano; l\'area segue il locale.'}</span>`}
   if(q.kind==='wall'||q.kind==='wallarea'){
     h+=`<div class="row"><div><span class="lbl">Spessore (cm)</span><input class="num" id="pTh" inputmode="decimal" value="${fmt(q.th)}"></div><div><span class="lbl">Altezza (cm)</span><input class="num" id="pH" inputmode="decimal" value="${fmt(q.h)}"></div></div>`;
-    if(q.hasC)h+=`<span class="lbl">Lato di riferimento · la linea in blu resta ferma, lo spessore cresce dall'altra parte</span><div class="seg">${['out','C','in'].map(c=>`<button class="b ${q.chC===c?'on':''}" data-c="${c}">${CHB[c]}</button>`).join('')}</div>`;
+    if(q.hasC)h+=`<span class="lbl">Lato di riferimento · il muro resta dov'è, la linea blu passa sul lato scelto</span><div class="seg">${['out','C','in'].map(c=>`<button class="b ${q.chC===c?'on':''}" data-c="${c}">${CHB[c]}</button>`).join('')}</div>`;
     h+=`<span class="lbl">Stato</span><div class="seg">${Object.entries(WSTN).map(([k,v])=>`<button class="b ${q.wst===k?'on':''}" data-wst="${k}">${v}</button>`).join('')}</div>`;
     h+=`<span class="lbl">Disegno dei muri in pianta (tutti)</span><div class="seg wrap">${Object.entries(WDMN).map(([k,v])=>`<button class="b ${(last.wdm||'pieno')===k?'on':''}" data-wdm="${k}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>`;
     h+=`<span class="lbl">Materiale (per il retino)</span><div class="seg wrap">${Object.entries(WMATN).map(([k,v])=>`<button class="b ${q.wmat===k?'on':''}" data-wmat="${k}">${v}</button>`).join('')}</div>`;
-    if(q.hasO){const ON=chONames();h+=`<span class="lbl">Lato di riferimento · la linea in blu resta ferma, lo spessore cresce dall'altra parte</span><div class="seg">${['sx','C','dx'].map(c=>`<button class="b ${q.chO===c?'on':''}" data-o="${c}">${c==='C'?'Asse':ON[c]}</button>`).join('')}</div>`}
+    if(q.hasO){const ON=chONames();h+=`<span class="lbl">Lato di riferimento · il muro resta dov'è, la linea blu passa sul lato scelto</span><div class="seg">${['sx','C','dx'].map(c=>`<button class="b ${q.chO===c?'on':''}" data-o="${c}">${c==='C'?'Asse':ON[c]}</button>`).join('')}</div>`}
   }
   h+=`</div><div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk" ${q.kind?'':'disabled'}>Conferma</button></div>`;
   const el=$('panel');el.innerHTML=h;
@@ -1665,7 +1686,7 @@ function preview(){
   if(P.kind==='wall'||P.kind==='wallarea'){
     /* v0.10.6: modificando muri esistenti senza toccare il lato, si cambiano solo spessore, altezza, stato e materiale (prima un muro singolo di un locale finiva in asse) */
     const keep=P.mode==='edit'&&!P.chTouched&&S.edges.every(e=>!sel.has(e.id)||e.kind==='wall');
-    if(keep)S.edges.forEach(e=>{if(sel.has(e.id)){e.th=P.th;e.h=P.h}});else applyWalls(sel,P.th,P.h,P.chC,P.chO,P.startHint);S.edges.forEach(e=>{if(sel.has(e.id)&&e.kind==='wall'){if(P.wst&&P.wst!=='es')e.st=P.wst;else delete e.st;if(P.wmat&&P.wmat!=='lat')e.mat=P.wmat;else delete e.mat}})}
+    if(keep)S.edges.forEach(e=>{if(sel.has(e.id)){e.th=P.th;e.h=P.h}});else if(P.mode==='edit')applyWallsK(sel,P.th,P.h,P.chC,P.chO,P.startHint);else applyWalls(sel,P.th,P.h,P.chC,P.chO,P.startHint);S.edges.forEach(e=>{if(sel.has(e.id)&&e.kind==='wall'){if(P.wst&&P.wst!=='es')e.st=P.wst;else delete e.st;if(P.wmat&&P.wmat!=='lat')e.mat=P.wmat;else delete e.mat}})}
   else if(P.kind==='line')S.edges.forEach(e=>{if(sel.has(e.id)){e.kind='line';delete e.lt}});
   else if(P.kind==='trac'||P.kind==='scav')S.edges.forEach(e=>{if(sel.has(e.id)){e.kind='line';e.lt={t:P.kind==='trac'?'tr':'sc',w:+P.lw||0,d:+P.ld||0};if(P.kind==='trac')e.lt.su=P.lsu||'muro'}});
   changed();
@@ -6727,6 +6748,7 @@ function bcuR(){const B=$('bcuB'),g=BCG,c=bcuCfg(g);$('bcuT').textContent=BCADD?
   $('bcuRs').onclick=()=>{if(last.bcu)delete last.bcu[g];save();bcuApply(g);try{updBar()}catch(e){}flash(BCN[g]+': comandi come all\'inizio');bcuR()}}
 $('bcuX').onclick=()=>{$('bcu').classList.remove('show');BCADD=null};
 $('sBcu').onclick=()=>bcuOpen(null);
+$('sUiM').onclick=()=>pickOpt($('sUiM'),Object.entries(UIMN),last.ui||'auto',v=>{last.ui=v;save();uiApply();setUpd()});
 $('sMsr').onclick=()=>pickOpt($('sMsr'),Object.entries(MSRN),msrRiga()?'riga':'bolla',v=>{last.msr=v;save();kpIdleUpd();render();setUpd()});
 
 document.addEventListener('pointerdown',e=>{if($('bsh').classList.contains('show')&&!e.target.closest('#bsh')&&!e.target.closest('.more'))bshClose()},true);
@@ -6752,7 +6774,7 @@ $('bSkLib').onclick=()=>{openLib(null)};
 const wdmTxt=()=>{$('bWdm').textContent='Muri: '+WDMN[last.wdm||'pieno']};wdmTxt();$('bWdm').onclick=()=>pickOpt($('bWdm'),Object.entries(WDMN).map(([k,v])=>[k,'Muri: '+v]),last.wdm||'pieno',v=>{last.wdm=v;wdmTxt();save();render();flash('Muri: '+WDMN[last.wdm])});
 /* v0.10.9.11 · ⚙ Impostazioni (Silvio): le scelte generali in un posto solo */
 const CSON={sotto:'pieni da sotto, invisibili da sopra',trasp:'trasparenti',pieno:'sempre pieni'};
-function setUpd(){try{$('bFingT').textContent=FINGN[last.fing||'fix']}catch(e){}try{$('sMsrT').textContent=MSRN[msrRiga()?'riga':'bolla']}catch(e){}$('sSnapT').textContent=last.nosnap?'spento':'acceso';$('sRulT').textContent=rulOn()?'accese':'spente';$('sLsmT').textContent=LSMN[last.lsm==='kp'?'kp':'strip'];$('sTxHT').textContent=fmt(last.txmm||2.5)+' mm';
+function setUpd(){try{$('bFingT').textContent=FINGN[last.fing||'fix']}catch(e){}try{$('sMsrT').textContent=MSRN[msrRiga()?'riga':'bolla'];$('sUiMT').textContent=UIMN[last.ui||'auto']}catch(e){}$('sSnapT').textContent=last.nosnap?'spento':'acceso';$('sRulT').textContent=rulOn()?'accese':'spente';$('sLsmT').textContent=LSMN[last.lsm==='kp'?'kp':'strip'];$('sTxHT').textContent=fmt(last.txmm||2.5)+' mm';
   const tc=TXCOL.find(c=>c[0]===(last.txcol||''));$('sTxCT').textContent=tc?tc[1]:'';const qc=TXCOL.find(c=>c[0]===(last.dimcol||''));$('sQCT').textContent=qc?qc[1]:'';
   const qe=DIMEND.find(c=>c[0]===(last.dimend||'tick'));$('sQET').textContent=qe?qe[1]:'';$('sQmT').textContent=QMN[last.qm||'int'];$('sCsoT').textContent=CSON[last.cso||'sotto'];try{$('sMidT').textContent=MIDN[last.mid||'move']}catch(e){}try{$('sTopT').textContent=TOPN[topMode()]}catch(e){}try{$('sBarT').textContent=BARN[barMode()]}catch(e){}try{$('sUiT').textContent=UIN[UIN[last.ui]?last.ui:'c']}catch(e){}try{scaleLbl()}catch(e){}}
 $('bSet').onclick=e=>{e.stopPropagation();const d=$('mSet'),was=d.classList.contains('show');closeDD();if(was)return;setUpd();const r=$('bSet').getBoundingClientRect();d.classList.add('show');d.style.left=Math.max(6,Math.min(innerWidth-d.offsetWidth-6,r.right-d.offsetWidth))+'px';d.style.top=(r.bottom+4)+'px'};
@@ -7033,7 +7055,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.59',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.60',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
