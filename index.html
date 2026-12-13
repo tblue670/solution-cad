@@ -411,7 +411,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.36</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.66</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -568,7 +568,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 </div>
 <div id="mSet" class="dd">
   <div class="mg">Tablet e dito</div>
-  <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>
+  <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>   <button class="b" id="bCurF">✛ Forma del cursore <small id="bCurFT"></small></button>
   <button class="b" id="sBcu">✎ Personalizza riga e Altro <small>comandi che usi di più</small></button>
   <button class="b" id="sMsr">⌨ Misure <small id="sMsrT"></small></button>
   <button class="b" id="sUiM">🖥 Interfaccia <small id="sUiMT"></small></button>
@@ -684,7 +684,7 @@ function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.par
 /* v0.10.30 · un'area legata a un locale che non esiste più (diviso da un tramezzo o da una linea) passa ai locali nati dentro di lei:
    la prima resta, per le altre nasce una copia con gli stessi strati e finiture. Se non c'è nessun locale dentro resta libera dove era. */
 function relinkAreas(){if(draw||(P&&P.mode==='new'))return;if(!S.aid)S.aid=1;
-  /* v0.10.65.36: pavimenti disegnati a mano (non collegati), uguali, che insieme riempiono un locale unito → un solo pavimento collegato al locale */
+  /* v0.10.66: pavimenti disegnati a mano (non collegati), uguali, che insieme riempiono un locale unito → un solo pavimento collegato al locale */
   {const FR=(S.areas||[]).filter(a=>a.type==='pav'&&!a.link&&a.pts&&a.pts.length>2);if(FR.length>1){const ce=P2=>{let A=0,x=0,y=0;for(let i=0;i<P2.length;i++){const p=P2[i],q=P2[(i+1)%P2.length],f=p.x*q.y-q.x*p.y;A+=f;x+=(p.x+q.x)*f;y+=(p.y+q.y)*f}return Math.abs(A)>1?{x:x/(3*A),y:y/(3*A)}:P2[0]},Ar=a=>Math.abs(shoe(a.pts))/10000;let gone=0;
     for(const r of rooms()){const inn=FR.filter(a=>!a._gone&&(c=>pip(c.x,c.y,r.net))(ce(a.pts)));if(inn.length<2)continue;const lj=JSON.stringify(inn[0].layers||null);if(inn.some(a=>JSON.stringify(a.layers||null)!==lj))continue;
       const sum=inn.reduce((s2,a)=>s2+Ar(a),0);if(sum<r.area*0.85||sum>r.area*1.1)continue;inn.sort((p,q)=>Ar(q)-Ar(p));inn[0].link=[...r.edges].sort((x,y)=>x-y);inn.slice(1).forEach(a=>{a._gone=1;gone=1})}
@@ -925,7 +925,7 @@ function shoe(P){let A=0;for(let k=0;k<P.length;k++){const p=P[k],q=P[(k+1)%P.le
 let RFC=null,RFD=0;
 let RSG=null,RSR=null;function roomSig(){let h='';for(const e of S.edges)h+=e.id+','+e.a+','+e.b+','+(e.kind||'')+(e.imp?'i':'')+','+e.th+(e.al||'')+';';for(const n of S.nodes)h+=n.id+':'+n.x+','+n.y+';';h+=JSON.stringify(S.ops||[])+'|'+JSON.stringify(S.wa||[])+'|'+JSON.stringify(S.rmi||[])+'|'+(S.lay||[]).map(l=>l.vis+''+l.frz).join('');return h}
 function rooms(){if(RFC&&RFC.re===S.edges&&RFC.rn===S.nodes)return RFC.r;const sg=roomSig();let r;if(sg===RSG&&RSR)r=RSR;else{r=rooms0();RSG=sg;RSR=r}if(RFC){RFC.re=S.edges;RFC.rn=S.nodes;RFC.r=r}return r}
-/* v0.10.65.36 (Silvio 13/12): due locali collegati da un vano libero largo (almeno metà del muro) diventano un locale solo; op.un = 'y' unisce sempre, 'n' mai */
+/* v0.10.66 (Silvio 13/12): due locali collegati da un vano libero largo (almeno metà del muro) diventano un locale solo; op.un = 'y' unisce sempre, 'n' mai */
 let VJE=null;
 function vanoJoins(){const M=new Map(),N=NM();let G=null;for(const e of S.edges){if(e.kind!=='wall'||e.imp)continue;const V=(S.ops||[]).filter(o=>o.eid===e.id&&o.ty==='vano'&&o.st!=='close'&&o.un!=='n');
     const F=(S.wa||[]).filter(w=>w.eid===e.id&&isNic(w)&&w.un!=='n'&&nicThr(w,e.th));if(!V.length&&!F.length)continue;
@@ -1128,11 +1128,12 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   for(const f of wallFaces()){const sk=(f.e.fin||{})[f.side];if(!sk||!lyV('e',f.e))continue;lyAl('e',f.e);const o=-Math.min(2,f.e.th*V.sc/4)/V.sc;
     const A2=toS(f.A.x+f.n.x*o,f.A.y+f.n.y*o),B2=toS(f.B.x+f.n.x*o,f.B.y+f.n.y*o);g.strokeStyle=skColor(sk);g.lineWidth=3;g.beginPath();g.moveTo(A2.x,A2.y);g.lineTo(B2.x,B2.y);g.stroke()}
   // aree sulle pareti (tratto lungo la faccia)
-  for(const w of S.wa||[]){if(!isNic(w)||!lyV('wa',w))continue;lyAl('wa',w);const f=faceGeo(w.eid,w.side,polys);if(!f)continue;const B=waBox(w),u0=Math.max(0,B.u0),u1=Math.min(f.L,B.u1);if(u1-u0<0.5)continue;
-    const th=+f.e.th||0,d=nicDep(w,th),thr=nicThr(w,th),cut=B.v0<=NCUT&&B.v1>=NCUT,Q=[[u0,0.6],[u1,0.6],[u1,-d-(thr?0.6:0)],[u0,-d-(thr?0.6:0)]].map(([u,s])=>toS(f.A.x+f.t.x*u+f.n.x*s,f.A.y+f.t.y*u+f.n.y*s));
+  for(const w of S.wa||[]){if(!isNic(w)||!lyV('wa',w))continue;lyAl('wa',w);const f=faceGeo(w.eid,w.side,polys);if(!f)continue;const B=waBox(w),SP=nicRectQ(w)?null:polyScan(w.pts,NCUT);
+    for(const [s0,s1,c0] of SP&&SP.length?SP.map(x=>[x[0],x[1],true]):[[B.u0,B.u1,null]]){const u0=Math.max(0,s0),u1=Math.min(f.L,s1);if(u1-u0<0.5)continue;
+    const th=+f.e.th||0,d=nicDep(w,th),thr=nicThr(w,th),cut=c0!=null?c0:(!SP&&B.v0<=NCUT&&B.v1>=NCUT),Q=[[u0,0.6],[u1,0.6],[u1,-d-(thr?0.6:0)],[u0,-d-(thr?0.6:0)]].map(([u,s])=>toS(f.A.x+f.t.x*u+f.n.x*s,f.A.y+f.t.y*u+f.n.y*s));
     g.beginPath();Q.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();if(cut){g.fillStyle=dark?'#161b21':'#f8f9fb';g.fill();
       if(thr&&B.v0<=5){const PV=(S.areas||[]).filter(a=>a.type==='pav'&&a.link&&lyV('a',a));if(PV.length){const RMv=rooms();g.save();g.clip();for(const a of PV){const p=areaPoly(a,RMv).map(q=>toS(q.x,q.y));if(p.length<3)continue;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fillStyle=hexA(a.color,.45);g.fill()}g.restore()}}}
-    g.strokeStyle=w.ns==='es'?TH.wallE:'#c99700';g.lineWidth=1.3;g.setLineDash(cut?[]:[5,4]);g.beginPath();if(thr&&cut){g.moveTo(Q[0].x,Q[0].y);g.lineTo(Q[3].x,Q[3].y);g.moveTo(Q[1].x,Q[1].y);g.lineTo(Q[2].x,Q[2].y)}else{g.moveTo(Q[0].x,Q[0].y);g.lineTo(Q[3].x,Q[3].y);g.lineTo(Q[2].x,Q[2].y);g.lineTo(Q[1].x,Q[1].y)}g.stroke();g.setLineDash([])}
+    g.strokeStyle=w.ns==='es'?TH.wallE:'#c99700';g.lineWidth=1.3;g.setLineDash(cut?[]:[5,4]);g.beginPath();if(thr&&cut){g.moveTo(Q[0].x,Q[0].y);g.lineTo(Q[3].x,Q[3].y);g.moveTo(Q[1].x,Q[1].y);g.lineTo(Q[2].x,Q[2].y)}else{g.moveTo(Q[0].x,Q[0].y);g.lineTo(Q[3].x,Q[3].y);g.lineTo(Q[2].x,Q[2].y);g.lineTo(Q[1].x,Q[1].y)}g.stroke();g.setLineDash([])}}
   for(const w of S.wa||[]){if(isNic(w)||!lyV('wa',w))continue;lyAl('wa',w);const f=faceGeo(w.eid,w.side,polys);if(!f)continue;const B=waBox(w),u0=Math.max(0,B.u0),u1=Math.min(f.L,B.u1);if(u1-u0<0.5)continue;const o=-Math.min(5,f.e.th*V.sc*0.45)/V.sc;
     const A2=toS(f.A.x+f.t.x*u0+f.n.x*o,f.A.y+f.t.y*u0+f.n.y*o),B2=toS(f.A.x+f.t.x*u1+f.n.x*o,f.A.y+f.t.y*u1+f.n.y*o);g.strokeStyle=skColor(w.skin)||w.color;g.lineWidth=2.5;g.setLineDash(w.type==='pit'?[6,3]:[]);g.beginPath();g.moveTo(A2.x,A2.y);g.lineTo(B2.x,B2.y);g.stroke();g.setLineDash([])}
   // linee
@@ -1218,8 +1219,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   if(cursor&&(tool==='line'||cursor.drag||CMD)){
     const p=toS(cursor.x,cursor.y);
     if(cursor.touch){g.strokeStyle='rgba(11,107,203,.35)';g.lineWidth=1;g.beginPath();g.moveTo(cursor.fx,cursor.fy);g.lineTo(p.x,p.y);g.stroke();g.beginPath();g.arc(cursor.fx,cursor.fy,18,0,7);g.stroke()}
-    if(cursor.touch){g.strokeStyle='#f59e0b';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(p.x-26,p.y);g.lineTo(p.x-8,p.y);g.moveTo(p.x+8,p.y);g.lineTo(p.x+26,p.y);g.moveTo(p.x,p.y-26);g.lineTo(p.x,p.y-8);g.moveTo(p.x,p.y+8);g.lineTo(p.x,p.y+26);g.stroke();g.beginPath();g.arc(p.x,p.y,7,0,7);g.stroke();g.lineCap='butt'}
-    else{g.strokeStyle=dark?'#cfe3ff':'#0b3f7a';g.lineWidth=1;g.beginPath();g.moveTo(p.x-14,p.y);g.lineTo(p.x+14,p.y);g.moveTo(p.x,p.y-14);g.lineTo(p.x,p.y+14);g.stroke()}
+    crossDraw(g,p,cursor.touch);
     if(cursor.type==='node'){g.strokeStyle='#16a34a';g.lineWidth=2;g.strokeRect(p.x-7,p.y-7,14,14)}
     else if(cursor.type==='edge'){g.strokeStyle='#16a34a';g.lineWidth=2;g.beginPath();g.moveTo(p.x,p.y-8);g.lineTo(p.x+7,p.y+5);g.lineTo(p.x-7,p.y+5);g.closePath();g.stroke()}
     else if(cursor.type==='ang'){g.fillStyle='#0b6bcb';g.beginPath();g.arc(p.x,p.y,3,0,7);g.fill()}
@@ -1309,6 +1309,14 @@ document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointe
 function fpos(sx,sy,touch){const m0=last.fing||'fix';if(!touch||m0==='off')return{x:sx,y:sy};if(m0==='fix')return{x:sx,y:sy-OFF};
   const m=Math.min(OFFM,FG.run*GAINF),side=m0==='dx'?1:-1;let x=sx+side*m*OXR,y=sy-m;if(y<6)y=sy+m;return{x,y}}
 const FINGN={fix:'fisso sopra il dito',sx:'dinamico a sinistra (in prova)',dx:'dinamico a destra (in prova)',off:'sotto il dito (spento)'};
+/* v0.10.66 · forma del cursore: pal = pallino con croce (di base), cro = croce, lin = linee lunghe a tutto schermo (come AutoCAD) */
+const CURFN={pal:'pallino con croce',cro:'croce',lin:'linee lunghe'};
+function crossDraw(g,p,touch){const f=last.curF||'pal',col=touch?'#f59e0b':(dark?'#cfe3ff':'#0b3f7a');g.save();g.setLineDash([]);g.strokeStyle=col;
+  if(f==='lin'){g.globalAlpha=.85;g.lineWidth=1;g.beginPath();g.moveTo(-1e4,p.y);g.lineTo(1e4,p.y);g.moveTo(p.x,-1e4);g.lineTo(p.x,1e4);g.stroke();g.globalAlpha=1;g.lineWidth=1.4;g.strokeRect(p.x-5,p.y-5,10,10)}
+  else if(f==='cro'){g.lineWidth=touch?2:1.2;g.beginPath();g.moveTo(p.x-24,p.y);g.lineTo(p.x+24,p.y);g.moveTo(p.x,p.y-24);g.lineTo(p.x,p.y+24);g.stroke()}
+  else if(touch){g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(p.x-26,p.y);g.lineTo(p.x-8,p.y);g.moveTo(p.x+8,p.y);g.lineTo(p.x+26,p.y);g.moveTo(p.x,p.y-26);g.lineTo(p.x,p.y-8);g.moveTo(p.x,p.y+8);g.lineTo(p.x,p.y+26);g.stroke();g.beginPath();g.arc(p.x,p.y,7,0,7);g.stroke()}
+  else{g.lineWidth=1;g.beginPath();g.moveTo(p.x-14,p.y);g.lineTo(p.x+14,p.y);g.moveTo(p.x,p.y-14);g.lineTo(p.x,p.y+14);g.stroke()}
+  g.restore()}
 function setCursor(sx,sy,touch,excl,drag){
   const c=fpos(sx,sy,touch),w=toW(c.x,c.y),sp=snap(w.x,w.y,excl);
   cursor={...sp,touch,fx:sx,fy:sy,drag:!!drag};
@@ -1826,7 +1834,7 @@ function closePanel(ok){
   if(P.mode==='stair'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
   if(P.mode==='op'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
   if(P.mode==='wfin'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';closeLib();changed();return}
-  if(P.mode==='wa'){const w=(S.wa||[]).find(x=>x.id===P.id);if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}if(w&&isNic(w))last.ndp=+w.dp||15;if(w&&!isNic(w)){last.wty=w.type;last.wsk=last.wsk||{};last.wsk[w.type]=w.skin?JSON.parse(JSON.stringify(w.skin)):null}}else S=JSON.parse(P.snap);closeLib();P=null;$('panel').style.display='none';changed();return}
+  if(P.mode==='wa'){const w=(S.wa||[]).find(x=>x.id===P.id);if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}if(w&&isNic(w)&&!nicThr(w,+((faceGeo(w.eid,w.side)||{e:{}}).e.th)||0))last.ndp=+w.dp||15;if(w&&!isNic(w)){last.wty=w.type;last.wsk=last.wsk||{};last.wsk[w.type]=w.skin?JSON.parse(JSON.stringify(w.skin)):null}}else S=JSON.parse(P.snap);closeLib();P=null;$('panel').style.display='none';changed();return}
   if(P.mode==='area'){pick=null;closeLib();if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
   if(ok&&(P.kind==='sz'||P.kind==='pr')){const snap=P.snap,pr=P.kind==='pr',ed=P.mode==='edit';S=JSON.parse(snap);const e=S.edges.find(x=>sel.has(x.id)),N=NM(),A=e&&N[e.a],B=e&&N[e.b];P=null;$('panel').style.display='none';
     if(!A||!B||Math.hypot(B.x-A.x,B.y-A.y)<20){changed();flash('Linea troppo corta per una traccia');return}if(ed){undo.push(snap);redo=[]}
@@ -1984,7 +1992,7 @@ function pullCtx(){
   const r=$('cv').getBoundingClientRect();
   return{kind:'a',o:a,x:r.left+x1+14,y:r.top+(y0+y1)/2,R:r,items:PULLA[a.type].map(d=>({...d,get:()=>+a[d.k]||0,set:v=>{a[d.k]=Math.max(d.min,v);if(d.k==='h')last.sh=a.h}}))}}
 function waPullSet(w,v,th){
-  if(v<0){const d=Math.max(1,th>0?Math.min(-v,th):-v);if(!isNic(w)){w.type='nic';w.pts=rectPts(waBox(w));Object.assign(w,{fin:true,ns:w.ns||'new',color:WDEFC.nic})}w.dp=d;w.thr=th>0&&d>=th-0.01}
+  if(v<0){const d=Math.max(1,th>0?Math.min(-v,th):-v);if(!isNic(w)){w.pt=w.type;w.type='nic';Object.assign(w,{fin:true,ns:w.ns||'new',color:WDEFC.nic,skin:null})}w.dp=d;w.thr=th>0&&d>=th-0.01}
   else if(v>0){if(isNic(w)||w.type==='pit'||w.type==='dec'){w.type='riv';w.color=WDEFC.riv;delete w.dp;delete w.thr}w.th=v}
   else if(!isNic(w))w.th=0}
 function pullFmt(it){const v=it.get();return `<span>${it.l} <b>${v>0&&it.k==='t'?'+':''}${fmt(Math.round(v*10)/10)}</b> cm</span><small>${it.s}</small>`}
@@ -2028,7 +2036,7 @@ function renderArea(){
   if(ng>1)h+=`<div class="hint" style="font-size:12.5px">Ogni modifica vale per tutte le ${ng} aree selezionate. Nome, forma e posizione restano quelli di ognuna${AEQ?' (lati e diametro si cambiano insieme: hanno le stesse misure)':''}.</div>`;
   const AF=ng===1&&a.fig&&['pol','cer','semi'].includes(a.fig.t)&&!a.link?figCircle(a.pts):null;
   if(ng===1)h+=`<span class="lbl">Nome</span><input class="txt" id="aNm" value="${(a.name||'').replace(/"/g,'&quot;')}" placeholder="${a._room||'Area '+a.id}">`;
-  h+=`<span class="lbl">Che cos'è</span><select id="aTy">${Object.keys(ATY).map(t=>`<option value="${t}" ${a.type===t?'selected':''}>${AIC[t]} ${ATY[t]}</option>`).join('')}</select>`;
+  h+=`<span class="lbl">Tipo</span><select id="aTy">${Object.keys(ATY).map(t=>`<option value="${t}" ${a.type===t?'selected':''}>${AIC[t]} ${ATY[t]}</option>`).join('')}</select>`;
   h+=`<span class="lbl">Su ciò che c'è sotto</span><div class="seg"><button class="b ${!isHole(a)?'on':''}" data-aop="+">＋ Somma</button><button class="b ${isHole(a)?'on':''}" data-aop="-">− Sottrai · foro</button></div>`;
   if(isHole(a)){h+=`<span class="lbl">Profondità del foro</span><div class="seg wrap">${Object.entries(HDM).map(([k,v])=>`<button class="b ${(a.dm||'self')===k?'on':''}" data-adm="${k}">${v}</button>`).join('')}</div>`;
     if(a.dm==='q')h+=`<div class="row"><div><span class="lbl">Da quota (cm)</span><input class="num" id="aZA" inputmode="decimal" value="${fmt(+a.zA||0)}"></div><div><span class="lbl">A quota (cm)</span><input class="num" id="aZB" inputmode="decimal" value="${fmt(a.zB==null?ceilH():+a.zB)}"></div></div>`;
@@ -3528,7 +3536,7 @@ function clipU(poly,o,u,lo,hi){const f=q=>(q.x-o.x)*u.x+(q.y-o.y)*u.y;let P2=pol
     if(ia)out.push(a);if(ia!==ib){const t=(lim-fa)/(fb-fa);out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})}}P2=out;if(P2.length<3)return[]}return P2}
 /* v0.10.7.1: i fori delle aree (− Sottrai) bucano anche i muri nel tratto di quota che attraversano */
 function wallHoleCut(pcs){const HS=(S.areas||[]).filter(isHole).map(h=>({r:holeRange(h),Q:areaPoly(h)})).filter(h=>h.Q.length>=3);if(!HS.length)return pcs;const out=[];
-  for(const pc of pcs){const bb=pc.poly.reduce((m,q)=>({x0:Math.min(m.x0,q.x),x1:Math.max(m.x1,q.x),y0:Math.min(m.y0,q.y),y1:Math.max(m.y1,q.y)}),{x0:1e9,x1:-1e9,y0:1e9,y1:-1e9});
+  for(const pc of pcs){if(pc.yb||pc.yt){out.push(pc);continue}const bb=pc.poly.reduce((m,q)=>({x0:Math.min(m.x0,q.x),x1:Math.max(m.x1,q.x),y0:Math.min(m.y0,q.y),y1:Math.max(m.y1,q.y)}),{x0:1e9,x1:-1e9,y0:1e9,y1:-1e9});
     const hs=HS.filter(h=>h.r[0]<pc.y1-0.01&&h.r[1]>pc.y0+0.01&&h.Q.some(q=>q.x>bb.x0-1e3)&&!(Math.max(...h.Q.map(q=>q.x))<bb.x0||Math.min(...h.Q.map(q=>q.x))>bb.x1||Math.max(...h.Q.map(q=>q.y))<bb.y0||Math.min(...h.Q.map(q=>q.y))>bb.y1));
     if(!hs.length){out.push(pc);continue}
     const zs=[...new Set([pc.y0,pc.y1,...hs.flatMap(h=>h.r).filter(z=>z>pc.y0&&z<pc.y1)])].sort((a,b)=>a-b);
@@ -3553,23 +3561,36 @@ function wallPieces(e,poly){
     const mp=uu=>(f.A.x+f.t.x*uu-A.x)*u.x+(f.A.y+f.t.y*uu-A.y)*u.y;let a=mp(Bx.u0),b=mp(Bx.u1);
     /* v0.10.8.4: nicchia o foro che arriva al bordo della faccia: taglia anche lo spigolo del muro oltre il bordo (niente linguetta all'angolo) */
     if(Bx.u0<=0.5){if(a<b)a=-1e6;else a=1e6}if(Bx.u1>=f.L-0.5){if(b>a)b=1e6;else b=-1e6}
-    holes.push({a:Math.min(a,b),b:Math.max(a,b),v0:Math.max(0,Bx.v0),v1:Math.min(H,Bx.v1),nf:nicThr(w,th)?null:{f,d:nicDep(w,th)}})}
+    const nf=nicThr(w,th)?null:{f,d:nicDep(w,th)};
+    if(!nicRectQ(w)){const s0=f.t.x*u.x+f.t.y*u.y,c0=mp(0),uo=x=>(x-c0)/s0,cl=v=>Math.max(0,Math.min(H,v));
+      for(const t of polyTraps(w.pts)){let xa=mp(t.a),xb=mp(t.b);if(t.a<=0.5){if(xa<xb)xa=-1e6;else xa=1e6}if(t.b>=f.L-0.5){if(xb>xa)xb=1e6;else xb=-1e6}
+        const lo=x=>cl(t.lo(uo(x))),hi=x=>cl(t.hi(uo(x))),ea=mp(t.a),eb=mp(t.b);holes.push({a:Math.min(xa,xb),b:Math.max(xa,xb),v0:Math.min(lo(ea),lo(eb)),v1:Math.max(hi(ea),hi(eb)),lo,hi,nf})}continue}
+    holes.push({a:Math.min(a,b),b:Math.max(a,b),v0:Math.max(0,Bx.v0),v1:Math.min(H,Bx.v1),nf})}
   if(!holes.length)return[{poly,y0:0,y1:H}];
   const f=q=>(q.x-A.x)*u.x+(q.y-A.y)*u.y,us=poly.map(f),umin=Math.min(...us)-1,umax=Math.max(...us)+1;
   const cuts=[...new Set([umin,umax,...holes.flatMap(hh=>[Math.max(umin,Math.min(umax,hh.a)),Math.max(umin,Math.min(umax,hh.b))])])].filter(v=>v>=umin&&v<=umax).sort((a,b)=>a-b),out=[];
   for(let i=0;i<cuts.length-1;i++){const a=cuts[i],b=cuts[i+1];if(b-a<0.05)continue;const pc=clipU(poly,A,u,a,b);if(pc.length<3)continue;const m=(a+b)/2;
-    const hs=holes.filter(x=>m>x.a&&m<x.b).sort((p,q)=>p.v0-q.v0);if(!hs.length){out.push({poly:pc,y0:0,y1:H});continue}let v=0;
-    for(const hh of hs){if(hh.v0>v+0.5)out.push({poly:pc,y0:v,y1:hh.v0});
-      if(hh.nf&&hh.v1>Math.max(v,hh.v0)+0.5){const rest=clipU(pc,hh.nf.f.A,hh.nf.f.n,-1e6,-hh.nf.d);if(rest.length>=3)out.push({poly:rest,y0:Math.max(v,hh.v0),y1:hh.v1})}
-      v=Math.max(v,hh.v1)}
-    if(H>v+0.5)out.push({poly:pc,y0:v,y1:H})}
+    const V=z=>typeof z==='function'?z(m):z,FN=z=>typeof z==='function',
+      pz=(poly2,lo,hi)=>FN(lo)||FN(hi)?{poly:poly2,y0:FN(lo)?Math.min(...poly2.map(q=>lo(f(q)))):lo,y1:FN(hi)?Math.max(...poly2.map(q=>hi(f(q)))):hi,yb:FN(lo)?q=>lo(f(q)):null,yt:FN(hi)?q=>hi(f(q)):null}:{poly:poly2,y0:lo,y1:hi};
+    const hs=holes.filter(x=>m>x.a&&m<x.b).sort((p,q)=>V(p.lo||p.v0)-V(q.lo||q.v0));if(!hs.length){out.push({poly:pc,y0:0,y1:H});continue}let v=0;
+    for(const hh of hs){const lo=hh.lo||hh.v0,hi=hh.hi||hh.v1;if(V(lo)>V(v)+0.5)out.push(pz(pc,v,lo));
+      if(hh.nf&&V(hi)>Math.max(V(v),V(lo))+0.5){const rest=clipU(pc,hh.nf.f.A,hh.nf.f.n,-1e6,-hh.nf.d);if(rest.length>=3)out.push(pz(rest,V(lo)>=V(v)?lo:v,hi))}
+      v=V(hi)>=V(v)?hi:v}
+    if(H>V(v)+0.5)out.push(pz(pc,v,H))}
   return out;
 }
+/* v0.10.66: pezzo di muro con base e/o sommità inclinate (nicchie e fori sagomati) */
+function wallSlopeGeo(THREE,pc){const P=pc.poly.slice();let sa=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];sa+=a.x*b.y-b.x*a.y}if(sa<0)P.reverse();
+  const yb=q=>pc.yb?pc.yb(q):(pc.y0<0.5?-2:pc.y0),yt=q=>pc.yt?pc.yt(q):pc.y1;
+  const B=P.map(q=>[q.x/100,yb(q)/100,q.y/100]),U=P.map(q=>[q.x/100,Math.max(yt(q),yb(q)+0.01)/100,q.y/100]),pos=[],tri=(a,b,c)=>pos.push(...a,...b,...c);
+  for(const [i,j,k] of THREE.ShapeUtils.triangulateShape(P.map(q=>new THREE.Vector2(q.x,q.y)),[])){const a=P[i],b=P[j],c=P[k],cr=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x),[I,J,K]=cr>0?[i,j,k]:[i,k,j];tri(B[I],B[J],B[K]);tri(U[I],U[K],U[J])}
+  for(let i=0;i<P.length;i++){const j=(i+1)%P.length;tri(B[i],U[i],U[j]);tri(B[i],U[j],B[j])}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Array(pos.length/3*2).fill(0),2));g.computeVertexNormals();return g}
 /* rettangoli di una faccia senza i fori (per le finiture) */
 function faceRects(Lf,H,holes){const xs=[...new Set([0,Lf,...holes.flatMap(h=>[Math.max(0,h.a),Math.min(Lf,h.b)])])].sort((a,b)=>a-b),out=[];
   for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1];if(b-a<0.05)continue;const m=(a+b)/2,hs=holes.filter(h=>m>h.a&&m<h.b).sort((p,q)=>p.v0-q.v0);let v=0;
     for(const h of hs){if(h.v0>v+0.05)out.push({a,b,v0:v,v1:h.v0});v=Math.max(v,h.v1)}if(H>v+0.05)out.push({a,b,v0:v,v1:H})}return out}
-function faceHoles(f,all){const holes=[];for(const n of nicRects(f))if(all||n.thr||n.w.fin===false)holes.push({a:n.a,b:n.b,v0:n.v0,v1:n.v1});for(const o of S.ops||[]){if(o.eid!==f.e.id||o.st==='close')continue;const G=opGeom(o);if(!G)continue;
+function faceHoles(f,all){const holes=[];for(const n of nicRects(f))if(all||n.thr||n.w.fin===false)for(const r of nicStrips(n))holes.push({a:r.a,b:r.b,v0:r.v0,v1:r.v1});for(const o of S.ops||[]){if(o.eid!==f.e.id||o.st==='close')continue;const G=opGeom(o);if(!G)continue;
   const L=f.L,uf={x:(f.B.x-f.A.x)/L,y:(f.B.y-f.A.y)/L},sc=(G.c.x-f.A.x)*uf.x+(G.c.y-f.A.y)*uf.y;holes.push({a:sc-G.w/2,b:sc+G.w/2,v0:+o.sill||0,v1:Math.min(f.e.h,(+o.sill||0)+(+o.h))})}return holes}
 const FINS={bia:['Bianco laccato',0xf1f0ea],gri:['Grigio perla',0xc9ccd0],rov:['Rovere',0xc49a6c],noc:['Noce',0x6f4b32],ant:['Antracite',0x3b3f45]};
 const DMOD={lis:'Liscia',p2:'2 pannelli',p4:'4 pannelli',vet:'Con vetro'};
@@ -3707,15 +3728,27 @@ function pcInt(M,N){try{return PCL.intersection(M,N)}catch(err){console.warn('bo
 const waClip=(w,f)=>clipAx(clipAx(w.pts,'u',0,f.L),'v',0,f.H);
 /* nicchie e fori: rettangoli con profondità; foro = nicchia profonda quanto il muro */
 const isNic=w=>w&&w.type==='nic';
+/* v0.10.66: una nicchia/foro tiene la forma disegnata; rettangolo = come prima */
+const nicRectQ=w=>{const P=w&&w.pts||[];if(P.length!==4)return false;const B=waBox(P),n=(a,b)=>Math.abs(a-b)<0.06;return P.every(q=>(n(q.u,B.u0)||n(q.u,B.u1))&&(n(q.v,B.v0)||n(q.v,B.v1)))};
+function polyScan(P,v){const xs=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if((a.v<=v)!==(b.v<=v))xs.push(a.u+(v-a.v)/(b.v-a.v)*(b.u-a.u))}xs.sort((p,q)=>p-q);const o=[];for(let i=0;i+1<xs.length;i+=2)o.push([xs[i],xs[i+1]]);return o}
+function polyScanU(P,u){const xs=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if((a.u<=u)!==(b.u<=u))xs.push(a.v+(u-a.u)/(b.u-a.u)*(b.v-a.v))}xs.sort((p,q)=>p-q);const o=[];for(let i=0;i+1<xs.length;i+=2)o.push([xs[i],xs[i+1]]);return o}
+/* tratti verticali di un poligono: tra due vertici i bordi sono rette v = p + k·u */
+function polyTraps(P){const us=[...new Set(P.map(q=>q.u))].sort((a,b)=>a-b),out=[];for(let i=0;i+1<us.length;i++){const a=us[i],b=us[i+1];if(b-a<0.05)continue;const m=(a+b)/2,L=[];
+  for(let k=0;k<P.length;k++){const p=P[k],q=P[(k+1)%P.length];if((p.u<=m)!==(q.u<=m)){const kk=(q.v-p.v)/(q.u-p.u);L.push(u=>p.v+(u-p.u)*kk)}}L.sort((x,y)=>x(m)-y(m));
+  for(let k=0;k+1<L.length;k+=2)out.push({a,b,lo:L[k],hi:L[k+1]})}return out}
+const nicPC=n=>n.P?toPC(n.P):rectPC(n.a,n.b,n.v0,n.v1);
+function nicStrips(n){if(!n.P)return[n];const out=[];for(const t of polyTraps(n.P)){const fl=Math.abs(t.lo(t.a)-t.lo(t.b))<0.3&&Math.abs(t.hi(t.a)-t.hi(t.b))<0.3,k=fl?1:Math.max(1,Math.ceil((t.b-t.a)/2));
+  for(let j=0;j<k;j++){const x0=t.a+(t.b-t.a)*j/k,x1=t.a+(t.b-t.a)*(j+1)/k,xm=(x0+x1)/2;out.push({...n,P:null,a:x0,b:x1,v0:t.lo(xm),v1:t.hi(xm)})}}return out}
 const nicThr=(w,th)=>!!w.thr||(+w.dp||0)>=(+th||0)-0.01;
 const nicDep=(w,th)=>nicThr(w,th)?+th||0:Math.max(1,+w.dp||15);
 /* nicchie e fori che toccano la faccia f: quelli della faccia e i fori passanti dell'altra faccia (portati sulle coordinate di f) */
 function nicRects(f){const out=[],th=+f.e.th||0;if(!S.wa)return out;const L=Math.hypot(f.B.x-f.A.x,f.B.y-f.A.y)||1,t={x:(f.B.x-f.A.x)/L,y:(f.B.y-f.A.y)/L};
   for(const w of S.wa){if(!isNic(w)||w.eid!==f.e.id)continue;const B=waBox(w);
-    if(w.side===f.side){out.push({a:B.u0,b:B.u1,v0:B.v0,v1:B.v1,w,own:true,thr:nicThr(w,th),d:nicDep(w,th)});continue}
+    const PR=nicRectQ(w)?null:w.pts;
+    if(w.side===f.side){out.push({a:B.u0,b:B.u1,v0:B.v0,v1:B.v1,w,own:true,thr:nicThr(w,th),d:nicDep(w,th),P:PR?PR.map(q=>({u:q.u,v:q.v})):null});continue}
     if(!nicThr(w,th))continue;const g2=faceGeo(w.eid,w.side);if(!g2)continue;
     const mp=u=>{const X=g2.A.x+g2.t.x*u,Y=g2.A.y+g2.t.y*u;return(X-f.A.x)*t.x+(Y-f.A.y)*t.y},a=mp(B.u0),b=mp(B.u1);
-    out.push({a:Math.min(a,b),b:Math.max(a,b),v0:B.v0,v1:B.v1,w,own:false,thr:true,d:th})}
+    out.push({a:Math.min(a,b),b:Math.max(a,b),v0:B.v0,v1:B.v1,w,own:false,thr:true,d:th,P:PR?PR.map(q=>({u:mp(q.u),v:q.v})):null})}
   return out}
 /* ordine di copertura: dove le aree si sovrappongono conta solo quella sopra (pittura < rivestimento < zoccolino < decoro/altro; a pari tipo la più recente) */
 const WRK={cp:-1,pit:0,riv:1,zoc:2,dec:3,alt:3};
@@ -3740,7 +3773,7 @@ function nicHidden(n,f,w){if(w&&w.type==='cp'&&w.op==='+')return true;return cpP
 function waNet(w,f,mode){const P=waClip(w,f);if(P.length<3||areaUV(P)<0.01)return[];const subs=[],all=mode==='3d'||mode==='3dv';
   if(!(w.type==='cp'&&w.op==='+')){const PL=cpPlus(f,w);const add=r=>{if(!PL.length){subs.push(r);return}for(const q of pcDiff([r],PL))subs.push(q)};
   for(const h of opRects(f,false))if(all||!w.vpp)add(rectPC(h.a,h.b,h.v0,h.v1));
-  for(const n of nicRects(f)){if(n.thr?(all||!w.vpp):(all||n.w.fin===false||w.type==='cp'))add(rectPC(n.a,n.b,n.v0,n.v1))}}
+  for(const n of nicRects(f)){if(n.thr?(all||!w.vpp):(all||n.w.fin===false||w.type==='cp'))add(nicPC(n))}}
   if(mode!=='3d'&&w.type!=='cp')for(const o of S.wa||[]){if(o===w||isNic(o)||o.eid!==w.eid||o.side!==w.side||!waCovers(o)||!waAbove(o,w))continue;const Q=waClip(o,f);if(Q.length>=3)subs.push(toPC(Q))}
   for(const x of faceX(f))subs.push(rectPC(x.a,x.b,x.v0,x.v1));
   return pcDiff([toPC(P)],subs)}
@@ -3785,8 +3818,8 @@ function waQty(w,f){
   return{A:Am,rows};
 }
 /* computo di una nicchia o di un foro */
-function nicQty(w,f){const th=+f.e.th||0,thr=nicThr(w,th),d=nicDep(w,th),B=waBox(waClip(w,f).length?waClip(w,f):w.pts),W=B.u1-B.u0,H=B.v1-B.v0,A=W*H/10000,nw=w.ns!=='es',rows=[];
-  const n={a:B.u0,b:B.u1,v0:B.v0,v1:B.v1},per=nicEdgeLen(n,null,f.H);
+function nicQty(w,f){const th=+f.e.th||0,thr=nicThr(w,th),d=nicDep(w,th),PC=waClip(w,f).length?waClip(w,f):w.pts,B=waBox(PC),W=B.u1-B.u0,H=B.v1-B.v0,pl=!nicRectQ(w),A=(pl?areaUV(PC):W*H)/10000,nw=w.ns!=='es',rows=[];
+  const n={a:B.u0,b:B.u1,v0:B.v0,v1:B.v1},per=pl?PC.reduce((s2,q,i)=>{const r=PC[(i+1)%PC.length];return s2+((q.v<0.5&&r.v<0.5)||(q.v>f.H-0.5&&r.v>f.H-0.5)?0:Math.hypot(r.u-q.u,r.v-q.v))},0):nicEdgeLen(n,null,f.H);
   rows.push({d:`${thr?'Foro passante':'Nicchia'} ${fmt(W)}×${fmt(H)}${thr?'':' prof. '+fmt(d)} cm · ${nw?'nuovo':'esistente'}`,q:1,u:'pz'});
   if(nw){rows.push({d:'Demolizione parziale del muro',q:A*d/100,u:'m³'},{d:`  ${thr?'foro passante':'nicchia'} ${fmt(W)}×${fmt(H)} × ${fmt(d)} cm · superficie`,q:A,u:'m²'})}
   if(thr)rows.push({d:'  fianchi del foro da finire',q:per*th/10000,u:'m²'});
@@ -3861,15 +3894,16 @@ function drawElev0(f,r,dpr){
     const pcs=waPieces(w.pts,f,opRects(f,true)),big=pcs.sort((a,b)=>areaUV(b)-areaUV(a))[0]||P,B=waBox(big),c=E((B.u0+B.u1)/2,(B.v0+B.v1)/2),t=`${WIC[w.type]} ${w.name||WTY[w.type]}`;g.font='600 12px system-ui,sans-serif';
     if(g.measureText(t).width+10<(B.u1-B.u0)*V.sc&&(B.v1-B.v0)*V.sc>18&&w.id!==EL.sel){g.textAlign='center';g.textBaseline='middle';g.fillStyle=TH.lblBg;const tw=g.measureText(t).width+8;g.fillRect(c.x-tw/2,c.y-9,tw,18);g.fillStyle=TH.lblInk;g.fillText(t,c.x,c.y+0.5)}}
   // nicchie e fori (v0.10.2)
-  for(const n of nicRects(f)){const a=Math.max(0,n.a),b=Math.min(L,n.b);if(b-a<0.5)continue;const q=rectPts({u0:a,u1:b,v0:n.v0,v1:n.v1});poly(q);
+  for(const n of nicRects(f)){const a=Math.max(0,n.a),b=Math.min(L,n.b);if(b-a<0.5)continue;const q=n.P?n.P:rectPts({u0:a,u1:b,v0:n.v0,v1:n.v1});poly(q);
     const p0=E(a,n.v0),p1=E(b,n.v1);
-    if(n.thr){g.fillStyle=dark?'#161b21':'#eef1f4';g.fill();g.strokeStyle=dark?'#5b6672':'#9aa3ad';g.lineWidth=1;g.beginPath();g.moveTo(p0.x,p0.y);g.lineTo(p1.x,p1.y);g.moveTo(p0.x,p1.y);g.lineTo(p1.x,p0.y);g.stroke()}
+    if(n.P){g.fillStyle=n.thr?(dark?'#161b21':'#eef1f4'):(dark?'rgba(0,0,0,.45)':'rgba(70,80,92,.30)');g.fill();if(n.thr){g.save();poly(q);g.clip();g.strokeStyle=dark?'#5b6672':'#9aa3ad';g.lineWidth=1;g.beginPath();g.moveTo(p0.x,p0.y);g.lineTo(p1.x,p1.y);g.moveTo(p0.x,p1.y);g.lineTo(p1.x,p0.y);g.stroke();g.restore()}}
+    else if(n.thr){g.fillStyle=dark?'#161b21':'#eef1f4';g.fill();g.strokeStyle=dark?'#5b6672':'#9aa3ad';g.lineWidth=1;g.beginPath();g.moveTo(p0.x,p0.y);g.lineTo(p1.x,p1.y);g.moveTo(p0.x,p1.y);g.lineTo(p1.x,p0.y);g.stroke()}
     else{g.fillStyle=dark?'rgba(0,0,0,.45)':'rgba(70,80,92,.30)';g.fill();const k=Math.min(Math.abs(p1.x-p0.x),Math.abs(p0.y-p1.y))*0.12,ix0=p0.x+k,ix1=p1.x-k,iy0=p0.y-k,iy1=p1.y+k;
       g.fillStyle=dark?'rgba(0,0,0,.25)':'rgba(70,80,92,.18)';g.fillRect(ix0,iy1,ix1-ix0,iy0-iy1);g.strokeStyle=dark?'#7c8794':'#7a8490';g.lineWidth=1;g.strokeRect(ix0,iy1,ix1-ix0,iy0-iy1);
       g.beginPath();g.moveTo(p0.x,p0.y);g.lineTo(ix0,iy0);g.moveTo(p1.x,p0.y);g.lineTo(ix1,iy0);g.moveTo(p0.x,p1.y);g.lineTo(ix0,iy1);g.moveTo(p1.x,p1.y);g.lineTo(ix1,iy1);g.stroke()}
     poly(q);g.strokeStyle=n.own?(n.w.ns==='es'?TH.wallE:'#c99700'):'#9aa3ad';g.lineWidth=n.own?1.8:1.2;g.setLineDash(n.own?[]:[5,4]);g.stroke();g.setLineDash([]);
     const t=n.own?`${WIC.nic} ${n.w.name||(n.thr?'Foro':'Nicchia p '+fmt(n.d))}`:'Foro dall\'altro lato';g.font='600 12px system-ui,sans-serif';
-    if(g.measureText(t).width+10<(b-a)*V.sc&&(n.v1-n.v0)*V.sc>18&&n.w.id!==EL.sel){const c=E((a+b)/2,(n.v0+n.v1)/2);g.textAlign='center';g.textBaseline='middle';g.fillStyle=TH.lblBg;const tw=g.measureText(t).width+8;g.fillRect(c.x-tw/2,c.y-9,tw,18);g.fillStyle=TH.lblInk;g.fillText(t,c.x,c.y+0.5)}}
+    if(g.measureText(t).width+10<(b-a)*V.sc&&(n.v1-n.v0)*V.sc>18&&n.w.id!==EL.sel){const c=n.P?(()=>{let A=0,X=0,Y=0;n.P.forEach((p,i)=>{const r=n.P[(i+1)%n.P.length],k=p.u*r.v-r.u*p.v;A+=k;X+=(p.u+r.u)*k;Y+=(p.v+r.v)*k});return Math.abs(A)>1?E(X/(3*A),Y/(3*A)):E((a+b)/2,(n.v0+n.v1)/2)})():E((a+b)/2,(n.v0+n.v1)/2);g.textAlign='center';g.textBaseline='middle';g.fillStyle=TH.lblBg;const tw=g.measureText(t).width+8;g.fillRect(c.x-tw/2,c.y-9,tw,18);g.fillStyle=TH.lblInk;g.fillText(t,c.x,c.y+0.5)}}
   // v0.10.9.2 · muri che incrociano la parete
   for(const x of faceX(f)){const q=rectPts({u0:x.a,u1:x.b,v0:x.v0,v1:x.v1});poly(q);g.fillStyle=dark?'#3a434f':'#c9ced6';g.fill();g.save();g.clip();g.strokeStyle=dark?'#56606c':'#9aa3ad';g.lineWidth=1;g.beginPath();const p0=E(x.a,x.v0),p1=E(x.b,x.v1);for(let z=p0.x-(p0.y-p1.y);z<p1.x;z+=8){g.moveTo(z,p0.y);g.lineTo(z+(p0.y-p1.y),p1.y)}g.stroke();g.restore();
     poly(q);g.strokeStyle=TH.wallE;g.lineWidth=1.8;g.stroke();const t=x.pil?'pilastro '+fmt(x.b-x.a):'muro '+fmt(+x.e.th||x.b-x.a);g.font='600 11px system-ui,sans-serif';const c=E((x.a+x.b)/2,x.v1);
@@ -3937,7 +3971,7 @@ function drawElev0(f,r,dpr){
   // cursore
   if(ecur&&(EL.tool!=='sel'||(eact&&eact.started))){const p=E(ecur.u,ecur.v);
     if(ecur.touch){g.strokeStyle='rgba(11,107,203,.35)';g.lineWidth=1;g.beginPath();g.moveTo(ecur.fx,ecur.fy);g.lineTo(p.x,p.y);g.stroke();g.beginPath();g.arc(ecur.fx,ecur.fy,18,0,7);g.stroke()}
-    g.strokeStyle=dark?'#cfe3ff':'#0b3f7a';g.lineWidth=1;g.beginPath();g.moveTo(p.x-14,p.y);g.lineTo(p.x+14,p.y);g.moveTo(p.x,p.y-14);g.lineTo(p.x,p.y+14);g.stroke();
+    crossDraw(g,p,ecur.touch);
     if(ecur.gu!=null||ecur.gv!=null){const a=E(0,0),b=E(f.L,f.H);g.save();g.strokeStyle=GCOL.al;g.lineWidth=1.2;g.setLineDash([3,4]);g.beginPath();if(ecur.gu!=null){const x=E(ecur.gu,0).x;g.moveTo(x,Math.min(a.y,b.y));g.lineTo(x,Math.max(a.y,b.y))}if(ecur.gv!=null){const y=E(0,ecur.gv).y;g.moveTo(Math.min(a.x,b.x),y);g.lineTo(Math.max(a.x,b.x),y)}g.stroke();g.restore()}
     if(ecur.type==='mid'){g.save();g.fillStyle=GCOL.mid;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(p.x,p.y-8);g.lineTo(p.x+8,p.y);g.lineTo(p.x,p.y+8);g.lineTo(p.x-8,p.y);g.closePath();g.fill();g.stroke();g.restore();guideTag(p.x+14,p.y+30,'punto medio',GCOL.mid)}
     else if(ecur.type==='node'){g.strokeStyle='#16a34a';g.lineWidth=2;g.strokeRect(p.x-7,p.y-7,14,14)}else if(ecur.type==='edge'){g.strokeStyle='#16a34a';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,6,0,7);g.stroke()}
@@ -3975,7 +4009,7 @@ function elSnap(sx,sy,touch,skipW){const f=elFace(),c0=fpos(sx,sy,touch),w=eW(c0
 /* ---------- creazione e modifica delle aree sulla parete ---------- */
 function addWA(pts,type){if(!S.wa)S.wa=[];if(!S.wid)S.wid=1;pushUndo();type=type||last.wty||'pit';const f=elFace(),ls=(last.wsk||{})[type];
   const w={id:S.wid++,eid:f.e.id,side:f.side,pts:pts.map(q=>({u:r1(q.u),v:r1(q.v)})),type,name:'',color:WDEFC[type],skin:ls&&type!=='nic'?JSON.parse(JSON.stringify(ls)):null,dir:'h',st:'bl',th:WDEFTH[type],vpp:false};
-  if(type==='nic'){w.pts=rectPts(waBox(w));Object.assign(w,{dp:last.ndp||15,thr:false,fin:true,ns:'new'})}
+  if(type==='nic'){Object.assign(w,{dp:last.ndp||15,thr:false,fin:true,ns:'new'})}
   S.wa.push(w);EL.sel=w.id;EL.tool='sel';EL.dp=null;ecur=null;changed();openWA(w.id);return w}
 function elPoint(p){
   if(EL.tool==='mis'){if(!EL.dp||!EL.dp.m||EL.dp.m.length>=2)EL.dp={m:[p]};else EL.dp.m.push(p);renderElev();updBar();return}
@@ -4000,7 +4034,7 @@ function elTool(t,mk){if(KP)kpClose();if(P&&P.mode==='wa')closePanel(true);EL.to
    Misura = Larghezza × Altezza (solo rettangoli), resta fermo lo spigolo in basso a sinistra o il pallino rosso toccato;
    Sposta = Distanza + Angolo (0° = destra, 90° = su), ⧉ copie, 🔒; trascinamento = provvisorio verde, tocco nel vuoto = confermi, ↶ = annulli */
 var EMV=null,EFU=null;
-function waRect(w){if(!w||!w.pts)return false;if(isNic(w))return true;if(w.pts.length!==4)return false;const B=waBox(w),n=(a,b)=>Math.abs(a-b)<0.06;return w.pts.every(q=>(n(q.u,B.u0)||n(q.u,B.u1))&&(n(q.v,B.v0)||n(q.v,B.v1)))}
+function waRect(w){if(!w||!w.pts)return false;if(isNic(w))return nicRectQ(w);if(w.pts.length!==4)return false;const B=waBox(w),n=(a,b)=>Math.abs(a-b)<0.06;return w.pts.every(q=>(n(q.u,B.u0)||n(q.u,B.u1))&&(n(q.v,B.v0)||n(q.v,B.v1)))}
 function elPillVal(){if(EMV&&emvNz(EMV))return fmt(r1(Math.hypot(EMV.D.u,EMV.D.v)))+' cm';if(!EL||EL.tool!=='sel')return '';
   if(EL.op!=null){const op=(S.ops||[]).find(o=>o.id===EL.op);return op?fmt(+op.w)+'×'+fmt(+op.h):''}
   if(EL.sel!=null){const w=(S.wa||[]).find(x=>x.id===EL.sel);if(w){const B=waBox(w);return fmt(r1(B.u1-B.u0))+'×'+fmt(r1(B.v1-B.v0))}}return ''}
@@ -4122,7 +4156,8 @@ function renderWA(){
   let h=`<div class="hd" id="pHd">${WIC[w.type]} ${WTY[w.type]} sulla parete${ng>1?' · '+ng+' insieme':''}</div><div class="bd">`;
   if(ng>1)h+=`<div class="hint" style="font-size:12.5px">Ogni modifica vale per tutte le ${ng} aree selezionate. Nome, forma e posizione restano quelli di ognuna.</div>`;
   if(ng===1)h+=`<span class="lbl">Nome</span><input class="txt" id="wNm" value="${esc(w.name||'')}" placeholder="${WTY[w.type]} ${w.id}">`;
-  h+=`<span class="lbl">Che cos'è</span><select id="wTy">${Object.keys(WTY).filter(t=>ng===1||t!=='nic').map(t=>`<option value="${t}" ${w.type===t?'selected':''}>${WIC[t]} ${WTY[t]}</option>`).join('')}</select>`;
+  if(ng===1&&w.type!=='cp')h+=`<span class="lbl">Sul muro</span><div class="seg"><button class="b ${isNic(w)?'':'on'}" data-wop="+">＋ Somma</button><button class="b ${isNic(w)?'on':''}" data-wop="-">− Sottrai</button></div>`;
+  h+=`<span class="lbl">Tipo</span><select id="wTy">${Object.keys(WTY).filter(t=>t!=='nic').map(t=>`<option value="${t}" ${w.type===t?'selected':''}>${WIC[t]} ${WTY[t]}</option>`).join('')}</select>`;
   h+=`<div><span class="lbl">Superficie${ng>1?' (questa)':''}</span> <b style="font-size:18px">${fm2(q.A)} m²</b></div>`;
   if(ng>1)h+=`<div><span class="lbl">Superficie di tutte le ${ng}</span> <b style="font-size:16px">${fm2(q.A+WG.reduce((s2,x)=>{const fx=faceGeo(x.eid,x.side);return s2+(fx?waQty(x,fx).A:0)},0))} m²</b></div>`;
   if(w.type==='cp'){const m=w.cpm||'cg';
@@ -4157,6 +4192,7 @@ function renderWA(){
   if($('cpI'))$('cpI').onclick=()=>{w.cpi=!w.cpi;upd();renderWA()};
   if($('cpTh'))$('cpTh').onchange=()=>{const v=parseFloat($('cpTh').value.replace(',','.'));if(v>0&&v<60){w.th=v;upd();renderWA()}};
   if($('wCov'))$('wCov').onclick=()=>{w.cov=w.cov===false;upd();renderWA()};
+  el.querySelectorAll('[data-wop]').forEach(b=>b.onclick=()=>{if(b.dataset.wop==='+')return;w.pt=w.type;w.type='nic';Object.assign(w,{dp:last.ndp||15,thr:false,fin:true,ns:'new',color:WDEFC.nic,skin:null});upd();renderWA()});
   $('wTy').onchange=()=>{const t=$('wTy').value;if(t===w.type)return;w.type=t;w.th=WDEFTH[t];if(t==='cp'){w.cpm=w.cpm||'cg';w.cpo=w.cpo||50;w.cpl=w.cpl||1;w.skin=null}if(t==='nic'){w.pts=rectPts(waBox(w));w.skin=null;w.color=WDEFC.nic;if(w.dp==null)Object.assign(w,{dp:last.ndp||15,thr:false,fin:true,ns:'new'})}if(!w.skin)w.color=WDEFC[t];if(t==='zoc'){const B=waBox(w),f2=faceGeo(w.eid,w.side);if(f2&&B.v1-B.v0>30)waFit(w,{...B,v1:Math.min(f2.H,B.v0+(last.zh||10))})}upd();renderWA()};
   if($('wNm'))$('wNm').oninput=()=>{w.name=$('wNm').value.trim();upd()};
   if($('wSk'))$('wSk').onclick=()=>openLib({label:`${WTY[w.type]} sulla parete`,cur:w.skin,apply:s2=>{w.skin=s2;upd();renderWA()}});
@@ -4180,8 +4216,8 @@ function waPropag(w,prev,WG){const J=JSON.stringify;for(const k of WKEYS){if(J(w
 function renderNic(w,f,q){const el=$('panel'),th=f?+f.e.th||0:0,thr=nicThr(w,th),B=waBox(w);
   let h=`<div class="hd" id="pHd">${WIC.nic} ${thr?'Foro passante':'Nicchia'} nella parete</div><div class="bd">`;
   h+=`<span class="lbl">Nome</span><input class="txt" id="wNm" value="${esc(w.name||'')}" placeholder="${thr?'Foro':'Nicchia'} ${w.id}">`;
-  h+=`<span class="lbl">Che cos'è</span><select id="wTy">${Object.keys(WTY).map(t=>`<option value="${t}" ${w.type===t?'selected':''}>${WIC[t]} ${WTY[t]}</option>`).join('')}</select>`;
-  h+=`<div><span class="lbl">Misure</span> <b style="font-size:18px">${fmt(B.u1-B.u0)} × ${fmt(B.v1-B.v0)} cm</b> <span class="hint">(📏 Misure per le distanze)</span></div>`;
+  h+=`<span class="lbl">Sul muro</span><div class="seg"><button class="b ${isNic(w)?'':'on'}" data-wop="+">＋ Somma</button><button class="b ${isNic(w)?'on':''}" data-wop="-">− Sottrai</button></div>`;
+  h+=nicRectQ(w)?`<div><span class="lbl">Misure</span> <b style="font-size:18px">${fmt(B.u1-B.u0)} × ${fmt(B.v1-B.v0)} cm</b> <span class="hint">(📏 Misure per le distanze)</span></div>`:`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">(ingombro ${fmt(B.u1-B.u0)} × ${fmt(B.v1-B.v0)} cm)</span></div>`;
   h+=`<div class="seg"><button class="b ${!thr?'on':''}" data-nthr="0">▣ Nicchia</button><button class="b ${thr?'on':''}" data-nthr="1">◻ Foro passante</button></div>`;
   if(thr)h+=`<span class="lbl">Unisce i locali</span><div class="seg">${[['','Automatico'],['y','Sì'],['n','No']].map(([k,v])=>`<button class="b ${(w.un||'')===k?'on':''}" data-wun="${k}">${v}</button>`).join('')}</div><div class="hint" style="font-size:12px">Automatico: se il foro parte dal pavimento ed è largo almeno metà del muro, i due locali diventano uno.</div>`;
   if(!thr)h+=`<div class="row"><div><span class="lbl">Profondità (cm · muro ${fmt(th)})</span><input class="num" id="wDp" inputmode="decimal" value="${fmt(+w.dp||15)}"></div></div>`;
@@ -4193,7 +4229,7 @@ function renderNic(w,f,q){const el=$('panel'),th=f?+f.e.th||0:0,thr=nicThr(w,th)
   el.innerHTML=h;const upd=()=>{dirty3d=true;save();renderElev();render();updBar()};
   el.querySelectorAll('details[data-sec]').forEach(d=>d.ontoggle=()=>{SECOPEN[d.dataset.sec]=d.open});
   $('wNm').oninput=()=>{w.name=$('wNm').value.trim();upd()};
-  $('wTy').onchange=()=>{const t=$('wTy').value;if(t===w.type)return;w.type=t;w.th=WDEFTH[t];if(t==='cp'){w.cpm=w.cpm||'cg';w.cpo=w.cpo||50;w.cpl=w.cpl||1;w.skin=null}w.color=WDEFC[t];upd();renderWA()};
+  el.querySelectorAll('[data-wop]').forEach(b=>b.onclick=()=>{if(b.dataset.wop==='-')return;const t=w.pt&&WTY[w.pt]&&w.pt!=='nic'?w.pt:'pit';w.type=t;w.th=WDEFTH[t];w.color=WDEFC[t];delete w.dp;delete w.thr;delete w.un;upd();renderWA()});
   el.querySelectorAll('[data-wun]').forEach(b=>b.onclick=()=>{if(b.dataset.wun)w.un=b.dataset.wun;else delete w.un;upd();renderWA()});
   el.querySelectorAll('[data-nthr]').forEach(b=>b.onclick=()=>{w.thr=b.dataset.nthr==='1';if(!w.thr&&(+w.dp||0)>=th-0.01)w.dp=Math.max(1,Math.min(15,th-1));upd();renderWA()});
   el.querySelectorAll('[data-nns]').forEach(b=>b.onclick=()=>{w.ns=b.dataset.nns;upd();renderWA()});
@@ -4271,10 +4307,10 @@ ecv.addEventListener('pointerdown',ev=>{
   if(ev.button===1||ev.button===2){eact={k:'pan',b:ev.button,sx,sy,ox:EV.ox,oy:EV.oy};return}
   if(EL.tool!=='sel'){eact={k:'pt',touch};ecur=elSnap(sx,sy,touch);renderElev();return}
   const lb=EL.sel!=null||EL.op!=null?elHits.find(b=>sx>=b.x-6&&sx<=b.x+b.w+6&&sy>=b.y-6&&sy<=b.y+b.h+6):null;if(lb){eact={k:'lbl',which:lb.k,sx,sy};const w0=EL.sel!=null&&(S.wa||[]).find(x=>x.id===EL.sel),q0=eW(sx,sy);if(w0&&pipUV(q0,w0.pts))eact.mv={k:'move',id:w0.id,touch,sx,sy,started:false,q0,p0:w0.pts.map(p=>({...p}))};
-    if(w0){if(isNic(w0))w0.pts=rectPts(waBox(w0));let bi=-1,bd=touch?26:11,mi=-1,bm=touch?24:10;w0.pts.forEach((q,i)=>{const p=eS(q.u,q.v),d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;bi=i}const q2=w0.pts[(i+1)%w0.pts.length],m=eS((q.u+q2.u)/2,(q.v+q2.v)/2),dm=Math.hypot(m.x-sx,m.y-sy);if(dm<bm){bm=dm;mi=i}});
+    if(w0){if(isNic(w0)&&nicRectQ(w0))w0.pts=rectPts(waBox(w0));let bi=-1,bd=touch?26:11,mi=-1,bm=touch?24:10;w0.pts.forEach((q,i)=>{const p=eS(q.u,q.v),d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;bi=i}const q2=w0.pts[(i+1)%w0.pts.length],m=eS((q.u+q2.u)/2,(q.v+q2.v)/2),dm=Math.hypot(m.x-sx,m.y-sy);if(dm<bm){bm=dm;mi=i}});
       if(bi>=0)eact.mv={k:'vtx',id:w0.id,i:bi,touch,sx,sy,started:false};else if(mi>=0)eact.mv={k:'mid',id:w0.id,i:mi,touch,sx,sy,started:false}}return} /* v0.10.9.14: la quota sopra il pallino non blocca il trascinamento */ /* v0.10.9.11: la scritta delle misure in mezzo all'area non blocca il trascinamento */
   if(EL.op!=null){const op=(S.ops||[]).find(o=>o.id===EL.op),f=elFace(),B=op&&f&&opFaceBox(op,f),q=eW(sx,sy);if(B&&q.u>=B.u0&&q.u<=B.u1&&q.v>=B.v0&&q.v<=B.v1){eact={k:'omove',id:op.id,touch,sx,sy,started:false,q0:q,B0:B};return}}
-  const w=(S.wa||[]).find(x=>x.id===EL.sel);if(isNic(w))w.pts=rectPts(waBox(w));
+  const w=(S.wa||[]).find(x=>x.id===EL.sel);if(isNic(w)&&nicRectQ(w))w.pts=rectPts(waBox(w));
   if(w){let bi=-1,bd=touch?26:11,mi=-1;w.pts.forEach((q,i)=>{const p=eS(q.u,q.v),d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;bi=i}});
     if(bi<0){let bm=touch?20:9;w.pts.forEach((q,i)=>{const q2=w.pts[(i+1)%w.pts.length],p=eS((q.u+q2.u)/2,(q.v+q2.v)/2),d=Math.hypot(p.x-sx,p.y-sy);if(d<bm){bm=d;mi=i}})}
     if(bi>=0){eact={k:'vtx',id:w.id,i:bi,touch,sx,sy,started:false};return}
@@ -4295,10 +4331,10 @@ ecv.addEventListener('pointermove',ev=>{
     for(const x of [0,f.L-w,...opRects(f,true).filter(h2=>h2.op.id!==op.id).flatMap(h2=>[h2.b,h2.a-w])])if(Math.abs(x-u0)<8/EV.sc){u0=x;break}
     opSetU0(op,f,r1(u0));if(opMovesV(op)){let s=Math.round((B.v0+q.v-a.q0.v)/gs)*gs;op.sill=r1(Math.max(0,Math.min(f.H-h,s)))}dirty3d=true;renderElev();return}
   if(a.k==='vtx'||a.k==='mid'||a.k==='mside'||a.k==='move'||a.k==='side'){if(!a.started&&Math.hypot(sx-a.sx,sy-a.sy)<5)return;const w=S.wa.find(x=>x.id===a.id),f=elFace();if(!w||!f)return;
-    if(!a.started&&a.k==='move'){a.started=true;emvGrab(a)}else if(!a.started){pushUndo();a.started=true;if(isNic(w)){const B=waBox(w);a.R0=B;if(a.k==='vtx')a.opp={...w.pts[(a.i+2)%4]};if(a.k==='mid')a.k='side'}else if(a.k==='mid'&&(last.mid||'move')==='move'){a.k='mside';a.P0=w.pts.map(q=>({x:q.u,y:q.v}));a.q0=eW(a.sx,a.sy)}else if(a.k==='mid'){const q=w.pts[a.i],q2=w.pts[(a.i+1)%w.pts.length];w.pts.splice(a.i+1,0,{u:(q.u+q2.u)/2,v:(q.v+q2.v)/2});a.i++;a.k='vtx'}}
+    if(!a.started&&a.k==='move'){a.started=true;emvGrab(a)}else if(!a.started){pushUndo();a.started=true;if(isNic(w)&&nicRectQ(w)){const B=waBox(w);a.R0=B;if(a.k==='vtx')a.opp={...w.pts[(a.i+2)%4]};if(a.k==='mid')a.k='side'}else if(a.k==='mid'&&(last.mid||'move')==='move'){a.k='mside';a.P0=w.pts.map(q=>({x:q.u,y:q.v}));a.q0=eW(a.sx,a.sy)}else if(a.k==='mid'){const q=w.pts[a.i],q2=w.pts[(a.i+1)%w.pts.length];w.pts.splice(a.i+1,0,{u:(q.u+q2.u)/2,v:(q.v+q2.v)/2});a.i++;a.k='vtx'}}
     if(a.k==='mside'){ecur=elSnap(sx,sy,a.touch,w.id);const dd=sideDist(a.P0,a.i,ecur.u-a.q0.u,ecur.v-a.q0.v);w.pts=moveSideXY(a.P0,a.i,Math.round(dd*10)/10).map(q=>({u:r1(Math.max(0,Math.min(f.L,q.x))),v:r1(Math.max(0,Math.min(f.H,q.y)))}))}
     else
-    if(a.k==='vtx'&&isNic(w)){ecur=elSnap(sx,sy,a.touch,w.id);const o=a.opp;w.pts=rectPts({u0:Math.min(o.u,ecur.u),u1:Math.max(o.u,ecur.u),v0:Math.min(o.v,ecur.v),v1:Math.max(o.v,ecur.v)})}
+    if(a.k==='vtx'&&isNic(w)&&a.opp){ecur=elSnap(sx,sy,a.touch,w.id);const o=a.opp;w.pts=rectPts({u0:Math.min(o.u,ecur.u),u1:Math.max(o.u,ecur.u),v0:Math.min(o.v,ecur.v),v1:Math.max(o.v,ecur.v)})}
     else if(a.k==='side'){ecur=elSnap(sx,sy,a.touch,w.id);const R={...a.R0};if(a.i===0)R.v0=Math.min(ecur.v,R.v1-1);if(a.i===1)R.u1=Math.max(ecur.u,R.u0+1);if(a.i===2)R.v1=Math.max(ecur.v,R.v0+1);if(a.i===3)R.u0=Math.min(ecur.u,R.u1-1);w.pts=rectPts(R)}
     else if(a.k==='vtx'){ecur=elSnap(sx,sy,a.touch,w.id);w.pts[a.i]={u:ecur.u,v:ecur.v}}
     else if(a.k==='move'){emvDrag(a,sx,sy);return}
@@ -5248,7 +5284,7 @@ const rmDest=rm=>{const r=rmInfo(rm);return r&&RDEST[r.d]?r.d:''};
 /* altezza utile: scritta a mano, altrimenti quella del locale */
 const rmHu=rm=>{const r=rmInfo(rm);return r&&+r.h>0?+r.h:roomH(rm)};
 /* superficie finestrata apribile verso l'esterno (finestre, portefinestre, scorrevoli vetrati) su muri che non danno su un altro locale */
-/* v0.10.65.36 (Silvio 13/12): nelle Proprietà del locale «Collegamento → Cucina ☑ Unisci» per ogni vano libero o foro a pavimento */
+/* v0.10.66 (Silvio 13/12): nelle Proprietà del locale «Collegamento → Cucina ☑ Unisci» per ogni vano libero o foro a pavimento */
 function rcOpenings(){const out=[],N=NM();let G=null;for(const e of S.edges){if(e.kind!=='wall'||e.imp)continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L<1)continue;const u={x:(B.x-A.x)/L,y:(B.y-A.y)/L},nr={x:-u.y,y:u.x},h=(+e.th||0)/2+15;
     const add=(o,d,w)=>{const Q={x:A.x+u.x*d,y:A.y+u.y*d};out.push({o,e,w,pA:{x:Q.x+nr.x*h,y:Q.y+nr.y*h},pB:{x:Q.x-nr.x*h,y:Q.y-nr.y*h}})};
     for(const o of S.ops||[])if(o.eid===e.id&&o.ty==='vano'&&o.st!=='close'){const w=Math.min(+o.w||0,L);add(o,Math.max(w/2,Math.min(L-w/2,+o.d||0)),w)}
@@ -6142,6 +6178,7 @@ vDN:{s:'notte luci buio',p:['3D › 🌙 Notte: il 3D diventa notturno e si acce
 vFl3:{s:'piani 3d mostrare solo piano',p:['3D › ▤ Piani nel 3D: tutti, solo quello attivo, o fino a quello attivo.']},
 bSkV:{s:'skin visibili texture finiture',p:['3D › Skin visibili: sì/no. Spente, pianta e 3D sono più leggeri.']},
 /* ---------- Impostazioni ---------- */
+bCurF:{s:'forma cursore croce linee lunghe autocad mirino pallino',p:['⚙ › ✛ Forma del cursore: pallino con croce (di base), croce, oppure linee lunghe a tutto schermo come AutoCAD.']},
 bFing:{s:'cursore dito mirino sopra',p:['⚙ › ☝ Cursore: fisso sopra il dito (consigliato), dinamico (in prova) o spento.']},
 bSnap:{s:'aggancio snap calamita nodi',p:['⊙ nella riga di stato in basso (blu = acceso): spento (rosso) il punto non si attacca a nodi e muri.']},
 bRul:{s:'righello guide parallela squadra allineato punto medio polar tracking',p:['📐 Guide nella riga di stato in basso (blu = accese): mentre disegni la linea diventa ROSSA quando è parallela a un muro vicino (anche storto, anche da PDF) e VERDE quando è a squadra; il muro di riferimento si illumina dello stesso colore.','Linea tratteggiata AZZURRA: il punto si ferma allineato a uno spigolo esistente (in orizzontale, in verticale o lungo il muro di riferimento).','◆ azzurro: punto medio di un muro o di una linea. Nel prospetto: punti medi della parete, di porte, finestre e aree, con le guide azzurre.','Le guide sono accese di base: si spengono col pulsante 📐 Guide.']},
@@ -6780,8 +6817,13 @@ function updDD(){try{$('vTourST').textContent=S.tourS?'scelta':'automatica'}catc
   $('dOrtho').textContent='⊾ Angoli: '+(angM()?angM()+'°':'libero');$('dFull').textContent=document.fullscreenElement?'⛶ Esci dallo schermo intero':'⛶ Schermo intero';
   ['vPlan','vSplit','v3d'].forEach(id=>$(id).classList.toggle('on',{vPlan:'plan',vSplit:'split',v3d:'3d'}[id]===viewMode));
 }
-document.querySelectorAll('[data-dd]').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=$(b.dataset.dd),was=d.classList.contains('show');closeDD();
+document.querySelectorAll('[data-dd]').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=$(b.dataset.dd),was=d.classList.contains('show');if(was&&Date.now()-(b._hv||0)<1500)return;closeDD();
   if(!was){updDD();d.classList.add('show');const r=b.getBoundingClientRect();d.style.left=Math.max(6,Math.min(innerWidth-d.offsetWidth-6,r.left))+'px';d.style.top=(r.bottom+4)+'px'}});
+/* v0.10.66 · col mouse i menu in alto si aprono passandoci sopra (sul tablet resta il tocco) */
+{let ddT=null;document.querySelectorAll('.mn[data-dd]').forEach(b=>{const d=$(b.dataset.dd);if(!d)return;
+  b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(ddT);if(d.classList.contains('show'))return;closeDD();updDD();d.classList.add('show');b._hv=Date.now();const r=b.getBoundingClientRect();d.style.left=Math.max(6,Math.min(innerWidth-d.offsetWidth-6,r.left))+'px';d.style.top=(r.bottom+4)+'px'});
+  const lv=e=>{if(e.pointerType!=='mouse')return;clearTimeout(ddT);ddT=setTimeout(()=>{if(!b.matches(':hover')&&!d.matches(':hover')&&!d.querySelector('select:focus'))d.classList.remove('show')},450)};
+  b.addEventListener('pointerleave',lv);d.addEventListener('pointerleave',lv);d.addEventListener('pointerenter',()=>clearTimeout(ddT))})}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.dd')&&!e.target.closest('[data-dd]'))document.querySelectorAll(e.target.closest('#sl2')?'.dd.show:not(#mSet)':'.dd.show').forEach(d=>d.classList.remove('show'))});
 document.querySelectorAll('.dd .b').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(b.id==='bNew'&&b.textContent!=='Nuovo')return;if(b.closest('#mSet'))return;if(b.id==='bSet')return;document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'))},0)));
 $('dLine').onclick=()=>setTool('line');
@@ -6960,6 +7002,8 @@ $('vTour').onclick=()=>startTour();$('b3tour').onclick=()=>startTour();$('tourX'
 document.querySelectorAll('#gSel [data-qc]').forEach(b=>b.onclick=()=>{const k=b.dataset.qc;if(k==='taglia'||k==='estendi'||k==='angolo'||k==='spezza'){sel.clear();selA.clear()}startCmd(k)});
 /* v0.10.9.8.1 · Silvio: torna il cursore fisso di prima, il dinamico resta in prova */
 const fingUpd=()=>{$('bFingT').textContent=FINGN[last.fing||'fix']};fingUpd();
+const curFUpd=()=>{$('bCurFT').textContent=CURFN[last.curF||'pal']};curFUpd();
+$('bCurF').onclick=e=>{e.stopPropagation();pickOpt($('bCurF'),Object.entries(CURFN).map(([k,v])=>[k,'✛ '+v[0].toUpperCase()+v.slice(1)]),last.curF||'pal',v=>{last.curF=v;curFUpd();save();setUpd();render();if(EL)renderElev();flash('Cursore: '+CURFN[last.curF])})};
 $('bFing').onclick=e=>{e.stopPropagation();pickOpt($('bFing'),Object.entries(FINGN).map(([k,v])=>[k,'☝ Cursore '+v]),last.fing||'fix',v=>{last.fing=v;fingUpd();save();setUpd();flash('Cursore '+FINGN[last.fing])})};
 $('bLen').onclick=()=>{const id=[...sel][0];if(id!=null)kpEdit(id)};
 $('bWhat').onclick=()=>openWhat('edit',null);$('bSwap').onclick=swapSel;$('bChain').onclick=chainAll;$('bDel').onclick=delSel;
@@ -7256,7 +7300,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.36',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.66',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7908,12 +7952,13 @@ function build3dFloor(){
        const I=pcInt(Mr,toPC(Q));if(I.length)mk(mpShapes(I),lift+cpTh(o),th);Mr=pcDiff(Mr,[toPC(Q)])} /* v0.10.6.4: sulla controparete la finitura sta sul suo filo */
      if(Mr.length)mk(mpShapes(Mr),lift,th)}
     /* fondo delle nicchie con la stessa finitura */
-    const P=waClip(w,f);if(P.length>=3)for(const n of nicRects(f)){if(!n.own||n.thr||n.w.fin===false||nicHidden(n,f,w))continue;const I=pcInt([toPC(P)],rectPC(n.a,n.b,n.v0,n.v1));if(I.length)mk(mpShapes(I),-n.d+0.35,0)}}
+    const P=waClip(w,f);if(P.length>=3)for(const n of nicRects(f)){if(!n.own||n.thr||n.w.fin===false||nicHidden(n,f,w))continue;const I=pcInt([toPC(P)],nicPC(n));if(I.length)mk(mpShapes(I),-n.d+0.35,0)}}
   opMeshes(THREE,group);const WBLK=new Map();
   for(const e of S.edges){if(!lyV('e',e))continue;
     if(e.kind==='wall'){const p=polys[e.id];if(!p)continue;
       let wSeg=[];
-      for(const pc of wallHoleCut(wallPieces(e,p)))for(const sh of pc.mp?pc.mp.map(pl=>{const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const s2=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))s2.holes.push(new THREE.Path(rg(R0)));return s2}):[new THREE.Shape(pc.poly.map(q=>new THREE.Vector2(q.x/100,-q.y/100)))]){
+      for(const pc of wallHoleCut(wallPieces(e,p)))if(pc.yb||pc.yt){const mk=sel.has(e.id)?'sel':e.st==='dem'?'dem':e.st==='new'?'new':'w',m=new THREE.Mesh(wallSlopeGeo(THREE,pc),mk==='sel'?T.mSel:mk==='dem'?T.mDem:mk==='new'?T.mNew:T.mWall);m.castShadow=m.receiveShadow=true;group.add(m);
+        if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,25),T.mEdge);group.add(ed)}}else for(const sh of pc.mp?pc.mp.map(pl=>{const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const s2=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))s2.holes.push(new THREE.Path(rg(R0)));return s2}):[new THREE.Shape(pc.poly.map(q=>new THREE.Vector2(q.x/100,-q.y/100)))]){
         const dn=pc.y0<0.5?2:0; /* v0.10.9.11: alla base il muro scende 2 cm sotto il pavimento (la sommità resta alla sua altezza) */
         const geo=new THREE.ExtrudeGeometry(sh,{depth:(pc.y1-pc.y0+dn)/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);
         const mk=sel.has(e.id)?'sel':e.st==='dem'?'dem':e.st==='new'?'new':'w';
