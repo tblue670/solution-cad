@@ -400,7 +400,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2818,23 +2818,24 @@ function segInt(A,B,C,D){const r={x:B.x-A.x,y:B.y-A.y},s2={x:D.x-C.x,y:D.y-C.y},
   const t=((C.x-A.x)*s2.y-(C.y-A.y)*s2.x)/den,u=((C.x-A.x)*r.y-(C.y-A.y)*r.x)/den;return{t,u,x:A.x+t*r.x,y:A.y+t*r.y}}
 /* ---------- Chiudi muri (v0.10.3): estremi aperti vicini a un altro muro ---------- */
 const GAPD=60;const N0=id=>NM()[id];
-function gapList(D){D=D||GAPD;const N=NM(),deg={},out=[];for(const e of S.edges){deg[e.a]=(deg[e.a]||0)+1;deg[e.b]=(deg[e.b]||0)+1}
+function gapList(D){D=D||GAPD;const GE=S.edges.filter(e=>!e.imp&&lyE('e',e)),GS=new Set();GE.forEach(e=>{GS.add(e.a);GS.add(e.b)});const GN=S.nodes.filter(n=>GS.has(n.id));const N=NM(),deg={},out=[];for(const e of GE){deg[e.a]=(deg[e.a]||0)+1;deg[e.b]=(deg[e.b]||0)+1}
   const done=new Set();
   /* nodi sovrapposti o quasi (meno di 2 cm) ma non collegati */
-  for(let i=0;i<S.nodes.length;i++)for(let j=i+1;j<S.nodes.length;j++){const a=S.nodes[i],b=S.nodes[j];if(done.has(a.id)||done.has(b.id))continue;if(Math.hypot(a.x-b.x,a.y-b.y)<2&&!S.edges.some(e=>(e.a===a.id&&e.b===b.id)||(e.a===b.id&&e.b===a.id))){out.push({k:'join',nid:b.id,to:a.id,x:a.x,y:a.y,dist:0});done.add(a.id);done.add(b.id)}}
-  for(const e of S.edges)for(const end of['a','b']){const nid=e[end];if(deg[nid]!==1||done.has(nid))continue;const P0=N[nid],qid=end==='a'?e.b:e.a,Q=N[qid];if(!P0||!Q)continue;
+  for(let i=0;i<GN.length;i++)for(let j=i+1;j<GN.length;j++){const a=GN[i],b=GN[j];if(done.has(a.id)||done.has(b.id))continue;if(Math.hypot(a.x-b.x,a.y-b.y)<2&&!GE.some(e=>(e.a===a.id&&e.b===b.id)||(e.a===b.id&&e.b===a.id))){out.push({k:'join',nid:b.id,to:a.id,x:a.x,y:a.y,dist:0});done.add(a.id);done.add(b.id)}}
+  for(const e of GE)for(const end of['a','b']){const nid=e[end];if(deg[nid]!==1||done.has(nid))continue;const P0=N[nid],qid=end==='a'?e.b:e.a,Q=N[qid];if(!P0||!Q)continue;
     const L=Math.hypot(P0.x-Q.x,P0.y-Q.y);if(L<1)continue;const d={x:(P0.x-Q.x)/L,y:(P0.y-Q.y)/L};let best=null;const cand=c=>{if(c.dist<=D&&(!best||c.dist<best.dist-0.01||(Math.abs(c.dist-best.dist)<=0.01&&c.pr>best.pr)))best=c};
-    for(const n2 of S.nodes){if(n2.id===nid||n2.id===qid)continue;const dd=Math.hypot(n2.x-P0.x,n2.y-P0.y);if(dd>D)continue;
-      if(deg[n2.id]===1){const e2=S.edges.find(x=>x.a===n2.id||x.b===n2.id),O2=N[e2.a===n2.id?e2.b:e2.a];if(O2){const L2=Math.hypot(n2.x-O2.x,n2.y-O2.y)||1,u2={x:(n2.x-O2.x)/L2,y:(n2.y-O2.y)/L2},X=dd>0.05?inter(P0,d,n2,u2):null;
+    for(const n2 of GN){if(n2.id===nid||n2.id===qid)continue;const dd=Math.hypot(n2.x-P0.x,n2.y-P0.y);if(dd>D)continue;
+      if(deg[n2.id]===1){const e2=GE.find(x=>x.a===n2.id||x.b===n2.id),O2=N[e2.a===n2.id?e2.b:e2.a];if(O2){const L2=Math.hypot(n2.x-O2.x,n2.y-O2.y)||1,u2={x:(n2.x-O2.x)/L2,y:(n2.y-O2.y)/L2},X=dd>0.05?inter(P0,d,n2,u2):null;
         if(X){const d1=Math.hypot(X.x-P0.x,X.y-P0.y),d2=Math.hypot(X.x-n2.x,X.y-n2.y),a1=(X.x-Q.x)*d.x+(X.y-Q.y)*d.y,a2=(X.x-O2.x)*u2.x+(X.y-O2.y)*u2.y;
           if(d1<=D&&d2<=D&&a1>L*0.3&&a2>L2*0.3){cand({k:'corner',nid,n2:n2.id,x:X.x,y:X.y,dist:Math.max(d1,d2),pr:3});continue}}}}
       cand({k:'join',nid,to:n2.id,x:n2.x,y:n2.y,dist:dd,pr:1})}
-    for(const o of S.edges){if(o===e||o.a===nid||o.b===nid)continue;const A=N[o.a],B=N[o.b];if(!A||!B)continue;const far={x:P0.x+d.x*D,y:P0.y+d.y*D},h=segInt(Q,far,A,B);
+    for(const o of GE){if(o===e||o.a===nid||o.b===nid)continue;const A=N[o.a],B=N[o.b];if(!A||!B)continue;const far={x:P0.x+d.x*D,y:P0.y+d.y*D},h=segInt(Q,far,A,B);
       if(!h||h.t<0||h.t>1||h.u<-0.002||h.u>1.002)continue;const along=(h.x-Q.x)*d.x+(h.y-Q.y)*d.y;if(along<L*0.3)continue;
       cand({k:'edge',nid,o:o.id,x:h.x,y:h.y,u:h.u,dist:Math.hypot(h.x-P0.x,h.y-P0.y),pr:2})}
     if(best){if(best.k==='corner')done.add(best.n2);if(best.k==='join'&&deg[best.to]===1)done.add(best.to);out.push(best)}}
   return out}
-function applyGap(gp){const N=NM();if(!N[gp.nid])return false;
+function gapDet(id){const N=NM(),n=N[id];if(!n)return id;const es=S.edges.filter(e=>e.a===id||e.b===id),ok=e=>!e.imp&&lyE('e',e);if(!es.some(e=>!ok(e))||!es.some(ok))return id;const k=addNode(n.x,n.y);es.filter(ok).forEach(e=>{if(e.a===id)e.a=k;if(e.b===id)e.b=k});return k}
+function applyGap(gp){let N=NM();if(!N[gp.nid])return false;gp.nid=gapDet(gp.nid);if(gp.k==='corner')gp.n2=gapDet(gp.n2);N=NM();
   if(gp.k==='join'){if(!N[gp.to])return false;mergeNodes(gp.to,gp.nid)}
   else if(gp.k==='corner'){if(!N[gp.n2])return false;const n=N[gp.nid];n.x=r1(gp.x);n.y=r1(gp.y);mergeNodes(gp.nid,gp.n2)}
   else{const o=edgeById(gp.o);if(!o)return false;const t=nodeOnEdge(o,gp);if(t===gp.nid)return false;mergeNodes(t,gp.nid)}
@@ -7138,7 +7139,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
