@@ -400,7 +400,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.20</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.21</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -6246,12 +6246,12 @@ function flMenu(btn,full){flInit();const c=flCur(),L=flSorted().reverse(),hasSel
   for(const f of L)it.push({v:'f'+f.id,t:`${f===c?'● ':'○ '}${f.name} · quota ${fmt(f.elev)}`,on:f===c});
   if(VO){slPick(btn,it,x=>flSwitch(+x.v.slice(1)));return}
   if(full){it.push({v:'up',t:'＋ Nuovo piano sopra'},{v:'dn',t:'＋ Nuovo piano sotto'},{v:'dup',t:'⧉ Duplica questo piano sopra…'},{v:'ed',t:'✎ Nome, quota e altezza di questo piano'});if(S.floors.length>1)it.push({v:'sla',t:'▬ Aggiorna solai e fori delle scale'})}
-  if(hasSel&&S.floors.length>1)it.push({v:'mv',t:'⇅ Sposta la selezione su un altro piano…'});
+  if(hasSel&&S.floors.length>1)for(const f of L)if(f!==c)it.push({v:'m'+f.id,t:`⇅ Sposta la selezione su «${f.name}»`});
   it.push({v:'gh',t:(last.flGhost===false?'☐':'☑')+' Piano sotto in grigio'});if(full&&S.floors.length>1)it.push({v:'del',t:'🗑 Elimina questo piano'});
   slPick(btn,it,x=>{const v=x.v;if(v[0]==='f'&&v!=='f')return flSwitch(+v.slice(1));if(v==='up')return flNew(true);if(v==='dn')return flNew(false);
     if(v==='dup')return slPick(btn,[{v:'walls',t:'Solo muri'},{v:'wo',t:'Muri, porte e finestre'},{v:'all',t:'Tutto (anche aree, scale, testi, quote)'}],y=>flDup(y.v));
     if(v==='ed')return flEdit();if(v==='sla'){pushUndo();const n=flSlabsAll();changed();flash(n.s+n.h?`Solai aggiornati: ${n.s} solai, ${n.h} fori scala${n.k?` · ${n.k} modificati da te lasciati come sono`:''}`:'Nessun solaio da creare: servono muri sul piano sotto');return}if(v==='gh'){last.flGhost=last.flGhost===false;save();render();return}
-    if(v==='mv')return slPick(btn,S.floors.filter(f=>f!==c).map(f=>({v:f.id,t:'Su «'+f.name+'»'})),y=>flMoveSel(y.v));
+    if(v[0]==='m'&&v.length>1)return flMoveSel(+v.slice(1));
     if(v==='del')return flDel()})}
 function flEdit(){if(P)closePanel(true);const f=flCur();P={mode:'floor',snap:JSON.stringify(S)};const el=$('panel');
   el.innerHTML=`<div class="hd" id="pHd">▤ Piano</div><div class="bd"><span class="lbl">Nome</span><input class="num" id="flN" style="text-align:left" value="${String(f.name).replace(/"/g,'&quot;')}">
@@ -7174,7 +7174,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.20',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.21',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
