@@ -400,7 +400,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.19</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.20</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2464,6 +2464,7 @@ const CMDL=[
   {g:'Linee e muri',k:'divarea',ic:'✂',n:'Dividi area',d:'tocca l\'area e traccia la linea: diventa due'},
   {g:'Linee e muri',k:'ricmuri',ic:'▥',n:'Riconosci muri',d:'doppie linee parallele (PDF) diventano muri'},
   {g:'Linee e muri',k:'stacca',ic:'⛓',n:'Stacca',d:'il muro dagli altri: poi si muove da solo'},
+  {g:'Piani',k:'piani',ic:'▤',n:'Piani…',d:'nuovo, duplica, nome e quota, solai, elimina, sposta la selezione'},
   {g:'Selezione',k:'tutto',ic:'⬚',n:'Seleziona tutto',d:''},{g:'Selezione',k:'abaco',ic:'▤',n:'Abaco porte e finestre',d:'elenco per tipo e misure: tocca una riga per cambiarle tutte insieme'},{g:'Selezione',k:'zona3d',ic:'🧊',n:'Zona in 3D',d:'il 3D mostra solo la parte selezionata'},
   {g:'Selezione',k:'elimina',ic:'🗑',n:'Elimina',d:'gli elementi selezionati'}];
 let CMD=null,lastOff=50,lastSm=[20,20],cbPos=null;
@@ -2480,6 +2481,7 @@ function openMM(anchor){const m=$('mmenu');
 function selNodes(){const s=new Set();S.edges.forEach(e=>{if(sel.has(e.id)){s.add(e.a);s.add(e.b)}});return s}
 const NEEDSEL=['sposta','copia','ruota','specchia','scala','serie'];
 function startCmd(k){
+  if(k==='piani'){setTimeout(()=>flMenu($('bMod'),1),0);return}
   if(k==='elimina'&&xsN()){xsDelete();return}
   if(k==='elimina'&&selCp!=null&&!sel.size&&!selA.size){const id=selCp;if(P&&P.mode==='wa'){P=null;$('panel').style.display='none'}pushUndo();S.wa=(S.wa||[]).filter(w=>w.id!==id);selCp=null;dirty3d=true;changed();updBar();flash('Controparete eliminata');return}
   /* v0.10.41 (Silvio 09/12): il cestino elimina anche la quota o il testo selezionati */
@@ -6240,12 +6242,12 @@ function flMoveSel(id){flInit();const f=S.floors.find(x=>x.id===id),c=flCur();if
   S.edges=S.edges.filter(e=>!Eid.has(e.id));S.ops=(S.ops||[]).filter(o=>!Eid.has(o.eid));S.wa=(S.wa||[]).filter(w=>!Eid.has(w.eid));S.areas=S.areas.filter(a=>!selA.has(a.id));
   const used=new Set();for(const e of S.edges){used.add(e.a);used.add(e.b)}S.nodes=S.nodes.filter(n=>used.has(n.id)||!nids.has(n.id));sel.clear();selA.clear();dirty3d=true;changed();
   flash(`${E.length} muri/linee e ${A.length} aree spostati su «${f.name}»`)}
-function flMenu(btn){flInit();const c=flCur(),L=flSorted().reverse(),hasSel=sel.size||selA.size,it=[];
+function flMenu(btn,full){flInit();const c=flCur(),L=flSorted().reverse(),hasSel=sel.size||selA.size,it=[];
   for(const f of L)it.push({v:'f'+f.id,t:`${f===c?'● ':'○ '}${f.name} · quota ${fmt(f.elev)}`,on:f===c});
   if(VO){slPick(btn,it,x=>flSwitch(+x.v.slice(1)));return}
-  it.push({v:'up',t:'＋ Nuovo piano sopra'},{v:'dn',t:'＋ Nuovo piano sotto'},{v:'dup',t:'⧉ Duplica questo piano sopra…'},{v:'ed',t:'✎ Nome, quota e altezza di questo piano'});if(S.floors.length>1)it.push({v:'sla',t:'▬ Aggiorna solai e fori delle scale'});
+  if(full){it.push({v:'up',t:'＋ Nuovo piano sopra'},{v:'dn',t:'＋ Nuovo piano sotto'},{v:'dup',t:'⧉ Duplica questo piano sopra…'},{v:'ed',t:'✎ Nome, quota e altezza di questo piano'});if(S.floors.length>1)it.push({v:'sla',t:'▬ Aggiorna solai e fori delle scale'})}
   if(hasSel&&S.floors.length>1)it.push({v:'mv',t:'⇅ Sposta la selezione su un altro piano…'});
-  it.push({v:'gh',t:(last.flGhost===false?'☐':'☑')+' Piano sotto in grigio'});if(S.floors.length>1)it.push({v:'del',t:'🗑 Elimina questo piano'});
+  it.push({v:'gh',t:(last.flGhost===false?'☐':'☑')+' Piano sotto in grigio'});if(full&&S.floors.length>1)it.push({v:'del',t:'🗑 Elimina questo piano'});
   slPick(btn,it,x=>{const v=x.v;if(v[0]==='f'&&v!=='f')return flSwitch(+v.slice(1));if(v==='up')return flNew(true);if(v==='dn')return flNew(false);
     if(v==='dup')return slPick(btn,[{v:'walls',t:'Solo muri'},{v:'wo',t:'Muri, porte e finestre'},{v:'all',t:'Tutto (anche aree, scale, testi, quote)'}],y=>flDup(y.v));
     if(v==='ed')return flEdit();if(v==='sla'){pushUndo();const n=flSlabsAll();changed();flash(n.s+n.h?`Solai aggiornati: ${n.s} solai, ${n.h} fori scala${n.k?` · ${n.k} modificati da te lasciati come sono`:''}`:'Nessun solaio da creare: servono muri sul piano sotto');return}if(v==='gh'){last.flGhost=last.flGhost===false;save();render();return}
@@ -7172,7 +7174,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.19',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.20',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
