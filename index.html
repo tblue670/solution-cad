@@ -399,7 +399,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.8</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.63.9</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -766,10 +766,11 @@ function splitEdge(e,x,y){
   return id;
 }
 function cleanOrphans(){const used=new Set();for(const e of S.edges){used.add(e.a);used.add(e.b)}S.nodes=S.nodes.filter(n=>used.has(n.id))}
+function nodeLk(id){const es=S.edges.filter(e=>e.a===id||e.b===id);return es.length>0&&es.every(e=>!lyE('e',e))}
 function mergeNodes(keep,drop){
   for(const e of S.edges){if(e.a===drop)e.a=keep;if(e.b===drop)e.b=keep}
   const seen=new Map();
-  S.edges=S.edges.filter(e=>{if(e.a===e.b){sel.delete(e.id);return false}const k=Math.min(e.a,e.b)+'-'+Math.max(e.a,e.b);if(seen.has(k)){if(sel.has(e.id)){sel.delete(e.id);sel.add(seen.get(k).id)}return false}seen.set(k,e);return true});
+  S.edges=S.edges.filter(e=>{if(e.a===e.b){sel.delete(e.id);return false}const k=Math.min(e.a,e.b)+'-'+Math.max(e.a,e.b);if(seen.has(k)){const o=seen.get(k);if(!lyE('e',o)||!lyE('e',e))return true;if(sel.has(e.id)){sel.delete(e.id);sel.add(o.id)}return false}seen.set(k,e);return true});
   S.nodes=S.nodes.filter(n=>n.id!==drop);
 }
 
@@ -780,7 +781,8 @@ function pip(x,y,poly){let ins=false;for(let i=0,j=poly.length-1;i<poly.length;j
 
 /* Muri: al='P' corpo a destra del verso a→b, 'M' a sinistra, 'C' in asse.
    Giunzioni: a ogni nodo i muri si ordinano per angolo e ogni coppia vicina si incontra sullo spigolo comune. */
-function geom(){
+function geom(){if(RFC&&RFC.ge===S.edges&&RFC.gn===S.nodes)return RFC.g;const r=geom0();if(RFC){RFC.ge=S.edges;RFC.gn=S.nodes;RFC.g=r}return r}
+function geom0(){
   const N=NM(),inc={},out={};
   for(const e of S.edges){
     if(e.kind!=='wall')continue;
@@ -894,7 +896,9 @@ function applyWalls(ids,th,h,chC,chO,startHint){
 
 /* ---------- stanze: ogni poligono chiuso di linee o muri è un locale ---------- */
 function shoe(P){let A=0;for(let k=0;k<P.length;k++){const p=P[k],q=P[(k+1)%P.length];A+=p.x*q.y-q.x*p.y}return A/2}
-function rooms(){
+let RFC=null,RFD=0;
+function rooms(){if(RFC&&RFC.re===S.edges&&RFC.rn===S.nodes)return RFC.r;const r=rooms0();if(RFC){RFC.re=S.edges;RFC.rn=S.nodes;RFC.r=r}return r}
+function rooms0(){
   const N=NM();let E=S.edges.filter(e=>N[e.a]&&N[e.b]&&e.a!==e.b&&!e.imp);
   for(let ch=true;ch;){ch=false;const deg={};E.forEach(e=>{deg[e.a]=(deg[e.a]||0)+1;deg[e.b]=(deg[e.b]||0)+1});const E2=E.filter(e=>deg[e.a]>1&&deg[e.b]>1);if(E2.length!==E.length){E=E2;ch=true}}
   const out={};
@@ -992,12 +996,17 @@ let DIRC=[];
 function dcArrow(x,y,d,on){g.save();g.fillStyle=on?'#0f9d58':(dark?'#2a3038':'#ffffff');g.strokeStyle='#0f9d58';g.lineWidth=2;g.beginPath();g.arc(x,y,19,0,7);g.fill();g.stroke();const c=on?'#fff':'#0f9d58',px=-d.y,py=d.x;g.strokeStyle=c;g.fillStyle=c;g.lineWidth=2.6;g.lineCap='round';
   g.beginPath();g.moveTo(x-d.x*9,y-d.y*9);g.lineTo(x+d.x*3,y+d.y*3);g.stroke();g.beginPath();g.moveTo(x+d.x*10,y+d.y*10);g.lineTo(x+d.x*1+px*6.5,y+d.y*1+py*6.5);g.lineTo(x+d.x*1-px*6.5,y+d.y*1-py*6.5);g.closePath();g.fill();g.restore()}
 function dcAdd(w,d,off,on,data){const s=toS(w.x,w.y),r=$('cv').getBoundingClientRect();let x=s.x+d.x*off,y=s.y+d.y*off;x=Math.max(22,Math.min(r.width-22,x));y=Math.max(22,Math.min(r.height-22,y));dcArrow(x,y,d,on);DIRC.push({x,y,d,data})}
+let CURONLY=false,BCV=null;
+function renderCur(){CURONLY=true;try{render()}finally{CURONLY=false}}
 function render0(){DIRC=[];try{sbUpd()}catch(_){}
   const r=PRT?{width:PRT.w,height:PRT.h}:$('plan').getBoundingClientRect(),dpr=window.devicePixelRatio||1;
   if(r.width<2)return;
   if(!PRT){const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);}
+  let N;const BSIG=[cv.width,cv.height,V.ox,V.oy,V.sc,dark?1:0].join(),FAST=!PRT&&CURONLY&&BCV&&BCV.sig===BSIG;
+  if(FAST){g.setTransform(1,0,0,1,0,0);g.drawImage(BCV.c,0,0);g.setTransform(dpr,0,0,dpr,0,0);N=NM();g.lineJoin='round';g.lineCap='round';g.setLineDash([]);g.globalAlpha=1;lyRst()}
+  if(!FAST){
   // griglia
   const gsn=gsz(),step=gsn>1&&gsn*V.sc>9?gsn:V.sc*10>14?10:V.sc*50>14?50:100;
   const a=toW(0,0),b=toW(r.width,r.height);
@@ -1010,7 +1019,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   }
   drawFloorGhost();
   if(!PRT||PRT.cal)drawCals();lyRst();
-  const N=NM(),polys=geom(),RM=rooms();
+  N=NM();const polys=geom(),RM=rooms();
   // locali
   lyAl('e',{kind:'wall'});for(const rm of lyMurV()&&!PRT?RM:[]){const on=rm.edges.length&&rm.edges.every(id=>sel.has(id));
     const p=rm.net.map(q=>toS(q.x,q.y));g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fillStyle=on?TH.roomSel:TH.room;g.fill()}
@@ -1098,6 +1107,8 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   if(tool==='line'){const VN=new Set(),AN=new Set();for(const e of S.edges){AN.add(e.a);AN.add(e.b);if(lyV('e',e)&&!e.imp){VN.add(e.a);VN.add(e.b)}}S.nodes.forEach(n=>{if(VN.has(n.id)||!AN.has(n.id))showN.add(n.id)})}
   else S.edges.forEach(e=>{if(sel.has(e.id)){showN.add(e.a);showN.add(e.b)}});
   for(const id of showN){const n=N[id];if(!n)continue;const p=toS(n.x,n.y);g.fillStyle=TH.nodeF;g.strokeStyle=tool==='line'?TH.line:'#c2410c';g.lineWidth=1.5;g.beginPath();g.arc(p.x,p.y,tool==='line'?3.5:5,0,7);g.fill();g.stroke()}
+  if(!PRT){try{if(!BCV)BCV={c:document.createElement('canvas')};if(BCV.c.width!==cv.width||BCV.c.height!==cv.height){BCV.c.width=cv.width;BCV.c.height=cv.height}const x=BCV.c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.drawImage(cv,0,0);BCV.sig=BSIG}catch(err){BCV=null}}
+  }
   // misure della selezione
   lblHits=[];
   if(sel.size&&sel.size<=40){const RMq=rooms();for(const e of S.edges){if(!sel.has(e.id))continue;if(KP&&KP.mode==='edit'&&KP.side&&editId===e.id)continue;const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y);
@@ -1120,7 +1131,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     if(false){const dl=pmDirList(PMV),dk=PMV.dir;for(const it of dl){const on=dk&&Math.abs(dk.x-it.d.x)<1e-6&&Math.abs(dk.y-it.d.y)<1e-6;const w={x:it.w.x+(PMV.cpv?0:PMV.De.x),y:it.w.y+(PMV.cpv?0:PMV.De.y)};dcAdd(w,it.d,it.o*V.sc+30,on,it)}DIRC.cb=h=>{if(KP&&KP.pmDir)KP.pmDir(h.data)}}
     if(PMV.lock){g.save();g.strokeStyle='rgba(15,157,88,.45)';g.setLineDash([3,4]);g.lineWidth=1.2;g.beginPath();g.arc(H0s.x,H0s.y,PMV.lock*V.sc,0,7);g.stroke();g.restore()}
     const L=Math.hypot(PMV.De.x,PMV.De.y);if(PMV.lock){const an=((Math.round(-Math.atan2(PMV.De.y,PMV.De.x)*180/Math.PI)%360)+360)%360,lx=Math.max(90,Math.min(innerWidth-90,H.x));label(lx,H.y+34,(PMV.copy?'⧉ copia · ':'')+'🔒 '+fmt(PMV.lock)+' cm · '+an+'°','#0f9d58')}}
-  setTimeout(pfabUpd,0);
+  setTimeout(()=>{if(!RFD++)RFC={};try{pfabUpd()}finally{if(!--RFD)RFC=null}},0);
   // linea elastica
   if(tool==='line'&&draw&&draw.cur&&cursor&&N[draw.cur]&&!(KP&&KP.mode==='draw'&&kpPreviewSeg())){
     const c=N[draw.cur],A=toS(c.x,c.y),B=toS(cursor.x,cursor.y);
@@ -1688,9 +1699,9 @@ function renderPanel(){
 function connectSel(ids){ids=ids||sel;let n=0;
   for(let pass=0;pass<2;pass++){const mine=new Set();S.edges.forEach(e=>{if(ids.has(e.id)){mine.add(e.a);mine.add(e.b)}});
     for(const nid of mine){const N=NM(),q=N[nid];if(!q)continue;
-      const o=S.nodes.find(m=>m.id!==nid&&!mine.has(m.id)&&Math.hypot(m.x-q.x,m.y-q.y)<(last.nosnap?0.05:2));
+      const o=S.nodes.find(m=>m.id!==nid&&!mine.has(m.id)&&!nodeLk(m.id)&&Math.hypot(m.x-q.x,m.y-q.y)<(last.nosnap?0.05:2));
       if(o){mergeNodes(o.id,nid);n++;continue}
-      const N2=NM();for(const e of S.edges){if(ids.has(e.id)||e.a===nid||e.b===nid)continue;const A=N2[e.a],B=N2[e.b];if(!A||!B)continue;const pr=proj(q.x,q.y,A,B);
+      const N2=NM();for(const e of S.edges){if(ids.has(e.id)||e.a===nid||e.b===nid||!lyE('e',e))continue;const A=N2[e.a],B=N2[e.b];if(!A||!B)continue;const pr=proj(q.x,q.y,A,B);
         if(pr.d<(last.nosnap?0.05:1)&&pr.t>0.001&&pr.t<0.999){const t=splitEdge(e,q.x,q.y);mergeNodes(t,nid);n++;break}}}}
   return n}
 /* tratti selezionati che ricalcano un'altra linea o muro */
@@ -2629,13 +2640,13 @@ function flipSide(e){e.al=e.al==='P'?'M':e.al==='M'?'P':'C';if(e.fin){const t=e.
    vicino a un capo (entro lo spessore) = angolo sul suo pallino, altrimenti = T sulla sua linea. Con l'aggancio spento non fa niente. */
 function autoJoin(nids){if(last.nosnap)return 0;let k=0;
   for(const nid of [...nids]){const N=NM(),q=N[nid];if(!q)continue;const my=S.edges.filter(e=>e.a===nid||e.b===nid);if(my.length!==1||my[0].kind!=='wall')continue;const me=my[0],oth=me.a===nid?me.b:me.a;
-    let best=null;for(const w of S.edges){if(w===me||w.kind!=='wall'||w.a===nid||w.b===nid||w.a===oth||w.b===oth)continue;const A=N[w.a],B=N[w.b];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L<1)continue;
+    let best=null;for(const w of S.edges){if(w===me||w.kind!=='wall'||!lyE('e',w)||w.a===nid||w.b===nid||w.a===oth||w.b===oth)continue;const A=N[w.a],B=N[w.b];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L<1)continue;
       const ux=(B.x-A.x)/L,uy=(B.y-A.y)/L,t=(q.x-A.x)*ux+(q.y-A.y)*uy,sn=-(q.x-A.x)*uy+(q.y-A.y)*ux,th=w.th||0,dP=w.al==='P'?th:w.al==='C'||!w.al?th/2:0,dM=th-dP;
       if(t<-1||t>L+1||sn<-dM-1||sn>dP+1)continue;const d=Math.abs(sn-(dP-dM)/2);if(!best||d<best.d)best={w,t,L,ux,uy,A,B,d}}
     if(!best)continue;const{w,t,L,A}=best,th=w.th||0;
     if(t<=th)mergeNodes(w.a,nid);else if(t>=L-th)mergeNodes(w.b,nid);else{const x=A.x+best.ux*t,y=A.y+best.uy*t,m=splitEdge(w,x,y);mergeNodes(m,nid)}k++}
   return k}
-function mergeNear(ids){const N=NM();for(const id of [...ids]){const n=N[id];if(!n)continue;const o=S.nodes.find(m=>m.id!==id&&!ids.has(m.id)&&Math.hypot(m.x-n.x,m.y-n.y)<0.6);if(o)mergeNodes(o.id,id)}}
+function mergeNear(ids){const N=NM();for(const id of [...ids]){const n=N[id];if(!n)continue;const o=S.nodes.find(m=>m.id!==id&&!ids.has(m.id)&&!nodeLk(m.id)&&Math.hypot(m.x-n.x,m.y-n.y)<0.6);if(o)mergeNodes(o.id,id)}}
 function applyTf(tf,copy,flip,rotDeg,src){
   const N=NM(),eS=src?src.e:sel,aS=src?src.a:selA,nodes=new Set();S.edges.forEach(e=>{if(eS.has(e.id)){nodes.add(e.a);nodes.add(e.b)}});
   const areas=(S.areas||[]).filter(a=>aS.has(a.id)),RM=rooms();
@@ -4378,21 +4389,25 @@ cv.addEventListener('pointerdown',ev=>{
    if(!CMD&&tool!=='line'&&(dbl||(!touch&&ev.button===0))){act={k:'box',sx,sy,ex:sx,ey:sy,touch,shift:ev.shiftKey,moved:false};BOX=act;return}}
   act={k:'tap',sx,sy,ox:V.ox,oy:V.oy,moved:false,shift:ev.shiftKey,touch};
 });
-cv.addEventListener('pointermove',ev=>{
+const MVQ=new Map();let MVR=0;
+function mvFlush(){if(MVR){cancelAnimationFrame(MVR);MVR=0}if(!MVQ.size)return;const L=[...MVQ.values()];MVQ.clear();for(const q of L)try{cvMove(q)}catch(err){console.error(err)}}
+cv.addEventListener('pointermove',ev=>{MVQ.set(ev.pointerId,{pointerId:ev.pointerId,pointerType:ev.pointerType,offsetX:ev.offsetX,offsetY:ev.offsetY,clientX:ev.clientX,clientY:ev.clientY,buttons:ev.buttons,button:ev.button,shiftKey:ev.shiftKey,ctrlKey:ev.ctrlKey,altKey:ev.altKey,metaKey:ev.metaKey,pressure:ev.pressure,target:ev.target,preventDefault:()=>{},stopPropagation:()=>{}});if(!MVR)MVR=requestAnimationFrame(()=>{MVR=0;mvFlush()})});
+for(const t of ['pointerdown','pointerup','pointercancel','pointerleave'])cv.addEventListener(t,mvFlush,true);
+function cvMove(ev){
   const sx=ev.offsetX,sy=ev.offsetY;
   if(ptr.has(ev.pointerId))ptr.set(ev.pointerId,{x:sx,y:sy});
   if(gest&&ptr.size>=2){const[a,b]=[...ptr.values()],m=mid(a,b);V.sc=Math.max(0.02,Math.min(20,gest.sc0*dist(a,b)/gest.d0));
     const w={x:(gest.m0.x-gest.ox0)/gest.sc0,y:(gest.m0.y-gest.oy0)/gest.sc0};V.ox=m.x-w.x*V.sc;V.oy=m.y-w.y*V.sc;render();return}
   if(!act&&ev.pointerType==='mouse')hoverAt(sx,sy);
-  if(!act){if(ev.pointerType==='mouse'&&CMD&&cmdWants()&&['pickE','pickE1','pickE2'].includes(CMD.step)){CMD.hov={x:sx,y:sy};render();return}if(ev.pointerType==='mouse'&&CMD&&cmdWants()&&!['sel','pickE','pickE1','pickE2'].includes(CMD.step)){cmdCursor(sx,sy,false);render();return}if(ev.pointerType==='mouse'&&tool==='line'){setCursor(sx,sy,false);render()}return}
+  if(!act){if(ev.pointerType==='mouse'&&CMD&&cmdWants()&&['pickE','pickE1','pickE2'].includes(CMD.step)){CMD.hov={x:sx,y:sy};render();return}if(ev.pointerType==='mouse'&&CMD&&cmdWants()&&!['sel','pickE','pickE1','pickE2'].includes(CMD.step)){cmdCursor(sx,sy,false);render();return}if(ev.pointerType==='mouse'&&tool==='line'){setCursor(sx,sy,false);renderCur()}return}
   if((act.k==='calpt'||act.k==='rwtap')&&Math.hypot(sx-act.sx,sy-act.sy)>8)act.k='pan';
   if(act.k==='rmlbl'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<8)return;const rm=rooms().find(r=>rmKey(r)===act.key);if(!rm)return;const w=toW(sx,sy);if(!pip(w.x,w.y,rm.net))return;
     if(!act.started){pushUndo();act.started=true}const i=rmInfo(rm,true);i.lx=r1(w.x);i.ly=r1(w.y);RMDRAG=act.key;render();return}
   if(act.k==='prdrag'){const w=toW(sx,sy);PRM.c={x:act.c0.x+w.x-act.w0.x,y:act.c0.y+w.y-act.w0.y};render();return}
   if(act.k==='caldrag'){const c=calById(P&&P.id),w=toW(sx,sy);if(c){c.x=act.x0+w.x-act.w0.x;c.y=act.y0+w.y-act.w0.y;act.moved=true;render()}return}
   if(act.k==='pan'){if(Math.hypot(sx-act.sx,sy-act.sy)>5)act.mv=1;if(act.b!==2||act.mv){V.ox=act.ox+sx-act.sx;V.oy=act.oy+sy-act.sy;cv.style.cursor='grabbing';render()}}
-  else if(act.k==='line'){setCursor(sx,sy,act.touch);render()}
-  else if(act.k==='pick'){setCursor(sx,sy,act.touch,null,true);render()}
+  else if(act.k==='line'){setCursor(sx,sy,act.touch);renderCur()}
+  else if(act.k==='pick'){setCursor(sx,sy,act.touch,null,true);renderCur()}
   else if(act.k==='opjamb'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;const op=S.ops.find(o=>o.id===act.id),G=op&&opGeom(op);if(!G)return;
     if(!act.started){pushUndo();act.started=true;act.fix=r1(G.d-act.sg*G.w/2)}setCursor(sx,sy,act.touch,null,true);const pr=proj(cursor.x,cursor.y,G.A,G.B);let t=Math.max(0,Math.min(G.L,Math.round(pr.t*G.L)));if(Math.abs(t-G.L)<1.5)t=G.L;
     let w=Math.abs(t-act.fix);if(act.sg>0&&t<act.fix+20)t=act.fix+20;if(act.sg<0&&t>act.fix-20)t=act.fix-20;w=r1(Math.abs(t-act.fix));op.w=w;op.d=r1((t+act.fix)/2);dirty3d=true;render();if(KP&&KP.mode==='opb'&&KP.opId===op.id)KP.refresh()}
@@ -4447,7 +4462,7 @@ cv.addEventListener('pointermove',ev=>{
   }
   else if(act.k==='tap'){if(!act.moved&&Math.hypot(sx-act.sx,sy-act.sy)>7)act.moved=true;if(act.moved){V.ox=act.ox+sx-act.sx;V.oy=act.oy+sy-act.sy;render()}}
   else if(act.k==='box'){act.ex=sx;act.ey=sy;if(!act.moved&&Math.hypot(sx-act.sx,sy-act.sy)>6)act.moved=true;render()}
-});
+}
 let RMLB=[],RMDRAG=null;
 function endPtr(ev,cancel){
   ptr.delete(ev.pointerId);
@@ -5432,7 +5447,8 @@ function fzRun(fn,force){if(FZON)return fn();const F=force||FZFORCE,fz=F?F.fz||'
 /* a schermo: niente selezionato che la fase nasconde */
 function fzPrune(){const fz=fzCur();if(fz==='cmp')return;for(const id of [...sel]){const e=edgeById(id);if(e&&!fzKeepE(e,fz))sel.delete(id)}
   const hid=new Set((S.ops||[]).filter(o=>!fzKeepO(o,fz)).map(o=>o.id));if(selOp!=null&&hid.has(selOp))selOp=null;for(const id of [...selOps])if(hid.has(id))selOps.delete(id)}
-function render(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();hintUpd();return r}
+function render(){if(!RFD++)RFC={};try{return render1()}finally{if(!--RFD)RFC=null}}
+function render1(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();hintUpd();return r}
 /* v0.10.46 (Silvio 10/12): riga di istruzioni in basso: una frase corta che dice cosa puoi fare adesso, a ogni passo */
 function hintTxt(){try{
   if(VO)return null;if(CMD)return CMDH?CMDH.t:null;
@@ -7100,7 +7116,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.8',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.63.9',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
