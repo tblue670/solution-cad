@@ -400,6 +400,8 @@ body.bar-u.lay-a #main,body.bar-u.lay-a #elev{bottom:50px}
 body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-height:1.1}body.bar-u #bot .b.k svg.ic{width:18px;height:18px}
 
 .hd>.x:last-child{margin-left:auto}
+
+#eX{background:var(--bar)!important;color:#fff!important;border:1px solid var(--bar)!important;border-radius:6px!important;font-size:17px!important;min-width:40px}
 </style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </head>
@@ -407,7 +409,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.24</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.25</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -3907,7 +3909,7 @@ function drawElev0(f,r,dpr){
     if(ecur.type==='mid'){g.save();g.fillStyle=GCOL.mid;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(p.x,p.y-8);g.lineTo(p.x+8,p.y);g.lineTo(p.x,p.y+8);g.lineTo(p.x-8,p.y);g.closePath();g.fill();g.stroke();g.restore();guideTag(p.x+14,p.y+30,'punto medio',GCOL.mid)}
     else if(ecur.type==='node'){g.strokeStyle='#16a34a';g.lineWidth=2;g.strokeRect(p.x-7,p.y-7,14,14)}else if(ecur.type==='edge'){g.strokeStyle='#16a34a';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,6,0,7);g.stroke()}
     if(EL.tool!=='sel'&&EL.tool!=='mis'&&!(EL.dp&&(EL.dp.a||EL.dp.pts)))label(p.x,p.y-26,`${fmt(ecur.u)} · h ${fmt(ecur.v)}`,'#0b6bcb')}
-  if(!PRT&&!was.length&&EL.tool==='sel'&&!EL.sel){g.fillStyle=TH.empty;g.font='14px system-ui,sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText('Disegna sulla parete: ▭ Rettangolo, ⬠ Per punti, ▤ Tutto, ▁ Zoccolino o ▣ Nicchia',r.width/2,r.height-14)}
+  if(!PRT&&!was.length&&EL.tool==='sel'&&!EL.sel){g.fillStyle=TH.empty;g.font='14px system-ui,sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText('Disegna sulla parete: ▭ Rettangolo, ⬠ Per punti, ▤ Tutto, ▁ Zoccolino o ▣ Nicchia',r.width/2,r.height-46)}
 }
 /* v0.10.9.21 · 📏 Misura nel prospetto (Silvio): un punto = distanze dai bordi della zona (muri, porte, finestre), pavimento e soffitto; due punti = distanza tra i due. Non resta nel disegno */
 function misEdges(f,q){const z=zoneFor(f,q.u,q.u),vs=[0,f.H];for(const h of opRects(f,true))if(q.u>h.a+0.01&&q.u<h.b-0.01)vs.push(h.v0,h.v1);for(const x of faceX(f))if(q.u>x.a+0.01&&q.u<x.b-0.01)vs.push(x.v0,x.v1);
@@ -7187,7 +7189,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.24',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.25',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
