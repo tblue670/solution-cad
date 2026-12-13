@@ -192,7 +192,7 @@ body.ui-fine #sb .b,body.ui-fine #bot .b,body.ui-fine #top .b{background:transpa
 body.ui-fine #sbI .b{border-color:rgba(160,170,180,.35)}body.ui-fine #kp{border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12)}body.ui-fine #kp .keys .b{font-size:18px;font-weight:300;border-color:rgba(127,140,155,.3)}body.ui-fine #kp .fld{border-width:1px;border-color:rgba(127,140,155,.35)}body.ui-fine #kp .fld.on{border-color:var(--acc)}body.ui-fine #kp .fld b{font-weight:500}body.ui-fine #kp .keys .ok{font-weight:500;border-color:var(--acc)}
 body.ui-fine .dd .b,body.ui-fine #panel .b{border-color:rgba(127,140,155,.3)}body.ui-fine #panel .b.on{border-color:var(--acc)}
 body.ui-pc #sb .b,body.ui-pc #bot .b,body.ui-pc #top .b{height:28px;min-height:28px;min-width:28px;font-size:12px;padding:0 6px}body.ui-pc #bot .b svg.ic,body.ui-pc #sb .b svg.ic{width:16px;height:16px}body.ui-pc #kp{width:252px}body.ui-pc #kp .keys .b{height:36px;min-height:36px;font-size:15px}body.ui-pc #kp .fld b{font-size:16px}
-#sbI{display:none;align-items:center;gap:4px}body.sbI #sbI{display:flex}body.sbI #bFloor,body.sbI #bFz,body.sbI #sbSc{display:none!important}body.sbI #bLay .lyT{display:none}#sbI .b{display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}#sbI .b b{font-weight:700}#sbI .sg{display:flex}#sbI .sg .b{border-radius:0;margin:0}#sbI .sg .b:first-child{border-radius:7px 0 0 7px}#sbI .sg .b:last-child{border-radius:0 7px 7px 0}#sbI .b.on{background:var(--acc,#1c7ed6);color:#fff;border-color:var(--acc,#1c7ed6)}#sbI .b.ed{outline:2px solid var(--acc,#1c7ed6)}
+#sbI{display:none;align-items:center;gap:4px}body.sbI #sbI{display:flex}body.sbI #bFloor,body.sbI #bFz,body.sbI #sbSc{display:none!important}body.sbI #bLay .lyT{display:none}#bLay .lyT{display:inline-block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}#sbI .b{display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}#sbI .b b{font-weight:700}#sbI .sg{display:flex}#sbI .sg .b{border-radius:0;margin:0}#sbI .sg .b:first-child{border-radius:7px 0 0 7px}#sbI .sg .b:last-child{border-radius:0 7px 7px 0}#sbI .b.on{background:var(--acc,#1c7ed6);color:#fff;border-color:var(--acc,#1c7ed6)}#sbI .b.ed{outline:2px solid var(--acc,#1c7ed6)}
 #kpIdle{position:fixed;z-index:35;display:none;min-width:52px;height:42px;border-radius:21px;border:1px solid var(--bd);background:#c9ced6;color:#555;font-size:19px;align-items:stretch;justify-content:center;opacity:.8;cursor:move;touch-action:none;overflow:hidden;user-select:none}#kpIdle span{display:flex;align-items:center;gap:6px;padding:0 14px}#kpIdle b{font-size:15px;font-variant-numeric:tabular-nums}#kpIdle .pp{border-left:1px solid rgba(0,0,0,.25);padding:0 14px}#kpIdle.act{background:var(--acc,#1c7ed6);color:#fff;opacity:1;border-color:transparent;box-shadow:0 3px 10px rgba(0,0,0,.25)}#kpIdle.act .pp{border-left-color:rgba(255,255,255,.45)}#kpIdle .on{background:rgba(0,0,0,.22)}#bot .b.prop{display:none!important}#kp .x#kpMin{display:none}
 #pfab,#fKp,#efKp{display:none!important}
 @media (max-width:599px){#kp:not(.min){left:0!important;right:0!important;width:auto!important;top:auto!important;border-radius:14px 14px 0 0}#kp .keys .b{height:40px}#kp .grip{display:none}}#kp .kpTb{display:flex;gap:4px}#kp .kpTb button{border:0;background:none;padding:6px 12px;border-radius:8px;font:inherit;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer}#kp .kpTb button.on{background:var(--acc);color:#fff}#kp .hd{gap:4px}
@@ -400,7 +400,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.17</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.18</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -759,7 +759,7 @@ function addEdge(a,b,kind){
   if(a===b)return null;
   if(S.edges.some(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a)))return null;
   const e={id:S.eid++,a,b,kind:kind||'line',th:last.th,h:last.h,al:'C',ch:null};
-  S.edges.push(e);return e;
+  S.edges.push(e);lyActSet(e);return e;
 }
 function splitEdge(e,x,y){
   const id=addNode(x,y);
@@ -1410,7 +1410,8 @@ function sbIRef(ws){const fk=(e,i)=>{const F=kpSides(e.id).filter(x=>x.k!=='ax')
 function sbIOn(){if(!msrRiga()||VO||(typeof SV!=='undefined'&&SV&&SV.on))return false;if(EL)return !!bubKey()||pillPropOk();return tool==='sel'&&!CMD&&(sel.size>0||selA.size>0||!!bubKey()||pillPropOk())}
 function sbINum(k,lab,v){const ws=sbIWalls();if(!ws.length)return;kpOpen({mode:'val',title:lab,okLabel:'OK',fields:[{label:lab+' cm',val:v==null?'':fmt(v)}],ok:()=>{const x=num(KP.fields[0].val);if(!(x>0)){KP.msg='Scrivi un numero';renderKp();return}undo.push(JSON.stringify(S));redo=[];ws.forEach(e=>{e[k]=x});if(k==='th')last.th=x;else last.h=x;kpClose();changed();render();updBar();flash(lab+' '+fmt(x)+' cm')}})}
 function sbIUpd(){const box=$('sbI');if(!box)return;const on=sbIOn();document.body.classList.toggle('sbI',on);
-  {const b=$('bLay');if(b&&!b.querySelector('.lyT')){for(const n of [...b.childNodes])if(n.nodeType===3&&n.textContent.trim()){const sp=document.createElement('span');sp.className='lyT';sp.textContent=n.textContent;b.replaceChild(sp,n)}}}
+  {const b=$('bLay');if(b&&!b.querySelector('.lyT')){for(const n of [...b.childNodes])if(n.nodeType===3&&n.textContent.trim()){const sp=document.createElement('span');sp.className='lyT';sp.textContent=n.textContent;b.replaceChild(sp,n)}}
+    if(b){const la=lyActL(),t=b.querySelector('.lyT');if(t)t.textContent=la?la.name:'Livelli';b.classList.toggle('on',!!la);b.title=la?'Livello attivo: '+la.name+' (tocca il nome nei Livelli per tornare ad automatico)':'Livelli: visibili, congelati'}}
   if(!on){if(box._h){box._h='';box.innerHTML=''}return}
   let h='';const v=pillVal(),k=!!bubKey(),ws=sbIWalls();
   if(k)h+=`<button class="b${KP&&KP.mode!=='val'?' ed':''}" data-i="k" title="Misure: tastierino">↔ <b>${v?v.replace(' cm',''):'⌨'}</b></button>`;
@@ -1861,7 +1862,7 @@ function newArea(type,pts,link,name){
   if(!S.areas)S.areas=[];if(!S.aid)S.aid=1;
   const a={id:S.aid++,type,name:name||'',pts:pts.map(q=>({x:Math.round(q.x*10)/10,y:Math.round(q.y*10)/10})),link:link?[...link].sort((x,y)=>x-y):null,z:DEFZ[type],layers:defLayers(type),color:DEFC[type],vpp:true};
   if(type==='sol'){a.h=last.sh||270;a.mat=last.smat||'ca'}
-  S.areas.push(a);return a;
+  S.areas.push(a);lyActSet(a);return a;
 }
 function areaPoly(a,RM){
   if(a.link){const key=a.link.join(','),rm=(RM||rooms()).find(r=>[...r.edges].sort((x,y)=>x-y).join(',')===key);
@@ -1917,6 +1918,8 @@ const AORD=['pav','ria','lib','sop','cso','sol','sla'];
 /* ---------- v0.10.8 · livelli: fissi (ogni cosa ci va da sola in base al Tipo) + liberi; 👁 visibile, ❄ congelato (si vede e aggancia, non si modifica) ---------- */
 const LYF=[['cal','0 Calco'],['mur','1 Muri'],['are','2 Aree'],['sca','3 Scale'],['quo','4 Quote'],['lin','5 Linee'],['arr','6 Arredi e oggetti'],['txt','7 Testi']];
 function lyList(){if(!S.lay)S.lay=[];for(const [id,n] of LYF)if(!S.lay.some(l=>l.id===id))S.lay.splice(LYF.findIndex(x=>x[0]===id),0,{id,name:n,fix:1,vis:1,frz:0});return S.lay}
+function lyActL(){const id=S&&S.lyAct;if(!id)return null;const l=(S.lay||[]).find(x=>x.id===id);if(!l||!l.vis||l.frz){delete S.lyAct;return null}return l}
+function lyActSet(o){const l=lyActL();if(l&&o)o.ly=l.id;return o}
 function lyId(k,o){if(!o)return null;if(o.ly&&(S.lay||[]).some(l=>l.id===o.ly))return o.ly;
   if(k==='e')return o.kind==='wall'?'mur':'lin';if(k==='op'){const e=edgeById(o.eid);return e?lyId('e',e):'mur'}if(k==='wa'){const e=edgeById(o.eid);return e?lyId('e',e):'mur'}
   return k==='c'?'cal':k==='a'?'are':k==='st'?'sca':k==='q'?'quo':k==='f'?'arr':k==='x'?'txt':'lin'}
@@ -3144,7 +3147,7 @@ let selSt=null;
 function stairNew(x,y){const k=last.stk||'straight',W=last.stW||1,g=last.stG||0.27,n=Math.max(STAIR_MIN[k],Math.round(((last.stH||300)/100)/0.175)),
   s={id:S.sid=(S.sid||0)+1,x:r1(x),y:r1(y),rot:0,w:W,d:n*g,steps:n,H:last.stH||300,z:0,profile:last.stPr||'unita',mat:last.stM||'ca',sol:15};
   if(k!=='straight'){s.kind=k;s.W=W;s.g=g;if(k==='spiral'){s.ro=0.8;s.rp=0.06;s.ang=30;s.steps=Math.max(12,s.steps)}if(k==='helical'){s.ri=0.4;s.ang=20;s.steps=Math.max(18,s.steps);s.W=Math.max(W,0.8)}if(k==='U')s.gap=0.1}
-  stairSync(s);(S.stairs=S.stairs||[]).push(s);return s}
+  stairSync(s);(S.stairs=S.stairs||[]).push(s);lyActSet(s);return s}
 function stairAt(w){for(const s of [...(S.stairs||[])].reverse())if(lyE('st',s))for(const o of stairWorldPolys(s))if(pip(w.x,w.y,o.pts))return s;return null}
 function stairName(s){return(STAIR_KINDS.find(k=>k[0]===stairKindOf(s))||[0,'Scala'])[1]}
 function drawStairs(){for(const s of S.stairs||[]){if(!lyV('st',s))continue;lyAl('st',s);const on=selSt===s.id,L=stairLayout(s),W2S=q=>{const w=stairW2(s,q[0],q[1]);return toS(w.x,w.y)};
@@ -7169,7 +7172,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.17',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.18',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7262,7 +7265,7 @@ function dimSnap0(w){const tol=16/V.sc,polys=geom();if(last.nosnap)return{x:r1(w
     const d=Math.abs((w.x-F.A.x)*F.n.x+(w.y-F.A.y)*F.n.y);if(d<bd){bd=d;const ur=r1(u);best={x:F.A.x+F.t.x*ur,y:F.A.y+F.t.y*ur,type:'edge',ref:{f:e.id,s,u:ur}}}}}
   if(best)return best;const gs=gsz(),x=Math.round(w.x/gs)*gs,y=Math.round(w.y/gs)*gs;return{x,y,type:'free',ref:{x,y}}}
 function nearWallEid(p){const polys=geom();let be=null,bd=1e9;for(const e of S.edges){if(e.kind!=='wall'||!polys[e.id])continue;const N=NM(),pr=proj(p.x,p.y,N[e.a],N[e.b]);if(pr.d<bd){bd=pr.d;be=e.id}}return bd<60?be:null}
-function newDim(o){if(!S.dims)S.dims=[];if(!S.did)S.did=1;const dm={id:S.did++,off:0,tot:false,...(last.dimcol?{col:last.dimcol}:{}),...(last.dimend?{end:last.dimend}:{}),...o};S.dims.push(dm);return dm}
+function newDim(o){if(!S.dims)S.dims=[];if(!S.did)S.did=1;const dm={id:S.did++,off:0,tot:false,...(last.dimcol?{col:last.dimcol}:{}),...(last.dimend?{end:last.dimend}:{}),...o};S.dims.push(dm);lyActSet(dm);return dm}
 /* quota del locale: lati interni, da filo muro a filo muro */
 function dimRoom(rm){const polys=geom(),fs=[];for(const e of S.edges){if(e.kind!=='wall')continue;for(const s of ['P','M']){const F=faceGeo(e.id,s,polys);if(F)fs.push(F)}}
   const refOf=q=>{for(const F of fs){if(Math.hypot(F.A.x-q.x,F.A.y-q.y)<1)return{f:F.e.id,s:F.side,u:'a'};if(Math.hypot(F.B.x-q.x,F.B.y-q.y)<1)return{f:F.e.id,s:F.side,u:'b'}}return{x:r1(q.x),y:r1(q.y)}};
@@ -7418,7 +7421,7 @@ function drawTxts(){for(const t of S.txts||[]){if(!lyV('x',t))continue;lyAl('x',
 function txtAt(sx,sy){for(const t of [...(S.txts||[])].reverse()){if(!lyE('x',t))continue;const B=txBox(t),a=toS(t.x,t.y);
   if(t.k==='r'&&t.tip){const right=a.x>=toS(t.tip.x,t.tip.y).x,x0=right?a.x:a.x-B.wpx-6;if(sx>=x0-6&&sx<=x0+B.wpx+12&&sy>=a.y-B.fpx-8&&sy<=a.y+8)return t;const p=toS(t.tip.x,t.tip.y);if(Math.hypot(sx-p.x,sy-p.y)<12)return t;continue}
   const r=(+t.rot||0)*Math.PI/180,dx=sx-a.x,dy=sy-a.y,u=dx*Math.cos(r)-dy*Math.sin(r),v=dx*Math.sin(r)+dy*Math.cos(r);if(u>=-6&&u<=B.wpx+6&&v>=-6&&v<=B.hpx+6)return t}return null}
-function newTxt(o){if(!S.txts)S.txts=[];if(!S.tid)S.tid=1;const t={id:S.tid++,rot:0,txt:'',mm:2.5,...(last.txcol?{col:last.txcol}:{}),...o};S.txts.push(t);return t}
+function newTxt(o){if(!S.txts)S.txts=[];if(!S.tid)S.tid=1;const t={id:S.tid++,rot:0,txt:'',mm:2.5,...(last.txcol?{col:last.txcol}:{}),...o};S.txts.push(t);lyActSet(t);return t}
 function wallAngAt(p){const id=nearWallEid(p);if(id==null)return null;const e=edgeById(id),N=NM(),A=N[e.a],B=N[e.b];let a=-Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI;if(a>90)a-=180;if(a<=-90)a+=180;return Math.round(a*10)/10}
 function openTxt(id,isNew){if(TSEL.size&&selTxt===id&&!isNew){openTxtMulti(id);return}const t=(S.txts||[]).find(x=>x.id===id);if(!t)return;if(P&&P.mode!=='txt')closePanel(true);P={mode:'txt',id,isNew};const [ic,nm]=TXK[t.k];
   $('panel').innerHTML=`<div class="hd" id="pHd">${ic} ${nm}</div><div class="bd">${t.k==='n'?`<textarea id="xT" rows="4" style="width:100%;font-size:16px">${esc(t.txt)}</textarea>`:`<input id="xT" value="${esc(t.txt)}" style="width:100%;height:40px;font-size:16px">`}
@@ -7496,7 +7499,7 @@ function lDef(){return{w:+last.lw||10,k:+last.lk||3000}}
 function roomH(rm){let m=0;for(const id of rm.edges){const e=edgeById(id);if(e&&e.kind==='wall')m=Math.max(m,+e.h||0)}return m||ceilH()}
 function lRoomH(p){let best=null;for(const rm of rooms())if(pip(p.x,p.y,rm.net)&&(!best||rm.area<best.area))best=rm;return best?roomH(best):ceilH()}
 function lZ(l){return +l.h>0?+l.h:lRoomH(l)-8}
-function newLight(p){if(!S.lights)S.lights=[];if(!S.lid)S.lid=1;const d=lDef(),l={id:S.lid++,x:r1(p.x),y:r1(p.y),w:d.w,k:d.k};S.lights.push(l);return l}
+function newLight(p){if(!S.lights)S.lights=[];if(!S.lid)S.lid=1;const d=lDef(),l={id:S.lid++,x:r1(p.x),y:r1(p.y),w:d.w,k:d.k};S.lights.push(l);lyActSet(l);return l}
 function startLuce(mv){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();if(CMD)endCmd(true);tool='sel';$('mDis').classList.remove('show');
   CMD={k:'luce',mv:mv||null,ic:'💡',n:mv?'Sposta: punto luce':'Inserisci: punto luce',step:'lp',snap:JSON.stringify(S),undoLen:undo.length,copies:0};showCbox();render();updBar()}
 function lText(){if(CMD.mv)return 'Tocca il nuovo punto';const d=lDef();return `Tocca dove va il punto luce · ${d.w} W · ${d.k} K · puoi metterne più di uno, poi Fine`}
@@ -7548,18 +7551,18 @@ function lySelPut(id){const L=(S.lay||[]).find(l=>l.id===id);if(!L)return 0;let 
 function lyUnsel(){sel=new Set([...sel].filter(id=>{const e=edgeById(id);return e&&lyE('e',e)}));selA=new Set([...selA].filter(id=>{const a=S.areas.find(x=>x.id===id);return a&&lyE('a',a)}));
   if(selSt!=null&&!lyE('st',(S.stairs||[]).find(x=>x.id===selSt)))selSt=null;if(selOp!=null&&!lyE('op',(S.ops||[]).find(o=>o.id===selOp)))selOp=null;if(selCp!=null&&!lyE('wa',(S.wa||[]).find(w=>w.id===selCp)))selCp=null}
 let LYMV=null,LYARM=null;{const st=document.createElement('style');st.textContent='.lyr .b.k{min-width:34px;width:34px;padding:0;height:38px;flex:none}';document.head.appendChild(st)}
-let LYSC=0;function openLay(){const wasLay=!!(P&&P.mode==='lay');{const bd=$('panel').querySelector('.bd');if(wasLay&&bd&&LYSC!==-1)LYSC=bd.scrollTop}if(!wasLay)LYSC=0;if(P&&P.mode!=='lay')closePanel(true);P={mode:'lay'};lyList();
+let LYSC=0,LYREN=null;function openLay(){const wasLay=!!(P&&P.mode==='lay');{const bd=$('panel').querySelector('.bd');if(wasLay&&bd&&LYSC!==-1)LYSC=bd.scrollTop}if(!wasLay)LYSC=0;if(P&&P.mode!=='lay')closePanel(true);P={mode:'lay'};lyList();
   const hasSel=sel.size||selA.size||selSt!=null||selOp!=null||selCp!=null||selDim!=null||selTxt!=null;
   const SLY=new Set();for(const e of S.edges)if(sel.has(e.id))SLY.add(lyId('e',e));for(const a of S.areas||[])if(selA.has(a.id))SLY.add(lyId('a',a));
   [['st',(S.stairs||[]).find(x=>x.id===selSt)],['op',(S.ops||[]).find(o=>o.id===selOp)],['wa',(S.wa||[]).find(w=>w.id===selCp)],['q',(S.dims||[]).find(d=>d.id===selDim)],['x',(S.txts||[]).find(t=>t.id===selTxt)]].forEach(([k,o])=>{if(o)SLY.add(lyId(k,o))});
   const row=(l,i)=>{const n=lyItems(l.id).n;return `<div class="lyr" style="display:flex;align-items:center;gap:3px;padding:3px 0;border-bottom:1px solid var(--bd)">
-    ${l.fix?`<span style="flex:1;min-width:0">${esc(l.name)}</span>`:`<input data-lyn="${l.id}" value="${esc(l.name)}" style="flex:1;min-width:48px;width:48px;height:34px;font-size:14px">`}<small style="width:22px;text-align:right;opacity:.7">${n}</small>
+    ${LYREN===l.id?`<input data-lyn="${l.id}" value="${esc(l.name)}" style="flex:1;min-width:48px;width:48px;height:34px;font-size:14px">`:`<span data-lya="${l.id}" class="lyNm${S.lyAct===l.id?' act':''}" title="${l.fix?'Tocca: livello attivo':'Tocca: livello attivo · doppio tocco: rinomina'}">${esc(l.name)}</span>`}<small style="width:22px;text-align:right;opacity:.7">${n}</small>
     <button class="b k ${l.vis?'on':''}" data-lyv="${l.id}" title="Visibile / nascosto">${l.vis?'👁':'🚫'}</button><button class="b k ${l.frz?'on':''}" data-lyf="${l.id}" title="Congelato: si vede e aggancia, non si modifica">❄</button>
     <span style="display:flex;gap:0;flex:none"><button class="b k" data-lyu="${l.id}" title="Sposta su nell'elenco" style="min-width:22px;width:22px;padding:0;${i?'':'visibility:hidden'}">▲</button><button class="b k" data-lyd="${l.id}" title="Sposta giù nell'elenco" style="min-width:22px;width:22px;padding:0;${i<S.lay.length-1?'':'visibility:hidden'}">▼</button></span>${!hasSel?'':SLY.has(l.id)?`<button class="b k" style="visibility:hidden">⤵</button>`:`<button class="b k" data-lyp="${l.id}" title="Porta qui la selezione">⤵</button>`}
     <button class="b k ${LYARM===l.id?'warn':''}" data-lyc="${l.id}" title="Svuota">${LYARM===l.id?'Sicuro?':'⌫'}</button>${l.fix?'':`<button class="b k" data-lyx="${l.id}" title="Elimina il livello (il contenuto torna al suo livello)">✕</button>`}</div>
     <div style="display:flex;align-items:center;gap:6px;padding:0 0 4px 0;font-size:12px"><span style="opacity:.85;padding-left:4px">◐</span> <input type="range" min="10" max="100" step="5" data-lyo="${l.id}" value="${Math.round((l.op==null?1:+l.op)*100)}" style="flex:1;touch-action:auto"> <span data-lyot="${l.id}" style="width:36px;text-align:right">${Math.round((l.op==null?1:+l.op)*100)}%</span></div>
     ${false?`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0">→ <input id="lyDx" type="number" inputmode="decimal" value="0" style="width:64px;height:34px"> cm &nbsp;↓ <input id="lyDy" type="number" inputmode="decimal" value="0" style="width:64px;height:34px"> cm <button class="b on" id="lyGo">Sposta</button></div>`:''}`};
-  $('panel').innerHTML=`<div class="hd" id="pHd">☰ Livelli</div><div class="bd"><span class="hint" style="font-size:12px">Ogni cosa va da sola nel suo livello in base al Tipo. 👁 nasconde (resta nel computo; anche dal menu Vista) · ❄ congela: si vede e aggancia ma non si modifica · ▲▼ ordine dell'elenco · ◐ trasparenza del livello${hasSel?' · ⤵ mette lì la selezione':''}</span>
+  $('panel').innerHTML=`<style>#panel .lyNm{flex:1;min-width:0;align-self:stretch;display:flex;align-items:center;padding:0 6px;border-radius:6px;cursor:pointer;border:1px solid transparent}#panel .lyNm.act{background:#2f6fd622;border-color:#2f6fd6;color:#2f6fd6;font-weight:600}</style><div class="hd" id="pHd">☰ Livelli</div><div class="bd"><span class="hint" style="font-size:12px">${lyActL()?`Attivo: <b>${esc(lyActL().name)}</b> · quello che disegni va lì. Ritocca il nome per tornare ad automatico.`:`Automatico: ogni cosa va da sola nel suo livello in base al Tipo. Tocca un nome per renderlo attivo.`} 👁 nasconde (resta nel computo; anche dal menu Vista) · ❄ congela: si vede e aggancia ma non si modifica · ▲▼ ordine dell'elenco · ◐ trasparenza del livello${hasSel?' · ⤵ mette lì la selezione':''}</span>
     <div class="seg wrap" style="margin:6px 0 4px"><button class="b" id="lyNew">➕ Nuovo livello</button></div>${S.lay.map(row).join('')}</div><div class="ft"><button class="b on" id="pOk">Chiudi</button></div>`;
   $('panel').style.display='flex';{const bd=$('panel').querySelector('.bd');if(bd){bd.scrollTop=LYSC===-1?bd.scrollHeight:LYSC;LYSC=bd.scrollTop}}$('pOk').onclick=()=>{LYMV=null;LYARM=null;LYSC=0;closePanel(true)};dragPanel($('pHd'));
   const L=id=>S.lay.find(l=>l.id===id),upd=()=>{lyUnsel();dirty3d=true;save();render();updBar();openLay()};
@@ -7573,7 +7576,8 @@ let LYSC=0;function openLay(){const wasLay=!!(P&&P.mode==='lay');{const bd=$('pa
   $('panel').querySelectorAll('[data-lyp]').forEach(b=>b.onclick=()=>{const n=lySelPut(b.dataset.lyp);flash(`${n} elementi nel livello «${L(b.dataset.lyp).name}»`);upd()});
   $('panel').querySelectorAll('[data-lyc]').forEach(b=>b.onclick=()=>{const id=b.dataset.lyc;if(LYARM!==id){LYARM=id;openLay();setTimeout(()=>{if(LYARM===id){LYARM=null;if(P&&P.mode==='lay')openLay()}},4000);return}LYARM=null;lyClear(id);upd()});
   $('panel').querySelectorAll('[data-lyx]').forEach(b=>b.onclick=()=>{const id=b.dataset.lyx;pushUndo();S.lay=S.lay.filter(l=>l.id!==id);for(const arr of [S.edges,S.areas||[],S.stairs||[],S.ops||[],S.wa||[],S.dims||[],S.txts||[]])for(const o of arr)if(o.ly===id)delete o.ly;changed();upd()});
-  $('panel').querySelectorAll('[data-lyn]').forEach(i=>i.onchange=()=>{L(i.dataset.lyn).name=i.value.trim()||L(i.dataset.lyn).name;save()});
+  $('panel').querySelectorAll('[data-lyn]').forEach(i=>{const done=()=>{if(LYREN!==i.dataset.lyn)return;L(i.dataset.lyn).name=i.value.trim()||L(i.dataset.lyn).name;LYREN=null;save();updBar();openLay()};i.onchange=done;i.onblur=done;i.onkeydown=ev=>{if(ev.key==='Enter')done()};setTimeout(()=>{i.focus();i.select()},0)});
+  $('panel').querySelectorAll('[data-lya]').forEach(sp=>{let tm=null;sp.onclick=()=>{const id=sp.dataset.lya,l=L(id);if(tm){clearTimeout(tm);tm=null;if(!l.fix){LYREN=id;openLay()}return}tm=setTimeout(()=>{tm=null;if(S.lyAct===id)delete S.lyAct;else{if(!l.vis||l.frz){flash('Livello nascosto o congelato: accendilo prima di renderlo attivo');return}S.lyAct=id}save();updBar();try{sbIUpd()}catch(err){}openLay()},l.fix?0:280)}});
   if($('lyGo'))$('lyGo').onclick=()=>{const dx=+String($('lyDx').value).replace(',','.')||0,dy=+String($('lyDy').value).replace(',','.')||0,id=LYMV;LYMV=null;lyMove(id,dx,dy);flash(`Livello «${L(id).name}» spostato di ${fmt(dx)} · ${fmt(dy)} cm`);upd()};
   $('lyNew').onclick=()=>{let k=1;while(S.lay.some(l=>l.id==='L'+k))k++;pushUndo();S.lay.unshift({id:'L'+k,name:'Livello '+k,fix:0,vis:1,frz:0});{const bd=$('panel').querySelector('.bd');if(bd)bd.scrollTop=0}LYSC=0;upd()}}
 {const bs=document.querySelector('#brand small');$('menu').insertAdjacentHTML('afterbegin',`<div class="mg" style="opacity:.7">Solution CAD · ${bs?bs.textContent:''}</div>`)}
