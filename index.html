@@ -450,7 +450,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.72.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.72.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2438,11 +2438,25 @@ function skinQty(sk,A,lay){
   return rows;
 }
 /* disegno 2D di una superficie con la skin */
+/* v0.10.72.2 (Silvio: «con tutte le skin lagga»): ogni area posata si disegna UNA volta in un'immagine (per livello di zoom) e poi si copia; prima ogni pezzo veniva ridisegnato a ogni movimento */
+const ABMP=new Map();
+function skBmp(Pw,sk,a,lay){const dpr=window.devicePixelRatio||1,ws=V.sc*dpr;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of Pw){x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x);y1=Math.max(y1,q.y)}
+  const bw=x1-x0,bh=y1-y0;if(!(bw>0&&bh>0))return false;let k=Math.pow(2,Math.ceil(Math.log2(ws)));const kmax=Math.min(4096/bw,4096/bh,Math.sqrt(16e6/(bw*bh)));if(k>kmax)k=kmax;if(k<ws/1.6)return false;
+  const im=sk.img?imgOf(sk.img):null;const ready=!im||(im.complete&&im.naturalWidth);
+  const key=[Math.round(k*1000),JSON.stringify(Pw),sk.L,sk.W,sk.g,sk.gcol,sk.col,sk.col2,sk.gen,sk.posa,sk.dis,sk.seed,sk.vc,sk.vs,sk.minp,sk.img?sk.img.length+sk.img.slice(-40):'',JSON.stringify(a&&a.so||null),lay.pieces.length].join('|');
+  let c=ABMP.get(key);
+  if(!c){c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(bw*k));c.height=Math.max(1,Math.ceil(bh*k));const x=c.getContext('2d');x.fillStyle=sk.gcol||'#999999';x.fillRect(0,0,c.width,c.height);
+    for(const pc of lay.pieces){const t=tileCanvas(sk,pc.vr),p0=pc.c[0],p1=pc.c[1],p3=pc.c[3],fl=pc.len/Math.max(+sk.L,0.01);x.setTransform(k*(p1.x-p0.x)/(t.width*fl),k*(p1.y-p0.y)/(t.width*fl),k*(p3.x-p0.x)/t.height,k*(p3.y-p0.y)/t.height,k*(p0.x-x0),k*(p0.y-y0));x.drawImage(t,0,0)}
+    x.setTransform(1,0,0,1,0,0);
+    if((+sk.g||0)/10*k<1.2*dpr&&Math.min(+sk.L,+sk.W)*k>6*dpr){x.strokeStyle=sk.gcol||'#999';x.lineWidth=((+sk.g||0)>0?1:0.6)*dpr;x.beginPath();for(const pc of lay.pieces){pc.c.forEach((q,i)=>i?x.lineTo((q.x-x0)*k,(q.y-y0)*k):x.moveTo((q.x-x0)*k,(q.y-y0)*k));x.closePath()}x.stroke()}
+    if(ready){ABMP.set(key,c);if(ABMP.size>24)ABMP.delete(ABMP.keys().next().value)}}
+  const p0=toS(x0,y0),px=toS(x0+1,y0),py=toS(x0,y0+1);g.setTransform(dpr*(px.x-p0.x)/k,dpr*(px.y-p0.y)/k,dpr*(py.x-p0.x)/k,dpr*(py.y-p0.y)/k,dpr*p0.x,dpr*p0.y);g.drawImage(c,0,0);g.setTransform(dpr,0,0,dpr,0,0);return true}
 function drawSkinPoly(Pw,sk,a,alpha){
   const Ps=Pw.map(q=>toS(q.x,q.y));g.save();g.beginPath();Ps.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.clip();g.globalAlpha=alpha*LYA;
   if(sk.kind==='fin'){const pat=g.createPattern(finCanvas(sk),'repeat');const k=V.sc*100/512;pat.setTransform(new DOMMatrix([k,0,0,k,V.ox,V.oy]));g.fillStyle=pat;g.fill()}
   else{const lay=tileLayout(a,Pw,sk);g.fillStyle=sk.gcol||'#999999';g.fill();
     if(lay.too||Math.min(+sk.L,+sk.W)*V.sc<3){g.fillStyle=sk.col||'#cccccc';g.globalAlpha=alpha*.85*LYA;g.fill()}
+    else if(skBmp(Pw,sk,a,lay)){}
     else{const dpr=window.devicePixelRatio||1;
       for(const pc of lay.pieces){const t=tileCanvas(sk,pc.vr);const p0=toS(pc.c[0].x,pc.c[0].y),p1=toS(pc.c[1].x,pc.c[1].y),p3=toS(pc.c[3].x,pc.c[3].y);
         const fl=pc.len/Math.max(+sk.L,0.01);g.setTransform(dpr*(p1.x-p0.x)/(t.width*fl),dpr*(p1.y-p0.y)/(t.width*fl),dpr*(p3.x-p0.x)/t.height,dpr*(p3.y-p0.y)/t.height,dpr*p0.x,dpr*p0.y);
@@ -7485,7 +7499,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.72.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.72.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
