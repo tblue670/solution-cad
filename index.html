@@ -444,13 +444,35 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 #mFitB,#mXE,#eFit{display:none!important}#emini.dock #mXE{display:inline-flex!important;align-items:center;justify-content:center}#emini.dock #mBig,#emini.dock #mIcon,#elev.emDock #eFit,#elev.emDock #eX{display:none!important}
 #sb .sbFx{min-width:30px;justify-content:center;font-size:18px;padding:0 2px}#sb .sbFx.dis{opacity:.35}#sb #sbK b{margin-left:3px;font-weight:600}body.sbI #zPc{display:none}
 </style>
+<style>
+/* v0.10.73.1 */
+#galW{align-items:flex-start;padding-top:52px}#galW .gw{max-height:calc(100dvh - 150px)}
+#bhint{pointer-events:auto;cursor:pointer}
+#bhint .hl{color:#2b6fd6;font-weight:700;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;margin-right:8px}
+#bhint .hs{color:var(--mut);margin-left:10px;font-size:10px;font-weight:400}
+#bhint.flm{border-color:#f0b48a}#bhint.flm .tx{color:#c2410c;font-weight:600}
+#msgH{position:fixed;z-index:70;width:min(420px,calc(100vw - 20px));max-height:50vh;display:flex;flex-direction:column;background:var(--surf);color:var(--ink);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+#msgH .hd{display:flex;align-items:center;padding:4px 4px 4px 12px;font-weight:700;font-size:13px;border-bottom:1px solid var(--bd)}#msgH .hd span{flex:1}
+#msgH .x{width:34px;height:34px;min-width:34px;margin-left:auto;border:0;background:transparent;color:var(--ink);font-size:16px}
+#msgH .bd{overflow:auto}#msgH .r{display:flex;gap:10px;padding:6px 12px;font-size:12.5px;border-bottom:1px solid var(--bd)}#msgH .r:last-child{border-bottom:0}
+#msgH .tm{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}#msgH .e{padding:10px 12px;color:var(--mut);font-size:12.5px}
+.colpop .cph{display:flex;align-items:center;margin:-2px -2px 6px 2px;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);font-weight:600}.colpop .cph span{flex:1}
+.colpop .cph .x{width:30px;height:30px;min-width:30px;margin-left:auto;border:0;background:transparent;color:var(--ink);font-size:15px;padding:0}
+#bcu,#bsh{background:var(--surf);color:var(--ink);border-top:1px solid var(--bd);box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+#bcu .sh-h,#bsh .sh-h{border-bottom-color:var(--bd);font-weight:700}
+#bcu .b,#bsh .sh-h .b,#bsh .sh-r .b{background:var(--surf);border:1px solid var(--bd);color:var(--ink)}
+#bcu .b.on{background:#2b6fd6;border-color:#2b6fd6;color:#fff}
+#bcu .bc-t,#bsh .sh-t,#bcu .bc-i .n small,#bcu .bc-e{color:var(--mut)}
+#bcu .bc-i{border-bottom-color:var(--bd)}
+#bcu input{background:var(--surf);color:var(--ink);border-color:var(--bd)}
+</style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </head>
 <body>
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.73</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.73.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1754,6 +1776,18 @@ function edSetLA(q){const eid=q.mId,e=edgeById(eid);if(!e)return;const T0=num(q.
   if(off&&fs)for(let k=0;k<4;k++){const f=faceGeo(eid,fs);if(!f)break;const err=T0-f.L;if(Math.abs(err)<0.05)break;
     if(fx==='a'){B.x=r(B.x+d.x*err);B.y=r(B.y+d.y*err)}else if(fx==='b'){A.x=r(A.x-d.x*err);A.y=r(A.y-d.y*err)}else{A.x=r(A.x-d.x*err/2);A.y=r(A.y-d.y*err/2);B.x=r(B.x+d.x*err/2);B.y=r(B.y+d.y*err/2)}}
 }
+/* v0.10.73.1 (Silvio, card): in una stanza chiusa la misura scritta su un muro sposta PARALLELO il muro di fianco (la stanza si stringe o si allarga), invece di inclinarlo.
+   Vale per ogni estremo che si muove, se ⛓ è spento, l'angolo non cambia e il muro di fianco prosegue in un altro muro (catena X–Y–Z): Y scorre sul muro Y–Z. */
+function sideFol(e,fx,an,N){const out=[];if(last.lenFree)return out;const A=N[e.a],B=N[e.b];if(!A||!B)return out;
+  const a0=-Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI,da=((an-a0)%360+540)%360-180;if(Math.abs(da)>0.05)return out;
+  const ends=fx==='a'?['b']:fx==='b'?['a']:fx==='ab'?[]:['a','b'];
+  for(const k of ends){const X=e[k],es=S.edges.filter(o=>o!==e&&o.a!==o.b&&(o.a===X||o.b===X));if(es.length!==1)continue;const sw=es[0],Y=sw.a===X?sw.b:sw.a;if(Y===e.a||Y===e.b)continue;
+    const et=S.edges.filter(o=>o!==sw&&o.a!==o.b&&(o.a===Y||o.b===Y));if(et.length!==1||et[0]===e)continue;const tw=et[0],Z=tw.a===Y?tw.b:tw.a;if(!N[X]||!N[Y]||!N[Z])continue;
+    const sd={x:N[Y].x-N[X].x,y:N[Y].y-N[X].y},td={x:N[Y].x-N[Z].x,y:N[Y].y-N[Z].y},cr=sd.x*td.y-sd.y*td.x;if(Math.abs(cr)<1e-3*Math.hypot(sd.x,sd.y)*Math.hypot(td.x,td.y))continue;
+    out.push({X,Y,Z:{x:N[Z].x,y:N[Z].y},sd,td})}
+  return out}
+function sideFolDo(SF,N){for(const f of SF){const P=N[f.X],Q=N[f.Y];if(!P||!Q)continue;const cr=f.sd.x*f.td.y-f.sd.y*f.td.x;
+    const t=((f.Z.x-P.x)*f.td.y-(f.Z.y-P.y)*f.td.x)/cr;Q.x=Math.round((P.x+f.sd.x*t)*10)/10;Q.y=Math.round((P.y+f.sd.y*t)*10)/10}}
 function applyEdit(eid){
   const e=edgeById(eid);if(!e){kpClose();return}
   if(KP&&KP.side)KPSL={e:eid,k:KP.side};if(fixPt==='ab'){KP.msg='Due fulcri rossi: il muro non può cambiare. Tocca un pallino rosso per toglierlo';renderKp();return}
@@ -1763,12 +1797,14 @@ function applyEdit(eid){
   pushUndo();
   if(last.lenFree)for(const end of fixPt==='a'?['b']:fixPt==='b'?['a']:['a','b'])detachEnd(e,end);
   const N=NM(),A=N[e.a],B=N[e.b],a=-an*Math.PI/180,d={x:Math.cos(a),y:Math.sin(a)},r=v=>Math.round(v*10)/10;
+  const SF=sideFol(e,fixPt,an,N);
   if(fixPt==='a'){B.x=r(A.x+d.x*L);B.y=r(A.y+d.y*L)}
   else if(fixPt==='b'){A.x=r(B.x-d.x*L);A.y=r(B.y-d.y*L)}
   else{const mx=(A.x+B.x)/2,my=(A.y+B.y)/2;A.x=r(mx-d.x*L/2);A.y=r(my-d.y*L/2);B.x=r(mx+d.x*L/2);B.y=r(my+d.y*L/2)}
+  sideFolDo(SF,N);
   /* la misura interna dipende anche dalle giunzioni: piccola correzione finché torna */
   if(off&&fs)for(let k=0;k<4;k++){const f=faceGeo(eid,fs);if(!f)break;const err=T0-f.L;if(Math.abs(err)<0.05)break;
-    if(fx==='a'){B.x=r(B.x+d.x*err);B.y=r(B.y+d.y*err)}else if(fx==='b'){A.x=r(A.x-d.x*err);A.y=r(A.y-d.y*err)}else{A.x=r(A.x-d.x*err/2);A.y=r(A.y-d.y*err/2);B.x=r(B.x+d.x*err/2);B.y=r(B.y+d.y*err/2)}}
+    if(fx==='a'){B.x=r(B.x+d.x*err);B.y=r(B.y+d.y*err)}else if(fx==='b'){A.x=r(A.x-d.x*err);A.y=r(A.y-d.y*err)}else{A.x=r(A.x-d.x*err/2);A.y=r(A.y-d.y*err/2);B.x=r(B.x+d.x*err/2);B.y=r(B.y+d.y*err/2)}sideFolDo(SF,N)}
   editId=null;editOff=0;editFace=null;kpClose();changed();
 }
 
@@ -1911,7 +1947,7 @@ function closePanel(ok){
   if(ok&&(P.kind==='area'||P.kind==='wallarea'))openA=createAreasFromSel(P.kind==='area'?P.atype:'pav',P.kind==='area'&&P.allLines);
   if(ok&&P.mId!=null&&(P.kind==='wall'||P.kind==='line'))edSetLA(P);
   if(ok){if(P.kind==='wall'||P.kind==='wallarea'){Object.assign(last,{th:P.th,h:P.h,chC:P.chC,chO:P.chO,wst:P.wst,wmat:P.wmat});if(P.mode==='new'){try{const ns=new Set();S.edges.forEach(e=>{if(sel.has(e.id)){ns.add(e.a);ns.add(e.b)}});autoJoin(ns)}catch(err){}}if(P.mode==='new'&&!(P.chTouched&&P.chO==='C'))try{wallRefDefInt(sel)}catch(err){}}if(P.kind==='trac'||P.kind==='scav')last['lt_'+P.kind]={w:+P.lw||0,d:+P.ld||0};if(P.mode==='edit'&&P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}
-  else S=JSON.parse(P.snap);
+  else if(P.snap)S=JSON.parse(P.snap);
   const dk=ok&&['wall','wallarea','line'].includes(P.kind)?(P.dk||0):0;
   P=null;$('panel').style.display='none';changed();
   if(dk)flash(`Attenzione: ${dk} ${dk===1?'tratto ricalca':'tratti ricalcano'} una linea o un muro già presente (linea doppia)`);
@@ -2864,8 +2900,21 @@ function showCbox(){
   if($('cbChain'))$('cbChain').onclick=()=>{c.chain=!c.chain;showCbox();render()};
   if($('cbOrtho'))$('cbOrtho').onclick=()=>{setAng(ortho?15:90);showCbox()};
 }
-function flash(t){const el=$('cbox');el.classList.remove('cmdh');if(CMD){CMD.msg=t;CMD.msgT=Date.now();showCbox();setTimeout(()=>{if(CMD&&CMD.msg&&Date.now()-CMD.msgT>=1700){CMD.msg=null;showCbox()}},1800);return}
-  el.innerHTML=`<div class="cs">${t}</div>`;el.style.display='flex';clearTimeout(flash.t);flash.t=setTimeout(()=>{if(!CMD)el.style.display='none';hintUpd()},1800);hintUpd()}
+/* v0.10.73.1 (Silvio, idea SimplyCAD): un solo posto per istruzioni e avvisi = la riga in basso. L'avviso resta arancione 3 s, poi torna l'istruzione; tocco sulla riga = storico */
+var MSGL=[],MSGN=null;
+function flash(t){const d=document.createElement('div');d.innerHTML=String(t);const tx=d.textContent.replace(/\s+/g,' ').trim();if(!tx)return;
+  MSGL.push({t:tx,d:Date.now()});if(MSGL.length>100)MSGL.shift();MSGN={t:tx,u:Date.now()+3000};
+  const el=$('cbox');if(!CMD&&!el.classList.contains('cmdh'))el.style.display='none';
+  clearTimeout(flash.t);flash.t=setTimeout(()=>{MSGN=null;hintUpd()},3000);hintUpd();if($('msgH'))msgHist(1)}
+function hlLab(){try{if(VO)return '';if(CMD)return String(CMD.n||'').split(':').pop().trim();if(EL)return 'Prospetto';if(tool==='line')return areaIntent?'Area':'Disegno';
+  if(selDim!=null)return 'Quota';const po=poCur();if(po)return ({st:'Scala',tx:'Testo',li:'Luce'})[po.k]||'';const bt=id=>{const b=$(id),sp=b&&b.querySelector('span');return sp?sp.textContent.replace('▾','').trim():''};
+  if(selOp!=null)return bt('bMoreO');if(sel.size)return bt('bMoreS');if(selA.size)return selA.size>1?'Aree':'Area';return ''}catch(_){return ''}}
+function msgHist(re){let el=$('msgH');if(el&&!re){el.remove();return}if(!el){el=document.createElement('div');el.id='msgH';document.body.appendChild(el);
+    setTimeout(()=>{const off=ev=>{if(!el.isConnected){document.removeEventListener('pointerdown',off,true);return}if(!el.contains(ev.target)&&!ev.target.closest('#bhint')){el.remove();document.removeEventListener('pointerdown',off,true)}};document.addEventListener('pointerdown',off,true)},0)}
+  const hm=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+  el.innerHTML=`<div class="hd"><span>Messaggi</span><button class="b x" id="msgHx" title="Chiudi">✕</button></div><div class="bd">${MSGL.length?MSGL.slice().reverse().map(m=>`<div class="r"><span class="tm">${hm(m.d)}</span><span>${esc(m.t)}</span></div>`).join(''):'<div class="e">Nessun messaggio</div>'}</div>`;
+  $('msgHx').onclick=()=>el.remove();const b=$('bhint').getBoundingClientRect(),vis=$('bhint').offsetWidth>0;
+  el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,vis?b.left:10))+'px';el.style.bottom=(vis?innerHeight-b.top+6:100)+'px'}
 function endCmd(ok){
   if(!CMD)return;if(CMD.k==='guida'){const c=CMD;if(KP&&KP.mode==='gd')c.pv=gPvShow(c);if(KP)kpClose();if(c.pv)gAdd(c);CMD=null;cursor=null;$('cbox').style.display='none';changed();return}if(KP)kpClose();
   /* v0.10.37.1 (Silvio 09/12): le quote fatte restano sempre; con 2 punti segnati e senza posizione la quota si mette da sola a 40 cm, verso l'interno del locale */
@@ -4661,7 +4710,7 @@ cv.addEventListener('pointerdown',ev=>{
   if(pick){act={k:'pick',touch,sx,sy};setCursor(sx,sy,touch,null,true);render();return}
   if(tool==='sel'&&!CMD&&!PRT&&selDim!=null){const Q=qSelPts();if(Q){const h=Q.find(q=>Math.hypot(q.x-sx,q.y-sy)<(touch?24:12));if(h){act={k:'qful',i:h.i,sx,sy};return}}
     const dq=dimAt(sx,sy);if(dq&&(dq.id===selDim||DSEL.has(dq.id))){act={k:'qdrag',id:dq.id,touch,sx,sy,started:false,w0:toW(sx,sy)};return}}
-  if(tool==='sel'&&!CMD&&!PRT&&KSLB.length&&KP&&KP.mode==='edit'&&editId!=null){const h=KSLB.find(b=>sx>=b.x-8&&sx<=b.x+b.w+8&&sy>=b.y-8&&sy<=b.y+b.h+8);if(h){act={k:'kside',sd:h.k,sx,sy};return}}
+  if(tool==='sel'&&!CMD&&!PRT&&KSLB.length&&KP&&KP.mode==='edit'&&editId!=null){const h=KSLB.find(b=>sx>=b.x-8&&sx<=b.x+b.w+8&&sy>=b.y-8&&sy<=b.y+b.h+8);if(h){act={k:'kside',sd:h.k,sx,sy,touch};return}}
   if(tool==='sel'&&!CMD&&!PRT&&(sel.size||selA.size||xsN()||(poCur()&&!(P&&['stair','txt','luce'].includes(P.mode))))){if(pmOnSel(sx,sy,touch)){act={k:'pmv',touch,sx,sy,started:false};return}
     if(PMV){act={k:'tap',sx,sy,ox:V.ox,oy:V.oy,moved:false,shift:false,touch,pmv:true};return}}
   if(tool==='sel'&&!CMD&&!PRT){const lb=RMLB.find(b=>sx>=b.x&&sx<=b.x+b.w&&sy>=b.y&&sy<=b.y+b.h);if(lb){act={k:'rmlbl',key:lb.k,sx,sy,touch,started:false};return}}
@@ -4736,6 +4785,7 @@ function cvMove(ev){
     if(!act.started){pushUndo();act.started=true;a.pts=areaPoly(a).map(q=>({x:q.x,y:q.y}));a.link=null;delete a.fig}
     setCursor(sx,sy,act.touch,null,true);a.pts[act.i]={x:Math.round(cursor.x*10)/10,y:Math.round(cursor.y*10)/10};dirty3d=true;render();
   }
+  else if(act.k==='kside'){if(Math.hypot(sx-act.sx,sy-act.sy)>=12)act={k:'pmv',touch:act.touch,sx:act.sx,sy:act.sy,started:false}}
   else if(act.k==='pmv'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;
     if(!act.started){act.started=true;const lz=KP&&KP.lazy;if(KP&&!KP.pmv)kpClose();if(!PMV)pmStart(toW(act.sx,act.sy));act.cw0=toW(act.sx,act.sy);act.D0={...PMV.D};if(!KP&&BUB.want===bubSig()){BUB.op=1;try{pmKp()}finally{BUB.op=0}if(KP){KP.auto=1;KP.selSig=bubSig();KP.supK=KP.selSig}}pfabUpd()}
     const c=fpos(sx,sy,act.touch),w=toW(c.x,c.y),T={x:PMV.H0.x+act.D0.x+(w.x-act.cw0.x),y:PMV.H0.y+act.D0.y+(w.y-act.cw0.y)},q=PMV.lock?pmLock(T):pmSnap(T);PMV.D={x:q.x-PMV.H0.x,y:q.y-PMV.H0.y};pmApply();bubLive();
@@ -5819,8 +5869,9 @@ function cmdRow(){const bot=$('bot'),el=$('cbox');if(!bot||!el)return;let g=$('g
   const no=$('cbNo'),ok=$('cbOk');if(no){const x=mk('✕ Annulla');x.onclick=()=>no.click()}if(ok){const x=mk('✓ '+ok.textContent.trim(),false,true);x.onclick=()=>ok.click()}
   hintUpd();setTimeout(barOvf,0)}
 {const f0=showCbox;showCbox=function(){f0.apply(this,arguments);try{cmdRow()}catch(e){}}}{const u0=updBar;updBar=function(){u0.apply(this,arguments);try{cmdRow()}catch(e){}}}{const p0=pickOpt;pickOpt=function(btn,...a){return p0(btn&&btn._px&&document.body.contains(btn._px)?btn._px:btn,...a)}}
-function hintUpd(){try{kpIdleUpd()}catch(_){}const bh=$('bhint');if(!bh)return;const t=hintTxt(),g=bh.dataset.g||'',cb=$('cbox'),fl=!CMD&&cb&&cb.offsetWidth>0,x=fl?'':t||g;
-  if(bh.textContent!==x)bh.textContent=x;bh.style.display=x?'block':'none';bh.classList.toggle('ist',!!t);bh.classList.toggle('warn',!!(CMD&&CMDH&&CMDH.w&&t));if(!x)return;
+function hintUpd(){try{kpIdleUpd()}catch(_){}const bh=$('bhint');if(!bh)return;if(!bh.dataset.on){bh.dataset.on=1;bh.addEventListener('click',e=>{e.stopPropagation();msgHist()})}
+  const t=hintTxt(),g=bh.dataset.g||'',m=MSGN&&Date.now()<MSGN.u?MSGN.t:null,x=m||t||g,lb=hlLab(),key=(m?'m':'')+lb+'|'+x;
+  if(bh.dataset.k!==key){bh.dataset.k=key;bh.innerHTML=x?`${lb?`<b class="hl">${esc(lb)}</b>`:''}<span class="tx">${esc(x)}</span>${MSGL.length?'<span class="hs">▴</span>':''}`:''}bh.style.display=x?'block':'none';bh.classList.toggle('ist',!!t&&!m);bh.classList.toggle('flm',!!m);bh.classList.toggle('warn',!!(CMD&&CMDH&&CMDH.w&&t));if(!x)return;
   /* la bolla e la pillola del tastierino non devono coprire la riga: la riga si sposta accanto (o sopra, se accanto non ci sta) */
   bh.style.left='';bh.style.bottom='';bh.style.maxWidth='';const r=bh.getBoundingClientRect();let L=r.left,B=null;
   for(const id of ['kp','kpIdle']){const k=$(id);if(!k||k.style.display==='none'||!k.offsetWidth)continue;const q=k.getBoundingClientRect();
@@ -7512,7 +7563,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.73',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.73.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7754,7 +7805,7 @@ const colNm=c=>{const t=TXCOL.find(x=>x[0]===(c||''));return t?t[1]:String(c).to
 function colGrid(k,on,cur,noAuto){const own=cur&&!TXCOL.some(x=>x[0]===cur);
   return `<div class="cgrid">${TXCOL.filter(x=>!noAuto||x[0]).map(([c,n])=>`<button class="b cg ${on(c)?'on':''} ${c?'':'cga'}" data-${k}="${c}" title="${n}" ${c?`style="background:${c}"`:''}>${c?'':'Auto'}</button>`).join('')}<label class="b cg cgx ${own?'on':''}" title="Altro colore" ${own?`style="background:${cur}"`:''}><span>🎨</span><input type="color" class="cpk" data-k="${k}" value="${/^#[0-9a-f]{6}$/i.test(cur||'')?cur:'#5b3a8a'}"></label><button class="cpb" data-${k}="" style="display:none"></button></div>`}
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('cpk'))return;const gr=t.closest('.cgrid'),b=gr&&gr.querySelector('.cpb');if(!b)return;b.dataset[t.dataset.k]=t.value;b.click()});
-function colPop(btn,cur,set){document.querySelectorAll('.colpop').forEach(x=>x.remove());const el=document.createElement('div');el.className='colpop';el.innerHTML=colGrid('cp',c=>(cur||'')===c,cur);document.body.appendChild(el);
+function colPop(btn,cur,set){document.querySelectorAll('.colpop').forEach(x=>x.remove());const el=document.createElement('div');el.className='colpop';el.innerHTML=`<div class="cph"><span>Colore</span><button class="b x" title="Chiudi">✕</button></div>`+colGrid('cp',c=>(cur||'')===c,cur);el.querySelector('.cph .x').onclick=ev=>{ev.stopPropagation();el.remove()};document.body.appendChild(el);
   const r=btn.getBoundingClientRect(),W=Math.min(330,innerWidth-16);el.style.width=W+'px';el.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left))+'px';const h=el.offsetHeight;el.style.top=(r.bottom+h+8<innerHeight?r.bottom+4:Math.max(8,r.top-h-4))+'px';
   el.querySelectorAll('[data-cp]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();set(b.dataset.cp);el.remove()});
   setTimeout(()=>{const off=ev=>{if(!el.isConnected){document.removeEventListener('pointerdown',off,true);return}if(!el.contains(ev.target)){el.remove();document.removeEventListener('pointerdown',off,true)}};document.addEventListener('pointerdown',off,true)},0)}
@@ -8106,7 +8157,7 @@ async function init3d(){
       mFloor:new THREE.MeshStandardMaterial({color:0xd8cfc2,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),mFloorSel:new THREE.MeshStandardMaterial({color:0xf4c79b,roughness:0.9,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),
       mCeil:new THREE.MeshStandardMaterial({color:0xf3f2ee,roughness:0.95,side:THREE.BackSide,emissive:0x7a7977}),
       mLine:new THREE.LineBasicMaterial({color:0x0b6bcb}),mLineSel:new THREE.LineBasicMaterial({color:0xe8590c})};
-    resize3d();theme3d();lum3d();applyQ3();dirty3d=true;fit3d();
+    resize3d();theme3d();lum3d();applyQ3();dirty3d=true;T.auto=1;ctl.addEventListener('start',()=>{if(!TOUR)T.auto=0});fit3d();
     ren.setAnimationLoop(()=>{if(viewMode==='plan')return;build3d();if(TOUR)tourStep();else ctl.update();poolUpd();
       /* v0.10.9.18: si ridisegna solo se la vista si è mossa o il progetto è cambiato (prima 60 volte al secondo anche da fermo) */
       cam.updateMatrixWorld();const k=cam.matrixWorld.elements.join()+cam.projectionMatrix.elements.join()+ren.domElement.width+'x'+ren.domElement.height;if(!T.need&&k===T.ck)return;T.ck=k;T.need=0;ren.render(scene,cam);fpsTick()});
@@ -8204,7 +8255,9 @@ function build3dFloor(){
 /* v0.10.9.17 · punti luce nel 3D: la lampadina si vede sempre, la luce si accende con 🌙 Notte (come SimplyCAD) */
 /* v0.10.11: 3D dei piani impilati. Ogni piano si costruisce nel suo gruppo (a quota 0, così merge3d resta giusto) e poi si alza alla sua quota */
 function build3d(){
-  if(!T||!dirty3d)return;flInit();const c=flCur(),L=fl3dList(),root=T.root||(T.root=T.group);
+  if(!T||!dirty3d)return;
+  /* v0.10.73.1: il 3D aperto prima di disegnare restava sulla vista vuota; ora segue la casa finché non lo giri a mano */
+  if(T.auto&&S.nodes.length){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n of S.nodes){x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)}const sg=[x0,y0,x1,y1].map(v=>Math.round(v/50)).join(',');if(sg!==T.fsg){T.fsg=sg;try{fit3d()}catch(_){}}}flInit();const c=flCur(),L=fl3dList(),root=T.root||(T.root=T.group);
   if(L.length===1&&L[0]===c&&!(c.elev&&last.fl3d!=='cur')){T.group=root;T.flY=0;return build3dFloor()}
   dirty3d=false;{const old=[];root.traverse(o=>{if(o!==root)old.push(o)});for(const o of [...root.children])root.remove(o);const md=new Set();for(const o of old){o.geometry&&o.geometry.dispose();if(o.material&&o.material.userData&&o.material.userData.tmp&&!md.has(o.material)){md.add(o.material);if(o.material._v)o.material._v.dispose();o.material.dispose()}}}
   const LL=[],ord=[...L.filter(f=>f!==c),...L.filter(f=>f===c)];
