@@ -450,7 +450,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.70.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.71</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2131,6 +2131,7 @@ function renderArea(){
   if(sk&&sk.kind==='tile'){
     h+=`<span class="lbl">Posa</span><div class="seg wrap">${Object.entries(POSE).map(([k,v])=>`<button class="b ${sk.posa===k?'on':''}" data-apo="${k}">${v}</button>`).join('')}</div>`;
     if(sk.posa==='correre')h+=`<span class="lbl">Disordine · <b id="v_adis">${sk.dis||0}</b></span><input type="range" min="0" max="100" id="aDis" value="${sk.dis||0}"><button class="b" id="aVar">🎲 Altra variante</button>`;
+    h+=`<span class="lbl">Variazione colore · <b id="v_avc">${+sk.vc||0} %</b></span><div style="display:flex;gap:8px;align-items:center"><input type="range" min="0" max="100" step="5" id="aVc" value="${+sk.vc||0}" style="flex:1"><button class="b" id="aVcR" title="Altra distribuzione delle tonalità">🎲 Rimescola</button></div>`;
     h+=`<div class="row"><div><span class="lbl">Angolo delle file (°)</span><input class="num" id="aAng" inputmode="decimal" value="${fmt(+so.ang||0)}"></div></div>
       <div class="seg wrap"><button class="b ${pick&&pick.k==='start'?'on':''}" id="aStart">📍 Punto di partenza</button><button class="b ${pick&&pick.k==='wall'?'on':''}" id="aWall">📐 Allinea a un muro</button><button class="b" id="aRst">↺ Reimposta</button></div>
       <span class="hint" style="font-size:12px">${so.wall&&so.ox==null?'File allineate al muro scelto, partenza dal suo spigolo':so.ox!=null?'Partenza dal punto scelto'+(so.wall?' · file allineate al muro':''):'Partenza: angolo in alto a sinistra'}</span>`;
@@ -2167,6 +2168,7 @@ function renderArea(){
   el.querySelectorAll('[data-apo]').forEach(b=>b.onclick=()=>{a.skin.posa=b.dataset.apo;upd();renderArea()});
   if($('aDis'))$('aDis').oninput=()=>{a.skin.dis=+$('aDis').value;$('v_adis').textContent=$('aDis').value;upd()};
   if($('aVar'))$('aVar').onclick=()=>{a.skin.seed=(+a.skin.seed||1)+1;upd()};
+  if($('aVc')){$('aVc').oninput=()=>{a.skin.vc=+$('aVc').value;$('v_avc').textContent=a.skin.vc+' %';upd()};$('aVcR').onclick=()=>{a.skin.vs=(+a.skin.vs||1)+1;upd()}}
   if($('aAng'))$('aAng').oninput=()=>{const v=parseFloat($('aAng').value.replace(',','.'));if(!isNaN(v)){a.so={...(a.so||{}),ang:v};upd();refreshQty()}};
   if($('aStart'))$('aStart').onclick=()=>{pick=pick&&pick.k==='start'?null:{k:'start',aid:a.id};renderArea();updBar()};
   if($('aWall'))$('aWall').onclick=()=>{pick=pick&&pick.k==='wall'?null:{k:'wall',aid:a.id};renderArea();updBar()};
@@ -2260,8 +2262,10 @@ let SKREC=[];try{SKREC=JSON.parse(localStorage.getItem(SKREC_KEY)||'[]')}catch(e
 function libSave(){try{localStorage.setItem(SKLIB_KEY,JSON.stringify(SKLIB))}catch(e){}}
 let showSkins=true;
 const FTYPES={tinta:'Tinta (RAL)',smalto:'Smalto',velatura:'Velatura',spugnato:'Spugnato / tampone',stucco:'Stucco veneziano',marmorino:'Marmorino',spatolato:'Spatolato',rigato:'Rigato / graffiato',cemento:'Effetto cemento / resina',sabbiato:'Sabbiato'};
-const POSE={dritta:'Diritta',sf12:'Sfalsata ½',sf13:'Sfalsata ⅓',correre:'A correre',d45:'A 45°'};
-const SFR={dritta:5,sf12:7,sf13:7,correre:5,d45:12};
+const POSE={dritta:'Diritta',sf12:'Sfalsata ½',sf13:'Sfalsata ⅓',correre:'A correre',d45:'A 45°',sp90:'Spina di pesce 90°',un45:'Ungherese 45°',un60:'Ungherese 60°'};
+const SFR={dritta:5,sf12:7,sf13:7,correre:5,d45:12,sp90:10,un45:15,un60:12};
+/* v0.10.71 (Silvio): pose a spina solo per pavimenti (sulle pareti restano le altre) */
+const SPINA={sp90:1,un45:1,un60:1};
 const SKPRE=[
   {kind:'tile',name:'Gres grigio 60×60',gen:'gres',col:'#a7abb0',L:60,W:60,g:2,gcol:'#8c9096',posa:'dritta'},
   {kind:'tile',name:'Gres beige 30×60',gen:'gres',col:'#d8c9ae',L:60,W:30,g:2,gcol:'#b9ab92',posa:'sf12'},
@@ -2322,7 +2326,7 @@ const TCACHE=new Map(),IMGS=new Map();
 function imgOf(url,cb){if(IMGS.has(url))return IMGS.get(url);const im=new Image();im.onload=()=>{TCACHE.clear();try{for(const t of TXC.values())t.dispose();TXC.clear()}catch(e){}dirty3d=true;render();cb&&cb()}; /* v0.10.9.16: anche le texture del 3D si rifanno quando la foto della piastrella è pronta (prima restava il colore medio) */im.src=url;IMGS.set(url,im);return im}
 function tileCanvas(t,variant){
   const L=Math.max(+t.L||1,0.5),W=Math.max(+t.W||1,0.5),k=Math.min(4,256/Math.max(L,W)),w=Math.max(4,Math.round(L*k)),h=Math.max(4,Math.round(W*k));
-  const key=[t.img?t.img.length+t.img.slice(-40):'',t.gen,t.col,w,h,variant||0].join('|');if(TCACHE.has(key))return TCACHE.get(key);
+  const key=[t.img?t.img.length+t.img.slice(-40):'',t.gen,t.col,w,h,variant||0,+t.vc||0].join('|');if(TCACHE.has(key))return TCACHE.get(key);
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),rnd=mulb(hsh(key));const R=(a,b)=>a+rnd()*(b-a);
   x.fillStyle=t.col||'#cccccc';x.fillRect(0,0,w,h);
   if(t.img){const im=imgOf(t.img);if(im.complete&&im.naturalWidth){x.save();if(variant%2){x.translate(w,h);x.rotate(Math.PI)}x.drawImage(im,0,0,w,h);x.restore()}else return c}
@@ -2332,13 +2336,16 @@ function tileCanvas(t,variant){
     for(let v=0;v<3;v++){let px=R(0,w),py=R(0,h),a=R(0,6.28);x.strokeStyle=shade(t.col,-.35);x.globalAlpha=R(.2,.45);x.lineWidth=R(.6,1.6);x.beginPath();x.moveTo(px,py);for(let s=0;s<60;s++){a+=R(-.5,.5);px+=Math.cos(a)*w/30;py+=Math.sin(a)*w/30;x.lineTo(px,py)}x.stroke()}x.globalAlpha=1;grain(x,w,h,6,rnd)}
   else if(t.gen==='legno'){const n=Math.max(6,Math.round(h/2.2));for(let i=0;i<n;i++){const y0=(i+R(0,1))*h/n;x.strokeStyle=shade(t.col,R(-.28,.1));x.globalAlpha=R(.25,.6);x.lineWidth=R(.5,1.6);x.beginPath();x.moveTo(0,y0);let yy=y0;for(let s=1;s<=20;s++){yy+=R(-.4,.4);x.lineTo(s*w/20,yy)}x.stroke()}
     x.globalAlpha=1;for(let i=0;i<2;i++)blob(x,Math.max(w,h),R(0,w),R(0,h),R(h*.3,h*.7),R(h*.2,h*.4),0,shade(t.col,-.25),.35);grain(x,w,h,10,rnd)}
-  TCACHE.set(key,c);if(TCACHE.size>120)TCACHE.delete(TCACHE.keys().next().value);return c;
+  if(variant>=3&&+t.vc>0){const sh=(mulb(variant*7919+11)()*2-1)*(+t.vc/100)*0.45;x.globalAlpha=Math.abs(sh);x.fillStyle=sh>0?'#ffffff':(t.gen==='legno'||t.gen==='cotto'?'#2a1608':'#000000');x.fillRect(0,0,w,h);x.globalAlpha=1}
+  TCACHE.set(key,c);if(TCACHE.size>200)TCACHE.delete(TCACHE.keys().next().value);return c;
 }
 const skColor=s=>!s?null:s.kind==='fin'?s.base:(s.col||'#cccccc');
 /* simulazione della posa sull'area: pezzi veri, interi o tagliati */
 function segX(p,q,r,s2){const d=(q.u-p.u)*(s2.v-r.v)-(q.v-p.v)*(s2.u-r.u);if(Math.abs(d)<1e-9)return false;const t=((r.u-p.u)*(s2.v-r.v)-(r.v-p.v)*(s2.u-r.u))/d,u=((r.u-p.u)*(q.v-p.v)-(r.v-p.v)*(q.u-p.u))/d;return t>=0&&t<=1&&u>=0&&u<=1}
 function pipL(u,v,LP){let ins=false;for(let i=0,j=LP.length-1;i<LP.length;j=i++){const a=LP[i],b=LP[j];if(((a.v>v)!==(b.v>v))&&(u<(b.u-a.u)*(v-a.v)/(b.v-a.v)+a.u))ins=!ins}return ins}
 const LCACHE=new Map();
+/* v0.10.71 (Silvio): Variazione colore = ogni pezzo prende una tonalità a caso (16 varianti), Rimescola cambia sk.vs */
+function vcApply(res,sk){if(!(+sk.vc>0))return;const r=mulb(((+sk.vs||1)*104729)|0);for(const pc of res.pieces)pc.vr=3+Math.floor(r()*16)}
 function tileLayout(a,P,sk){
   const so=a.so||{},N=NM();let ang=(+so.ang||0)*Math.PI/180;
   let O=(so.ox!=null)?{x:so.ox,y:so.oy}:P.reduce((m,q)=>q.x+q.y<m.x+m.y?q:m,P[0]);
@@ -2347,7 +2354,7 @@ function tileLayout(a,P,sk){
       if(f){ang+=Math.atan2(f.B.y-f.A.y,f.B.x-f.A.x);if(so.ox==null)O={x:f.A.x,y:f.A.y}}
       else{ang+=Math.atan2(N[e.b].y-N[e.a].y,N[e.b].x-N[e.a].x);if(so.ox==null)O={x:N[e.a].x,y:N[e.a].y}}}}
   if(sk.posa==='d45')ang+=Math.PI/4;
-  const key=JSON.stringify([P,sk.L,sk.W,sk.g,sk.posa,sk.dis,sk.seed,sk.minp,ang,O]);if(LCACHE.has(key))return LCACHE.get(key);
+  const key=JSON.stringify([P,sk.L,sk.W,sk.g,sk.posa,sk.dis,sk.seed,sk.minp,ang,O,sk.vc,sk.vs]);if(LCACHE.has(key))return LCACHE.get(key);
   const c=Math.cos(ang),s=Math.sin(ang),toL=q=>({u:(q.x-O.x)*c+(q.y-O.y)*s,v:-(q.x-O.x)*s+(q.y-O.y)*c}),toWd=(u,v)=>({x:O.x+u*c-v*s,y:O.y+u*s+v*c});
   const LP=P.map(toL);let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const q of LP){u0=Math.min(u0,q.u);u1=Math.max(u1,q.u);v0=Math.min(v0,q.v);v1=Math.max(v1,q.v)}
   const L=Math.max(+sk.L||1,0.5),W=Math.max(+sk.W||1,0.5),gj=(+sk.g||0)/10,pu=L+gj,pv=W+gj,rnd=mulb((+sk.seed||1)*7919);
@@ -2360,6 +2367,27 @@ function tileLayout(a,P,sk){
     if(!hit)for(let i=0,j=LP.length-1;i<LP.length&&!hit;j=i++)for(let k=0;k<4;k++)if(segX(LP[j],LP[i],C[k],C[(k+1)%4])){hit=true;break}
     if(!hit)return;let whole=inn===4;if(whole)for(const q of LP)if(q.u>ua+0.01&&q.u<ub-0.01&&q.v>vA+0.01&&q.v<vB-0.01){whole=false;break}
     whole?res.whole++:res.cut++;res.pieces.push({c:C.map(q=>toWd(q.u,q.v)),len:ub-ua,cut:!whole,vr})};
+  /* v0.10.71 · spina di pesce 90° e ungherese 45°/60°: listelli L×W (L = lato lungo), asse della spina lungo la direzione della posa */
+  if(SPINA[sk.posa]){const quad=(C,vr)=>{let inn=0;for(const q of C)if(pipL(q.u,q.v,LP))inn++;let hit=inn>0,vin=false;for(const q of LP)if(pipL(q.u,q.v,C)){vin=true;hit=true;break}
+      if(!hit)for(let i=0,j=LP.length-1;i<LP.length&&!hit;j=i++)for(let k=0;k<4;k++)if(segX(LP[j],LP[i],C[k],C[(k+1)%4])){hit=true;break}
+      if(!hit)return;const whole=inn===4&&!vin;whole?res.whole++:res.cut++;
+      let D=C;if(gj>0){const e1={u:C[1].u-C[0].u,v:C[1].v-C[0].v},e3={u:C[3].u-C[0].u,v:C[3].v-C[0].v},l1=Math.hypot(e1.u,e1.v)||1,l3=Math.hypot(e3.u,e3.v)||1,a1=gj/2/l1,a3=gj/2/l3;
+        const P0={u:C[0].u+e1.u*a1+e3.u*a3,v:C[0].v+e1.v*a1+e3.v*a3},k1=1-2*a1,k3=1-2*a3;D=[P0,{u:P0.u+e1.u*k1,v:P0.v+e1.v*k1},{u:P0.u+e1.u*k1+e3.u*k3,v:P0.v+e1.v*k1+e3.v*k3},{u:P0.u+e3.u*k3,v:P0.v+e3.v*k3}]}
+      res.pieces.push({c:D.map(q=>toWd(q.u,q.v)),len:L,cut:!whole,vr})};
+    const Lg=Math.max(L,W),Wd=Math.min(L,W);let n=0;const LIM=12000;
+    if(sk.posa==='sp90'){/* nel piano X,Y i listelli sono orizzontali e verticali (reticolo (W,W),(L,-L), verticale spostato di -W); poi ruotati di 45° */
+      const r2=Math.SQRT1_2,toU=(X,Y)=>({u:(X+Y)*r2,v:(Y-X)*r2});let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
+      for(const q of LP){const X=(q.u-q.v)*r2,Y=(q.u+q.v)*r2;X0=Math.min(X0,X);X1=Math.max(X1,X);Y0=Math.min(Y0,Y);Y1=Math.max(Y1,Y)}
+      const j0=Math.floor((X0-Y1)/(2*Lg))-2,j1=Math.ceil((X1-Y0)/(2*Lg))+2;
+      for(let j=j0;j<=j1&&n<LIM;j++){const i0b=Math.floor((Math.max(X0-j*Lg,Y0+j*Lg)-Lg-Wd)/Wd)-1,i1b=Math.ceil((Math.min(X1-j*Lg,Y1+j*Lg)+Wd)/Wd)+1;
+        for(let i=i0b;i<=i1b&&n<LIM;i++){const X=i*Wd+j*Lg,Y=i*Wd-j*Lg;if(X>X1+Wd||X+Lg<X0-Wd||Y>Y1+Lg||Y+Lg<Y0-Lg)continue;n++;
+          quad([toU(X,Y),toU(X+Lg,Y),toU(X+Lg,Y+Wd),toU(X,Y+Wd)],Math.floor(rnd()*3));
+          quad([toU(X-Wd,Y),toU(X-Wd,Y+Lg),toU(X,Y+Lg),toU(X,Y)],Math.floor(rnd()*3))}}}
+    else{const th=(sk.posa==='un60'?60:45)*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th),H=Lg*sn,pu2=Wd/sn,r0=Math.floor(v0/(2*H))-1,r1=Math.ceil(v1/(2*H))+1,k0=Math.floor((u0-Lg*cs)/pu2)-1,k1=Math.ceil(u1/pu2)+1;
+      for(let r=r0;r<=r1&&n<LIM;r++){const vc=r*2*H;for(let k=k0;k<=k1&&n<LIM;k++){const ua=k*pu2;n++;
+        quad([{u:ua,v:vc},{u:ua+Lg*cs,v:vc+H},{u:ua+Lg*cs+pu2,v:vc+H},{u:ua+pu2,v:vc}],Math.floor(rnd()*3));
+        quad([{u:ua,v:vc},{u:ua+Lg*cs,v:vc-H},{u:ua+Lg*cs+pu2,v:vc-H},{u:ua+pu2,v:vc}],Math.floor(rnd()*3))}}}
+    if(n>=LIM)res.too=true;vcApply(res,sk);LCACHE.set(key,res);if(LCACHE.size>60)LCACHE.delete(LCACHE.keys().next().value);return res}
   let carry=null;
   for(let i=i0;i<=i1;i++){const vA=i*pv,vB=vA+W,sp=rowSpan(vA,vB);if(!sp){continue}
     if(sk.posa==='correre'){
@@ -2372,7 +2400,7 @@ function tileLayout(a,P,sk){
       for(let k=Math.floor((sp[0]-off)/pu)-1;k<=Math.ceil((sp[1]-off)/pu);k++){const ua=off+k*pu;add(ua,ua+L,vA,vB,m(k+i,3))}
     }
   }
-  LCACHE.set(key,res);if(LCACHE.size>60)LCACHE.delete(LCACHE.keys().next().value);return res;
+  vcApply(res,sk);LCACHE.set(key,res);if(LCACHE.size>60)LCACHE.delete(LCACHE.keys().next().value);return res;
 }
 /* faccia del muro rivolta verso il poligono dell'area */
 function faceToward(e,P){const p=geom()[e.id];if(!p)return null;let cx=0,cy=0;P.forEach(q=>{cx+=q.x;cy+=q.y});cx/=P.length;cy/=P.length;
@@ -2445,7 +2473,7 @@ function thumb(sk,w,h){const c=document.createElement('canvas');c.width=w;c.heig
   if(sk.kind==='fin'){x.fillStyle=x.createPattern(finCanvas(sk),'repeat');x.save();x.scale(.35,.35);x.fillRect(0,0,w/.35,h/.35);x.restore()}
   else{const L=+sk.L,W=+sk.W,gj=(+sk.g||0)/10,sc=Math.min(w/(L*2.2+gj*2),h/(W*3+gj*3),6),k=Math.max(sc,.15);x.fillStyle=sk.gcol||'#999';x.fillRect(0,0,w,h);
     for(let r=-1;r<h/((W+gj)*k)+1;r++){const off=sk.posa==='sf12'?(r%2)*(L+gj)/2:sk.posa==='sf13'?(((r%3)+3)%3)*(L+gj)/3:sk.posa==='correre'?((r*0.37)%1)*(L+gj):0;
-      for(let q=-1;q<w/((L+gj)*k)+1;q++){const t=tileCanvas(sk,(q+r+9)%3);x.drawImage(t,(q*(L+gj)+off)*k,r*(W+gj)*k,L*k,W*k)}}}
+      for(let q=-1;q<w/((L+gj)*k)+1;q++){const t=tileCanvas(sk,+sk.vc>0?3+(((q*7+r*13+(+sk.vs||1)*31)%16)+16)%16:(q+r+9)%3);x.drawImage(t,(q*(L+gj)+off)*k,r*(W+gj)*k,L*k,W*k)}}}
   return c.toDataURL()}
 function skDesc(s){return s.kind==='fin'?(FTYPES[s.ft]||''):`${fmt(+s.L)}×${fmt(+s.W)} cm · fuga ${fmt(+s.g||0)} mm · ${POSE[s.posa]||''}${s.img?' · foto':''}`}
 function renderLib(){
@@ -2469,6 +2497,7 @@ function renderLib(){
       if(PH)h+=`<span class="hint" style="font-size:12px">Tocca due angoli opposti di UNA piastrella</span><canvas id="phC" style="width:100%;border-radius:8px;touch-action:none"></canvas><div class="seg"><button class="b" id="phOk" ${PH.pts.length===2?'':'disabled'}>✂ Ritaglia</button><button class="b" id="phNo">Annulla</button></div>`;
       h+=`<span class="lbl">Posa</span><div class="seg wrap">${Object.entries(POSE).map(([k,v])=>`<button class="b ${e.posa===k?'on':''}" data-po="${k}">${v}</button>`).join('')}</div>`;
       if(e.posa==='correre')h+=`<span class="lbl">Disordine · <b id="v_dis">${e.dis||0}</b></span><input type="range" min="0" max="100" data-rg="dis" value="${e.dis||0}"><button class="b" id="eVar">🎲 Altra variante</button><div class="row"><div><span class="lbl">Avviso pezzi più corti di (cm, 0 = no)</span><input class="num" data-n="minp" inputmode="decimal" value="${fmt(+e.minp||0)}"></div></div>`;
+      h+=`<span class="lbl">Variazione colore · <b id="v_evc">${+e.vc||0} %</b></span><div style="display:flex;gap:8px;align-items:center"><input type="range" min="0" max="100" step="5" id="eVc" value="${+e.vc||0}" style="flex:1"><button class="b" id="eVcR" title="Altra distribuzione delle tonalità">🎲 Rimescola</button></div>`;
       h+=`<div class="row"><div><span class="lbl">Sfrido % (vuoto = ${SFR[e.posa]||5})</span><input class="num" data-n="sfr" inputmode="decimal" value="${e.sfr!=null&&e.sfr!==''?fmt(+e.sfr):''}"></div></div>`;
     }
     h+=`<div class="row"><div><span class="lbl">Codice</span><input class="txt" id="eCode" value="${esc(e.code||'')}"></div><div><span class="lbl">Prezzo €/m²</span><input class="num" data-n="price" inputmode="decimal" value="${+e.price?fmt(+e.price):''}"></div></div>`;
@@ -2495,6 +2524,7 @@ function renderLib(){
   if($('eFt'))$('eFt').onchange=()=>{e.ft=$('eFt').value;prev()};
   bindCol(el,e,prev);
   if($('eVar'))$('eVar').onclick=()=>{e.seed=(+e.seed||1)+1;prev()};
+  if($('eVc')){$('eVc').oninput=()=>{e.vc=+$('eVc').value;$('v_evc').textContent=e.vc+' %';prev()};$('eVcR').onclick=()=>{e.vs=(+e.vs||1)+1;prev()}}
   if($('ePh')){$('ePh').onclick=()=>$('ePhF').click();$('ePhF').onchange=()=>{const f=$('ePhF').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{PH={im,pts:[]};renderLib()};im.src=rd.result};rd.readAsDataURL(f)}}
   if($('eNoPh'))$('eNoPh').onclick=()=>{e.img=null;renderLib()};
   if(PH){bindCrop(e);setTimeout(()=>{const c=$('phC');if(c)c.scrollIntoView({block:'center'})},30)}
@@ -4247,8 +4277,9 @@ function renderWA(){
     h+=`<span class="hint" style="font-size:12px">Sta sotto pittura e rivestimento: disegnali sopra come sempre, nel 3D vanno sul filo della controparete. In pianta si vede tratteggiata; se parte da terra toglie superficie al locale e al pavimento.</span>`}
   if(w.type!=='cp')  h+=`<span class="lbl">Skin</span><div class="skrow">${sk?`<img src="${thumb(sk,44,44)}">`:`<span class="noimg" style="background:${w.color}"></span>`}<span>${sk?esc(sk.name)+`<small>${esc(skDesc(sk))}</small>`:'Nessuna skin<small>colore semplice</small>'}</span><button class="b" id="wSk">Cambia…</button>${sk?'<button class="b" id="wSkX">Togli</button>':''}</div>`;
   if(sk&&sk.kind==='tile'){
-    h+=`<span class="lbl">Posa</span><div class="seg wrap">${Object.entries(POSE).map(([k,v])=>`<button class="b ${sk.posa===k?'on':''}" data-wpo="${k}">${v}</button>`).join('')}</div>`;
+    h+=`<span class="lbl">Posa</span><div class="seg wrap">${Object.entries(POSE).filter(([k])=>!SPINA[k]).map(([k,v])=>`<button class="b ${sk.posa===k?'on':''}" data-wpo="${k}">${v}</button>`).join('')}</div>`;
     if(sk.posa==='correre')h+=`<span class="lbl">Disordine · <b id="v_wdis">${sk.dis||0}</b></span><input type="range" min="0" max="100" id="wDis" value="${sk.dis||0}"><button class="b" id="wVar">🎲 Altra variante</button>`;
+    h+=`<span class="lbl">Variazione colore · <b id="v_wvc">${+sk.vc||0} %</b></span><div style="display:flex;gap:8px;align-items:center"><input type="range" min="0" max="100" step="5" id="wVc" value="${+sk.vc||0}" style="flex:1"><button class="b" id="wVcR" title="Altra distribuzione delle tonalità">🎲 Rimescola</button></div>`;
     h+=`<span class="lbl">File</span><div class="seg"><button class="b ${w.dir!=='v'?'on':''}" data-wdir="h">⇔ Orizzontali</button><button class="b ${w.dir==='v'?'on':''}" data-wdir="v">⇕ Verticali</button></div>`;
     h+=`<span class="lbl">Partenza dall'angolo · ${STN2[w.st||'bl']}</span><div class="seg">${['tl','tr','bl','br'].map(k=>`<button class="b ${(w.st||'bl')===k?'on':''}" data-wst="${k}" title="${STN2[k]}">${STC[k]}</button>`).join('')}</div>`}
   if(!sk)h+=`<div class="sw">${COLS.map(c=>`<button style="background:${c}" class="${w.color===c?'on':''}" data-wcol="${c}"></button>`).join('')}<input type="color" id="wCol" value="${w.color||'#cccccc'}" title="Altro colore"></div>`;
@@ -4277,6 +4308,7 @@ function renderWA(){
   el.querySelectorAll('[data-wpo]').forEach(b=>b.onclick=()=>{w.skin.posa=b.dataset.wpo;upd();renderWA()});
   if($('wDis'))$('wDis').oninput=()=>{w.skin.dis=+$('wDis').value;$('v_wdis').textContent=$('wDis').value;upd()};
   if($('wVar'))$('wVar').onclick=()=>{w.skin.seed=(+w.skin.seed||1)+1;upd()};
+  if($('wVc')){$('wVc').oninput=()=>{w.skin.vc=+$('wVc').value;$('v_wvc').textContent=w.skin.vc+' %';upd()};$('wVcR').onclick=()=>{w.skin.vs=(+w.skin.vs||1)+1;upd()}}
   el.querySelectorAll('[data-wdir]').forEach(b=>b.onclick=()=>{w.dir=b.dataset.wdir;upd();renderWA()});
   el.querySelectorAll('[data-wst]').forEach(b=>b.onclick=()=>{w.st=b.dataset.wst;upd();renderWA()});
   el.querySelectorAll('[data-wcol]').forEach(b=>b.onclick=()=>{w.color=b.dataset.wcol;upd();renderWA()});
@@ -7430,7 +7462,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.70.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.71',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
