@@ -485,7 +485,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.74</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.75</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -579,6 +579,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   <button class="b" id="bSave">💾 Salva <small id="bSaveT">Ctrl+S</small></button>
   <button class="b" id="bSaveAs">💾 Salva con nome… <small>cartella, Drive</small></button>
   <button class="b" id="bShare">📤 Condividi <small>Drive, e-mail…</small></button>
+  <button class="b" id="bBk">↺ Copie automatiche <small>torna a una copia</small></button>
   <button class="b" id="bDp">📋 Dati progetto <small>committente, immobile, catasto</small></button>
   <div class="mg">Rilievo</div>
   <button class="b" id="bSv">📱 Rilievo da misure <small>schizzo, misure, diagonali · telefono</small></button>
@@ -759,7 +760,7 @@ let selA=new Set();
 
 const NM=()=>{const m={};for(const n of S.nodes)m[n.id]=n;return m};
 const edgeById=id=>S.edges.find(e=>e.id===id);
-function save(){try{localStorage.setItem(LS,JSON.stringify({S,last,ortho,viewMode,dark}))}catch(e){}}
+function save(){window.BKD=1;try{localStorage.setItem(LS,JSON.stringify({S,last,ortho,viewMode,dark}))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.S){S=d.S;setTimeout(flBtn,0);last=d.last||last;if(!last.chC30){last.chC30=1;if(last.chC==='in')last.chC='out'}if(!last.bub42){last.bub42=1;last.lsm='kp'}ortho=d.ortho!==false;viewMode=d.viewMode||viewMode;dark=!!d.dark;return true}}catch(e){}return false}
 let UNDOIN=0;
 function pushUndo(){undo.push(JSON.stringify(S));if(undo.length>150)undo.shift();redo=[]}
@@ -5727,6 +5728,49 @@ function openDcf(){flInit();calcBegin('dcf',{});const o=dcOpts();P.fz=o.fz;P.all
   el.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{const{b:bl,r}=rows[+b.dataset.dc];slPick(b,Object.entries(DCATN).map(([k,t])=>({v:k,t,on:k===r.c})),x=>{const v=x&&typeof x==='object'?x.v:x;if(!DCATN[v])return;pushUndo();flWith(bl.f,()=>fzRun(()=>{const RM=rooms();RM.forEach(x=>x._others=RM);const rm=RM.find(x=>rmKey(x)===r.k);if(rm){const ri=rmInfo(rm,true);if(v===dcDef(rmDest(rm)))delete ri.dc;else ri.dc=v}},{fz:P.fz,pr:true}));changed();openDcf()})});
   $('dcDl').onclick=()=>{const X=dcDxf(o);if(X.Lo.empty){flash('Niente da disegnare');return}if(!X.Lo.ok){flash('Non entra nel riquadro: prova A3, 1:500 o un piano alla volta');return}
     const hb=dpBase(),fn=(hb?hb+'_':'')+'Planimetria_DOCFA_'+o.fmt+'_1-'+o.sc+'.dxf',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([X.txt],{type:'application/dxf'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);window.DCFLAST={fn,txt:X.txt};flash('Planimetria scaricata: '+fn)}}
+
+/* ===== v0.10.75 · COPIE AUTOMATICHE (idea SimplyCAD 2, Silvio 13/12/2026: «nel dispositivo + cartella a scelta»).
+   Ogni 10 minuti, se il disegno è cambiato, una copia nel database del browser (IndexedDB 'solutioncad_bk', ultime 30);
+   copia anche prima di Nuovo, Apri file (aggiunta), Torna a una copia e quando l'app va in secondo piano (al massimo ogni 2 min).
+   Se è stata scelta una cartella (showDirectoryPicker, Chrome Android 132+, Chromebook, PC) ogni copia va anche lì come
+   file .json; il permesso si chiede solo con un tocco: se Chrome lo ha tolto, la finestra mostra «Riattiva». ===== */
+const BKN=30,BKMIN=10;let BKT=0,BKDIR=null,BKDOK=false;window.BKD=0;
+const bkDb=()=>new Promise((ok,ko)=>{const r=indexedDB.open('solutioncad_bk',1);r.onupgradeneeded=()=>{r.result.createObjectStore('c',{keyPath:'id',autoIncrement:true});r.result.createObjectStore('k')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const bkReq=(st,mode,fn)=>bkDb().then(db=>new Promise((ok,ko)=>{const t=db.transaction(st,mode),q=fn(t.objectStore(st));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)}));
+const bkList=()=>bkReq('c','readonly',o=>o.getAll()).then(L=>(L||[]).sort((a,b)=>b.t-a.t)).catch(()=>[]);
+const bkWalls=S0=>(S0.edges||[]).filter(e=>e.kind==='wall'&&!e.imp).length+((S0.floors||[]).reduce((s,f)=>s+((f.d&&f.d.edges)||[]).filter(e=>e.kind==='wall'&&!e.imp).length,0));
+function bkStamp(t){const d=new Date(t),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}`}
+async function bkPut(why){try{if(!pjHas())return false;const txt=JSON.stringify({app:'Solution CAD',ver:pjVer(),S}),n0=bkWalls(S),nm0=last.fname||'';const L=await bkList();if(L[0]&&L[0].txt===txt){BKT=Date.now();window.BKD=0;return false}
+    const c={t:Date.now(),why:why||'automatica',nm:nm0,n:n0,txt};await bkReq('c','readwrite',o=>o.add(c));BKT=c.t;window.BKD=0;
+    const old=(await bkList()).slice(BKN);if(old.length)await bkReq('c','readwrite',o=>{old.forEach(x=>o.delete(x.id));return null});
+    await bkFolder(c);return true}catch(e){return false}}
+const pjVer=()=>(($('brV')||{}).textContent||'').replace(/^v\s*/,'');
+async function bkFolder(c){if(!BKDIR)return;try{if(BKDIR.queryPermission&&(await BKDIR.queryPermission({mode:'readwrite'}))!=='granted'){BKDOK=false;return}BKDOK=true;
+    const fn=`Copia_${bkStamp(c.t)}_${(c.nm||'progetto').replace(/[^\w\-]+/g,'_').slice(0,40)}.json`,fh=await BKDIR.getFileHandle(fn,{create:true}),w=await fh.createWritable();await w.write(c.txt);await w.close()}catch(e){BKDOK=false}}
+async function bkDirLoad(){try{BKDIR=await bkReq('k','readonly',o=>o.get('dir'))||null;if(BKDIR&&BKDIR.queryPermission)BKDOK=(await BKDIR.queryPermission({mode:'readwrite'}))==='granted'}catch(e){BKDIR=null}}
+async function bkDirPick(){if(!window.showDirectoryPicker||INFR){flash('Questo browser non permette di scegliere una cartella: le copie restano nel dispositivo');return}
+  try{const d=await window.showDirectoryPicker({id:'scad-copie',mode:'readwrite'});BKDIR=d;BKDOK=true;await bkReq('k','readwrite',o=>o.put(d,'dir'));const L=await bkList();if(L[0])await bkFolder(L[0]);flash('Le copie vanno anche nella cartella «'+d.name+'»')}catch(e){if(!(e&&e.name==='AbortError'))flash('Cartella non disponibile: le copie restano nel dispositivo')}}
+async function bkDirAgain(){if(!BKDIR)return bkDirPick();try{BKDOK=(await BKDIR.requestPermission({mode:'readwrite'}))==='granted';if(BKDOK){const L=await bkList();if(L[0])await bkFolder(L[0])}}catch(e){BKDOK=false}openBk()}
+async function bkDirOff(){BKDIR=null;BKDOK=false;try{await bkReq('k','readwrite',o=>o.delete('dir'))}catch(e){}openBk()}
+async function bkBack(id){const L=await bkList(),c=L.find(x=>x.id===id);if(!c)return;let d;try{d=JSON.parse(c.txt)}catch(e){flash('Copia rovinata');return}if(!d.S||!Array.isArray(d.S.nodes)){flash('Copia rovinata');return}
+  await bkPut('prima di tornare a una copia');pushUndo();S=d.S;if(!S.areas)S.areas=[];sel.clear();selA.clear();dirty3d=true;changed();fit();fit3d();closePanel(true);
+  const dt=new Date(c.t);flash(`Tornato alla copia del ${dt.toLocaleDateString('it-IT')} ${dt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})} · il disegno di prima è tra le copie`,6000)}
+async function openBk(){flInit();calcBegin('bk',{});const L=await bkList(),now=Date.now();P.arm=P.arm||null;
+  const ago=t=>{const m=Math.round((now-t)/60000);return m<1?'adesso':m<60?m+' min fa':m<1440?Math.floor(m/60)+' h fa':Math.floor(m/1440)+' g fa'};
+  let h=`<span class="lbl">COPIE NEL DISPOSITIVO · ultime ${BKN}, ogni ${BKMIN} minuti se cambi qualcosa</span>`;
+  h+=L.length?'<table>'+L.map(c=>{const d=new Date(c.t),on=P.arm===c.id;return`<tr><td>${d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})} <b>${d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</b><br><small style="opacity:.7">${esc(ago(c.t))} · ${esc(c.why)}${c.nm?' · '+esc(c.nm):''}</small></td><td class="q">${c.n} muri</td><td class="q"><button class="b ${on?'on':''}" data-bk="${c.id}" style="height:34px;padding:0 10px">${on?'Conferma':'Torna'}</button></td></tr>`}).join('')+'</table>'
+    :'<div class="hint" style="font-size:12px">Ancora nessuna copia: la prima arriva dopo le prime modifiche.</div>';
+  h+=`<span class="lbl">CARTELLA</span>`;
+  if(!BKDIR)h+=`<div class="hint" style="font-size:12px">Nessuna: le copie stanno solo in questo dispositivo. Una cartella le protegge anche se il tablet si rompe o cancelli i dati del sito.</div><div class="seg"><button class="b" id="bkDir">📁 Scegli una cartella</button></div>`;
+  else h+=`<div class="hint" style="font-size:12px">«${esc(BKDIR.name)}» ${BKDOK?'· attiva':'· <b style="color:#b42318">Chrome chiede di nuovo il permesso</b>'}</div><div class="seg">${BKDOK?'':'<button class="b on" id="bkAgain">Riattiva</button>'}<button class="b" id="bkDir">📁 Cambia</button><button class="b" id="bkOff">Togli</button></div>`;
+  const el=calcPanel('bk','↺ Copie automatiche',h,'<button class="b" id="bkNow">＋ Copia adesso</button>');
+  el.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const id=+b.dataset.bk;if(P.arm===id){P.arm=null;bkBack(id)}else{P.arm=id;openBk()}});
+  if($('bkDir'))$('bkDir').onclick=async()=>{await bkDirPick();openBk()};if($('bkAgain'))$('bkAgain').onclick=bkDirAgain;if($('bkOff'))$('bkOff').onclick=bkDirOff;
+  $('bkNow').onclick=async()=>{const r=await bkPut('a mano');flash(r?'Copia fatta':'Niente di nuovo da copiare');openBk()}}
+$('bBk').onclick=()=>{closeDD();openBk()};
+bkDirLoad();bkList().then(L=>{BKT=L[0]?L[0].t:0});
+setInterval(()=>{if(window.BKD&&Date.now()-BKT>=BKMIN*60000)bkPut('automatica')},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&window.BKD&&Date.now()-BKT>120000)bkPut('app chiusa o in secondo piano')});
 /* --- Analisi metrica: locali e muri --- */
 function ametFloor(){const RM=rooms(),O=verOpts();RM.forEach(r=>r._others=RM);
   const loc=RM.map(rm=>{const h=rmHu(rm),W=rmWin(rm,RM,O.st);return{n:rm.name,d:RDEST[rmDest(rm)]?.n||'',A:rm.area,per:rm.per,h,V:rm.area*h/100,sf:W.sf}});
@@ -7454,7 +7498,7 @@ $('bSDel').onclick=()=>delStair();$('bSDesel').onclick=()=>{if(P&&P.mode==='stai
 $('bADesel').onclick=()=>{if(P&&P.mode==='area')closePanel(true);selA.clear();addMode=false;dirty3d=true;render();updBar()};
 $('bDesel').onclick=()=>{if(KP)kpClose();sel.clear();addMode=false;dirty3d=true;render();updBar()};
 let newArm=0;$('bDp').onclick=()=>{closeDD();openDp()};
-$('bNew').onclick=()=>{if(S.edges.length&&Date.now()-newArm>4000){newArm=Date.now();$('bNew').textContent='Tocca di nuovo per cancellare';setTimeout(()=>$('bNew').textContent='Nuovo',4000);return}newArm=0;$('bNew').textContent='Nuovo';FH=null;last.fname=null;saveLbl();pushUndo();S={nodes:[],edges:[],nid:1,eid:1,areas:[],aid:1,ops:[],oid:1,wa:[],wid:1};sel.clear();selA.clear();draw=null;changed();fit();fit3d();$('menu').classList.remove('show')};
+$('bNew').onclick=()=>{if(S.edges.length&&Date.now()-newArm>4000){newArm=Date.now();$('bNew').textContent='Tocca di nuovo per cancellare';setTimeout(()=>$('bNew').textContent='Nuovo',4000);return}newArm=0;$('bNew').textContent='Nuovo';bkPut('prima di Nuovo');FH=null;last.fname=null;saveLbl();pushUndo();S={nodes:[],edges:[],nid:1,eid:1,areas:[],aid:1,ops:[],oid:1,wa:[],wid:1};sel.clear();selA.clear();draw=null;changed();fit();fit3d();$('menu').classList.remove('show')};
 let DL=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>DL=d).catch(()=>{})}catch(e){}
 /* v0.10.7.4 · salvataggio: «Salva con nome» apre la finestra del sistema (cartella, Google Drive su Android/Chromebook o Drive per desktop su PC/Mac);
    «Salva» riscrive lo stesso file; dove il browser non lo permette (pagina dentro Claude, Safari, Firefox) si usa Condividi o lo scaricamento */
@@ -7668,7 +7712,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.74',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.75',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -8128,7 +8172,7 @@ function pjMerge(I,CI){const cl=x=>JSON.parse(JSON.stringify(x)),A=k=>Array.isAr
   add('nodes',nodes.filter(n=>[...nm.values()].includes(n.id)));add('edges',E);add('ops',O);add('wa',W);add('areas',areas);add('dims',D);add('txts',txts);add('lights',lights);add('stairs',stairs);add('roofs',roofs);add('cals',cals);add('vims',vims);
   return{n:E.filter(e=>e.kind==='wall').length,fl:Array.isArray(I.floors)?I.floors.length:1}}
 async function loadPj(f){try{let d=JSON.parse(await f.text());if(!d.S&&Array.isArray(d.walls)){const r=scImport(d);d={S:r.S};setTimeout(()=>scReport(r.rep),300)}if(!d.S||!Array.isArray(d.S.nodes))throw 0;
-  if(pjHas()){pushUndo();const r=pjMerge(d.S,d.CI);if(!S.areas)S.areas=[];sel.clear();selA.clear();dirty3d=true;changed();fit();fit3d();const nmF=String(f.name||'file').replace(/\.json$/i,'');
+  if(pjHas()){bkPut('prima di Apri file');pushUndo();const r=pjMerge(d.S,d.CI);if(!S.areas)S.areas=[];sel.clear();selA.clear();dirty3d=true;changed();fit();fit3d();const nmF=String(f.name||'file').replace(/\.json$/i,'');
     flash(`«${nmF}» aggiunto accanto al disegno (${r.n} muri)${r.fl>1?' · solo il piano che era attivo nel file':''} · ↶ Annulla lo toglie · per aprirlo da solo premi prima Nuovo`,6000);return 'merge'}
   pushUndo();S=d.S;if(d.CI)for(const[k,v]of Object.entries(d.CI))calPut(k,v);if(!S.areas)S.areas=[];sel.clear();selA.clear();changed();fit();fit3d();return true}catch(e){flash('File non valido: non è un progetto Solution CAD o SimplyCAD');return false}}
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const r=await loadPj(f);if(r==='merge'){$('file').value='';return}if(r){FH=null;last.fname=f.name.replace(/\.json$/i,'');save()}saveLbl();$('file').value=''};
