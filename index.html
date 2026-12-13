@@ -485,7 +485,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.73.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.74</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -588,6 +588,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   <input type="file" id="calFile" accept="image/*" style="display:none"><input type="file" id="calPdf" accept="application/pdf,.pdf" style="display:none">
   <div class="mg">Stampa</div>
   <button class="b" id="bPrint">🖨 Tavole e stampa <small>set di tavole, cartiglio, PDF</small></button>
+  <button class="b" id="bDcf">🏛 Planimetria catastale <small>DOCFA, DXF</small></button>
 </div>
 <div id="mCal" class="dd">
   <div class="mg">Verifiche</div>
@@ -5612,7 +5613,7 @@ function rmLordo(rm,RM){const N=NM(),poly=rm.net,n=poly.length;if(!rm.sides||rm.
     if(e&&e.kind==='wall'&&!OPEN_AIR(rmDest(rm))){const th=+e.th||0,o=RM.find(r=>r!==rm&&r.edges.includes(e.id)),od=o?rmDest(o):'',og=o?RDEST[od]?.g:null;d=!o||OPEN_AIR(od)?Math.min(th,50):og==='out'?Math.min(th/2,25):Math.min(th,50)/2}
     let nout={x:t.y,y:-t.x};const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;if(pip(mx+nout.x,my+nout.y,poly))nout={x:-nout.x,y:-nout.y};lines.push({p:{x:a.x+nout.x*d,y:a.y+nout.y*d},t,d,a})}
   const out=lines.map((ln,k)=>{const pr=lines[(k-1+n)%n];const q=inter(pr.p,pr.t,ln.p,ln.t);return q&&Math.hypot(q.x-ln.a.x,q.y-ln.a.y)<=Math.max(pr.d,ln.d)*4+5?q:ln.p});
-  const Ag=Math.abs(shoe(out))/10000,An=Math.abs(shoe(poly))/10000;return{A:rm.area+(Ag-An),w:Ag-An}}
+  const Ag=Math.abs(shoe(out))/10000,An=Math.abs(shoe(poly))/10000;return{A:rm.area+(Ag-An),w:Ag-An,P:out}}
 function scmFloor(){const RM=rooms();RM.forEach(r=>r._others=RM);return RM.map(rm=>{const d=rmDest(rm),L=rmLordo(rm,RM);return{rm,d,g:RDEST[d]?.g||'?',L:L.A,net:rm.area}})}
 function scmAll(all){const L=all?flSorted():[flCur()],rows=[];for(const f of L){for(const x of flWith(f,scmFloor))rows.push({...x,fl:f.name})}
   const pri=rows.filter(x=>['ab','acc','?'].includes(x.g)),Sp=pri.reduce((s,x)=>s+x.L,0);let Spe=0,Sg=0;const R=[];
@@ -5635,6 +5636,97 @@ function openScm(){flInit();calcBegin('scm',{all:false});const all=!!P.all,X=scm
   const el=calcPanel('scm','🏠 Superficie commerciale',h,'<button class="b" id="scCsv">⬇ CSV</button>');
   el.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{P.all=b.dataset.sa==='1';openScm()});
   $('scCsv').onclick=()=>csvDl('Superficie_commerciale.csv',[['Piano','Locale','Destinazione','Superficie lorda m²','Coefficiente','Superficie commerciale m²'],...X.R.map(r=>[r.x.fl,r.x.rm.name,RDEST[r.x.d]?.n||'(da assegnare)',r.x.L,Math.round(r.k*1000)/1000,r.c]),[],['','Totale','','','',X.tot],['','Totale arrotondato','','','',Math.round(X.tot)]])}
+
+/* ===== v0.10.74 · PLANIMETRIA CATASTALE per DOCFA (Silvio 13/12/2026, simulazione immagini/v0.10.74_sim/docfa.png).
+   File › 🏛 Planimetria catastale: foglio A4/A3, scala 1:100/1:200/1:500, fase, piani; elenco dei locali con la categoria
+   DOCFA proposta dalla Destinazione (correggibile qui, salvata in S.rmi[].dc). Esce un DXF R12 in metri (1 unità = 1 m,
+   angolo in basso a sinistra del riquadro in 0,0, riquadro verticale 19,5×23,5 cm A4 / 26×40,5 cm A3 in scala):
+   muri pieni (SOLID) interrotti dalle aperture, finestre con tre linee, linee, nomi e altezze dei locali, piano, Nord;
+   layer Docfa_Poligoni (spento) con un contorno chiuso per locale sulla superficie lorda DPR 138/98, colore = categoria. ===== */
+const DCATN={A:'A · vani principali e accessori diretti',A2:'A2 · accessori diretti (C/1, C/6)',B:'B · accessori indiretti comunicanti',C:'C · accessori indiretti non comunicanti',D:'D · balconi e simili comunicanti',E:'E · balconi e simili non comunicanti',F:'F · aree scoperte esclusive',G:'G · non rilevanti',X:'Escluso (non disegnato)'};
+const DCATC={A:1,A2:8,B:2,C:3,D:4,E:5,F:6,G:7},DCATK={A:'#d33',A2:'#888',B:'#c90',C:'#26c',D:'#2a2',E:'#0aa',F:'#a3c',G:'#555',X:'#999'};
+const DFMT={A4:[19.5,23.5],A3:[26,40.5]};
+const dcDef=d=>({can:'B',cann:'C',box:'C',bal:'D',baln:'E',gia:'F',com:'X'})[d]||'A';
+function dcCat(rm){const r=rmInfo(rm);return r&&DCATN[r.dc]?r.dc:dcDef(rmDest(rm))}
+function dcOpts(){const o=last.dcf&&typeof last.dcf==='object'?last.dcf:{};const fz0=fzCur()==='sdf'?'sdf':'prog';
+  return{fmt:DFMT[o.fmt]?o.fmt:'A4',sc:[100,200,500].includes(+o.sc)?+o.sc:200,fz:P&&P.fz||fz0,all:P&&P.all!=null?P.all:false}}
+/* dati di un piano nella fase scelta (coordinate del disegno, cm) */
+function dcFloor(fz){return fzRun(()=>{const RM=rooms();RM.forEach(r=>r._others=RM);const G=geom(),N=NM(),W=[],Ln=[];
+    for(const e of S.edges){const A=N[e.a],B=N[e.b];if(!A||!B||e.imp)continue;
+      if(e.kind!=='wall'){if(e.kind==='line'&&!e.lt)Ln.push([A,B]);continue}
+      const poly=G[e.id];if(!poly)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L<1)continue;const u={x:(B.x-A.x)/L,y:(B.y-A.y)/L};
+      const cuts=[];for(const o of S.ops||[]){if(o.eid!==e.id||o.st==='close')continue;const g2=opGeom(o);if(!g2)continue;cuts.push({t0:g2.d-g2.w/2,t1:g2.d+g2.w/2,fin:(OPT[o.ty]||{}).g==='fin',G:g2})}
+      cuts.sort((a,b)=>a.t0-b.t0);W.push({poly,A,u,cuts})}
+    const R=RM.map(rm=>{const c=dcCat(rm),L2=rmLordo(rm,RM);return{rm,k:rmKey(rm),c,P:L2.P&&L2.P.length>2?L2.P:rm.net,n:rm.name,h:rmHu(rm),x:rm.lx??rm.cx,y:rm.ly??rm.cy,a:rm.area}});
+    return{W,Ln,R}},{fz,pr:true})}
+/* taglio di un poligono con un semipiano n·p >= c */
+function dcClip(P,n,c){const o=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],da=n.x*a.x+n.y*a.y-c,db=n.x*b.x+n.y*b.y-c;if(da>=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})}}return o}
+/* impaginazione: piani uno sotto l'altro, centrati nel riquadro (metri, y verso l'alto) */
+function dcLayout(o){const fl=o.all?flSorted():[flCur()],sc=o.sc,k=sc/100,F=DFMT[o.fmt],FW=F[0]*k,FH=F[1]*k,mg=1*k,th=0.25*k,gap=1.2*k,blocks=[];
+  for(const f of fl){const D=flWith(f,()=>dcFloor(o.fz));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const ext=p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)};
+    D.W.forEach(w=>w.poly.forEach(ext));D.R.filter(r=>r.c!=='X').forEach(r=>r.P.forEach(ext));D.Ln.forEach(l=>{ext(l[0]);ext(l[1])});
+    if(x0>x1)continue;blocks.push({f,D,x0,y0,w:(x1-x0)/100,h:(y1-y0)/100})}
+  const nb=blocks.length,needH=blocks.reduce((s,b)=>s+b.h,0)+(nb>1?nb*(th*2.2):0)+Math.max(0,nb-1)*gap,maxW=Math.max(0,...blocks.map(b=>b.w));
+  const ok=nb>0&&maxW<=FW-2*mg&&needH<=FH-2*mg-2.5*th;let y=FH-mg-(FH-2*mg-needH)/2;
+  for(const b of blocks){b.ox=(FW-b.w)/2;b.oy=y;y-=b.h+(nb>1?th*2.2:0)+gap}
+  return{blocks,FW,FH,th,k,ok,empty:!nb,needH,maxW,mg}}
+const dcTo=(b,p)=>({x:b.ox+(p.x-b.x0)/100,y:b.oy-(p.y-b.y0)/100});
+const dcAscii=t=>String(t||'').replace(/²/g,'2').replace(/³/g,'3').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7e]/g,'');
+/* DXF R12 (AC1009): lo leggono DOCFA, AutoCAD, progeCAD */
+function dcDxf(o){const Lo=dcLayout(o),out=[],p=(c,v)=>out.push(String(c),typeof v==='number'?(Math.round(v*10000)/10000).toString():v);
+  const E=[],line=(l,a,b)=>E.push(['LINE',l,a,b]),pl=(l,P,col)=>E.push(['PL',l,P,col]),sol=(l,a,b,c)=>E.push(['SOL',l,a,b,c]),tx=(l,x,y,h,t)=>E.push(['TX',l,x,y,h,t]);
+  pl('RIQUADRO',[{x:0,y:0},{x:Lo.FW,y:0},{x:Lo.FW,y:Lo.FH},{x:0,y:Lo.FH}]);
+  for(const b of Lo.blocks){const D=b.D,T=q=>dcTo(b,q);
+    for(const w of D.W){const a0=w.u.x*w.A.x+w.u.y*w.A.y,iv=[];let s0=-1e9;for(const c of w.cuts){iv.push([s0,c.t0]);s0=Math.max(s0,c.t1)}iv.push([s0,1e9]);
+      for(const[s1,e1]of iv){if(e1-s1<0.5)continue;let Q=w.poly;if(s1>-1e8)Q=dcClip(Q,w.u,a0+s1);if(e1<1e8)Q=dcClip(Q,{x:-w.u.x,y:-w.u.y},-(a0+e1));if(Q.length<3)continue;
+        let cx=0,cy=0;Q.forEach(q=>{cx+=q.x;cy+=q.y});const C=T({x:cx/Q.length,y:cy/Q.length});for(let i=0;i<Q.length;i++)sol('MURI',C,T(Q[i]),T(Q[(i+1)%Q.length]))}
+      for(const c of w.cuts){if(!c.fin)continue;const g2=c.G;for(const off of[g2.dS,(g2.dS-g2.dO)/2,-g2.dO]){const a=lp(g2,-g2.w/2,off),bb=lp(g2,g2.w/2,off);line('APERTURE',T(a),T(bb))}}}
+    for(const l of D.Ln)line('LINEE',T(l[0]),T(l[1]));
+    for(const r of D.R){if(r.c==='X')continue;pl('Docfa_Poligoni',r.P.map(T),DCATC[r.c]);const c=T({x:r.x,y:r.y});tx('TESTI',c.x,c.y+Lo.th*0.6,Lo.th,dcAscii(r.n));if(r.h>0)tx('TESTI',c.x,c.y-Lo.th*0.9,Lo.th*0.8,'h '+(r.h/100).toFixed(2).replace('.',','))}
+    if(Lo.blocks.length>1)tx('TESTI',b.ox+b.w/2,b.oy-b.h-Lo.th*1.6,Lo.th,dcAscii(b.f.name).toUpperCase())}
+  if(S.nord&&S.nord.on){const R=Lo.th*2,a=(+S.nord.a||0)*Math.PI/180,cx=Lo.FW-Lo.mg-R*1.2,cy=Lo.mg+R*1.6,rot=(x,y)=>({x:cx+x*Math.cos(a)+y*Math.sin(a),y:cy-x*Math.sin(a)+y*Math.cos(a)});
+    pl('NORD',[rot(0,R),rot(R*0.42,-R*0.56),rot(0,-R*0.26),rot(-R*0.42,-R*0.56)]);const n=rot(0,R*1.5);tx('NORD',n.x,n.y,Lo.th,'N')}
+  const LY=[['0',7],['RIQUADRO',7],['MURI',7],['APERTURE',7],['LINEE',7],['TESTI',7],['NORD',7],['Docfa_Poligoni',-7]];
+  p(0,'SECTION');p(2,'HEADER');p(9,'$ACADVER');p(1,'AC1009');p(9,'$EXTMIN');p(10,0);p(20,0);p(30,0);p(9,'$EXTMAX');p(10,Lo.FW);p(20,Lo.FH);p(30,0);p(0,'ENDSEC');
+  p(0,'SECTION');p(2,'TABLES');p(0,'TABLE');p(2,'LTYPE');p(70,1);p(0,'LTYPE');p(2,'CONTINUOUS');p(70,0);p(3,'Solid line');p(72,65);p(73,0);p(40,0);p(0,'ENDTAB');
+  p(0,'TABLE');p(2,'LAYER');p(70,LY.length);for(const[n,c]of LY){p(0,'LAYER');p(2,n);p(70,0);p(62,c);p(6,'CONTINUOUS')}p(0,'ENDTAB');p(0,'ENDSEC');
+  p(0,'SECTION');p(2,'ENTITIES');
+  for(const e of E){const[t,l]=e;
+    if(t==='LINE'){p(0,'LINE');p(8,l);p(10,e[2].x);p(20,e[2].y);p(30,0);p(11,e[3].x);p(21,e[3].y);p(31,0)}
+    else if(t==='SOL'){const[a,b,c]=[e[2],e[3],e[4]];p(0,'SOLID');p(8,l);p(10,a.x);p(20,a.y);p(30,0);p(11,b.x);p(21,b.y);p(31,0);p(12,c.x);p(22,c.y);p(32,0);p(13,c.x);p(23,c.y);p(33,0)}
+    else if(t==='PL'){p(0,'POLYLINE');p(8,l);if(e[3])p(62,e[3]);p(66,1);p(10,0);p(20,0);p(30,0);p(70,1);for(const q of e[2]){p(0,'VERTEX');p(8,l);p(10,q.x);p(20,q.y);p(30,0)}p(0,'SEQEND');p(8,l)}
+    else if(t==='TX'){p(0,'TEXT');p(8,l);p(10,e[2]);p(20,e[3]);p(30,0);p(40,e[4]);p(1,e[5]);p(72,1);p(11,e[2]);p(21,e[3]);p(31,0)}}
+  p(0,'ENDSEC');p(0,'EOF');return{txt:out.join('\r\n')+'\r\n',Lo}}
+/* anteprima del foglio (SVG) */
+function dcSvg(Lo){const W=230,s=W/Lo.FW,H=Lo.FH*s,X=x=>(x*s).toFixed(1),Y=y=>((Lo.FH-y)*s).toFixed(1),pts=P=>P.map(q=>X(q.x)+','+Y(q.y)).join(' ');
+  let h=`<svg width="${W+2}" height="${(H+2).toFixed(0)}" viewBox="-1 -1 ${W+2} ${(H+2).toFixed(1)}" style="background:#fff;display:block;margin:0 auto"><rect x="0" y="0" width="${W}" height="${H.toFixed(1)}" fill="none" stroke="#333" stroke-width="1"/>`;
+  for(const b of Lo.blocks){const T=q=>dcTo(b,q);
+    for(const r of b.D.R){if(r.c==='X')continue;h+=`<polygon points="${pts(r.P.map(T))}" fill="${DCATK[r.c]}22" stroke="${DCATK[r.c]}" stroke-width=".7" stroke-dasharray="3 1.5"/>`}
+    for(const w of b.D.W)h+=`<polygon points="${pts(w.poly.map(T))}" fill="#222"/>`;
+    for(const w of b.D.W)for(const c of w.cuts){const g2=c.G,a=T(lp(g2,-g2.w/2,g2.dS+1)),bb=T(lp(g2,g2.w/2,g2.dS+1)),a2=T(lp(g2,g2.w/2,-g2.dO-1)),b2=T(lp(g2,-g2.w/2,-g2.dO-1));h+=`<polygon points="${pts([a,bb,a2,b2])}" fill="#fff"/>`;if(c.fin){const m1=T(lp(g2,-g2.w/2,(g2.dS-g2.dO)/2)),m2=T(lp(g2,g2.w/2,(g2.dS-g2.dO)/2));h+=`<line x1="${X(m1.x)}" y1="${Y(m1.y)}" x2="${X(m2.x)}" y2="${Y(m2.y)}" stroke="#222" stroke-width=".6"/>`}}
+    for(const l of b.D.Ln){const a=T(l[0]),c=T(l[1]);h+=`<line x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(c.x)}" y2="${Y(c.y)}" stroke="#555" stroke-width=".6"/>`}}
+  return h+'</svg>'}
+function openDcf(){flInit();calcBegin('dcf',{});const o=dcOpts();P.fz=o.fz;P.all=o.all;const sv=()=>{last.dcf={fmt:o.fmt,sc:o.sc};save()};
+  const multi=flSorted().length>1,{Lo}=dcDxf(o);let h=`<span class="lbl">FOGLIO</span><div class="seg">${['A4','A3'].map(f=>`<button class="b ${o.fmt===f?'on':''}" data-df="${f}">${f}</button>`).join('')}</div>
+  <span class="lbl">SCALA</span><div class="seg">${[100,200,500].map(n=>`<button class="b ${o.sc===n?'on':''}" data-ds="${n}">1:${n}</button>`).join('')}</div>
+  <span class="lbl">FASE</span><div class="seg"><button class="b ${o.fz==='sdf'?'on':''}" data-dz="sdf">Stato di fatto</button><button class="b ${o.fz==='prog'?'on':''}" data-dz="prog">Progetto</button></div>
+  ${multi?`<span class="lbl">PIANI</span><div class="seg"><button class="b ${!o.all?'on':''}" data-da="0">Piano attivo</button><button class="b ${o.all?'on':''}" data-da="1">Tutti i piani</button></div>`:''}
+  <span class="lbl">LOCALI · CATEGORIA</span><table>`;
+  const rows=[];for(const b of Lo.blocks)for(const r of b.D.R)rows.push({b,r});
+  h+=rows.map(({b,r},i)=>`<tr><td>${esc(r.n)}${Lo.blocks.length>1?` <small style="opacity:.7">· ${esc(b.f.name)}</small>`:''}</td><td class="q">${fm2(r.a)} m²</td><td class="q"><button class="b" data-dc="${i}" style="height:30px;min-width:46px;padding:0 6px;border-color:${DCATK[r.c]};color:${DCATK[r.c]};font-weight:600">${r.c==='X'?'—':r.c} ▾</button></td></tr>`).join('')+'</table>';
+  if(!rows.length)h+=`<div class="hint" style="font-size:12px">Nessun locale chiuso in questa fase.</div>`;
+  h+=`<div class="hint" style="font-size:12px">Categoria proposta dalla Destinazione; ▾ per cambiarla.</div>`;
+  if(Lo.empty)h+=`<div class="hint warn" style="font-size:12px;color:#b42318">Niente da disegnare.</div>`;
+  else if(!Lo.ok)h+=`<div class="hint" style="font-size:12px;color:#b42318;font-weight:600">Non entra nel riquadro ${o.fmt} a 1:${o.sc} (servono ${fmt(Math.round(Lo.maxW*10)/10)} × ${fmt(Math.round(Lo.needH*10)/10)} m, il riquadro ne ha ${fmt(Math.round((Lo.FW-2*Lo.mg)*10)/10)} × ${fmt(Math.round((Lo.FH-2*Lo.mg)*10)/10)}). Prova A3, 1:500 o un piano alla volta.</div>`;
+  h+=`<span class="lbl">ANTEPRIMA · ${o.fmt} 1:${o.sc}</span>`+dcSvg(Lo)+`<div class="hint" style="font-size:12px">DXF in metri, riquadro ${DFMT[o.fmt][0].toFixed(1).replace('.',',')} × ${DFMT[o.fmt][1].toFixed(1).replace('.',',')} cm verticale, poligoni nel layer Docfa_Poligoni (spento). Le parti con altezza sotto 1,50 m: metti la categoria G.</div>`;
+  const el=calcPanel('dcf','🏛 Planimetria catastale',h,'<button class="b" id="dcDl">⬇ Scarica DXF</button>');
+  el.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{o.fmt=b.dataset.df;sv();openDcf()});
+  el.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{o.sc=+b.dataset.ds;sv();openDcf()});
+  el.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>{P.fz=b.dataset.dz;openDcf()});
+  el.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{P.all=b.dataset.da==='1';openDcf()});
+  el.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{const{b:bl,r}=rows[+b.dataset.dc];slPick(b,Object.entries(DCATN).map(([k,t])=>({v:k,t,on:k===r.c})),x=>{const v=x&&typeof x==='object'?x.v:x;if(!DCATN[v])return;pushUndo();flWith(bl.f,()=>fzRun(()=>{const RM=rooms();RM.forEach(x=>x._others=RM);const rm=RM.find(x=>rmKey(x)===r.k);if(rm){const ri=rmInfo(rm,true);if(v===dcDef(rmDest(rm)))delete ri.dc;else ri.dc=v}},{fz:P.fz,pr:true}));changed();openDcf()})});
+  $('dcDl').onclick=()=>{const X=dcDxf(o);if(X.Lo.empty){flash('Niente da disegnare');return}if(!X.Lo.ok){flash('Non entra nel riquadro: prova A3, 1:500 o un piano alla volta');return}
+    const hb=dpBase(),fn=(hb?hb+'_':'')+'Planimetria_DOCFA_'+o.fmt+'_1-'+o.sc+'.dxf',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([X.txt],{type:'application/dxf'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);window.DCFLAST={fn,txt:X.txt};flash('Planimetria scaricata: '+fn)}}
 /* --- Analisi metrica: locali e muri --- */
 function ametFloor(){const RM=rooms(),O=verOpts();RM.forEach(r=>r._others=RM);
   const loc=RM.map(rm=>{const h=rmHu(rm),W=rmWin(rm,RM,O.st);return{n:rm.name,d:RDEST[rmDest(rm)]?.n||'',A:rm.area,per:rm.per,h,V:rm.area*h/100,sf:W.sf}});
@@ -7282,7 +7374,7 @@ $('bAdd').onclick=()=>{addMode=!addMode;updBar()};
 $('bTheme').onclick=()=>{setTheme(!dark);$('menu').classList.remove('show')};
 
 
-$('bComp').onclick=()=>{closeDD();openComp()};$('bVer').onclick=()=>{closeDD();openVer()};$('bScm').onclick=()=>{closeDD();openScm()};$('bAmet').onclick=()=>{closeDD();openAmet()};$('bAbc').onclick=()=>{closeDD();openAbaco()};$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione o prospetto: disegna una linea con la Matita e in Tipo scegli ✂ Sezione o ▥ Prospetto');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
+$('bComp').onclick=()=>{closeDD();openComp()};$('bVer').onclick=()=>{closeDD();openVer()};$('bScm').onclick=()=>{closeDD();openScm()};$('bDcf').onclick=()=>{closeDD();openDcf()};$('bAmet').onclick=()=>{closeDD();openAmet()};$('bAbc').onclick=()=>{closeDD();openAbaco()};$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione o prospetto: disegna una linea con la Matita e in Tipo scegli ✂ Sezione o ▥ Prospetto');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
 ['bMod','bMod2','bMod3'].forEach(id=>$(id).onclick=e=>{e.stopPropagation();document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));const m=$('mmenu');if(m.classList.contains('show'))m.classList.remove('show');else openMM($(id))});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#mmenu')&&!['bMod','bMod2','bMod3'].includes(e.target.id))$('mmenu').classList.remove('show')});
 $('bWFin').onclick=openWallFin;
@@ -7576,7 +7668,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.73.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.74',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
