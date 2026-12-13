@@ -450,7 +450,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.72.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.73</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -643,7 +643,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   <button class="b" id="vTourS">📍 Partenza del tour <small id="vTourST"></small></button>
   <button class="b" id="vDN">🌙 Notte <small>accende i punti luce</small></button>
   <button class="b" id="vFl3">▤ Piani nel 3D <small id="vFl3T">tutti</small></button>
-  <button class="b" id="bSkV">Skin visibili: sì</button>
+  <button class="b" id="bSkV" style="display:none">Skin visibili: sì</button>
   <button class="b" id="v3Zone">🧊 Zona in 3D <small>il 3D mostra solo la parte selezionata</small></button>
 </div>
 <div id="mVis" class="dd">
@@ -653,6 +653,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   <div class="mg">Mostra / nascondi <small style="opacity:.7">(nascosto resta nel computo)</small></div>
   <div id="visL" style="display:flex;flex-direction:column;gap:6px"></div>
   <div class="mg">Aspetto</div>
+  <button class="b" id="bSkP">▦ Skin in pianta <small id="bSkPT"></small></button>
   <button class="b" id="bWdm">Muri: pieni</button>
   <button class="b" id="bTheme">◐ Scuro</button>
 </div>
@@ -1145,7 +1146,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     const p=areaPoly(a,RM).map(q=>toS(q.x,q.y));if(p.length<3)continue;
     g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();
     const al=a.type==='cso'?.16:a.type==='sop'?.3:a.type==='sol'?.9:a.type==='sla'?.05:.45;
-    if(showSkins&&a.skin){const MC=areaCuts(a,RM).length?areaMP(a,RM):null;if(MC){g.save();g.beginPath();for(const pl of MC)for(const R0 of pl)R0.forEach(([x,y],i)=>{const t=toS(x,y);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.clip('evenodd')}drawSkinPoly(areaPoly(a,RM),a.skin,a,a.type==='cso'?.35:a.type==='sop'?.7:1);if(MC)g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}
+    if(skMode()!=='off'&&a.skin){const MC=areaCuts(a,RM).length?areaMP(a,RM):null;if(MC){g.save();g.beginPath();for(const pl of MC)for(const R0 of pl)R0.forEach(([x,y],i)=>{const t=toS(x,y);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.clip('evenodd')}drawSkinPoly(areaPoly(a,RM),a.skin,a,a.type==='cso'?.35:a.type==='sop'?.7:1);if(MC)g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}
     else if(isHole(a)){}
     else{const M=areaCuts(a,RM).length?areaMP(a,RM):null;if(M){g.save();g.beginPath();for(const pl of M)for(const R0 of pl)R0.forEach(([x,y],i)=>{const t=toS(x,y);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.fillStyle=hexA(a.color,al);g.fill('evenodd');g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}else{g.fillStyle=hexA(a.color,al);g.fill()}}
     if(isHole(a)){g.save();if(a.dm==='all'){g.fillStyle=dark?'rgba(10,12,16,.85)':'rgba(255,255,255,.9)';g.fill()}g.clip();g.strokeStyle='rgba(208,48,48,.55)';g.lineWidth=1;const bx=p.reduce((m,q)=>({x0:Math.min(m.x0,q.x),x1:Math.max(m.x1,q.x),y0:Math.min(m.y0,q.y),y1:Math.max(m.y1,q.y)}),{x0:1e9,x1:-1e9,y0:1e9,y1:-1e9});
@@ -2264,6 +2265,10 @@ let SKLIB=[];try{SKLIB=JSON.parse(localStorage.getItem(SKLIB_KEY)||'[]')}catch(e
 let SKREC=[];try{SKREC=JSON.parse(localStorage.getItem(SKREC_KEY)||'[]')}catch(e){}
 function libSave(){try{localStorage.setItem(SKLIB_KEY,JSON.stringify(SKLIB))}catch(e){}}
 let showSkins=true;
+/* v0.10.73 (Silvio): skin in pianta Semplici (colore medio + righe dei pezzi, di base) / Reali / Spente; la stampa ha la sua scelta; il 3D le mostra sempre vere */
+const SKPN={semp:'semplici',real:'reali',off:'spente'};
+function skLine(c){const[r,g2,b]=hexRGB(c);return (0.3*r+0.59*g2+0.11*b)<110?shade(c,.35):shade(c,-.38)}
+function skMode(){const p=typeof PRT!=='undefined'&&PRT;const v=p?last.skPr:last.skP;return SKPN[v]?v:'semp'}
 const FTYPES={tinta:'Tinta (RAL)',smalto:'Smalto',velatura:'Velatura',spugnato:'Spugnato / tampone',stucco:'Stucco veneziano',marmorino:'Marmorino',spatolato:'Spatolato',rigato:'Rigato / graffiato',cemento:'Effetto cemento / resina',sabbiato:'Sabbiato'};
 const POSE={dritta:'Diritta',sf12:'Sfalsata ½',sf13:'Sfalsata ⅓',correre:'A correre',d45:'A 45°',sp90:'Spina di pesce 90°',un45:'Ungherese 45°',un60:'Ungherese 60°',libera:'Misure libere'};
 const SFR={dritta:5,sf12:7,sf13:7,correre:5,d45:12,sp90:10,un45:15,un60:12,libera:12};
@@ -2440,19 +2445,24 @@ function skinQty(sk,A,lay){
 /* disegno 2D di una superficie con la skin */
 /* v0.10.72.2 (Silvio: «con tutte le skin lagga»): ogni area posata si disegna UNA volta in un'immagine (per livello di zoom) e poi si copia; prima ogni pezzo veniva ridisegnato a ogni movimento */
 const ABMP=new Map();
-function skBmp(Pw,sk,a,lay){const dpr=window.devicePixelRatio||1,ws=V.sc*dpr;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of Pw){x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x);y1=Math.max(y1,q.y)}
+function skBmp(Pw,sk,a,lay,md){const dpr=window.devicePixelRatio||1,ws=V.sc*dpr;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of Pw){x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x);y1=Math.max(y1,q.y)}
   const bw=x1-x0,bh=y1-y0;if(!(bw>0&&bh>0))return false;let k=Math.pow(2,Math.ceil(Math.log2(ws)));const kmax=Math.min(4096/bw,4096/bh,Math.sqrt(16e6/(bw*bh)));if(k>kmax)k=kmax;if(k<ws/1.6)return false;
   const im=sk.img?imgOf(sk.img):null;const ready=!im||(im.complete&&im.naturalWidth);
-  const key=[Math.round(k*1000),JSON.stringify(Pw),sk.L,sk.W,sk.g,sk.gcol,sk.col,sk.col2,sk.gen,sk.posa,sk.dis,sk.seed,sk.vc,sk.vs,sk.minp,sk.img?sk.img.length+sk.img.slice(-40):'',JSON.stringify(a&&a.so||null),lay.pieces.length].join('|');
+  const key=[Math.round(k*1000),JSON.stringify(Pw),sk.L,sk.W,sk.g,sk.gcol,sk.col,sk.col2,sk.gen,sk.posa,sk.dis,sk.seed,sk.vc,sk.vs,sk.minp,sk.img?sk.img.length+sk.img.slice(-40):'',JSON.stringify(a&&a.so||null),lay.pieces.length,md||''].join('|');
   let c=ABMP.get(key);
-  if(!c){c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(bw*k));c.height=Math.max(1,Math.ceil(bh*k));const x=c.getContext('2d');x.fillStyle=sk.gcol||'#999999';x.fillRect(0,0,c.width,c.height);
+  if(!c){c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(bw*k));c.height=Math.max(1,Math.ceil(bh*k));const x=c.getContext('2d');if(md==='semp'){const col=skColor(sk)||'#cccccc';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);x.strokeStyle=skLine(col);x.globalAlpha=.8;x.lineWidth=Math.min(1,Math.max(.4,Math.min(+sk.L,+sk.W)*k/dpr/30))*dpr;x.beginPath();for(const pc of lay.pieces){pc.c.forEach((q,i)=>i?x.lineTo((q.x-x0)*k,(q.y-y0)*k):x.moveTo((q.x-x0)*k,(q.y-y0)*k));x.closePath()}x.stroke();x.globalAlpha=1}
+    else{x.fillStyle=sk.gcol||'#999999';x.fillRect(0,0,c.width,c.height);
     for(const pc of lay.pieces){const t=tileCanvas(sk,pc.vr),p0=pc.c[0],p1=pc.c[1],p3=pc.c[3],fl=pc.len/Math.max(+sk.L,0.01);x.setTransform(k*(p1.x-p0.x)/(t.width*fl),k*(p1.y-p0.y)/(t.width*fl),k*(p3.x-p0.x)/t.height,k*(p3.y-p0.y)/t.height,k*(p0.x-x0),k*(p0.y-y0));x.drawImage(t,0,0)}
     x.setTransform(1,0,0,1,0,0);
-    if((+sk.g||0)/10*k<1.2*dpr&&Math.min(+sk.L,+sk.W)*k>6*dpr){x.strokeStyle=sk.gcol||'#999';x.lineWidth=((+sk.g||0)>0?1:0.6)*dpr;x.beginPath();for(const pc of lay.pieces){pc.c.forEach((q,i)=>i?x.lineTo((q.x-x0)*k,(q.y-y0)*k):x.moveTo((q.x-x0)*k,(q.y-y0)*k));x.closePath()}x.stroke()}
+    if((+sk.g||0)/10*k<1.2*dpr&&Math.min(+sk.L,+sk.W)*k>6*dpr){x.strokeStyle=sk.gcol||'#999';x.lineWidth=((+sk.g||0)>0?1:0.6)*dpr;x.beginPath();for(const pc of lay.pieces){pc.c.forEach((q,i)=>i?x.lineTo((q.x-x0)*k,(q.y-y0)*k):x.moveTo((q.x-x0)*k,(q.y-y0)*k));x.closePath()}x.stroke()}}
     if(ready){ABMP.set(key,c);if(ABMP.size>24)ABMP.delete(ABMP.keys().next().value)}}
   const p0=toS(x0,y0),px=toS(x0+1,y0),py=toS(x0,y0+1);g.setTransform(dpr*(px.x-p0.x)/k,dpr*(px.y-p0.y)/k,dpr*(py.x-p0.x)/k,dpr*(py.y-p0.y)/k,dpr*p0.x,dpr*p0.y);g.drawImage(c,0,0);g.setTransform(dpr,0,0,dpr,0,0);return true}
 function drawSkinPoly(Pw,sk,a,alpha){
   const Ps=Pw.map(q=>toS(q.x,q.y));g.save();g.beginPath();Ps.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.clip();g.globalAlpha=alpha*LYA;
+  if(skMode()==='semp'){const col=skColor(sk)||'#cccccc';g.fillStyle=col;g.fill();
+    if(sk.kind==='tile'&&Math.min(+sk.L,+sk.W)*V.sc>4){const lay=tileLayout(a,Pw,sk);if(!lay.too&&!skBmp(Pw,sk,a,lay,'semp')){g.strokeStyle=skLine(col);g.globalAlpha=alpha*LYA*.8;g.lineWidth=Math.min(1,Math.max(.4,Math.min(+sk.L,+sk.W)*V.sc/30));g.beginPath();
+      for(const pc of lay.pieces){const q=pc.c.map(c2=>toS(c2.x,c2.y));g.moveTo(q[0].x,q[0].y);for(let i=1;i<4;i++)g.lineTo(q[i].x,q[i].y);g.closePath()}g.stroke()}}
+    g.restore();return}
   if(sk.kind==='fin'){const pat=g.createPattern(finCanvas(sk),'repeat');const k=V.sc*100/512;pat.setTransform(new DOMMatrix([k,0,0,k,V.ox,V.oy]));g.fillStyle=pat;g.fill()}
   else{const lay=tileLayout(a,Pw,sk);g.fillStyle=sk.gcol||'#999999';g.fill();
     if(lay.too||Math.min(+sk.L,+sk.W)*V.sc<3){g.fillStyle=sk.col||'#cccccc';g.globalAlpha=alpha*.85*LYA;g.fill()}
@@ -4029,11 +4039,11 @@ function drawElev0(f,r,dpr){
   const poly=P=>{g.beginPath();P.forEach((q,i)=>{const p=E(q.u,q.v);i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});g.closePath()};
   const rect=rectPts({u0:0,u1:L,v0:0,v1:H});
   poly(rect);g.fillStyle=dark?'#2a313a':'#ffffff';g.fill();
-  const fin=(f.e.fin||{})[f.side];if(fin&&showSkins)drawSkinPoly(rect.map(q=>({x:q.u,y:-q.v})),fin,{so:{ang:0,ox:0,oy:0}},1);
+  const fin=(f.e.fin||{})[f.side];if(fin&&skMode()!=='off')drawSkinPoly(rect.map(q=>({x:q.u,y:-q.v})),fin,{so:{ang:0,ox:0,oy:0}},1);
   // aree della parete
   const was=(S.wa||[]).filter(w=>w.eid===f.e.id&&w.side===f.side).sort((a,b)=>waSortK(a)-waSortK(b));
   for(const w of was){if(isNic(w))continue;const P=clipAx(clipAx(w.pts,'u',0,L),'v',0,H);if(P.length<3)continue;
-    if(showSkins&&w.skin)drawSkinPoly(P.map(q=>({x:q.u,y:-q.v})),w.skin,waPA(w,P),1);else{poly(P);g.fillStyle=hexA(w.color||WDEFC[w.type],.8);g.fill()}
+    if(skMode()!=='off'&&w.skin)drawSkinPoly(P.map(q=>({x:q.u,y:-q.v})),w.skin,waPA(w,P),1);else{poly(P);g.fillStyle=hexA(w.color||WDEFC[w.type],.8);g.fill()}
     poly(P);g.strokeStyle=w.type==='pit'?'#9aa3ad':'#5d6773';g.lineWidth=1.2;g.setLineDash(w.type==='dec'?[6,4]:w.type==='pit'?[3,3]:[]);g.stroke();g.setLineDash([]);
     const pcs=waPieces(w.pts,f,opRects(f,true)),big=pcs.sort((a,b)=>areaUV(b)-areaUV(a))[0]||P,B=waBox(big),c=E((B.u0+B.u1)/2,(B.v0+B.v1)/2),t=`${WIC[w.type]} ${w.name||WTY[w.type]}`;g.font='600 12px system-ui,sans-serif';
     if(g.measureText(t).width+10<(B.u1-B.u0)*V.sc&&(B.v1-B.v0)*V.sc>18&&w.id!==EL.sel){g.textAlign='center';g.textBaseline='middle';g.fillStyle=TH.lblBg;const tw=g.measureText(t).width+8;g.fillRect(c.x-tw/2,c.y-9,tw,18);g.fillStyle=TH.lblInk;g.fillText(t,c.x,c.y+0.5)}}
@@ -5199,6 +5209,7 @@ function renderPrint(){if(!P||P.mode!=='print')return;const c=cartOf(),M=cartMod
   ${v.k==='pl'&&v.sc!==prScale()?`<div class="hint" style="font-size:12px">Testi e quote sono fatti per 1:${prScale()}: a 1:${v.sc} escono ${v.sc<prScale()?'più grandi':'più piccoli'}. <button class="b" id="shSc2">Usa 1:${v.sc} anche per testi e quote</button></div>`:''}
   ${v.k==='tb'?'':`<div class="seg wrap"><button class="b ${SHV.mode!=='pan'?'on':''}" data-sm="box">▭ Sposto il riquadro</button><button class="b ${SHV.mode==='pan'?'on':''}" data-sm="pan">✋ Sposto il disegno</button></div>`}
   <div class="seg wrap">${v.k==='pl'?`<button class="b ${v.nord?'on':''}" id="shN">${v.nord?'☑':'☐'} Nord</button>`:''}<button class="b" id="shFit">${v.k==='tb'?'⤢ Misura giusta':'⤢ Inquadra tutto'}</button><button class="b" id="shDel">🗑 Togli vista</button></div>`}
+  h+=`<span class="lbl">Skin nella stampa</span><div class="seg">${[['semp','Semplici'],['real','Reali'],['off','Spente']].map(([k,n])=>`<button class="b ${(SKPN[last.skPr]?last.skPr:'semp')===k?'on':''}" data-prsk="${k}">${n}</button>`).join('')}</div>`;
   h+=`<span class="lbl">Nord del progetto</span>
   <div class="row" style="gap:4px;align-items:center;flex-wrap:wrap"><span>Angolo</span><input class="num" id="shNa" inputmode="decimal" style="width:70px" value="${fmt(+nd.a||0)}"><span>°</span><button class="b" id="shNm">↺</button><button class="b" id="shNp2">↻</button><button class="b ${nd.on?'on':''}" id="shNp">${nd.on?'☑':'☐'} In pianta</button></div>
   <div class="seg"><button class="b ${PRM.cal?'on':''}" id="prCal">${PRM.cal?'☑':'☐'} Stampa anche il calco</button></div>
@@ -5211,6 +5222,7 @@ function renderPrint(){if(!P||P.mode!=='print')return;const c=cartOf(),M=cartMod
   h+=`<div class="hint" style="font-size:12px">Tocca una vista per sceglierla e trascinala; il quadratino blu in basso a destra la allarga. Le viste seguono il progetto: se cambi un muro, tutte le tavole si aggiornano. «PDF» crea il file a linee vere: con più tavole scegli se una o tutte (una pagina per tavola, ognuna col suo formato).</div>
   </div><div class="ft"><button class="b" id="pNo">Chiudi</button><button class="b" id="prGo">🖨 Stampa</button><button class="b on" id="prPdf">⬇ PDF</button></div>`;
   const el=$('panel');el.innerHTML=h;dragPanel($('pHd'));const q=id=>$(id),rr=()=>{save();shRender();renderPrint()};
+  el.querySelectorAll('[data-prsk]').forEach(b=>b.onclick=()=>{last.skPr=b.dataset.prsk;rr()});
   el.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(+b.dataset.st!==sh.id)shGo(+b.dataset.st)});
   q('shNew').onclick=shNew;q('shTre').onclick=shTre;q('shDup').onclick=shDup;q('shDelT').onclick=shDelT;q('shUp').onclick=()=>shMove(-1);q('shDn').onclick=()=>shMove(1);
   {let u0=false;const tl=()=>{const b=el.querySelector(`[data-st="${sh.id}"]`);if(b){b.children[0].textContent=shNumTxt(sh);b.children[1].textContent=shName(sh)}};
@@ -7277,6 +7289,7 @@ function lum3d(){dn3d();if(T)T.need=1;const k=lumK();if($('lum3')&&document.acti
 const qmTxt=()=>{$('bQm').textContent='Quote: '+QMN[last.qm||'int']};qmTxt();$('bQm').onclick=()=>pickOpt($('bQm'),Object.entries(QMN).map(([k,v])=>[k,'Quote: '+v]),last.qm||'int',v=>{last.qm=v;qmTxt();save();render();flash('Quote '+QMN[last.qm])});
 $('bSkV').onclick=()=>{showSkins=!showSkins;$('bSkV').textContent='Skin visibili: '+(showSkins?'sì':'no');dirty3d=true;render()};
 $('bMkArea').onclick=makeAreaFromRoom;
+const skPUpd=()=>{try{$('bSkPT').textContent=SKPN[skMode()]}catch(e){}};skPUpd();$('bSkP').onclick=e=>{e.stopPropagation();pickOpt($('bSkP'),[['semp','Semplici · colore e righe dei pezzi (veloce)'],['real','Reali · venature e tonalità'],['off','Spente · solo il colore dell\'area']],skMode(),v=>{last.skP=v;save();skPUpd();render();if(EL)renderElev()})};
 $('bAProp').onclick=()=>{const id=[...selA][0];if(id!=null)openArea(id)};
 $('bADel').onclick=delAreas;
 $('bAAdd').onclick=()=>{addMode=!addMode;updBar()};
@@ -7499,7 +7512,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.72.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.73',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
