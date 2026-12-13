@@ -400,7 +400,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.11</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.12</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1044,7 +1044,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   if(!PRT||PRT.cal)drawCals();lyRst();
   N=NM();const polys=geom(),RM=rooms();
   // locali
-  lyAl('e',{kind:'wall'});for(const rm of lyMurV()&&!PRT?RM:[]){const on=rm.edges.length&&rm.edges.every(id=>sel.has(id));
+  for(const rm of !PRT?RM.filter(rmVis):[]){lyAl('e',rmRep(rm)||{kind:'wall'});const on=rm.edges.length&&rm.edges.every(id=>sel.has(id));
     const p=rm.net.map(q=>toS(q.x,q.y));g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fillStyle=on?TH.roomSel:TH.room;g.fill()}
   // aree
   const AR=(S.areas||[]);
@@ -1109,7 +1109,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     g.strokeStyle=sel.has(e.id)?'#e8590c':e.imp?(dark?'#9aa3ad':'#56606b'):TH.line;g.lineWidth=sel.has(e.id)?(e.imp?2:3):e.imp?1.2:2;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
   // nomi e superfici dei locali
   const wideOf=P2=>{let a=1e9,b=-1e9;for(const q of P2){const t=toS(q.x,q.y).x;a=Math.min(a,t);b=Math.max(b,t)}return b-a};
-  RMLB=[];lyAl('e',{kind:'wall'});for(const rm of lyMurV()&&!S.nmOff?RM:[]){const c=toS(rm.lx??rm.cx,rm.ly??rm.cy);g.textAlign='center';g.textBaseline='middle';if(wideOf(rm.net)<60)continue;
+  RMLB=[];for(const rm of !S.nmOff?RM.filter(rmVis):[]){lyAl('e',rmRep(rm)||{kind:'wall'});const c=toS(rm.lx??rm.cx,rm.ly??rm.cy);g.textAlign='center';g.textBaseline='middle';if(wideOf(rm.net)<60)continue;
     g.fillStyle=TH.roomTx;g.font='600 13px system-ui,sans-serif';{const w=Math.max(60,g.measureText(rm.name).width+16);RMLB.push({k:rmKey(rm),x:c.x-w/2,y:c.y-18,w,h:36})}if(RMDRAG&&RMDRAG===rmKey(rm)){g.save();g.strokeStyle='#3d8bd6';g.setLineDash([4,3]);g.strokeRect(c.x-RMLB[RMLB.length-1].w/2,c.y-18,RMLB[RMLB.length-1].w,36);g.restore()}hText(rm.name,c.x,c.y-8);
     g.font='12px system-ui,sans-serif';hText(fm2(rm.area)+' m²',c.x,c.y+8)}
   // etichette aree
@@ -1919,6 +1919,8 @@ function lyList(){if(!S.lay)S.lay=[];for(const [id,n] of LYF)if(!S.lay.some(l=>l
 function lyId(k,o){if(!o)return null;if(o.ly&&(S.lay||[]).some(l=>l.id===o.ly))return o.ly;
   if(k==='e')return o.kind==='wall'?'mur':'lin';if(k==='op'){const e=edgeById(o.eid);return e?lyId('e',e):'mur'}if(k==='wa'){const e=edgeById(o.eid);return e?lyId('e',e):'mur'}
   return k==='c'?'cal':k==='a'?'are':k==='st'?'sca':k==='q'?'quo':k==='f'?'arr':k==='x'?'txt':'lin'}
+function rmRep(rm){if(rm._rep!==undefined)return rm._rep;const c={};let best=null,bn=0;for(const id of rm.edges){const e=edgeById(id);if(!e)continue;const k=lyId('e',e);c[k]=(c[k]||0)+1;if(c[k]>bn){bn=c[k];best=e}}return rm._rep=best}
+function rmVis(rm){const e=rmRep(rm);if(!e)return true;const l=lyL('e',e);return !l||!!l.vis}
 function lyL(k,o){const id=lyId(k,o);return (S.lay||[]).find(l=>l.id===id)}
 /* v0.10.9.23 (Silvio): trasparenza per livello (l.op 0,1-1) */
 let LYA=1;function lyAl(k,o){const l=lyL(k,o);LYA=l&&l.op!=null?Math.max(.1,Math.min(1,+l.op)):1;g.globalAlpha=LYA}function lyRst(){LYA=1;g.globalAlpha=1}
@@ -7166,7 +7168,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.11',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.12',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7760,7 +7762,7 @@ function build3dFloor(){
     if(x0>x1){x0=y0=-500;x1=y1=500}const cx=(x0+x1)/200,cz=(y0+y1)/200,Rr=Math.max(x1-x0,y1-y0)/200*1.45+1.5,sc=T.sun.shadow.camera,D=Rr+25;
     T.sun.position.set(cx+12/26.6*D,20/26.6*D,cz+8/26.6*D);T.sun.target.position.set(cx,0,cz);T.sun.target.updateMatrixWorld();
     sc.left=-Rr;sc.right=Rr;sc.top=Rr;sc.bottom=-Rr;sc.near=0.5;sc.far=D*2+10;sc.updateProjectionMatrix()}
-  for(const rm of lyMurV()?rooms():[]){const on=rm.edges.every(id=>sel.has(id));
+  for(const rm of rooms().filter(rmVis)){const on=rm.edges.every(id=>sel.has(id));
     const HS=(S.areas||[]).filter(h=>isHole(h)&&holeRange(h)[0]<0.5&&holeRange(h)[1]>0).map(h=>pRing(areaPoly(h)));
     const M=HS.length?pcDiff([pRing(rm.net)],HS):[pRing(rm.net)];
     for(const pl of M){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));const geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);
