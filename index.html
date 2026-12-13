@@ -410,7 +410,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.33</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.34</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -683,7 +683,7 @@ function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.par
 /* v0.10.30 · un'area legata a un locale che non esiste più (diviso da un tramezzo o da una linea) passa ai locali nati dentro di lei:
    la prima resta, per le altre nasce una copia con gli stessi strati e finiture. Se non c'è nessun locale dentro resta libera dove era. */
 function relinkAreas(){if(draw||(P&&P.mode==='new'))return;if(!S.aid)S.aid=1;
-  /* v0.10.65.33: pavimenti disegnati a mano (non collegati), uguali, che insieme riempiono un locale unito → un solo pavimento collegato al locale */
+  /* v0.10.65.34: pavimenti disegnati a mano (non collegati), uguali, che insieme riempiono un locale unito → un solo pavimento collegato al locale */
   {const FR=(S.areas||[]).filter(a=>a.type==='pav'&&!a.link&&a.pts&&a.pts.length>2);if(FR.length>1){const ce=P2=>{let A=0,x=0,y=0;for(let i=0;i<P2.length;i++){const p=P2[i],q=P2[(i+1)%P2.length],f=p.x*q.y-q.x*p.y;A+=f;x+=(p.x+q.x)*f;y+=(p.y+q.y)*f}return Math.abs(A)>1?{x:x/(3*A),y:y/(3*A)}:P2[0]},Ar=a=>Math.abs(shoe(a.pts))/10000;let gone=0;
     for(const r of rooms()){const inn=FR.filter(a=>!a._gone&&(c=>pip(c.x,c.y,r.net))(ce(a.pts)));if(inn.length<2)continue;const lj=JSON.stringify(inn[0].layers||null);if(inn.some(a=>JSON.stringify(a.layers||null)!==lj))continue;
       const sum=inn.reduce((s2,a)=>s2+Ar(a),0);if(sum<r.area*0.85||sum>r.area*1.1)continue;inn.sort((p,q)=>Ar(q)-Ar(p));inn[0].link=[...r.edges].sort((x,y)=>x-y);inn.slice(1).forEach(a=>{a._gone=1;gone=1})}
@@ -924,7 +924,7 @@ function shoe(P){let A=0;for(let k=0;k<P.length;k++){const p=P[k],q=P[(k+1)%P.le
 let RFC=null,RFD=0;
 let RSG=null,RSR=null;function roomSig(){let h='';for(const e of S.edges)h+=e.id+','+e.a+','+e.b+','+(e.kind||'')+(e.imp?'i':'')+','+e.th+(e.al||'')+';';for(const n of S.nodes)h+=n.id+':'+n.x+','+n.y+';';h+=JSON.stringify(S.ops||[])+'|'+JSON.stringify(S.wa||[])+'|'+JSON.stringify(S.rmi||[])+'|'+(S.lay||[]).map(l=>l.vis+''+l.frz).join('');return h}
 function rooms(){if(RFC&&RFC.re===S.edges&&RFC.rn===S.nodes)return RFC.r;const sg=roomSig();let r;if(sg===RSG&&RSR)r=RSR;else{r=rooms0();RSG=sg;RSR=r}if(RFC){RFC.re=S.edges;RFC.rn=S.nodes;RFC.r=r}return r}
-/* v0.10.65.33 (Silvio 13/12): due locali collegati da un vano libero largo (almeno metà del muro) diventano un locale solo; op.un = 'y' unisce sempre, 'n' mai */
+/* v0.10.65.34 (Silvio 13/12): due locali collegati da un vano libero largo (almeno metà del muro) diventano un locale solo; op.un = 'y' unisce sempre, 'n' mai */
 let VJE=null;
 function vanoJoins(){const M=new Map(),N=NM();let G=null;for(const e of S.edges){if(e.kind!=='wall'||e.imp)continue;const V=(S.ops||[]).filter(o=>o.eid===e.id&&o.ty==='vano'&&o.st!=='close'&&o.un!=='n');
     const F=(S.wa||[]).filter(w=>w.eid===e.id&&isNic(w)&&w.un!=='n'&&nicThr(w,e.th));if(!V.length&&!F.length)continue;
@@ -2663,7 +2663,7 @@ function cmdBack(){const c=CMD;if(!c)return;if(KP)kpClose();let I={};try{I=JSON.
   flash('Niente da annullare: Fine chiude il comando')}
 function showCbox(){
   const c=CMD,el=$('cbox');if(!c){el.style.display='none';return}
-  if(!c.init){try{const{snap,...r}=c;c.init=JSON.stringify(r)}catch(err){c.init='{}'}}
+  if(!c.init||(c._ic??0)!==(c.copies??0)){c._ic=c.copies??0;try{const{snap,init,...r}=c;if(c.init&&(c.k==='angolo'||c.k==='smusso')&&c.step==='pickE1'){delete r.e1;delete r.w1;delete c.e1;delete c.w1}c.init=JSON.stringify(r)}catch(err){c.init='{}'}}
   let o='';
   if(['dest'].includes(c.step))o+=`<button class="b" id="cbKp">⌨ Distanza</button>`;
   if(c.step==='ang')o+=`<button class="b" id="cbKp">⌨ Angolo</button>`;
@@ -5241,7 +5241,7 @@ const rmDest=rm=>{const r=rmInfo(rm);return r&&RDEST[r.d]?r.d:''};
 /* altezza utile: scritta a mano, altrimenti quella del locale */
 const rmHu=rm=>{const r=rmInfo(rm);return r&&+r.h>0?+r.h:roomH(rm)};
 /* superficie finestrata apribile verso l'esterno (finestre, portefinestre, scorrevoli vetrati) su muri che non danno su un altro locale */
-/* v0.10.65.33 (Silvio 13/12): nelle Proprietà del locale «Collegamento → Cucina ☑ Unisci» per ogni vano libero o foro a pavimento */
+/* v0.10.65.34 (Silvio 13/12): nelle Proprietà del locale «Collegamento → Cucina ☑ Unisci» per ogni vano libero o foro a pavimento */
 function rcOpenings(){const out=[],N=NM();let G=null;for(const e of S.edges){if(e.kind!=='wall'||e.imp)continue;const A=N[e.a],B=N[e.b];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L<1)continue;const u={x:(B.x-A.x)/L,y:(B.y-A.y)/L},nr={x:-u.y,y:u.x},h=(+e.th||0)/2+15;
     const add=(o,d,w)=>{const Q={x:A.x+u.x*d,y:A.y+u.y*d};out.push({o,e,w,pA:{x:Q.x+nr.x*h,y:Q.y+nr.y*h},pB:{x:Q.x-nr.x*h,y:Q.y-nr.y*h}})};
     for(const o of S.ops||[])if(o.eid===e.id&&o.ty==='vano'&&o.st!=='close'){const w=Math.min(+o.w||0,L);add(o,Math.max(w/2,Math.min(L-w/2,+o.d||0)),w)}
@@ -7249,7 +7249,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.33',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.34',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
