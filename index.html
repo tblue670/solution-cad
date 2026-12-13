@@ -400,7 +400,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2871,17 +2871,22 @@ function extendEdge(id,w){
   cleanOrphans();return true;
 }
 function moveEnd(e,end,pt){const nid=e[end],deg=S.edges.filter(x=>x.a===nid||x.b===nid).length;if(deg>1){e[end]=addNode(r1(pt.x),r1(pt.y))}else{const n=NM()[nid];n.x=r1(pt.x);n.y=r1(pt.y)}return e[end]}
+function cornerEnd(e,end,pt){const nid=e[end],N=NM(),n=N[nid],o=N[e[end==='a'?'b':'a']];const oth=S.edges.filter(x=>x!==e&&(x.a===nid||x.b===nid)&&!x.imp&&lyE('e',x));
+  if(!oth.length||!n||!o)return moveEnd(e,end,pt);if(Math.hypot(n.x-pt.x,n.y-pt.y)<0.5)return nid;
+  const L2=(n.x-o.x)**2+(n.y-o.y)**2||1,t=((pt.x-o.x)*(n.x-o.x)+(pt.y-o.y)*(n.y-o.y))/L2;
+  if(t>1){const k=addNode(r1(pt.x),r1(pt.y));if(end==='b')cloneEdge(e,nid,k);else cloneEdge(e,k,nid);return k}
+  if(t<=0.001)return moveEnd(e,end,pt);return splitEdge(e,r1(pt.x),r1(pt.y))}
 function cornerEdges(id1,w1,id2,w2,sm){
   const N=NM(),e1=edgeById(id1),e2=edgeById(id2),A1=N[e1.a],B1=N[e1.b],A2=N[e2.a],B2=N[e2.b];
   const X=segInt(A1,B1,A2,B2);if(!X)return false;
   const pick=(e,A,B,w,tX)=>{const tP=proj(w.x,w.y,A,B).t;return tX>tP?'b':'a'};
   const X2=segInt(A2,B2,A1,B1);
   const end1=pick(e1,A1,B1,w1,X.t),end2=pick(e2,A2,B2,w2,X2.t);
-  if(!sm){addMark(X.x,X.y,'⌐','#0f9d58');const n1=moveEnd(e1,end1,X),n2=moveEnd(e2,end2,X);if(n1!==n2)mergeNodes(n1,n2);cleanOrphans();return true}
+  if(!sm){addMark(X.x,X.y,'⌐','#0f9d58');const n1=cornerEnd(e1,end1,X),n2=cornerEnd(e2,end2,X);if(n1!==n2)mergeNodes(n1,n2);cleanOrphans();return true}
   const away=(e,A,B,end)=>{const K=end==='a'?B:A,L=Math.hypot(K.x-X.x,K.y-X.y)||1;return{x:(K.x-X.x)/L,y:(K.y-X.y)/L}};
   const u1=away(e1,A1,B1,end1),u2=away(e2,A2,B2,end2);
   const p1={x:X.x+u1.x*sm[0],y:X.y+u1.y*sm[0]},p2={x:X.x+u2.x*sm[1],y:X.y+u2.y*sm[1]};
-  addMark(p1.x,p1.y,'◺','#0f9d58');addMark(p2.x,p2.y,'◺','#0f9d58');const n1=moveEnd(e1,end1,p1),n2=moveEnd(e2,end2,p2);if(n1!==n2)cloneEdge(e1,n1,n2);cleanOrphans();return true;
+  addMark(p1.x,p1.y,'◺','#0f9d58');addMark(p2.x,p2.y,'◺','#0f9d58');const n1=cornerEnd(e1,end1,p1),n2=cornerEnd(e2,end2,p2);if(n1!==n2)cloneEdge(e1,n1,n2);cleanOrphans();return true;
 }
 function divideEdge(id,n){let e=edgeById(id);const N=NM(),A={...N[e.a]},B={...N[e.b]};for(let i=1;i<n;i++){const t=i/n;addMark(A.x+(B.x-A.x)*t,A.y+(B.y-A.y)*t,'┼','#0f9d58');const nid=splitEdge(e,r1(A.x+(B.x-A.x)*t),r1(A.y+(B.y-A.y)*t));e=S.edges.find(x=>x.a===nid)}}
 let JOINA=0;
@@ -7139,7 +7144,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.3',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
