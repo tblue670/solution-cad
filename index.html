@@ -410,7 +410,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.30</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.31</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -684,10 +684,14 @@ function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.par
    la prima resta, per le altre nasce una copia con gli stessi strati e finiture. Se non c'è nessun locale dentro resta libera dove era. */
 function relinkAreas(){if(draw||(P&&P.mode==='new'))return;if(!S.aid)S.aid=1;const L=(S.areas||[]).filter(a=>a.link&&a.link.length);if(!L.length)return;const RM=rooms(),key=r=>[...r.edges].sort((x,y)=>x-y).join(',');
   const has=new Set(RM.map(key)),used=new Set(L.map(a=>a.type+'|'+a.link.join(',')));
+  L.sort((p,q)=>Math.abs(shoe(q.pts||[]))-Math.abs(shoe(p.pts||[])));
   for(const a of L){const k0=a.link.join(',');if(has.has(k0))continue;const P=a.pts;if(!P||P.length<3){a.link=null;continue}const A0=Math.abs(shoe(P))/10000;
     const cand=RM.filter(r=>pip(r.cx,r.cy,P)&&r.area<=A0*1.02+0.02&&!used.has(a.type+'|'+key(r))).sort((p,q)=>q.area-p.area);
-    if(!cand.length){a.link=null;continue}
-    cand.forEach((r,i)=>{const k=key(r);used.add(a.type+'|'+k);const lk=k.split(',').map(Number);if(i===0){a.link=lk;return}const na=JSON.parse(JSON.stringify(a));na.id=S.aid++;na.name='';na.link=lk;S.areas.push(na)})}}
+    if(!cand.length){const c0=P.reduce((q,p)=>({x:q.x+p.x/P.length,y:q.y+p.y/P.length}),{x:0,y:0}),big=RM.filter(r=>r.area>A0&&pip(c0.x,c0.y,r.netF||r.net)).sort((p,q)=>p.area-q.area)[0];
+      if(big){const k=key(big),uk=a.type+'|'+k;if(!used.has(uk)){used.add(uk);a.link=k.split(',').map(Number);continue}
+        const o=L.find(x=>x!==a&&x.type===a.type&&x.link&&x.link.join(',')===k);if(o&&JSON.stringify(o.layers||null)===JSON.stringify(a.layers||null)){a._gone=1;continue}}
+      a.link=null;continue}
+    cand.forEach((r,i)=>{const k=key(r);used.add(a.type+'|'+k);const lk=k.split(',').map(Number);if(i===0){a.link=lk;return}const na=JSON.parse(JSON.stringify(a));na.id=S.aid++;na.name='';na.link=lk;S.areas.push(na)})}if(S.areas.some(a=>a._gone))S.areas=S.areas.filter(a=>!a._gone)}
 function lySep(){if(!S||!S.edges||!S.lay)return 0;const inc={};for(const e of S.edges){(inc[e.a]=inc[e.a]||[]).push(e);if(e.b!==e.a)(inc[e.b]=inc[e.b]||[]).push(e)}
   const N=NM();let n=0;for(const id in inc){const es=inc[id];let lk=0,ok=0;for(const e of es){if(lyE('e',e))ok++;else if(e.imp)lk++}if(!lk||!ok||!N[id])continue;
     const k=addNode(N[id].x,N[id].y);for(const e of es)if(!e.imp||lyE('e',e)){if(String(e.a)===id)e.a=k;if(String(e.b)===id)e.b=k}n++}return n}
@@ -915,6 +919,11 @@ function shoe(P){let A=0;for(let k=0;k<P.length;k++){const p=P[k],q=P[(k+1)%P.le
 let RFC=null,RFD=0;
 let RSG=null,RSR=null;function roomSig(){let h='';for(const e of S.edges)h+=e.id+','+e.a+','+e.b+','+(e.kind||'')+(e.imp?'i':'')+','+e.th+(e.al||'')+';';for(const n of S.nodes)h+=n.id+':'+n.x+','+n.y+';';h+=JSON.stringify(S.ops||[])+'|'+JSON.stringify(S.wa||[])+'|'+JSON.stringify(S.rmi||[])+'|'+(S.lay||[]).map(l=>l.vis+''+l.frz).join('');return h}
 function rooms(){if(RFC&&RFC.re===S.edges&&RFC.rn===S.nodes)return RFC.r;const sg=roomSig();let r;if(sg===RSG&&RSR)r=RSR;else{r=rooms0();RSG=sg;RSR=r}if(RFC){RFC.re=S.edges;RFC.rn=S.nodes;RFC.r=r}return r}
+/* v0.10.65.31 (Silvio 13/12): due locali collegati da un vano libero largo (almeno metà del muro) diventano un locale solo; op.un = 'y' unisce sempre, 'n' mai */
+let VJE=null;
+function vanoJoins(){const M=new Map(),N=NM();for(const e of S.edges){if(e.kind!=='wall'||e.imp)continue;const V=(S.ops||[]).filter(o=>o.eid===e.id&&o.ty==='vano'&&o.st!=='close'&&o.un!=='n');if(!V.length)continue;
+    const A=N[e.a],B=N[e.b];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.y-A.y);if(L<1)continue;const sw=V.reduce((s2,o)=>s2+Math.min(+o.w||0,L),0);if(!V.some(o=>o.un==='y')&&sw<L*0.5-0.01)continue;
+    M.set(e.id,V.map(o=>{const w=Math.min(+o.w||0,L),d=Math.max(w/2,Math.min(L-w/2,+o.d||0));return[Math.max(0,(d-w/2)/L),Math.min(1,(d+w/2)/L)]}))}return M}
 function rooms0(){
   const N=NM();let E=S.edges.filter(e=>N[e.a]&&N[e.b]&&e.a!==e.b&&!e.imp);
   {const K={},cn=id=>{const p=N[id],k=Math.round(p.x*10)+','+Math.round(p.y*10);return K[k]??(K[k]=id)};let ch=0;const E3=E.map(e=>{const a=cn(e.a),b=cn(e.b);if(a===e.a&&b===e.b)return e;ch=1;return{...e,a,b}}).filter(e=>e.a!==e.b);if(ch)E=E3}
@@ -925,6 +934,7 @@ function rooms0(){
     for(let i=0;i<BB.length;i++){const p=BB[i];if(p.L<1)continue;for(let j=i+1;j<BB.length&&BB[j].x0<=p.x1;j++){const q=BB[j];if(q.L<1||q.y0>p.y1||q.y1<p.y0)continue;const e=p.e,o=q.e;
       onSeg(p,o.a);onSeg(p,o.b);onSeg(q,e.a);onSeg(q,e.b);
       if(o.a===e.a||o.a===e.b||o.b===e.a||o.b===e.b)continue;const h=segInt(p.A,p.B,q.A,q.B);if(!h||!(h.t>0.5/p.L&&h.t<1-0.5/p.L&&h.u>0.5/q.L&&h.u<1-0.5/q.L))continue;const id='v'+(vk++);N[id]={id,x:h.x,y:h.y};add(e,h.t,id);add(o,h.u,id)}}
+    {const VJ=vanoJoins();for(const p of BB){const iv=VJ.get(p.e.id);if(!iv||p.L<1)continue;for(const[t0,t1]of iv){for(const t of[t0,t1]){if(t*p.L<0.5||(1-t)*p.L<0.5)continue;const id='g'+(vk++);N[id]={id,x:p.A.x+(p.B.x-p.A.x)*t,y:p.A.y+(p.B.y-p.A.y)*t};add(p.e,t,id)}}}VJE=VJ}
     const XC=[];{const dg={};for(const e of E){dg[e.a]=(dg[e.a]||0)+1;dg[e.b]=(dg[e.b]||0)+1}
       for(const id in dg){if(dg[id]!==1||CN.has(id))continue;const P=N[id],e0=E.find(e=>String(e.a)===id||String(e.b)===id);if(!P||!e0)continue;let best=null;
         for(const q of BB){const o=q.e;if(o===e0||String(o.a)===id||String(o.b)===id||q.L<1)continue;const tol=Math.max(e0.th||0,o.th||0)+5;if(P.x<q.x0-tol||P.x>q.x1+tol||P.y<q.y0-tol||P.y>q.y1+tol)continue;
@@ -932,7 +942,9 @@ function rooms0(){
         if(!best)continue;const{q,t}=best;let to;if(t*q.L<0.5)to=q.e.a;else if((1-t)*q.L<0.5)to=q.e.b;else{to='v'+(vk++);N[to]={id:to,x:q.A.x+(q.B.x-q.A.x)*t,y:q.A.y+(q.B.y-q.A.y)*t};add(q.e,t,to)}
         if(String(to)!==id)XC.push({id:'x'+XC.length,kind:'line',a:isNaN(+id)?id:+id,b:to,th:0,_v:1})}}
     if(XC.length&&!cut.size)E=E.concat(XC);
-    if(cut.size){const E2=XC.slice();for(const e of E){const c=cut.get(e);if(!c){E2.push(e);continue}c.sort((p,q)=>p.t-q.t);let prev=e.a;for(const p of c){if(p.id===prev)continue;E2.push({...e,a:prev,b:p.id,_v:1});prev=p.id}if(prev!==e.b)E2.push({...e,a:prev,b:e.b,_v:1})}E=E2}}
+    if(cut.size){const E2=XC.slice();for(const e of E){const c=cut.get(e);if(!c){E2.push(e);continue}c.sort((p,q)=>p.t-q.t);let prev=e.a;for(const p of c){if(p.id===prev)continue;E2.push({...e,a:prev,b:p.id,_v:1});prev=p.id}if(prev!==e.b)E2.push({...e,a:prev,b:e.b,_v:1})}E=E2}
+    if(VJE&&VJE.size)E=E.filter(e=>{const iv=VJE.get(e.id);if(!iv)return true;const o=edgeById(e.id);if(!o)return true;const A=N[o.a],B=N[o.b],P1=N[e.a],P2=N[e.b];if(!A||!B||!P1||!P2)return true;const L2=(B.x-A.x)**2+(B.y-A.y)**2;if(L2<1)return true;
+      const mx=(P1.x+P2.x)/2,my=(P1.y+P2.y)/2,t=((mx-A.x)*(B.x-A.x)+(my-A.y)*(B.y-A.y))/L2;return !iv.some(([t0,t1])=>t>t0+1e-6&&t<t1-1e-6)})}
   {const D=new Map();for(const e of E){const k=String(e.a)<String(e.b)?e.a+'|'+e.b:e.b+'|'+e.a,o=D.get(k);if(!o||(o._v&&!e._v))D.set(k,e)}if(D.size!==E.length)E=[...D.values()]}
   for(let ch=true;ch;){ch=false;const deg={};E.forEach(e=>{deg[e.a]=(deg[e.a]||0)+1;deg[e.b]=(deg[e.b]||0)+1});const E2=E.filter(e=>deg[e.a]>1&&deg[e.b]>1);if(E2.length!==E.length){E=E2;ch=true}}
   const out={};
@@ -3442,6 +3454,7 @@ function renderOpPanel(){
   h+=`<span class="lbl">Tipo</span><div class="seg wrap">${Object.entries(OPT).filter(([k,v])=>!v.hid||op.ty===k).map(([k,v])=>`<button class="b ${op.ty===k?'on':''}" data-ot="${k}">${v.n.replace('Porta ','').replace('Finestra ','Fin. ')}</button>`).join('')}</div>`;
   if(op.ty==='sc'){const n=+op.na||1;h+=`<span class="lbl">Ante</span><div class="seg">${[1,2,3,4].map(k=>`<button class="b ${n===k?'on':''}" data-sna="${k}">${k}</button>`).join('')}</div><span class="lbl">Mobile o fissa (tocca l'anta)</span><div class="seg">${Array.from({length:n},(_,i)=>`<button class="b ${scFx(op,i)?'':'on'}" data-sfx="${i}">${i+1}: ${scFx(op,i)?'fissa':'⇆ mobile'}</button>`).join('')}</div><span class="lbl">Come scorre</span><div class="seg wrap">${Object.entries(SYS).map(([k,v])=>`<button class="b ${(op.sys||'tel')===k?'on':''}" data-ssy="${k}">${v}</button>`).join('')}</div><span class="lbl">Anta</span><div class="seg">${Object.entries(SCMAT).map(([k,v])=>`<button class="b ${(op.mat||'v')===k?'on':''}" data-smt="${k}">${v}</button>`).join('')}</div>`}
   h+=`<span class="lbl">Stato</span><div class="seg">${Object.entries(STN).map(([k,v])=>`<button class="b ${op.st===k?'on':''}" data-os="${k}">${v}</button>`).join('')}</div>`;
+  if(op.ty==='vano')h+=`<span class="lbl">Unisce i locali</span><div class="seg">${[['','Automatico'],['y','Sì'],['n','No']].map(([k,v])=>`<button class="b ${(op.un||'')===k?'on':''}" data-oun="${k}">${v}</button>`).join('')}</div><div class="hint" style="font-size:12px">Automatico: i due locali diventano uno se il vano è largo almeno metà del muro.</div>`;
   h+=`<div class="row"><div><span class="lbl">Larghezza (cm)</span><input class="num" data-on="w" inputmode="decimal" value="${fmt(+op.w)}"></div><div><span class="lbl">Altezza (cm)</span><input class="num" data-on="h" inputmode="decimal" value="${fmt(+op.h)}"></div><div><span class="lbl">Davanzale (cm)</span><input class="num" data-on="sill" inputmode="decimal" value="${fmt(+op.sill||0)}"></div></div>`;
   {const m=ng>1?null:opMeas(op),G=m&&m.G;if(G){const ar=opArr(G),inv=ar.a==='→'||ar.a==='↓',tot=m.dA+m.dB,L=inv?['b',ar.b,m.dB]:['a',ar.a,m.dA],Rr=inv?['a',ar.a,m.dA]:['b',ar.b,m.dB];
     h+=`<span class="lbl">Posizione sul muro (distanze ${QMN[last.qm||'int']||''})</span><div class="row" style="align-items:center;gap:6px"><div><span class="lbl">${L[0].toUpperCase()} ${L[1]} cm</span><input class="num" data-pd="${L[0]}" inputmode="decimal" value="${fmt(L[2])}"></div>
@@ -3456,6 +3469,7 @@ function renderOpPanel(){
     dirty3d=true;save();render();updBar();if(EL)renderElev()};
   el.querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{/* v0.10.10 (Silvio): da finestra a porta e viceversa l'altezza prende quella di base del nuovo tipo, la larghezza resta */const opK=t=>OPT[t]&&OPT[t].g==='fin'&&t!=='pf'?'f':'p',k0=opK(op.ty);op.ty=b.dataset.ot;if(opK(op.ty)!==k0&&OPDEF[op.ty])op.h=OPDEF[op.ty].h;if(op.ty==='sc'&&op.na==null)Object.assign(op,scExtra('sc'));if(OPT[op.ty].g==='fin'&&op.ty!=='pf'&&!+op.sill)op.sill=OPDEF[op.ty].sill;if(op.ty==='pf'||OPT[op.ty].g!=='fin')op.sill=0;upd();renderOpPanel()});
   el.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{op.st=b.dataset.os;upd();renderOpPanel()});
+  el.querySelectorAll('[data-oun]').forEach(b=>b.onclick=()=>{if(b.dataset.oun)op.un=b.dataset.oun;else delete op.un;upd();renderOpPanel()});
   el.querySelectorAll('[data-oap]').forEach(b=>b.onclick=()=>{op.ap=b.dataset.oap;if(op.ap==='bat')delete op.ap;OPDEF[op.ty].ap=op.ap||'bat';try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}upd();renderOpPanel()});
   const scKeep=()=>{for(const k of['na','sys','fx','mat'])OPDEF.sc[k]=op[k];try{localStorage.setItem(OPDEF_KEY,JSON.stringify(OPDEF))}catch(e){}};
   el.querySelectorAll('[data-sna]').forEach(b=>b.onclick=()=>{op.na=+b.dataset.sna;op.fx=(+op.fx||0)&((1<<op.na)-1);scKeep();upd();renderOpPanel()});
@@ -5207,9 +5221,9 @@ const RDG=[['ab','Vani abitabili'],['acc','Accessori'],['per','Pertinenze'],['gi
 const OPEN_AIR=d=>d==='bal'||d==='baln'||d==='gia';
 const rmKey=rm=>[...rm.edges].sort((a,b)=>a-b).join(',');
 function rmInfo(rm,make){if(!S.rmi)S.rmi=[];const k=rmKey(rm);let r=S.rmi.find(x=>x.k===k);
-  if(!r)r=S.rmi.find(x=>x.x!=null&&pip(x.x,x.y,rm.net)&&!(rm._others||[]).some(o=>o!==rm&&(rmKey(o)===x.k||pip(x.x,x.y,o.net)&&o.area<rm.area)));
+  if(!r){const C=S.rmi.filter(x=>x.x!=null&&pip(x.x,x.y,rm.net)&&!(rm._others||[]).some(o=>o!==rm&&(rmKey(o)===x.k||pip(x.x,x.y,o.net)&&o.area<rm.area)));r=C.length>1?C.slice().sort((p,q)=>(+q.a||0)-(+p.a||0)||(q.d||q.n?1:0)-(p.d||p.n?1:0))[0]:C[0]}
   if(!r&&make){r={k,x:rm.cx,y:rm.cy,d:'',n:''};S.rmi.push(r)}
-  if(r&&make){r.k=k;r.x=rm.cx;r.y=rm.cy}return r||null}
+  if(r&&make){r.k=k;r.x=rm.cx;r.y=rm.cy;r.a=Math.round(rm.area*100)/100}return r||null}
 const rmDest=rm=>{const r=rmInfo(rm);return r&&RDEST[r.d]?r.d:''};
 /* altezza utile: scritta a mano, altrimenti quella del locale */
 const rmHu=rm=>{const r=rmInfo(rm);return r&&+r.h>0?+r.h:roomH(rm)};
@@ -7210,7 +7224,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.30',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.31',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
