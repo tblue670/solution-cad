@@ -350,6 +350,35 @@ body.vo #top>*:not(.vo-k){display:none!important}body.vo #top>.vo-only{display:i
 body.vo #main{bottom:0}body.vo #v3 .lum3{display:none}
 body.vo #bot,body.vo #fab,body.vo #svBack{display:none!important}
 #sz{display:none;position:relative;flex:1;min-width:0;flex-direction:column;border-left:1px solid var(--bd);background:var(--plan)}
+
+/* v0.10.70 · scheda Cursore (stile delle simulazioni) */
+#curC{position:fixed;left:50%;top:64px;transform:translateX(-50%);width:min(560px,94vw);max-height:calc(100dvh - 90px);overflow:auto;background:var(--surf);color:var(--ink);border:1px solid var(--bd);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);z-index:56;display:none}
+#curC.show{display:block}
+#curC .chd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--bd);font-weight:700;font-size:15px}
+#curC .chd button{border:0;background:transparent;color:var(--ink);font-size:18px;width:36px;height:32px;cursor:pointer}
+#curC .cbd{padding:4px 12px 14px}
+#curC .clb{display:block;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.02em;margin:12px 0 6px}
+#curC .ctl{display:grid;gap:8px}#curC .ct4{grid-template-columns:repeat(4,1fr)}#curC .ct3{grid-template-columns:repeat(3,1fr)}
+#curC .tile{border:1px solid var(--bd);border-radius:10px;padding:6px 4px 7px;text-align:center;font-size:12px;line-height:1.25;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;min-width:0}
+#curC .tile svg{display:block;width:100%;height:auto;max-height:70px;margin:0 auto 4px;background:rgba(127,140,155,.12);border-radius:7px}
+#curC .tile small{display:block;color:var(--mut);font-size:10.5px;font-weight:400}
+#curC .tile.on{border-color:#2b6fd6;box-shadow:0 0 0 1px #2b6fd6;color:#2b6fd6;font-weight:600}#curC .tile.on svg{background:rgba(43,111,214,.12)}
+#curC .crow{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px}#curC .crow b{font-weight:600;color:var(--mut);font-size:12px}
+#curC input[type=range]{width:100%;accent-color:#2b6fd6;margin:6px 0 0}#curC .cdis{opacity:.4;pointer-events:none}
+#curC .cmm{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+/* v0.10.70 · posizione dei comandi su schermi larghi (≥1100 px): al centro o colonna a destra */
+body.cp-c #bot{justify-content:safe center}body.cp-c #sb{justify-content:safe center}body.cp-c #sb .sp{flex:0 0 28px}
+body.cp-r #bot{top:48px;bottom:0;left:auto;right:0;width:64px;height:auto!important;flex-direction:column;justify-content:flex-start;align-items:center;overflow-x:hidden;overflow-y:auto;padding:6px 2px!important;gap:2px!important;border-top:0!important;border-left:1px solid #1b1e23;box-shadow:none!important}
+body.cp-r #bot .grp{flex-direction:column;align-items:center}
+body.cp-r #bot #gFix{border-right:0!important;margin-right:0!important;padding-right:0!important;border-bottom:2px solid #56606d;padding-bottom:6px;margin-bottom:4px}
+body.cp-r #bot .sep{width:60%;height:1px!important;min-height:1px;margin:3px 0!important}
+body.cp-r #bot .ar{display:none!important}
+body.cp-r #bot .b.k{width:58px;min-width:58px!important;height:auto;min-height:44px}
+body.cp-r #bot .b.k span{white-space:normal!important;text-align:center;font-size:9px;line-height:1.05}
+body.cp-r #bot #sbAid{flex-direction:column;align-items:center;margin:auto 0 0 0;padding:6px 0 0;border-left:0;border-top:1px solid #56606d;gap:3px}
+body.cp-r #sb{bottom:0!important;right:64px}
+body.cp-r #main,body.cp-r #elev,body.cp-r #lt{bottom:34px!important;right:64px}
+body.cp-r #bhint{bottom:40px!important}body.cp-r #cbox{bottom:44px!important}body.cp-r #bsh{bottom:34px!important;right:64px}body.cp-r #panel{right:76px}
 </style><style>
 #sb{position:fixed;left:0;right:0;bottom:60px;height:34px;background:#24282e;border-top:1px solid #1b1e23;display:flex;align-items:center;gap:4px;padding:0 8px;z-index:9;color:#aeb5bf;font-size:12px;white-space:nowrap;overflow:hidden}
 #sb .b{height:28px;min-width:30px;font-size:12.5px;color:#d7dbe0;background:transparent;border:1px solid #444a53;border-radius:4px;padding:0 9px}#sb .b:hover{background:#3a4048}#sb .b.on{background:#3d4652;color:#fff}
@@ -421,7 +450,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.69.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.70</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -578,10 +607,11 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 </div>
 <div id="mSet" class="dd">
   <div class="mg">Tablet e dito</div>
-  <button class="b" id="bFing">☝ Cursore <small id="bFingT"></small></button>   <button class="b" id="bCurF">✛ Forma del cursore <small id="bCurFT"></small></button>
+  <button class="b" id="sCur">✛ Cursore <small id="sCurT"></small></button><button class="b" id="bFing" style="display:none">☝ Cursore <small id="bFingT"></small></button>   <button class="b" id="bCurF" style="display:none">✛ Forma del cursore <small id="bCurFT"></small></button>
   <button class="b" id="sBcu">✎ Personalizza riga e Altro <small>comandi che usi di più</small></button>
   <button class="b" id="sMsr">⌨ Misure <small id="sMsrT"></small></button>
   <button class="b" id="sUiM">🖥 Interfaccia <small id="sUiMT"></small></button>
+  <button class="b" id="sCmdP">▭ Comandi <small id="sCmdPT"></small></button>
   <button class="b" id="sLsm" style="display:none">⌨ Misura dopo il tratto <small id="sLsmT"></small></button>
   <button class="b" id="sTop" style="display:none">☰ Barra in alto <small id="sTopT"></small></button>
   <button class="b" id="sUi" style="display:none">▦ Disposizione comandi <small id="sUiT"></small></button>
@@ -1331,8 +1361,10 @@ const OFF=70; // cursore fisso (vecchio modo)
 const OFFM=72,OXR=44/72,GAINF=0.6;let FG={run:0,lx:0,ly:0,id:null};
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;FG={run:0,lx:e.clientX,ly:e.clientY,id:e.pointerId}},true);
 document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId!==FG.id)return;FG.run+=Math.hypot(e.clientX-FG.lx,e.clientY-FG.ly);FG.lx=e.clientX;FG.ly=e.clientY},true);
-function fpos(sx,sy,touch){const m0=last.fing||'fix';if(!touch||m0==='off')return{x:sx,y:sy};if(m0==='fix')return{x:sx,y:sy-OFF};
-  const m=Math.min(OFFM,FG.run*GAINF),side=m0==='dx'?1:-1;let x=sx+side*m*OXR,y=sy-m;if(y<6)y=sy+m;return{x,y}}
+function fpos(sx,sy,touch){const m0=last.fing||'fix';if(!touch||m0==='off')return{x:sx,y:sy};if(m0==='fix')return{x:sx,y:sy-fOff()};
+  const m=Math.min(fOff(),FG.run*GAINF),side=m0==='dx'?1:-1;let x=sx+side*m*OXR,y=sy-m;if(y<6)y=sy+m;return{x,y}}
+/* v0.10.70: distanza del cursore dal dito, da Impostazioni › Cursore (40-120 px, di base 70) */
+function fOff(){const v=+last.fOff;return v>=40&&v<=120?v:70}
 const FINGN={fix:'fisso sopra il dito',sx:'dinamico a sinistra (in prova)',dx:'dinamico a destra (in prova)',off:'sotto il dito (spento)'};
 /* v0.10.66 · forma del cursore: pal = pallino con croce (di base), cro = croce, lin = linee lunghe a tutto schermo (come AutoCAD) */
 const CURFN={pal:'pallino con croce',cro:'croce',lin:'linee lunghe'};
@@ -6220,8 +6252,8 @@ vDN:{s:'notte luci buio',p:['3D › 🌙 Notte: il 3D diventa notturno e si acce
 vFl3:{s:'piani 3d mostrare solo piano',p:['3D › ▤ Piani nel 3D: tutti, solo quello attivo, o fino a quello attivo.']},
 bSkV:{s:'skin visibili texture finiture',p:['3D › Skin visibili: sì/no. Spente, pianta e 3D sono più leggeri.']},
 /* ---------- Impostazioni ---------- */
-bCurF:{s:'forma cursore croce linee lunghe autocad mirino pallino',p:['⚙ › ✛ Forma del cursore: pallino con croce (di base), croce, oppure linee lunghe a tutto schermo come AutoCAD.']},
-bFing:{s:'cursore dito mirino sopra',p:['⚙ › ☝ Cursore: fisso sopra il dito (consigliato), dinamico (in prova) o spento.']},
+bCurF:{s:'forma cursore croce linee lunghe autocad mirino pallino',p:['⚙ › ✛ Cursore › Forma: pallino con croce (di base), croce, oppure linee lunghe a tutto schermo come AutoCAD.']},
+bFing:{s:'cursore dito mirino sopra distanza',p:['⚙ › ✛ Cursore: sopra il dito (consigliato), a sinistra o a destra (in prova) o sotto il dito; distanza dal dito da 40 a 120 px.','⚙ › ▭ Comandi: sul PC (schermo largo) i comandi in basso possono stare al centro o in una colonna a destra.']},
 bSnap:{s:'aggancio snap calamita nodi',p:['⊙ nella riga di stato in basso (blu = acceso): spento (rosso) il punto non si attacca a nodi e muri.']},
 bRul:{s:'righello guide parallela squadra allineato punto medio polar tracking',p:['📐 Guide nella riga di stato in basso (blu = accese): mentre disegni la linea diventa ROSSA quando è parallela a un muro vicino (anche storto, anche da PDF) e VERDE quando è a squadra; il muro di riferimento si illumina dello stesso colore.','Linea tratteggiata AZZURRA: il punto si ferma allineato a uno spigolo esistente (in orizzontale, in verticale o lungo il muro di riferimento).','◆ azzurro: punto medio di un muro o di una linea. Nel prospetto: punti medi della parete, di porte, finestre e aree, con le guide azzurre.','Le guide sono accese di base: si spengono col pulsante 📐 Guide.']},
 sTop:{s:'barra in alto icone scritte',p:['⚙ › ☰ Barra in alto: icone e scritte, solo icone, o Matita/Seleziona solo icona.']},
@@ -7066,6 +7098,35 @@ document.querySelectorAll('#gSel [data-qc]').forEach(b=>b.onclick=()=>{const k=b
 const fingUpd=()=>{$('bFingT').textContent=FINGN[last.fing||'fix']};fingUpd();
 const curFUpd=()=>{$('bCurFT').textContent=CURFN[last.curF||'pal']};curFUpd();
 $('bCurF').onclick=e=>{e.stopPropagation();pickOpt($('bCurF'),Object.entries(CURFN).map(([k,v])=>[k,'✛ '+v[0].toUpperCase()+v.slice(1)]),last.curF||'pal',v=>{last.curF=v;curFUpd();save();setUpd();render();if(EL)renderElev();flash('Cursore: '+CURFN[last.curF])})};
+/* v0.10.70 (Silvio): Impostazioni › Cursore = una scheda con disegni: dove sta rispetto al dito, distanza, forma */
+const CURPOS=[['fix','Sopra il dito','fisso'],['sx','A sinistra','segue il dito · in prova'],['dx','A destra','segue il dito · in prova'],['off','Sotto il dito','per mouse e penna']];
+const CURFRM=[['pal','Pallino con croce',''],['cro','Croce',''],['lin','Linee lunghe','come AutoCAD']];
+function curIcoP(k){const F=(x)=>`<path d="M${x-10} 70V50a10 10 0 0 1 20 0v20" fill="#e6c9a8" stroke="#a7855f"/>`,C=(x,y)=>`<g stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="${x}" cy="${y}" r="6"/><path d="M${x-8} ${y}h16M${x} ${y-8}v16"/></g>`;
+  const v={fix:C(46,18)+'<path d="M46 28v12" stroke="currentColor" stroke-dasharray="2 2"/>'+F(46),sx:C(24,22)+'<path d="M30 28l10 14" stroke="currentColor" stroke-dasharray="2 2"/>'+F(50),dx:C(68,22)+'<path d="M62 28l-10 14" stroke="currentColor" stroke-dasharray="2 2"/>'+F(42),off:F(46).replace('V50','V44').replace('a10 10 0 0 1 20 0v20','a10 10 0 0 1 20 0v26')+C(46,40)}[k];
+  return `<svg viewBox="0 0 92 70">${v}</svg>`}
+function curIcoF(k){const v={pal:'<g stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="60" cy="28" r="9"/><path d="M44 28h32M60 12v32"/></g>',cro:'<g stroke="currentColor" fill="none" stroke-width="1.4"><path d="M46 28h28M60 14v28"/></g>',lin:'<g stroke="currentColor" fill="none" stroke-width="1"><path d="M0 28h120M60 0v56"/><rect x="56" y="24" width="8" height="8"/></g>'}[k];return `<svg viewBox="0 0 120 56">${v}</svg>`}
+function curTxt(){const p=CURPOS.find(x=>x[0]===(last.fing||'fix'))||CURPOS[0],f=CURFRM.find(x=>x[0]===(last.curF||'pal'))||CURFRM[0];try{$('sCurT').textContent=p[1].toLowerCase()+' · '+f[1].toLowerCase()}catch(e){}}
+function curOpen(){let C=$('curC');if(!C){C=document.createElement('div');C.id='curC';document.body.appendChild(C)}
+  const fg=last.fing||'fix',ff=last.curF||'pal',d=fOff();
+  C.innerHTML=`<div class="chd"><span>Cursore</span><button id="curX" title="Chiudi">✕</button></div><div class="cbd">
+  <span class="clb">Dove sta rispetto al dito</span><div class="ctl ct4">${CURPOS.map(([k,n,m])=>`<button class="tile${k===fg?' on':''}" data-cp="${k}">${curIcoP(k)}${n}<small>${m}</small></button>`).join('')}</div>
+  <div class="${fg==='off'?'cdis':''}"><div class="crow"><span>Distanza dal dito</span><b id="curDv">${d} px</b></div><input type="range" id="curD" min="40" max="120" step="5" value="${d}"><div class="cmm"><span>40</span><span>120</span></div></div>
+  <span class="clb">Forma</span><div class="ctl ct3">${CURFRM.map(([k,n,m])=>`<button class="tile${k===ff?' on':''}" data-cf="${k}">${curIcoF(k)}${n}${m?`<small>${m}</small>`:''}</button>`).join('')}</div></div>`;
+  C.classList.add('show');
+  $('curX').onclick=()=>C.classList.remove('show');
+  C.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{last.fing=b.dataset.cp;save();try{fingUpd()}catch(e){}setUpd();curTxt();curOpen()});
+  C.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{last.curF=b.dataset.cf;save();try{curFUpd()}catch(e){}setUpd();curTxt();render();if(EL)renderElev();curOpen()});
+  const r=$('curD');r.oninput=()=>{last.fOff=+r.value;$('curDv').textContent=r.value+' px'};r.onchange=()=>{last.fOff=+r.value;save()}}
+$('sCur').onclick=e=>{e.stopPropagation();document.querySelectorAll('.dd.show,#menu.show').forEach(x=>x.classList.remove('show'));curOpen()};setTimeout(curTxt,0);
+/* v0.10.70 (Silvio): sul PC (schermo ≥1100 px) i comandi in basso possono stare al centro o in una colonna a destra */
+const CMDPN={lati:'in basso ai lati',centro:'in basso al centro',destra:'colonna a destra'};
+function cpApply(){const v=CMDPN[last.cmdPos]?last.cmdPos:'lati',wide=innerWidth>=1100,B=document.body,c0=B.classList.contains('cp-c'),r0=B.classList.contains('cp-r'),c=wide&&v==='centro',r=wide&&v==='destra';
+  try{$('sCmdPT').textContent=CMDPN[v]+(wide||v==='lati'?'':' (solo schermi larghi)')}catch(e){}
+  if(c===c0&&r===r0)return;B.classList.toggle('cp-c',c);B.classList.toggle('cp-r',r);const A=$('sbAid');
+  if(A){if(r)$('bot').appendChild(A);else{const sp=$('sb').querySelector('.sp');if(sp&&A.parentNode!==$('sb'))sp.before(A)}}
+  requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));try{barOvf()}catch(e){}})}
+$('sCmdP').onclick=e=>{e.stopPropagation();pickOpt($('sCmdP'),Object.entries(CMDPN),CMDPN[last.cmdPos]?last.cmdPos:'lati',v=>{last.cmdPos=v;save();cpApply()})};
+addEventListener('resize',()=>cpApply());setTimeout(cpApply,0);
 $('bFing').onclick=e=>{e.stopPropagation();pickOpt($('bFing'),Object.entries(FINGN).map(([k,v])=>[k,'☝ Cursore '+v]),last.fing||'fix',v=>{last.fing=v;fingUpd();save();setUpd();flash('Cursore '+FINGN[last.fing])})};
 $('bLen').onclick=()=>{const id=[...sel][0];if(id!=null)kpEdit(id)};
 $('bWhat').onclick=()=>openWhat('edit',null);$('bSwap').onclick=swapSel;$('bChain').onclick=chainAll;$('bDel').onclick=delSel;
@@ -7366,7 +7427,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.69.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.70',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
