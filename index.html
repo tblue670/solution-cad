@@ -400,7 +400,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -678,7 +678,10 @@ function relinkAreas(){if(draw||(P&&P.mode==='new'))return;if(!S.aid)S.aid=1;con
     const cand=RM.filter(r=>pip(r.cx,r.cy,P)&&r.area<=A0*1.02+0.02&&!used.has(a.type+'|'+key(r))).sort((p,q)=>q.area-p.area);
     if(!cand.length){a.link=null;continue}
     cand.forEach((r,i)=>{const k=key(r);used.add(a.type+'|'+k);const lk=k.split(',').map(Number);if(i===0){a.link=lk;return}const na=JSON.parse(JSON.stringify(a));na.id=S.aid++;na.name='';na.link=lk;S.areas.push(na)})}}
-function changed(){flInit();try{relinkAreas()}catch(e){}flBtn();if(SZ.open)setTimeout(szRender,0);if(PRM&&P&&P.mode==='print'&&!SHV.drag)setTimeout(()=>{if(PRM){shRender();renderPrint()}},0);if(!S.areas)S.areas=[];if(selSt!=null&&!(S.stairs||[]).some(x=>x.id===selSt))selSt=null;fixOps();fixWA();if(!S.aid)S.aid=1;for(const id of [...sel])if(!edgeById(id))sel.delete(id);for(const id of [...selA])if(!S.areas.find(a=>a.id===id))selA.delete(id);dirty3d=true;save();render();updBar();if(EL)renderElev()}
+function lySep(){if(!S||!S.edges||!S.lay)return 0;const inc={};for(const e of S.edges){(inc[e.a]=inc[e.a]||[]).push(e);if(e.b!==e.a)(inc[e.b]=inc[e.b]||[]).push(e)}
+  const N=NM();let n=0;for(const id in inc){const es=inc[id];let lk=0,ok=0;for(const e of es){if(lyE('e',e))ok++;else lk++}if(!lk||!ok||!N[id])continue;
+    const k=addNode(N[id].x,N[id].y);for(const e of es)if(lyE('e',e)){if(String(e.a)===id)e.a=k;if(String(e.b)===id)e.b=k}n++}return n}
+function changed(){try{lySep()}catch(err){}flInit();try{relinkAreas()}catch(e){}flBtn();if(SZ.open)setTimeout(szRender,0);if(PRM&&P&&P.mode==='print'&&!SHV.drag)setTimeout(()=>{if(PRM){shRender();renderPrint()}},0);if(!S.areas)S.areas=[];if(selSt!=null&&!(S.stairs||[]).some(x=>x.id===selSt))selSt=null;fixOps();fixWA();if(!S.aid)S.aid=1;for(const id of [...sel])if(!edgeById(id))sel.delete(id);for(const id of [...selA])if(!S.areas.find(a=>a.id===id))selA.delete(id);dirty3d=true;save();render();updBar();if(EL)renderElev()}
 
 /* v0.10.9.3 · stacca un estremo dagli altri muri: nodo nuovo nello stesso punto (keep = muri che restano insieme) */
 function detachEnd(e,end,keep){const nid=e[end],oth=S.edges.filter(x=>x!==e&&!(keep&&keep.has(x.id))&&(x.a===nid||x.b===nid));if(!oth.length)return false;const n=NM()[nid],nn=addNode(n.x,n.y);
@@ -7144,7 +7147,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -7540,7 +7543,7 @@ function openLay(){if(P&&P.mode!=='lay')closePanel(true);P={mode:'lay'};lyList()
   const L=id=>S.lay.find(l=>l.id===id),upd=()=>{lyUnsel();dirty3d=true;save();render();updBar();openLay()};
   $('panel').querySelectorAll('[data-lyv]').forEach(b=>b.onclick=()=>{const l=L(b.dataset.lyv);l.vis=l.vis?0:1;upd()});
   $('panel').querySelectorAll('[data-lyo]').forEach(r=>{r.oninput=()=>{const l=L(r.dataset.lyo),v=+r.value/100;if(v>=0.995)delete l.op;else l.op=v;const t=$('panel').querySelector(`[data-lyot="${l.id}"]`);if(t)t.textContent=Math.round(v*100)+'%';render()};r.onchange=()=>save()});
-  $('panel').querySelectorAll('[data-lyf]').forEach(b=>b.onclick=()=>{const l=L(b.dataset.lyf);l.frz=l.frz?0:1;upd()});
+  $('panel').querySelectorAll('[data-lyf]').forEach(b=>b.onclick=()=>{const l=L(b.dataset.lyf);l.frz=l.frz?0:1;if(l.frz)try{lySep()}catch(err){}upd()});
   $('panel').querySelectorAll('[data-lym]').forEach(b=>b.onclick=()=>{LYMV=LYMV===b.dataset.lym?null:b.dataset.lym;openLay()});
   $('panel').querySelectorAll('[data-lyp0]').forEach(b=>b.onclick=()=>flash('Seleziona prima gli oggetti, poi tocca ⤵ sul livello dove portarli'));
   $('panel').querySelectorAll('[data-lyp]').forEach(b=>b.onclick=()=>{const n=lySelPut(b.dataset.lyp);flash(`${n} elementi nel livello «${L(b.dataset.lyp).name}»`);upd()});
