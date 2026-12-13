@@ -400,7 +400,7 @@ body.sz-col #main{flex-direction:column}body.sz-col #sz{border-left:0;border-top
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.4</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.65.5</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -852,13 +852,15 @@ const ABSIDE=new Map();
 function aSide(e){if(e.al&&e.al!=='C'&&e.ch&&e.ch!=='C')return (e.ch==='in'||e.ch==='sx')?e.al:(e.al==='P'?'M':'P');return ABSIDE.get(e.id)||null}
 /* v0.10.60 (Silvio 12/12, come ArchiCAD): cambiando il lato di riferimento il corpo del muro resta fermo, si sposta la linea; gli estremi scorrono sui muri vicini */
 /* v0.10.61 (Silvio 12/12): la linea di riferimento È il lato misurato: riga Int/Asse/Est ed etichette sul muro sono la stessa scelta */
-function refK(e){const al=e.al||'C';return al==='C'?'ax':(al==='P'?'M':'P')}
+function refK(e){if(e.rf)return e.rf;const al=e.al||'C';return al==='C'?'ax':(al==='P'?'M':'P')}
 function wallRefSet(ws,kf){{const add=[],seen=new Set(ws.map(e=>e.id)),N=NM(),dir=e=>{const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1;return{x:(B.x-A.x)/L,y:(B.y-A.y)/L}},q=ws.map(e=>[e,null]);
     while(q.length){const[e,par]=q.shift();const d=dir(e);for(const nid of[e.a,e.b])for(const o of S.edges){if(seen.has(o.id)||o.kind!=='wall'||(o.a!==nid&&o.b!==nid)||Math.abs((o.th||0)-(e.th||0))>0.01)continue;const od=dir(o),dt=d.x*od.x+d.y*od.y;if(Math.abs(dt)<0.999)continue;
       const sameAl=dt>0?(o.al||'C')===(e.al||'C'):((o.al||'C')==='C'?(e.al||'C')==='C':(o.al!==(e.al||'C')&&(e.al||'C')!=='C'));if(!sameAl)continue;seen.add(o.id);const root=par||e;add.push([o,root,dt>0===(dir(root).x*d.x+dir(root).y*d.y>0)]);q.push([o,root])}}
     if(add.length){const kf0=kf;const mp=new Map(add.map(([o,r])=>[o.id,r]));kf=e=>{const r=mp.get(e.id);if(!r)return kf0(e);const k=kf0(r);if(!k||k==='ax')return k;const d1=dir(e),d2=dir(r);return d1.x*d2.x+d1.y*d2.y>0?k:(k==='P'?'M':'P')};ws=ws.concat(add.map(x=>x[0]))}}
   const old=new Map(),tg=[];for(const e of ws){const k=kf(e);if(!k||k===refK(e))continue;let ch='C';if(k!=='ax'){const L2=kpSides(e.id),x=L2.find(y=>y.k===k);ch=x&&ksName(L2,x)==='esterno'?'in':'out'}tg.push([e,k,ch]);old.set(e.id,{al:e.al||'C',th:e.th})}
-  for(const[e,k,ch]of tg){e.al=k==='ax'?'C':(k==='P'?'M':'P');e.ch=ch}if(old.size)wallShift(old);return old.size}
+  const inW=new Set(ws.map(e=>e.id)),NN=NM(),dv=e=>{const A=NN[e.a],B=NN[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1;return{x:(B.x-A.x)/L,y:(B.y-A.y)/L}};
+  const nearCol=e=>{const d=dv(e);return S.edges.some(o=>o!==e&&o.kind==='wall'&&!inW.has(o.id)&&(o.a===e.a||o.b===e.a||o.a===e.b||o.b===e.b)&&NN[o.a]&&NN[o.b]&&Math.abs(d.x*dv(o).y-d.y*dv(o).x)<0.17)};
+  for(const[e,k,ch]of tg){if(nearCol(e)){const al0=old.get(e.id).al,k0=al0==='C'?'ax':(al0==='P'?'M':'P');if(k===k0)delete e.rf;else e.rf=k;old.delete(e.id);continue}delete e.rf;e.al=k==='ax'?'C':(k==='P'?'M':'P');e.ch=ch}if(old.size)wallShift(old);return tg.length}
 function wallRefDefInt(ids){const ws=S.edges.filter(e=>ids.has(e.id)&&e.kind==='wall'&&refK(e)==='ax');if(!ws.length)return 0;
   return wallRefSet(ws,e=>{const L2=kpSides(e.id),F=L2.filter(x=>x.k!=='ax');if(F.length<2)return null;const nm=F.map(x=>ksName(L2,x)),i=nm.findIndex(t=>t!=='esterno'&&!/^lato /.test(t));if(i<0)return null;if(nm.every(t=>t!=='esterno'&&!/^lato /.test(t)))return null;return F[i].k})}
 function wallAxLen(e){const fs=['P','M'].map(s2=>faceGeo(e.id,s2)).filter(Boolean),N=NM();if(fs.length===2)return(fs[0].L+fs[1].L)/2;return Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y)}
@@ -1380,7 +1382,7 @@ setTimeout(uiApply,0);function msrRiga(){return last.msr!=='bolla'}
 function sbIWalls(){if(selA.size||EL)return[];const es=S.edges.filter(e=>sel.has(e.id));return es.length&&es.every(e=>e.kind==='wall')?es:[]}
 function sbIAb(t){return /^interno/.test(t)?'Int':t==='esterno'?'Est':t==='asse'?'Asse':/^lato (\d)/.test(t)?'L'+t.slice(5):(t.length>6?t.slice(0,5)+'.':t)}
 function sbIFace(e,o){if(o==='ax')return 'ax';const F=kpSides(e.id).filter(x=>x.k!=='ax');const i=o==='l1'?0:1;return F[i]?F[i].k:null}
-function wallFlip(ws){const G=geom();let n=0;for(const e of ws){if(e.kind!=='wall'||!e.al||e.al==='C')continue;
+function wallFlip(ws){const G=geom();let n=0;for(const e of ws){if(e.kind!=='wall'||!e.al||e.al==='C')continue;delete e.rf;
     for(const w of S.wa||[]){if(w.eid!==e.id)continue;const f=faceGeo(e.id,w.side,G),L=f?f.L:0;w.side=w.side==='P'?'M':'P';if(w.pts)w.pts=w.pts.map(q=>({...q,u:r1(L-q.u)}));w.k=null}
     if(e.fin){const a=e.fin.P,b=e.fin.M;e.fin={...e.fin};if(b!==undefined)e.fin.P=b;else delete e.fin.P;if(a!==undefined)e.fin.M=a;else delete e.fin.M}
     e.al=e.al==='P'?'M':'P';if(e.ch==='in')e.ch='out';else if(e.ch==='out')e.ch='in';else if(e.ch==='sx')e.ch='dx';else if(e.ch==='dx')e.ch='sx';n++}return n}
@@ -7147,7 +7149,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.4',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.65.5',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
