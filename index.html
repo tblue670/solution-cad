@@ -450,7 +450,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.71</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.72</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2262,8 +2262,8 @@ let SKREC=[];try{SKREC=JSON.parse(localStorage.getItem(SKREC_KEY)||'[]')}catch(e
 function libSave(){try{localStorage.setItem(SKLIB_KEY,JSON.stringify(SKLIB))}catch(e){}}
 let showSkins=true;
 const FTYPES={tinta:'Tinta (RAL)',smalto:'Smalto',velatura:'Velatura',spugnato:'Spugnato / tampone',stucco:'Stucco veneziano',marmorino:'Marmorino',spatolato:'Spatolato',rigato:'Rigato / graffiato',cemento:'Effetto cemento / resina',sabbiato:'Sabbiato'};
-const POSE={dritta:'Diritta',sf12:'Sfalsata ½',sf13:'Sfalsata ⅓',correre:'A correre',d45:'A 45°',sp90:'Spina di pesce 90°',un45:'Ungherese 45°',un60:'Ungherese 60°'};
-const SFR={dritta:5,sf12:7,sf13:7,correre:5,d45:12,sp90:10,un45:15,un60:12};
+const POSE={dritta:'Diritta',sf12:'Sfalsata ½',sf13:'Sfalsata ⅓',correre:'A correre',d45:'A 45°',sp90:'Spina di pesce 90°',un45:'Ungherese 45°',un60:'Ungherese 60°',libera:'Misure libere'};
+const SFR={dritta:5,sf12:7,sf13:7,correre:5,d45:12,sp90:10,un45:15,un60:12,libera:12};
 /* v0.10.71 (Silvio): pose a spina solo per pavimenti (sulle pareti restano le altre) */
 const SPINA={sp90:1,un45:1,un60:1};
 const SKPRE=[
@@ -2271,6 +2271,7 @@ const SKPRE=[
   {kind:'tile',name:'Gres beige 30×60',gen:'gres',col:'#d8c9ae',L:60,W:30,g:2,gcol:'#b9ab92',posa:'sf12'},
   {kind:'tile',name:'Gres effetto pietra 60×120',gen:'marmo',col:'#cfccc6',L:120,W:60,g:2,gcol:'#a9a6a0',posa:'sf13'},
   {kind:'tile',name:'Marmo bianco 60×60',gen:'marmo',col:'#efece7',L:60,W:60,g:1,gcol:'#d8d4ce',posa:'dritta'},
+  {kind:'tile',name:'Marmo antico giallo · misure libere',gen:'marmoA',col:'#ebe5d8',col2:'#b6833b',L:48,W:36,g:1,gcol:'#cdc3b1',posa:'libera',vc:25,vs:1,seed:1},
   {kind:'tile',name:'Parquet rovere 20×120',gen:'legno',col:'#b98a5a',L:120,W:20,g:0,gcol:'#7a5a3a',posa:'correre',dis:30},
   {kind:'tile',name:'Listone noce 15×90',gen:'legno',col:'#7d5638',L:90,W:15,g:0,gcol:'#4f3624',posa:'correre',dis:50},
   {kind:'tile',name:'Cotto 30×30',gen:'cotto',col:'#b8653f',L:30,W:30,g:8,gcol:'#c9b9a4',posa:'dritta'},
@@ -2326,7 +2327,7 @@ const TCACHE=new Map(),IMGS=new Map();
 function imgOf(url,cb){if(IMGS.has(url))return IMGS.get(url);const im=new Image();im.onload=()=>{TCACHE.clear();try{for(const t of TXC.values())t.dispose();TXC.clear()}catch(e){}dirty3d=true;render();cb&&cb()}; /* v0.10.9.16: anche le texture del 3D si rifanno quando la foto della piastrella è pronta (prima restava il colore medio) */im.src=url;IMGS.set(url,im);return im}
 function tileCanvas(t,variant){
   const L=Math.max(+t.L||1,0.5),W=Math.max(+t.W||1,0.5),k=Math.min(4,256/Math.max(L,W)),w=Math.max(4,Math.round(L*k)),h=Math.max(4,Math.round(W*k));
-  const key=[t.img?t.img.length+t.img.slice(-40):'',t.gen,t.col,w,h,variant||0,+t.vc||0].join('|');if(TCACHE.has(key))return TCACHE.get(key);
+  const key=[t.img?t.img.length+t.img.slice(-40):'',t.gen,t.col,t.col2||'',w,h,variant||0,+t.vc||0].join('|');if(TCACHE.has(key))return TCACHE.get(key);
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),rnd=mulb(hsh(key));const R=(a,b)=>a+rnd()*(b-a);
   x.fillStyle=t.col||'#cccccc';x.fillRect(0,0,w,h);
   if(t.img){const im=imgOf(t.img);if(im.complete&&im.naturalWidth){x.save();if(variant%2){x.translate(w,h);x.rotate(Math.PI)}x.drawImage(im,0,0,w,h);x.restore()}else return c}
@@ -2334,6 +2335,17 @@ function tileCanvas(t,variant){
   else if(t.gen==='cotto'){for(let i=0;i<18;i++)blob(x,Math.max(w,h),R(0,w),R(0,h),R(w*.15,w*.5),R(h*.15,h*.5),R(0,3),shade(t.col,R(-.2,.12)),.45);grain(x,w,h,22,rnd)}
   else if(t.gen==='marmo'){for(let i=0;i<6;i++)blob(x,Math.max(w,h),R(0,w),R(0,h),R(w*.3,w*.8),R(h*.3,h*.8),R(0,3),shade(t.col,R(-.06,.04)),.4);
     for(let v=0;v<3;v++){let px=R(0,w),py=R(0,h),a=R(0,6.28);x.strokeStyle=shade(t.col,-.35);x.globalAlpha=R(.2,.45);x.lineWidth=R(.6,1.6);x.beginPath();x.moveTo(px,py);for(let s=0;s<60;s++){a+=R(-.5,.5);px+=Math.cos(a)*w/30;py+=Math.sin(a)*w/30;x.lineTo(px,py)}x.stroke()}x.globalAlpha=1;grain(x,w,h,6,rnd)}
+  else if(t.gen==='marmoA'){/* v0.10.72 · marmo antico bianco e giallo (foto di Silvio 13/12): fasce ocra larghe in una direzione, venature sottili; ogni variante diversa */
+    const oc=t.col2||'#b6833b',amt=R(0,1),ang=R(-0.8,0.8)+(rnd()<0.5?0:Math.PI/2),S2=Math.max(w,h),ca=Math.cos(ang),sa=Math.sin(ang);
+    if(amt>0.8){x.fillStyle=shade(oc,R(-.1,.08));x.fillRect(0,0,w,h)}
+    const band=(col,al,wid,blur)=>{const off=R(-S2*.6,S2*.6),cx=w/2-sa*off,cy=h/2+ca*off,n=14,top=[],bot=[];let d1=R(-.5,.5)*wid,d2=R(-.5,.5)*wid;
+      for(let i=0;i<=n;i++){const tt=(i/n-0.5)*S2*1.6;d1+=R(-.35,.35)*wid;d2+=R(-.35,.35)*wid;const ww=Math.max(wid*.15,wid+d1-d2);const px=cx+ca*tt,py=cy+sa*tt;top.push([px-sa*ww/2,py+ca*ww/2]);bot.push([px+sa*ww/2,py-ca*ww/2])}
+      x.save();x.globalAlpha=al;x.fillStyle=col;x.filter=`blur(${blur}px)`;x.beginPath();top.forEach(([X,Y],i)=>i?x.lineTo(X,Y):x.moveTo(X,Y));for(let i=bot.length-1;i>=0;i--)x.lineTo(bot[i][0],bot[i][1]);x.closePath();x.fill();x.restore()};
+    if(amt>0.8)for(let i=0;i<3;i++)band(shade(t.col,R(-.05,.05)),R(.6,.9),S2*R(.05,.18),1.5);
+    const nb=Math.round(1+amt*5);for(let i=0;i<nb;i++)band(shade(oc,R(-.22,.12)),R(.55,.92),S2*R(.04,.3),R(.8,2.5));
+    for(let i=0;i<3;i++)blob(x,S2,R(0,w),R(0,h),R(S2*.2,S2*.5),R(S2*.1,S2*.3),R(0,3),rnd()<.5?shade(t.col,R(-.04,.06)):shade(oc,R(-.1,.1)),.25);
+    for(let v=0;v<4+Math.round(amt*4);v++){let px=R(0,w),py=R(0,h),a=ang+R(-.6,.6);x.strokeStyle=rnd()<.6?shade(oc,-.4):'#7d7b76';x.globalAlpha=R(.25,.6);x.lineWidth=R(.4,1.2);x.beginPath();x.moveTo(px,py);for(let s2=0;s2<40;s2++){a+=R(-.3,.3);px+=Math.cos(a)*S2/40;py+=Math.sin(a)*S2/40;x.lineTo(px,py)}x.stroke()}
+    x.globalAlpha=1;grain(x,w,h,7,rnd)}
   else if(t.gen==='legno'){const n=Math.max(6,Math.round(h/2.2));for(let i=0;i<n;i++){const y0=(i+R(0,1))*h/n;x.strokeStyle=shade(t.col,R(-.28,.1));x.globalAlpha=R(.25,.6);x.lineWidth=R(.5,1.6);x.beginPath();x.moveTo(0,y0);let yy=y0;for(let s=1;s<=20;s++){yy+=R(-.4,.4);x.lineTo(s*w/20,yy)}x.stroke()}
     x.globalAlpha=1;for(let i=0;i<2;i++)blob(x,Math.max(w,h),R(0,w),R(0,h),R(h*.3,h*.7),R(h*.2,h*.4),0,shade(t.col,-.25),.35);grain(x,w,h,10,rnd)}
   if(variant>=3&&+t.vc>0){const sh=(mulb(variant*7919+11)()*2-1)*(+t.vc/100)*0.45;x.globalAlpha=Math.abs(sh);x.fillStyle=sh>0?'#ffffff':(t.gen==='legno'||t.gen==='cotto'?'#2a1608':'#000000');x.fillRect(0,0,w,h);x.globalAlpha=1}
@@ -2368,6 +2380,12 @@ function tileLayout(a,P,sk){
     if(!hit)return;let whole=inn===4;if(whole)for(const q of LP)if(q.u>ua+0.01&&q.u<ub-0.01&&q.v>vA+0.01&&q.v<vB-0.01){whole=false;break}
     whole?res.whole++:res.cut++;res.pieces.push({c:C.map(q=>toWd(q.u,q.v)),len:ub-ua,cut:!whole,vr})};
   /* v0.10.71 · spina di pesce 90° e ungherese 45°/60°: listelli L×W (L = lato lungo), asse della spina lungo la direzione della posa */
+  /* v0.10.72 · misure libere (marmi antichi): file di altezza casuale (70-100% di W), pezzi di lunghezza casuale (50-100% di L) */
+  if(sk.posa==='libera'){const rr=mulb((+sk.seed||1)*31337);let v=v0,ri=0;
+    while(v<v1&&ri<2000){const hh=W*(0.7+0.3*rr()),vA=v,vB=v+hh,sp=rowSpan(vA,vB);
+      if(sp){let u=sp[0]-rr()*L*0.5,cnt=0;while(u<sp[1]-0.01&&cnt<4000){const len=L*(0.5+0.5*rr());add(u,u+len,vA,vB,(cnt+ri)%3);u+=len+gj;cnt++}}
+      v=vB+gj;ri++}
+    vcApply(res,sk);LCACHE.set(key,res);if(LCACHE.size>60)LCACHE.delete(LCACHE.keys().next().value);return res}
   if(SPINA[sk.posa]){const quad=(C,vr)=>{let inn=0;for(const q of C)if(pipL(q.u,q.v,LP))inn++;let hit=inn>0,vin=false;for(const q of LP)if(pipL(q.u,q.v,C)){vin=true;hit=true;break}
       if(!hit)for(let i=0,j=LP.length-1;i<LP.length&&!hit;j=i++)for(let k=0;k<4;k++)if(segX(LP[j],LP[i],C[k],C[(k+1)%4])){hit=true;break}
       if(!hit)return;const whole=inn===4&&!vin;whole?res.whole++:res.cut++;
@@ -7462,7 +7480,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.71',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.72',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
