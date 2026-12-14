@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v0.10.78: linea di sezione trascinabile (maniglia verde, pallini, 🗑), Vista › Mostra › Linee di sezione; altre 25 schede disegnate in ❓ Aiuto.
 - v0.10.77.1: ❓ Aiuto sul tablet senza tastiera automatica; 3D ridisegnato subito al cambio di misura (niente schermo nero).
 - v0.10.77: tocchi ancora nello stesso punto = l'oggetto sotto («2 di 4», Tab sul PC); ❓ Aiuto con schede disegnate per 15 comandi.
 - v0.10.76: Novità di ogni versione in ❓ Aiuto e riquadro dopo l'aggiornamento.

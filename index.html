@@ -503,7 +503,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.77.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.78</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1317,7 +1317,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   }
   if(tool==='line'&&canClose()){const s=toS(N[draw.start].x,N[draw.start].y),on=cursor&&cursor.mag;g.save();g.strokeStyle='#0f9d58';g.lineWidth=on?3:1.5;g.setLineDash(on?[]:[4,3]);g.beginPath();g.arc(s.x,s.y,on?17:13,0,7);g.stroke();g.setLineDash([]);
     g.font='15px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';hText('🧲',s.x+18,s.y-18);if(on)label(s.x,s.y-40,'chiudi la figura','#0f9d58');g.restore()}
-  drawVerOverlay();lyRst();drawABC();drawCalMarks();drawDims();drawQSel();drawDLbl();lyRst();drawLights();lyRst();drawTxts();lyRst();drawRoofs();drawSecs();if(PRT)return;drawGLines();drawXS();drawNorthPlan();drawRuler();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();drawLPrev();drawTourS();rwDraw();drawBox();drawPrintFrame();
+  drawVerOverlay();lyRst();drawABC();drawCalMarks();drawDims();drawQSel();drawDLbl();lyRst();drawLights();lyRst();drawTxts();lyRst();drawRoofs();drawSecs();if(PRT)return;drawSzSel();drawGLines();drawXS();drawNorthPlan();drawRuler();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();drawLPrev();drawTourS();rwDraw();drawBox();drawPrintFrame();
   // anteprima del tastierino
   drawKpSide();drawLineFulc();drawFreeEnds();const pv=kpPreviewSeg();
   if(pv){
@@ -2939,7 +2939,7 @@ function flash(t){const d=document.createElement('div');d.innerHTML=String(t);co
   MSGL.push({t:tx,d:Date.now()});if(MSGL.length>100)MSGL.shift();MSGN={t:tx,u:Date.now()+3000};
   const el=$('cbox');if(!CMD&&!el.classList.contains('cmdh'))el.style.display='none';
   clearTimeout(flash.t);flash.t=setTimeout(()=>{MSGN=null;hintUpd()},3000);hintUpd();if($('msgH'))msgHist(1)}
-function hlLab(){try{if(VO)return '';if(CMD)return String(CMD.n||'').split(':').pop().trim();if(EL)return 'Prospetto';if(tool==='line')return areaIntent?'Area':'Disegno';
+function hlLab(){try{if(VO)return '';if(SZSEL!=null&&!CMD&&!EL&&tool==='sel'){const z=szList().find(x=>x.id===SZSEL);if(z)return (z.pr?'Prospetto ':'Sezione ')+z.name}if(CMD)return String(CMD.n||'').split(':').pop().trim();if(EL)return 'Prospetto';if(tool==='line')return areaIntent?'Area':'Disegno';
   if(selDim!=null)return 'Quota';const po=poCur();if(po)return ({st:'Scala',tx:'Testo',li:'Luce'})[po.k]||'';const bt=id=>{const b=$(id),sp=b&&b.querySelector('span');return sp?sp.textContent.replace('▾','').trim():''};
   if(selOp!=null)return bt('bMoreO');if(sel.size)return bt('bMoreS');if(selA.size)return selA.size>1?'Aree':'Area';return ''}catch(_){return ''}}
 function msgHist(re){let el=$('msgH');if(el&&!re){el.remove();return}if(!el){el=document.createElement('div');el.id='msgH';document.body.appendChild(el);
@@ -4746,6 +4746,7 @@ cv.addEventListener('pointerdown',ev=>{
   if(tool==='sel'&&!CMD&&!PRT&&KSLB.length&&KP&&KP.mode==='edit'&&editId!=null){const h=KSLB.find(b=>sx>=b.x-8&&sx<=b.x+b.w+8&&sy>=b.y-8&&sy<=b.y+b.h+8);if(h){act={k:'kside',sd:h.k,sx,sy,touch};return}}
   if(tool==='sel'&&!CMD&&!PRT&&(sel.size||selA.size||xsN()||(poCur()&&!(P&&['stair','txt','luce'].includes(P.mode))))){if(pmOnSel(sx,sy,touch)){act={k:'pmv',touch,sx,sy,started:false};return}
     if(PMV){act={k:'tap',sx,sy,ox:V.ox,oy:V.oy,moved:false,shift:false,touch,pmv:true};return}}
+  if(tool==='sel'&&!CMD&&!PRT&&SZSEL!=null){const h=szHandleAt(sx,sy,touch);if(h){act={k:h==='mv'?'szmv':'szend',id:SZSEL,which:h,sx,sy,touch,started:false};return}}
   if(tool==='sel'&&!CMD&&!PRT){const lb=RMLB.find(b=>sx>=b.x&&sx<=b.x+b.w&&sy>=b.y&&sy<=b.y+b.h);if(lb){act={k:'rmlbl',key:lb.k,sx,sy,touch,started:false};return}}
   {const jh=selOp!=null&&tool==='sel'&&!CMD?OPJ.find(j=>j.id===selOp&&Math.hypot(j.x-sx,j.y-sy)<(touch?24:10)):null;if(jh){act={k:'opjamb',id:jh.id,sg:jh.sg,touch,started:false,sx,sy};return}}
   {const oh=selOp!=null?opHits.find(b=>sx>=b.x-6&&sx<=b.x+b.w+6&&sy>=b.y-6&&sy<=b.y+b.h+6):null;if(oh){act={k:'oplbl',id:oh.id,which:oh.k,sx,sy};return}
@@ -4788,6 +4789,7 @@ function cvMove(ev){
   else if(act.k==='opjamb'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;const op=S.ops.find(o=>o.id===act.id),G=op&&opGeom(op);if(!G)return;
     if(!act.started){pushUndo();act.started=true;act.fix=r1(G.d-act.sg*G.w/2)}setCursor(sx,sy,act.touch,null,true);const pr=proj(cursor.x,cursor.y,G.A,G.B);let t=Math.max(0,Math.min(G.L,Math.round(pr.t*G.L)));if(Math.abs(t-G.L)<1.5)t=G.L;
     let w=Math.abs(t-act.fix);if(act.sg>0&&t<act.fix+20)t=act.fix+20;if(act.sg<0&&t>act.fix-20)t=act.fix-20;w=r1(Math.abs(t-act.fix));op.w=w;op.d=r1((t+act.fix)/2);dirty3d=true;render();if(KP&&KP.mode==='opb'&&KP.opId===op.id)KP.refresh()}
+  else if(act.k==='szend'||act.k==='szmv'){szDrag(sx,sy)}
   else if(act.k==='opdrag'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;const op=S.ops.find(o=>o.id===act.id),G=op&&opGeom(op);if(!G)return;
     if(!act.started){pushUndo();act.started=true;selOp=act.id;sel.clear();selA.clear();selSt=null;updBar();if(KP&&KP.mode==='opb'&&KP.opId===act.id&&KP.tab!=='s'){const au=KP.auto;kpClose();BUB.op=au?1:0;try{kpOpB(act.id,'s')}finally{BUB.op=0}if(KP){KP.selSig='op'+act.id;KP.supK=KP.selSig}}}setCursor(sx,sy,act.touch,null,true);const pr=proj(cursor.x,cursor.y,G.A,G.B);op.d=Math.max(G.w/2,Math.min(G.L-G.w/2,r1(pr.t*G.L)));dirty3d=true;render();if(KP&&KP.mode==='opb'&&KP.opId===op.id&&KP.tab==='s')KP.refresh()}
   else if(act.k==='cmd'){if(!act.pt&&CMD)CMD.hov={x:sx,y:sy};if(act.pt){cmdCursor(sx,sy,act.touch);render()}else{if(!act.moved&&Math.hypot(sx-act.sx,sy-act.sy)>7)act.moved=true;if(act.moved){V.ox=act.ox+sx-act.sx;V.oy=act.oy+sy-act.sy;render()}}}
@@ -4873,6 +4875,7 @@ function endPtr(ev,cancel){
   else if(a.k==='oplbl')opKp(a.id,a.which);
   else if(a.k==='optap'){if(!tsCycle(a.sx,a.sy,a.touch)){selOp=a.id;sel.clear();selA.clear();dirty3d=true;render();updBar();tsRecord(a.sx,a.sy,a.touch)}}
   else if(a.k==='opjamb'){if(a.started){cursor=null;changed();const o=S.ops.find(x=>x.id===a.id);if(o)flash('Larghezza '+fmt(+o.w)+' cm')}else{if(OPFU&&OPFU.id===a.id&&OPFU.sg===a.sg)OPFU=null;else OPFU={id:a.id,sg:a.sg};render();flash(OPFU?'Pallino rosso: questo stipite resta fermo':'Resta fermo il centro')}}
+  else if(a.k==='szend'||a.k==='szmv'){if(a.started){changed();if(SZ.open&&SZ.id===a.id){SZ.view=null;szRender()}flash(a.k==='szmv'?`Linea spostata di ${fmt(r1(Math.abs(a.d||0)))} cm`:'Linea cambiata')}else tapSelect(a.sx,a.sy,a.touch,false)}
   else if(a.k==='opdrag'){if(a.started){cursor=null;changed()}else if(!tsCycle(a.sx,a.sy,a.touch)){selOp=a.id;sel.clear();selA.clear();selSt=null;dirty3d=true;render();updBar();tsRecord(a.sx,a.sy,a.touch)}}
   else if(a.k==='kside'){if(KP&&KP.mode==='edit'&&editId!=null){{const e=edgeById(editId),snap=JSON.stringify(S);if(e&&e.kind==='wall'&&wallRefSet([e],()=>a.sd)){undo.push(snap);redo=[];changed()}}kpSideSet(editId,a.sd);KPSL={e:editId,k:KP.side};render();flash(KP.fields[0].label+': '+KP.fields[0].val+' cm')}}
   else if(a.k==='label')kpEdit(a.id);
@@ -5794,6 +5797,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['0.10.78','14/12',[['Linea di sezione: maniglia verde = sposti parallela, pallini = allunghi o giri, 🗑 la elimina','sezione'],['Vista › Mostra › Linee di sezione per nasconderle',''],['❓ Aiuto: altre 25 schede disegnate (Finestra, Testo, Scala, Tetto, Stampa, Calco, Fasi, Verifica locali, Unisci, Rifila…)','stampa']]],
  ['0.10.77.1','14/12',[['❓ Aiuto sul tablet si apre senza tastiera (niente più schermo nero per un attimo)','aiuto'],['Il 3D si ridisegna subito quando lo schermo cambia misura','']]],
  ['0.10.77','14/12',[['Tocchi ancora nello stesso punto = l\'oggetto sotto («2 di 4» nella riga); sul PC Tab','seleziona'],['❓ Aiuto: schede disegnate passo per passo per 15 comandi (Disegna, Seleziona, Porta, Quota, Guida, Livelli, Prospetto, Rilievo…)','disegna']]],
  ['0.10.76','14/12',[['❓ Aiuto: le novità di ogni versione, qui in cima','aiuto'],['Dopo un aggiornamento compare una volta il riquadro con le novità','']]],
@@ -6023,7 +6027,7 @@ function fzPrune(){const fz=fzCur();if(fz==='cmp')return;for(const id of [...sel
 function render(){if(!RFD++)RFC={};try{return render1()}finally{if(!--RFD)RFC=null}}
 function render1(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();hintUpd();return r}
 /* v0.10.46 (Silvio 10/12): riga di istruzioni in basso: una frase corta che dice cosa puoi fare adesso, a ogni passo */
-function hintTxt(){const t=hintTxt0(),p=tsHint();return p?(t?p+' · '+t:p):t}
+function hintTxt(){if(SZSEL!=null&&tool==='sel'&&!CMD&&!EL&&!VO)return act&&act.k==='szmv'&&act.started?`spostata di ${fmt(r1(Math.abs(act.d||0)))} cm · ↶ = torna`:'Maniglia verde = sposti parallela · pallini = allunghi o giri · tocca ancora = apri';const t=hintTxt0(),p=tsHint();return p?(t?p+' · '+t:p):t}
 function hintTxt0(){try{
   if(VO)return null;if(CMD)return CMDH?CMDH.t:null;
   if(act&&act.k==='node'&&act.comp)return 'Il muro gira attorno al pallino rosso e tiene la lunghezza · stacca il dito per finire';
@@ -6547,7 +6551,7 @@ dArea:{s:'pavimento controsoffitto soppalco foro nicchia superficie area poligon
 'fig:cer':{s:'cerchio tondo diametro raggio circonferenza figura',p:['Inserisci › ◯ Cerchio.','Tocca il centro: il tastierino chiede subito il Diametro (o tocca un punto della circonferenza).','Alla fine scegli il Tipo. Il Ø resta modificabile nel pannello dell\'area.']},
 'fig:semi':{s:'semicerchio mezzo cerchio diametro figura',p:['Inserisci › ◓ Semicerchio.','Tocca i due estremi del diametro (o ⌨ Diametro), poi da che parte va.','Alla fine scegli il Tipo.']},
 'fig:arco':{s:'arco curva freccia figura',p:['Inserisci › ◠ Arco.','Tocca inizio e fine, poi un punto da cui passa l\'arco (o ⌨ Freccia).','Alla fine scegli il Tipo.']},
-dTxt:{s:'testo scritta etichetta titolo',p:['Annota › A Testo.','Tocca dove metterlo e scrivi. Altezza in mm sul foglio (2,5 · 3,5 · 5 · 7 o libera), rotazione, ∥ al muro vicino.','Tocca il testo per cambiarlo; ✥ Sposta per spostarlo.']},
+dTxt:{s:'testo scritta etichetta titolo',p:['Annota › A Testo. Tocca dove metterlo e scrivi; altezza in mm sul foglio (2,5 · 3,5 · 5 · 7), rotazione, ∥ al muro vicino.','Toccalo: diventa arancione; trascina = sposti, ⌨ = altezza e rotazione.','Tocca ancora (o ☰) per cambiare il testo. 🟰 Uguali seleziona i testi simili.']},
 dNote:{s:'nota testo lungo righe riquadro',p:['Annota › ¶ Nota.','Tocca dove metterla e scrivi su più righe; la larghezza del riquadro si regola nel pannello.']},
 dLead:{s:'richiamo freccia leader didascalia',p:['Annota › ↗ Richiamo.','Tocca la punta della freccia, poi dove va il testo, e scrivi.']},
 dPil:{s:'pilastro colonna tondo quadrato rettangolare cavo tubo',p:['Inserisci › ■ Pilastro.','Scegli tondo, quadrato o rettangolare; con ⌨ Misure scrivi Ø o lati, altezza e spessore (0 = pieno).','Tocca il centro: diventa un\'area «Pilastro / solido», visibile anche nel prospetto se tocca la parete.']},
@@ -6555,8 +6559,8 @@ dLuce:{s:'luce punto luce lampada faretto illuminazione notte',p:['Inserisci ›
 dStair:{s:'scala gradini rampa chiocciola alzata pedata',p:['Inserisci › ⊿ Scala.','Tocca dove metterla: si aggancia allo spigolo di muro vicino.','Nel pannello scegli il tipo (8 tipi) e le misure; le verifiche di alzata e pedata sono nel pannello.']},
 dRoof:{s:'tetto falde timpano copertura pendenza sporto',p:['Inserisci › 🏠 Tetto.','Tocca il contorno (o prendilo dai muri), poi per ogni lato scegli falda o timpano.','Imposta pendenza e sporto; nel 3D e nelle sezioni il tetto compare da solo.']},
 dDoor:{s:'porta battente scorrevole doppia apertura P',p:['Inserisci › 🚪 Porta (o Finestra). Nella riga scegli il tipo e con ⌨ le misure.','Tocca il muro: la porta apre dal lato dove tocchi. ⇄ Verso e ⟜ Cerniera nella riga la girano.','Toccala: trascina = sposti lungo il muro; i pallini sugli stipiti cambiano la larghezza.','Tocca un pallino = rosso, quello stipite resta fermo. ⌨ = larghezza, altezza, davanzale e distanze.']},
-dWin:{s:'finestra portafinestra davanzale vasistas F',p:['Inserisci › 🪟 Finestra (tasto F).','Scegli il tipo e le misure (larghezza, altezza, davanzale) con ⌨.','Tocca il muro dal lato giusto; la posizione si corregge con la barra e i campi A/B del pannello.']},
-dVano:{s:'vano apertura passaggio varco senza serramento V',p:['Inserisci › ▭ Vano libero (tasto V).','Tocca il muro: è un\'apertura senza serramento, con misure nel pannello.']},
+dWin:{s:'finestra portafinestra davanzale vasistas F',p:['Inserisci › 🪟 Finestra (tasto F). Nella riga scegli il tipo e con ⌨ larghezza, altezza e davanzale.','Tocca il muro dal lato giusto; ⇄ Verso e ⟜ Cerniera nella riga la girano.','Toccala: trascina = sposti lungo il muro, pallini sugli stipiti = larghezza, pallino rosso = stipite fermo; ⌨ = misure e distanze.']},
+dVano:{s:'vano apertura passaggio varco senza serramento V',p:['Inserisci › ▭ Vano libero (tasto V).','Tocca il muro: è un\'apertura senza serramento. Se è larga almeno metà del muro unisce i due locali (Proprietà › Unisce i locali).']},
 dGal:{s:'galleria serramenti misure pronte modelli salvati porte finestre',p:['Inserisci › ★ Galleria serramenti.','Tocca una voce: imposta tipo e misure e parte l\'inserimento sul muro.','Per salvare un tuo serramento: apri il suo pannello e premi ★ Salva in galleria.']},
 bSkLib:{s:'skin finiture materiali piastrelle pittura texture libreria',p:['Inserisci › 🎨 Skin e finiture.','Scegli o crea una finitura (pittura, piastrella con misure e fuga, foto).','Assegnala a un\'area o a una parete dal loro pannello.']},
 /* ---------- Quote ---------- */
@@ -6696,7 +6700,7 @@ function hlpCard(c){const L=$('hlpL'),i=HLP.res.indexOf(c),h=c.h;
    REGOLA: quando cambia un comando, aggiornare passi E disegni della sua scheda. ===== */
 const HFC={k:'#4a5260',o:'#e8590c',b:'#2b6fd6',g:'#2f9e44',r:'#e03131',m:'#9aa1ab',w:'#fff'};
 function hfSvg(F){const c=k=>HFC[k]||k||HFC.k,E=hEsc;let o='';
-  const AF={pav:['#efe6d4','none'],cso:['rgba(43,111,214,.08)','#2b6fd6',1],sel:['rgba(232,89,12,.12)','#e8590c'],gr:['rgba(47,158,68,.08)','#2f9e44',1],par:['#f1f3f5','#c9ced6'],gh:['none','#9aa1ab',1]};
+  const AF={pav:['#efe6d4','none'],cso:['rgba(43,111,214,.08)','#2b6fd6',1],sel:['rgba(232,89,12,.12)','#e8590c'],gr:['rgba(47,158,68,.08)','#2f9e44',1],par:['#f1f3f5','#c9ced6'],gh:['none','#9aa1ab',1],ok:['rgba(47,158,68,.2)','#2f9e44'],ko:['rgba(224,49,49,.16)','#e03131'],ar:['rgba(245,159,0,.2)','#f59f00']};
   for(const q of F){const t=q[0];
     if(t==='R'){const[x0,y0,x1,y1]=q.length>4?q.slice(1,5):[20,14,180,106];o+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="none" stroke="${c(q[5])}" stroke-width="6"/>`}
     else if(t==='W')o+=`<line x1="${q[1]}" y1="${q[2]}" x2="${q[3]}" y2="${q[4]}" stroke="${c(q[5])}" stroke-width="${q[6]||6}" stroke-linecap="square"${q[7]?' stroke-dasharray="5 4"':''}/>`;
@@ -6713,12 +6717,16 @@ function hfSvg(F){const c=k=>HFC[k]||k||HFC.k,E=hEsc;let o='';
     else if(t==='Q'){const[x1,y1,x2,y2]=q.slice(1,5),cl=c(q[6]||'b'),a=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(a),ny=Math.cos(a),tk=(x,y)=>`<line x1="${x-4}" y1="${y+4}" x2="${x+4}" y2="${y-4}" stroke="${cl}" stroke-width="1.4"/>`;
       o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cl}" stroke-width="1"/>${tk(x1,y1)}${tk(x2,y2)}<text x="${(x1+x2)/2-nx*5}" y="${(y1+y2)/2-ny*5}" font-size="9" fill="${cl}" text-anchor="middle" font-weight="600" font-family="system-ui,sans-serif">${E(q[5])}</text>`}
     else if(t==='S')o+=`<rect x="${q[1]}" y="${q[2]}" width="${q[3]}" height="${q[4]}" rx="${q[8]==null?3:q[8]}" fill="${q[5]||'#fff'}" stroke="${q[6]?c(q[6]):'#c9ced6'}" stroke-width="1.2"${q[7]?' stroke-dasharray="5 4"':''}/>`;
+    else if(t==='C')o+=`<circle cx="${q[1]}" cy="${q[2]}" r="${q[3]}" fill="${q[5]||'none'}" stroke="${c(q[4]||'k')}" stroke-width="${q[7]||1.6}"${q[6]?' stroke-dasharray="5 4"':''}/>`;
+    else if(t==='Y')o+=`<polyline points="${q[1].join(' ')}" fill="${q[4]||'none'}" stroke="${c(q[2]||'k')}" stroke-width="${q[3]||1.6}" stroke-linejoin="round"${q[5]?' stroke-dasharray="5 4"':''}/>`;
     else if(t==='V'){/* pannello: x,y,w, righe [testo, acceso] */const[x,y,w,R]=q.slice(1,5);o+=`<rect x="${x}" y="${y}" width="${w}" height="${R.length*15+6}" rx="4" fill="#fff" stroke="#c9ced6"/>`;
       R.forEach((r,i)=>{const on=r[1];o+=`<rect x="${x+3}" y="${y+3+i*15}" width="${w-6}" height="13" rx="3" fill="${on?HFC.b:'#fff'}" stroke="${on?HFC.b:'#e1e4e8'}"/><text x="${x+w/2}" y="${y+12.5+i*15}" font-size="8.5" fill="${on?'#fff':'#333'}" text-anchor="middle" font-family="system-ui,sans-serif">${E(r[0])}</text>`})}
   }
   return `<svg viewBox="0 0 200 120" class="hfS" role="img">${o}</svg>`}
 /* pezzi ricorrenti */
 const HF_ROOM=[['A',[23,17,177,17,177,103,23,103],'pav'],['R']];
+const HF_WIN=(x,cl)=>[['S',x,11,40,6,'#fff',cl||'k',0,0],['L',x,14,x+40,14,cl||'k',0,1]];
+const HF_SHEET=(x,y,w,h)=>[['S',x,y,w,h,'#fff','#9aa1ab',0,1],['S',x+w-44,y+h-18,40,14,'#fff','#9aa1ab',0,0]];
 const HF_LY=(act)=>[['V',40,8,120,[['1 Muri',act===1],['2 Aree',act===2],['3 Quote',0],['Impianti',0]]]];
 const HFIG={
 xLine:[[['P',40,92,'b'],['L',40,92,108,58,'b',1],['X',108,58],['L',108,62,108,88,'m',1,1],['F',108,96],['T',150,40,'il punto si fissa','m',8.5],['T',150,51,'quando alzi il dito','m',8.5]],
@@ -6774,6 +6782,66 @@ bSv:[[['L',40,30,150,26,'k',0,2],['L',150,26,160,95,'k',0,2],['L',160,95,36,100,
   [['L',40,30,150,26,'k',0,2],['L',150,26,160,95,'k',0,2],['L',160,95,36,100,'k',0,2],['L',36,100,40,30,'k',0,2],['L',40,30,160,95,'b',1],['B',100,62,'＋ Diagonale 512']],
   [['A',[43,33,157,33,157,97,43,97],'pav'],['R',40,30,160,100],['T',100,115,'Fine → nel CAD','m',8.5]]]
 };
+
+/* v0.10.78 · altre 25 schede disegnate */
+Object.assign(HFIG,{
+'tp:sezione':[[...HF_ROOM,['L',100,4,100,116,'k',0,2],['P',100,4,'b'],['P',100,116,'b']],
+  [...HF_ROOM,['L',100,4,100,116,'o',1,2.4],['M',100,6,118,6,'o'],['M',100,114,118,114,'o'],['T',92,10,'A','o',10,'middle',700],['T',92,118,'A','o',10,'middle',700],['V',130,40,64,[['Muri',0],['✂ Sezione',1]]]],
+  [['S',20,30,8,70,'#4a5260','k',0,0],['S',96,30,6,70,'#4a5260','k',0,0],['S',172,30,8,70,'#4a5260','k',0,0],['S',20,24,160,6,'#9aa1ab','m',0,0],['L',10,100,190,100,'k',0,2],['B',100,112,'⇄ Gira   📏 Misura']],
+  [['V',40,30,120,[['➕ Tavola',1],['Vista › ✂ Apri sezione',0]]]]],
+'tp:sommasottrai':[[...HF_ROOM,['A',[60,35,130,35,130,85,60,85],'cso'],['B',100,100,'＋ Somma | − Sottrai']],
+  [['S',20,15,160,90,'#f1f3f5','k',0,0],['S',75,40,50,45,'#fff','o',1,0],['B',100,100,'− Sottrai · da cima a fondo']],
+  [['S',20,30,160,6,'#9aa1ab','m',0,0],['S',70,48,60,6,'#9aa1ab','m',0,0],['S',70,36,4,12,'#9aa1ab','m',0,0],['S',126,36,4,12,'#9aa1ab','m',0,0],['L',10,100,190,100,'k',0,2],['T',100,75,'isola con le velette','m',8.5]]],
+dWin:[[['R'],['B',100,60,'Finestra 2 ante ▾  ⌨ 120 × 140']],[['R'],...HF_WIN(80),['F',100,30]],
+  [['R'],...HF_WIN(80,'o'),['P',80,14,'r'],['P',120,14],['M',100,30,140,30,'m'],['B',100,80,'Larghezza · Altezza · Davanzale']]],
+dVano:[[['R'],['B',100,60,'▭ Vano libero']],
+  [['A',[23,17,177,17,177,103,23,103],'pav'],['R'],['W',100,14,100,45],['W',100,80,100,106],['L',96,45,104,45,'k'],['L',96,80,104,80,'k'],['T',140,64,'un locale solo','m',8.5]]],
+dTxt:[[...HF_ROOM,['T',100,64,'Cucina','k',13,'middle',600],['F',100,80]],
+  [...HF_ROOM,['S',74,50,52,20,'none','o',1,3],['T',100,64,'Cucina','o',13,'middle',600],['M',128,60,160,60,'m'],['B',100,92,'Altezza 3,5 mm · 0°']],
+  [...HF_ROOM,['V',40,30,120,[['Cucina abitabile',1],['🟰 Uguali',0]]]]],
+dPil:[[['R'],['B',100,60,'■ Quadrato · ⌨ 30 × 30']],[...HF_ROOM,['S',90,50,20,20,'#4a5260','k',0,0],['F',100,60]],
+  [['S',20,15,160,90,'#f1f3f5','k',0,0],['S',88,15,24,90,'#c9ced6','k',0,0],['T',100,112,'si vede anche nel prospetto','m',8.5]]],
+dLuce:[[['R'],['B',100,60,'💡 Punto luce']],[...HF_ROOM,['C',100,60,9,'#b07d00','rgba(255,214,0,.35)'],['L',94,54,106,66,'#b07d00'],['L',106,54,94,66,'#b07d00'],['F',100,76]],
+  [['S',10,10,180,100,'#1b2129','k',0,6],['C',100,40,34,'none','rgba(255,214,0,.25)'],['C',100,40,6,'#ffd34d','#ffd34d'],['T',100,96,'3D › 🌙 Notte','#e5e7eb',9]]],
+dStair:[[['R'],['B',100,60,'⊿ Scala']],
+  [...HF_ROOM,['S',130,17,44,86,'#f1f3f5','k',0,0],['L',130,29,174,29,'k'],['L',130,41,174,41,'k'],['L',130,53,174,53,'k'],['L',130,65,174,65,'k'],['L',130,77,174,77,'k'],['L',130,89,174,89,'k'],['M',152,98,152,24,'k'],['F',150,60]],
+  [['V',50,14,100,[['Dritta',1],['A L',0],['A U',0],['Chiocciola',0]]]]],
+dRoof:[[['R'],['Y',[16,10,184,10,184,110,16,110,16,10],'b',1.6,0,1]],
+  [['S',12,8,176,104,'#f8f3ea','k',0,0],['L',60,60,140,60,'k',0,1.6],['L',12,8,60,60,'k'],['L',188,8,140,60,'k'],['L',12,112,60,60,'k'],['L',188,112,140,60,'k'],['B',100,90,'falda · timpano · 35% · sporto 50']],
+  [['Y',[20,70,100,22,180,70],'#8b4a2b',3,'#d9a07a'],['S',30,70,140,40,'#ece7de','k',0,0],['T',100,95,'nel 3D e nelle sezioni','m',8.5]]],
+dMis:[[['R'],['B',100,60,'📏 Misura veloce']],[...HF_ROOM,['P',40,60,'b'],['P',150,60,'b'],['L',40,60,150,60,'b',1],['T',95,54,'3,85 m','b',10,'middle',700]]],
+bPrint:[[...HF_SHEET(30,10,140,100),['R',50,25,120,80],['T',150,103,'cartiglio','m',6]],
+  [['V',40,16,120,[['01 Pianta',1],['02 Sezioni',0],['03 Prospetti',0],['➕ Nuova  ⧉ Duplica',0]]]],
+  [...HF_SHEET(20,20,110,80),['V',136,30,60,[['A3',1],['Orizz.',0],['➕ Vista',0]]]],
+  [...HF_SHEET(20,10,160,100),['S',40,25,70,50,'none','b',1,0],['S',106,71,8,8,'#2b6fd6','b',0,1],['M',110,50,150,50,'m']],
+  [...HF_SHEET(20,10,160,100),['S',120,78,56,28,'#fff','k',0,0],['T',148,90,'Tav. 02 di 05','k',7.5],['T',148,101,'Scala 1:100','m',7]],
+  [['B',100,60,'⬇ PDF   🖨 Stampa']]],
+bCalIn:[[['B',100,60,'🖼 Importa pianta · Immagine | PDF']],[['V',40,30,120,[['Linee vere',1],['Immagine da ricalcare',0]]]],
+  [['Y',[30,20,170,20,170,100,30,100,30,20],'m',2],['L',100,20,100,100,'m',0,2],['P',30,108,'b'],['P',170,108,'b'],['Q',30,112,170,112,'5,00 m']],
+  [['Y',[30,20,170,20,170,100,30,100,30,20],'m',2],['L',100,20,100,100,'m',0,2],['W',30,20,170,20],['W',30,20,30,100],['T',130,62,'ricalchi sopra','m',8.5]]],
+bFz:[[['R'],['B',100,60,'Stato di fatto ▾']],[...HF_ROOM,['W',100,14,100,106]],
+  [...HF_ROOM,['W',100,14,100,106,'m',4,1],['W',60,14,60,106,'r']],[...HF_ROOM,['W',100,14,100,106,'#f2c94c'],['W',60,14,60,106,'r']],
+  [...HF_SHEET(6,30,58,50),...HF_SHEET(71,30,58,50),...HF_SHEET(136,30,58,50),['T',35,25,'Fatto','k',8],['T',100,25,'Progetto','k',8],['T',165,25,'Comparativa','k',8]]],
+bVer:[[['A',[23,17,100,17,100,103,23,103],'ok'],['A',[100,17,177,17,177,103,100,103],'ko'],['R'],['W',100,14,100,106]],
+  [['V',50,14,100,[['Soggiorno',1],['Camera doppia',0],['Bagno',0],['Cucina',0]]]],
+  [['T',100,40,'altezza 2,70  ✔','g',10],['T',100,60,'superficie 14 m²  ✔','g',10],['T',100,80,'finestre 1/8  ✘','r',10]],
+  [['B',100,60,'Deroghe Salva Casa ☑']],[['B',100,60,'⬇ CSV']]],
+'tp:uguali':[[['R'],...HF_WIN(30,'o'),...HF_WIN(80),...HF_WIN(130)],[['R'],...HF_WIN(30,'o'),...HF_WIN(80,'o'),...HF_WIN(130,'o'),['B',100,60,'🟰 Uguali · stesso tipo']],
+  [['R'],...HF_WIN(30,'o'),...HF_WIN(80,'o'),...HF_WIN(130,'o'),['B',100,60,'☰ Proprietà']],[['R'],['S',26,11,46,6,'#fff','o',0,0],['S',77,11,46,6,'#fff','o',0,0],['S',128,11,46,6,'#fff','o',0,0],['T',100,64,'cambiano tutte','m',8.5]]],
+'cmd:unisci':[[['W',20,60,100,60],['W',100,60,180,60],['P',100,60,'b']],[['W',20,60,100,60,'o'],['W',100,60,180,60,'o'],['F',60,64]],
+  [['W',20,60,180,60,'o']],[['W',20,58,100,60],['W',100,60,180,63],['M',100,74,100,90,'m'],['W',20,104,180,104,'o']],
+  [['W',20,60,100,60],['W',100,60,180,60],['W',100,60,100,110],['T',140,90,'qui serve il nodo','m',8.5]]],
+'cmd:taglia':[[['W',20,60,180,60],['W',100,14,100,106],['F',140,64]],[['W',20,60,100,60],['W',100,60,180,60,'m',4,1],['W',100,14,100,106]]],
+'cmd:estendi':[[['W',30,14,30,106],['L',70,60,150,60,'k',0,2],['F',76,64]],[['W',30,14,30,106],['L',33,60,150,60,'o',0,2]]],
+'cmd:chiudi':[[['W',20,14,160,14],['W',180,30,180,106],['W',20,106,180,106],['W',20,14,20,106],['P',160,14,'r'],['P',180,30,'r']],[['R'],['B',100,60,'🧲 Chiudi tutti']]],
+'cmd:angolo':[[['L',30,30,130,30,'k',0,2],['L',160,50,160,110,'k',0,2],['F',60,34],['F',160,96]],[['L',30,30,160,30,'o',0,2],['L',160,30,160,110,'o',0,2]]],
+'cmd:ruota':[[['S',70,40,60,40,'rgba(232,89,12,.12)','o',0,0],['P',100,60,'b'],['M',140,60,140,30,'m']],[['Y',[90,26,142,56,112,108,60,78,90,26],'o',1.6,'rgba(232,89,12,.12)'],['B',100,112,'⌨ 30°']]],
+'cmd:specchia':[[['Y',[30,30,80,30,80,90,50,90,30,30],'o',1.6,'rgba(232,89,12,.12)'],['L',100,10,100,110,'b',1],['P',100,20,'b'],['P',100,100,'b']],
+  [['Y',[30,30,80,30,80,90,50,90,30,30],'m',1.4,0,1],['Y',[170,30,120,30,120,90,150,90,170,30],'o',1.6,'rgba(232,89,12,.12)'],['L',100,10,100,110,'b',1],['B',100,112,'Tieni l\'originale ☑']]],
+'cmd:offset':[[['W',20,40,180,40],['F',100,44]],[['W',20,40,180,40],['L',20,80,180,80,'g',1,2],['Q',40,40,40,80,'30','g'],['B',130,96,'⌨ 30 · tocca il lato']]],
+'cmd:spezza':[[['W',20,60,180,60],['F',110,64]],[['W',20,60,110,60,'o'],['W',110,60,180,60],['P',110,60,'b']]],
+'fig:cer':[[['P',100,60,'b'],['F',100,76]],[['C',100,60,40,'b','rgba(43,111,214,.05)',1],['P',100,60,'b'],['B',100,60,'Ø 80']],[['C',100,60,40,'k','#efe6d4'],['V',146,30,50,[['Linee',0],['Pilastro',1],['Pavimento',0]]]]]
+});
 /* v0.10.20.1 · 📌 guida fissata: la scheda resta in una striscia sopra il disegno, un passo alla volta, senza bloccare i tocchi */
 let HG=null;
 function hgOpen(c){hlpClose();if(!c||!c.h)return;HG={c,i:0,all:false};let g=$('hlpG');
@@ -7251,14 +7319,30 @@ function szFromWalls(ws){const N=NM();let cx=0,cy=0;for(const e of ws){const A=N
   return szMake(P1,P2,true,{side:-out,eids:ws.map(e=>e.id),fid:S.floors?S.flCur:null})}
 function szLbl(s){const L=Math.hypot(s.p2.x-s.p1.x,s.p2.y-s.p1.y)||1,ux=(s.p2.x-s.p1.x)/L,uy=(s.p2.y-s.p1.y)/L,sd=s.side||1;return{ux,uy,nx:-uy*sd,ny:ux*sd,a:{x:s.p1.x-ux*35,y:s.p1.y-uy*35},b:{x:s.p2.x+ux*35,y:s.p2.y+uy*35}}}
 let SZLBL=[];
-function drawSecs(){SZLBL=[];g.save();for(const s of szList()){const on=SZ.open&&SZ.id===s.id,A=toS(s.p1.x,s.p1.y),B=toS(s.p2.x,s.p2.y),Lb=szLbl(s);const zs=SZSEL===s.id;g.strokeStyle=zs?'#e8590c':s.pr?(on?'#1864ab':'#1c7ed6'):(on?'#c2410c':'#d9480f');g.lineWidth=zs?3.2:on?2.2:1.6;g.setLineDash(s.pr?[10,6]:[16,4,3,4]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.setLineDash([]);
+function drawSecs(){SZLBL=[];if(S.szOff)return;g.save();for(const s of szList()){const on=SZ.open&&SZ.id===s.id,A=toS(s.p1.x,s.p1.y),B=toS(s.p2.x,s.p2.y),Lb=szLbl(s);const zs=SZSEL===s.id;g.strokeStyle=zs?'#e8590c':s.pr?(on?'#1864ab':'#1c7ed6'):(on?'#c2410c':'#d9480f');g.lineWidth=zs?3.2:on?2.2:1.6;g.setLineDash(s.pr?[10,6]:[16,4,3,4]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.setLineDash([]);
     for(const[P0,q]of[[s.p1,Lb.a],[s.p2,Lb.b]]){const S0=toS(P0.x,P0.y),ar=toS(P0.x+Lb.nx*60,P0.y+Lb.ny*60);g.lineWidth=2.4;g.beginPath();g.moveTo(S0.x,S0.y);g.lineTo(ar.x,ar.y);g.stroke();
       const an=Math.atan2(ar.y-S0.y,ar.x-S0.x);g.beginPath();g.moveTo(ar.x,ar.y);g.lineTo(ar.x-10*Math.cos(an-0.45),ar.y-10*Math.sin(an-0.45));g.lineTo(ar.x-10*Math.cos(an+0.45),ar.y-10*Math.sin(an+0.45));g.closePath();g.fillStyle=g.strokeStyle;g.fill();
       const t=toS(q.x,q.y);g.font='700 15px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(s.name,t.x,t.y);SZLBL.push({id:s.id,x:t.x,y:t.y})}}
   if(SZT&&SZT.p1){const A=toS(SZT.p1.x,SZT.p1.y);g.fillStyle='#d9480f';g.beginPath();g.arc(A.x,A.y,6,0,7);g.fill()}g.restore()}
+
+/* ===== v0.10.78 · LINEA DI SEZIONE TRASCINABILE (idea SimplyCAD 6): selezionata = arancione con pallini agli estremi
+   (allunghi, accorci o giri, con l'Angolo della riga) e maniglia verde a metà (sposti parallela); la sezione aperta
+   si ridisegna al rilascio. 🗑 / Canc la elimina. Vista › Mostra › Linee di sezione (S.szOff) le nasconde anche in stampa. ===== */
+function szHandleAt(sx,sy,touch){const s=szList().find(x=>x.id===SZSEL);if(!s)return null;const A=toS(s.p1.x,s.p1.y),B=toS(s.p2.x,s.p2.y),M={x:(A.x+B.x)/2,y:(A.y+B.y)/2},r=touch?24:12;
+  if(Math.hypot(A.x-sx,A.y-sy)<r)return 'p1';if(Math.hypot(B.x-sx,B.y-sy)<r)return 'p2';if(Math.hypot(M.x-sx,M.y-sy)<r)return 'mv';return null}
+function szDrag(sx,sy){const a=act,s=szList().find(x=>x.id===a.id);if(!s)return;const w=toW(sx,sy);
+  if(!a.started){if(Math.hypot(sx-a.sx,sy-a.sy)<5)return;pushUndo();a.started=true;a.p1={...s.p1};a.p2={...s.p2};a.w0=toW(a.sx,a.sy)}
+  if(a.k==='szend'){const o=a.which==='p1'?s.p2:s.p1;let q=angFix({x:w.x,y:w.y},o);if(!last.nosnap){const nd=hitNode(sx,sy,a.touch?28:12);const n=nd&&S.nodes.find(x=>x.id===nd);if(n)q={x:n.x,y:n.y}}if(Math.hypot(q.x-o.x,q.y-o.y)<20)return;s[a.which]={x:r1(q.x),y:r1(q.y)}}
+  else{const L=Math.hypot(a.p2.x-a.p1.x,a.p2.y-a.p1.y)||1,nx=-(a.p2.y-a.p1.y)/L,ny=(a.p2.x-a.p1.x)/L,d=(w.x-a.w0.x)*nx+(w.y-a.w0.y)*ny;a.d=d;
+    s.p1={x:r1(a.p1.x+nx*d),y:r1(a.p1.y+ny*d)};s.p2={x:r1(a.p2.x+nx*d),y:r1(a.p2.y+ny*d)}}
+  render()}
+function drawSzSel(){if(SZSEL==null||S.szOff)return;const s=szList().find(x=>x.id===SZSEL);if(!s)return;const A=toS(s.p1.x,s.p1.y),B=toS(s.p2.x,s.p2.y);g.save();
+  for(const P0 of[A,B]){g.fillStyle='#fff';g.strokeStyle='#e8590c';g.lineWidth=3;g.beginPath();g.arc(P0.x,P0.y,8,0,7);g.fill();g.stroke()}
+  g.fillStyle='#2f9e44';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc((A.x+B.x)/2,(A.y+B.y)/2,9,0,7);g.fill();g.stroke();g.restore()}
+function szDelSel(){const i=szList().findIndex(x=>x.id===SZSEL);if(i<0)return;pushUndo();const s=szList()[i];szList().splice(i,1);if(SZ.open&&SZ.id===s.id)szClose();SZSEL=null;changed();render();updBar();flash(`${s.pr?'Prospetto':'Sezione'} ${s.name} eliminata · ↶ la rimette`)}
 /* v0.10.68 (Silvio): la linea della sezione/prospetto in pianta si seleziona col tocco; secondo tocco = apre */
 let SZSEL=null;
-function szLineAt(sx,sy){let best=null,bd=14;for(const s of szList()){const A=toS(s.p1.x,s.p1.y),B=toS(s.p2.x,s.p2.y),dx=B.x-A.x,dy=B.y-A.y,L2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((sx-A.x)*dx+(sy-A.y)*dy)/L2)),d=Math.hypot(A.x+dx*t-sx,A.y+dy*t-sy);if(d<bd){bd=d;best=s.id}}SZD=bd;return best}
+function szLineAt(sx,sy){let best=null,bd=14;if(S.szOff){SZD=99;return null}for(const s of szList()){const A=toS(s.p1.x,s.p1.y),B=toS(s.p2.x,s.p2.y),dx=B.x-A.x,dy=B.y-A.y,L2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((sx-A.x)*dx+(sy-A.y)*dy)/L2)),d=Math.hypot(A.x+dx*t-sx,A.y+dy*t-sy);if(d<bd){bd=d;best=s.id}}SZD=bd;return best}
 let SZD=99;
 function szLblAt(sx,sy){const b=SZLBL.find(b=>Math.hypot(b.x-sx,b.y-sy)<16);return b?b.id:null}
 
@@ -7366,8 +7450,9 @@ $('bRul').onclick=()=>{last.ruler=!rulOn();save();updBar();render();flash(rulOn(
 function closeDD(){document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));$('mmenu').classList.remove('show')}
 /* v0.10.9.23 (Silvio): menu Vista con un interruttore per ogni livello (accende/spegne lo stesso livello del pannello Livelli) */
 const LYIC={cal:'🖼',mur:'▨',are:'▧',sca:'⊿',quo:'📐',lin:'╱',arr:'🪑',txt:'T'};
-function fillVis(){const el=$('visL');if(!el)return;lyList();el.innerHTML=S.lay.map(l=>{const nm=l.id==='arr'?'Arredi, oggetti e luci':l.id==='quo'?'Quote e misure':l.name.replace(/^\d+ /,'');return `<button class="b" data-vly="${l.id}" style="${l.vis?'':'opacity:.55'}"><span style="width:22px;font-size:17px">${l.vis?'☑':'☐'}</span><span>${LYIC[l.id]||'◇'} ${esc(nm)}</span><small>${l.vis?'':'nascosto'}</small></button>`+(l.id==='are'?`<button class="b" id="vNm" style="padding-left:34px;${S.nmOff?'opacity:.55':''}"><span style="width:22px;font-size:17px">${S.nmOff?'☐':'☑'}</span><span>Nomi e superfici</span><small>${S.nmOff?'nascosti':''}</small></button>`:'')+(l.id==='mur'?`<button class="b" id="vCeil" style="padding-left:34px;${S.ceilOff?'opacity:.55':''}"><span style="width:22px;font-size:17px">${S.ceilOff?'☐':'☑'}</span><span>Soffitti in 3D</span><small>${S.ceilOff?'nascosti':''}</small></button>`:'')}).join('');
+function fillVis(){const el=$('visL');if(!el)return;lyList();el.innerHTML=S.lay.map(l=>{const nm=l.id==='arr'?'Arredi, oggetti e luci':l.id==='quo'?'Quote e misure':l.name.replace(/^\d+ /,'');return `<button class="b" data-vly="${l.id}" style="${l.vis?'':'opacity:.55'}"><span style="width:22px;font-size:17px">${l.vis?'☑':'☐'}</span><span>${LYIC[l.id]||'◇'} ${esc(nm)}</span><small>${l.vis?'':'nascosto'}</small></button>`+(l.id==='are'?`<button class="b" id="vNm" style="padding-left:34px;${S.nmOff?'opacity:.55':''}"><span style="width:22px;font-size:17px">${S.nmOff?'☐':'☑'}</span><span>Nomi e superfici</span><small>${S.nmOff?'nascosti':''}</small></button>`:'')+(l.id==='quo'?`<button class="b" id="vSzL" style="padding-left:34px;${S.szOff?'opacity:.55':''}"><span style="width:22px;font-size:17px">${S.szOff?'☐':'☑'}</span><span>Linee di sezione</span><small>${S.szOff?'nascoste':''}</small></button>`:'')+(l.id==='mur'?`<button class="b" id="vCeil" style="padding-left:34px;${S.ceilOff?'opacity:.55':''}"><span style="width:22px;font-size:17px">${S.ceilOff?'☐':'☑'}</span><span>Soffitti in 3D</span><small>${S.ceilOff?'nascosti':''}</small></button>`:'')}).join('');
   if($('vNm'))$('vNm').onclick=e=>{e.stopPropagation();S.nmOff=S.nmOff?0:1;save();render();fillVis()};
+  if($('vSzL'))$('vSzL').onclick=e=>{e.stopPropagation();S.szOff=S.szOff?0:1;if(S.szOff)SZSEL=null;save();render();updBar();fillVis()};
   if($('vCeil'))$('vCeil').onclick=e=>{e.stopPropagation();S.ceilOff=S.ceilOff?0:1;save();dirty3d=true;render();fillVis()};
   el.querySelectorAll('[data-vly]').forEach(b=>b.onclick=e=>{e.stopPropagation();const l=S.lay.find(x=>x.id===b.dataset.vly);if(!l)return;l.vis=l.vis?0:1;lyUnsel();dirty3d=true;save();render();updBar();fillVis();if(P&&P.mode==='lay')openLay()})}
 function updDD(){try{$('vTourST').textContent=S.tourS?'scelta':'automatica'}catch(e){}fillVis();{const b=$('vDN');if(b)b.innerHTML=S.l3m==='n'?'☀ Giorno <small>torna alla luce del giorno</small>':'🌙 Notte <small>accende i punti luce</small>'}
@@ -7488,7 +7573,7 @@ $('xLine').onclick=()=>{if(EL){$('ePoly').click();return}setTool('line')};
 $('xSel').onclick=()=>{if(EL){if(KP)kpClose();if(EL.tool!=='sel')elTool(EL.tool,EL.mk);return}setTool('sel')};
 $('xUndo').onclick=()=>doUndo();$('xRedo').onclick=()=>doRedo();
 $('xKp').onclick=()=>{if(EL){if(EL.tool==='sel'){flash('Scegli prima cosa disegnare sulla parete: ▭ Rettangolo o ⬠ Per punti');return}$('eKp').click();return}if(tool!=='line')setTool('line');if(KP)kpClose();else kpDraw()};
-$('xDel').onclick=()=>{if(xsN()){xsDelete();return}const b=[...document.querySelectorAll('#pal .grp.show .b.warn, #bot .grp.show .b.warn')].find(x=>x.id!=='xDel'&&x.style.display!=='none'&&/Elimina|🗑/.test(x.textContent));if(b){b.click();return}if(EL){flash('Tocca prima cosa eliminare');return}startCmd('elimina')};
+$('xDel').onclick=()=>{if(SZSEL!=null&&!EL){szDelSel();return}if(xsN()){xsDelete();return}const b=[...document.querySelectorAll('#pal .grp.show .b.warn, #bot .grp.show .b.warn')].find(x=>x.id!=='xDel'&&x.style.display!=='none'&&/Elimina|🗑/.test(x.textContent));if(b){b.click();return}if(EL){flash('Tocca prima cosa eliminare');return}startCmd('elimina')};
 $('xFit').onclick=()=>{const w=zWin();if(w==='el'){$('eFit').click();return}if(w==='sz'){SZ.view=null;szRender();return}fit();render()};
 function bshOpen(btn){const sh=$('bsh');if(sh.classList.contains('show')&&sh.dataset.g===btn.closest('.grp').id){bshClose();return}closeDD();const G=btn.closest('.grp'),full=barMode()==='f';
   const bs=[...G.querySelectorAll('.b.k')].filter(b=>!b.classList.contains('more')&&(b.classList.contains('alt')||(!full&&b.classList.contains('sec')))&&b.style.display!=='none'&&!b.classList.contains('cuh')&&!['bDel','bADel','bODel','bSDel','eDel'].includes(b.id));
@@ -7894,7 +7979,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.77.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.78',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -8425,7 +8510,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(P)closePanel(false);else if(draw)finishChain(true);else{sel.clear();selSt=null;dirty3d=true;render();updBar()}}
   else if(e.key==='Enter'&&P)closePanel(true);
   else if(e.key==='Enter'&&tool==='line'&&draw){finishChain(true);render();updBar()}
-  else if(e.key==='Delete'||e.key==='Backspace'){if(selSt!=null)delStair();else if(selOp!=null)delOp();else if(selA.size&&!sel.size)delAreas();else delSel()}
+  else if(e.key==='Delete'||e.key==='Backspace'){if(SZSEL!=null)szDelSel();else if(selSt!=null)delStair();else if(selOp!=null)delOp();else if(selA.size&&!sel.size)delAreas();else delSel()}
   else if(e.key==='l'||e.key==='L')setTool('line');
   else if(e.key==='s'||e.key==='S')setTool('sel');
 });
