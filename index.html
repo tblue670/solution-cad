@@ -503,7 +503,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.77</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 0.10.77.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -5794,6 +5794,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['0.10.77.1','14/12',[['❓ Aiuto sul tablet si apre senza tastiera (niente più schermo nero per un attimo)','aiuto'],['Il 3D si ridisegna subito quando lo schermo cambia misura','']]],
  ['0.10.77','14/12',[['Tocchi ancora nello stesso punto = l\'oggetto sotto («2 di 4» nella riga); sul PC Tab','seleziona'],['❓ Aiuto: schede disegnate passo per passo per 15 comandi (Disegna, Seleziona, Porta, Quota, Guida, Livelli, Prospetto, Rilievo…)','disegna']]],
  ['0.10.76','14/12',[['❓ Aiuto: le novità di ogni versione, qui in cima','aiuto'],['Dopo un aggiornamento compare una volta il riquadro con le novità','']]],
  ['0.10.75','13/12',[['File › ↺ Copie automatiche: ogni 10 minuti una copia (ultime 30), «Torna» per riprenderla','copie'],['Copie anche in una cartella a scelta','copie']]],
@@ -6673,7 +6674,7 @@ function hlpOpen(q){closeDD();$('mmenu').classList.remove('show');if(KP)kpClose(
     const Q=$('hlpQ');Q.oninput=()=>{clearTimeout(Q._t);Q._t=setTimeout(hlpList,120)};Q.onkeydown=e=>{if(e.key==='Escape')hlpClose();if(e.key==='Enter'){const b=$('hlpL').querySelector('[data-hi]');if(b)b.click()}};
     $('hlpL').onclick=e=>{const nq=e.target.closest('[data-nq],[data-nall]');if(nq){if(nq.dataset.nall!=null){HLP.nvAll=!HLP.nvAll;hlpList()}else{$('hlpQ').value=nq.dataset.nq;hlpList()}return}const b=e.target.closest('[data-hu],[data-hm],[data-hi],[data-hb],[data-hp]');if(!b)return;if(b.dataset.hb!=null)return hlpList();if(b.dataset.hp!=null)return hgOpen(HLP.res[+b.dataset.hp]);
       const c=HLP.res[+(b.dataset.hu??b.dataset.hm??b.dataset.hi)];if(!c)return;if(b.dataset.hu!=null)return hlpRun(c);if(b.dataset.hm!=null)return hlpShow(c);hlpCard(c)}}
-  HLP={C:hlpCmds(),res:[]};w.style.display='flex';const Q=$('hlpQ');Q.value=q||'';hlpList();setTimeout(()=>{try{Q.focus()}catch(_){}},30)}
+  HLP={C:hlpCmds(),res:[]};w.style.display='flex';const Q=$('hlpQ');Q.value=q||'';hlpList();if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>{try{Q.focus()}catch(_){}},30)}
 function hlpClose(){const w=$('hlpW');if(w)w.style.display='none';HLP=null}
 const hEsc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const hCan=c=>!c.topic&&(c.cmd||(c.el&&c.el.isConnected));
@@ -7893,7 +7894,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.77',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'0.10.77.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -8496,7 +8497,7 @@ async function init3d(){
       const up=e=>{if(lk&&e.pointerId===lk.id)lk=null};ren.domElement.addEventListener('pointerup',up);ren.domElement.addEventListener('pointercancel',up)}
   }catch(err){$('msg3').textContent='3D non disponibile: serve la connessione internet al primo avvio.'}
 }
-function resize3d(){if(!T)return;T.need=1;const r=$('v3').getBoundingClientRect();if(r.width<2)return;T.ren.setSize(r.width,r.height);T.cam.aspect=r.width/r.height;T.cam.updateProjectionMatrix()}
+function resize3d(){if(!T)return;T.need=1;const r=$('v3').getBoundingClientRect();if(r.width<2)return;T.ren.setSize(r.width,r.height);T.cam.aspect=r.width/r.height;T.cam.updateProjectionMatrix();try{T.ren.render(T.scene,T.cam);T.need=0}catch(_){}}
 function build3dFloor(){
   if(!T||!dirty3d)return;dirty3d=false;lum3d();
   const{THREE,group}=T;
