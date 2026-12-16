@@ -168,6 +168,19 @@ input[type=range]{width:100%}
 #panel .ex .cm-d,#panel .ex .cm-h .cm-d,#panel .ex .num{opacity:.45;text-decoration:line-through}
 #panel .cm-f{border:1px solid rgba(28,126,214,.5);border-radius:8px;padding:8px;margin:6px 0;display:flex;flex-direction:column;gap:4px}
 #panel .cm-f select,#panel .cm-f .txt{width:100%}
+.pzl0{display:flex;align-items:center;gap:6px;padding:2px 0 4px 36px}
+#panel .pzc{min-height:30px;padding:2px 8px;border:1px solid #2b6fd6!important;color:#2b6fd6;border-radius:8px;font-size:12.5px;background:transparent;font-weight:500}
+#panel .pzc.pzl{border-color:#2f9e44!important;color:#2f9e44}#panel .pzc.pzw{border-color:#e67700!important;color:#e67700}
+#panel .pzc.pzn{border-style:dashed!important;border-color:#9aa0a8!important;color:#9aa0a8}#panel .pzc.pz0{border-color:#9aa0a8!important;color:#6b7280}
+.pzu{font-size:11px;opacity:.7}.pzi{margin-left:auto;font-weight:600;font-size:13px;white-space:nowrap}
+.cm-c .pzs{float:right;font-weight:700}.cm-c.pzT{background:rgba(43,111,214,.2);font-size:14.5px;margin-top:12px}
+.pzr{display:flex;width:100%;gap:8px;text-align:left;justify-content:space-between;padding:7px 6px;border:0;border-bottom:1px solid rgba(128,128,128,.25);background:transparent;color:inherit;font-size:12.5px;line-height:1.3;cursor:pointer}
+.pzr.on{background:rgba(43,111,214,.14)}.pzr .r{text-align:right;white-space:nowrap}.pzr2{display:flex;align-items:stretch}
+.pzh{margin-bottom:6px}.pzh small{display:block;opacity:.75}
+.qe{display:flex;align-items:center;gap:6px;min-height:42px;border-bottom:1px solid rgba(128,128,128,.25);flex-wrap:wrap}
+.qe .qd{flex:1 1 auto}.qe .qn{margin-left:auto;white-space:nowrap;text-align:right;min-width:88px}
+.qe.off .qn,.qe.off .qd{opacity:.45}.qe.tot{border-top:2px solid currentColor;font-weight:700}
+.qe .seg.in{display:inline-flex;gap:2px;margin:0}#panel .qe .seg.in .b,#panel .qe .b.qs{min-width:36px;padding:2px 6px;min-height:34px;white-space:nowrap}
 #fab,#efab{position:absolute;display:none;gap:6px;z-index:5}#pfab{position:fixed;display:none;z-index:30}#pfab button{width:52px;height:52px;border-radius:50%;border:2px solid #0f9d58;background:var(--surf);color:#0f9d58;font-size:22px;box-shadow:0 3px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}#bAMv{display:none!important}
 #lstrip{position:absolute;display:none;z-index:6;background:var(--surf);border:1.5px solid var(--acc);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.22);padding:3px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #lstrip .r{display:flex;gap:2px}#lstrip .r+.r{margin-top:2px}
@@ -503,7 +516,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.0</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -615,7 +628,8 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   <button class="b" id="bScm">🏠 Superficie commerciale <small>DPR 138/98</small></button>
   <div class="mg">Misure e quantità</div>
   <button class="b" id="bAmet">📐 Analisi metrica <small>locali e muri</small></button>
-  <button class="b" id="bComp">∑ Computo metrico <small>per categoria e per locale</small></button>
+  <button class="b" id="bComp">∑ Computo metrico <small>per categoria e per locale, con prezzi</small></button>
+  <button class="b" id="bQe">€ Quadro economico <small>lavori, sicurezza, IVA, spese tecniche</small></button>
   <button class="b" id="bAbc">▤ Abaco porte e finestre</button>
 </div>
 <div id="mDis" class="dd">
@@ -1955,7 +1969,7 @@ function preview(){
 }
 function closePanel(ok){
   if(!P)return;$('panel').classList.remove('wide');
-  if(P.mode==='ver'||P.mode==='scm'||P.mode==='amet'||P.mode==='cmp'||P.mode==='dp'){P=null;$('panel').style.display='none';render();return}
+  if(P.mode==='ver'||P.mode==='scm'||P.mode==='amet'||P.mode==='cmp'||P.mode==='qe'||P.mode==='dp'){P=null;$('panel').style.display='none';render();return}
   if(P.mode==='wa'&&selCp!=null){selCp=null;setTimeout(render,0)}
   if(P.mode==='txt'){closeTxt();return}
   if(P.mode==='luce'){closeLight();return}
@@ -5797,6 +5811,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.1','16/12',[['Computo › € Prezzi: ogni voce ha il prezzo proposto dal Prezzario Liguria 2026 (codice, ± %, solo mano d\'opera), dal tuo listino o scritto a mano','computo'],['Il mio listino: i prezzi che usi vengono proposti da soli nei progetti dopo',''],['Calcoli › € Quadro economico: lavori, sconto, sicurezza, IVA, spese tecniche, imprevisti','']]],
  ['1.0','14/12',[['Solution CAD 1.0: rilievo, disegno, prospetti e sezioni, 3D, verifiche, computo, tavole e PDF, planimetria catastale','aiuto'],['Prossimo passo: prezzi, Prezzario Liguria e preventivo','computo']]],
  ['0.10.78','14/12',[['Linea di sezione: maniglia verde = sposti parallela, pallini = allunghi o giri, 🗑 la elimina','sezione'],['Vista › Mostra › Linee di sezione per nasconderle',''],['❓ Aiuto: altre 25 schede disegnate (Finestra, Testo, Scala, Tetto, Stampa, Calco, Fasi, Verifica locali, Unisci, Rifila…)','stampa']]],
  ['0.10.77.1','14/12',[['❓ Aiuto sul tablet si apre senza tastiera (niente più schermo nero per un attimo)','aiuto'],['Il 3D si ridisegna subito quando lo schermo cambia misura','']]],
@@ -5852,7 +5867,7 @@ const CCAT=[['dem','Demolizioni e rimozioni'],['sca','Scavi e tracce'],['str','S
 const CCATN=Object.fromEntries(CCAT),CCATI=Object.fromEntries(CCAT.map(([k],i)=>[k,i+1]));
 const CUM=['m²','m³','ml','pz','cad','kg','h','a corpo'];
 const cfq=(q,u)=>(u==='cad'||u==='a corpo')&&Math.abs(q-Math.round(q))<1e-9?String(Math.round(q)):fq(q,u);
-function cmpSt(){if(!S.cmp||typeof S.cmp!=='object')S.cmp={};const c=S.cmp;if(!c.x)c.x={};if(!c.o)c.o={};if(!Array.isArray(c.m))c.m=[];if(!c.mid)c.mid=1;return c}
+function cmpSt(){if(!S.cmp||typeof S.cmp!=='object')S.cmp={};const c=S.cmp;if(!c.p||typeof c.p!=='object')c.p={};if(!c.x)c.x={};if(!c.o)c.o={};if(!Array.isArray(c.m))c.m=[];if(!c.mid)c.mid=1;return c}
 const cmpLocOf=(x,y,RM)=>{const rm=RM.filter(r=>pip(x,y,r.net)).sort((a,b)=>a.area-b.area)[0];return rm?rm.name:''};
 function cmpEdgeLoc(e,RM){const s=new Set();for(const sd of['P','M']){const f=faceGeo(e.id,sd);if(!f)continue;const n=faceName(f,RM);if(n&&n!=='esterno')s.add(n)}return s.size?[...s].sort().join(' / '):'Esterno'}
 function cmpAreaCat(a,d){if(isHole(a))return'dem';if(a.type==='cso')return'cso';if(a.type==='sol'||a.type==='sla')return'str';
@@ -5903,28 +5918,30 @@ function cmpByCat(R){const out=[];for(const[cat]of CCAT){const rs=R.filter(r=>r.
   return out}
 function cmpLocName(r,all){return all?`${r.fln} · ${r.loc}`:r.loc}
 function openComp(fid){flInit();calcBegin('cmp',{fl:flCur().id,by:'cat'});if(fid!=null)P.fl=fid;cmpRender()}
-function cmpRender(){if(!P||P.mode!=='cmp')return;const C=cmpSt(),L=flSorted(),multi=L.length>1,all=P.fl==='all';if(!all&&!L.some(f=>f.id===P.fl))P.fl=flCur().id;
-  const R=cmpAll(P.fl),keep=$('cBd')?$('cBd').scrollTop:0,ex=R.filter(r=>r.ex).length,ed=R.filter(r=>r.ed).length,chg=R.filter(r=>r.chg).length;
+function cmpRender(){if(!P||P.mode!=='cmp')return;if(P.pz==null)P.pz=last.cmpPz?1:0;if(P.pz&&!PZDB&&!PZERR)pzLoad().then(()=>{if(P&&P.mode==='cmp')cmpRender()});const C=cmpSt(),L=flSorted(),multi=L.length>1,all=P.fl==='all';if(!all&&!L.some(f=>f.id===P.fl))P.fl=flCur().id;
+  const R=cmpAll(P.fl);if(P.pk){const el=calcPanel('cmp','∑ Computo · prezzo della voce',pzSheet(R),pzFoot());if(P.pk){pzSheetWire(R);return}}const keep=$('cBd')?$('cBd').scrollTop:0,ex=R.filter(r=>r.ex).length,ed=R.filter(r=>r.ed).length,chg=R.filter(r=>r.chg).length;
   const qIn=r=>`<input class="num cq" data-q="${esc(r.k)}" inputmode="decimal" value="${cfq(r.q,r.u)}" ${r.ex?'disabled':''} title="Quantità: correggila a mano se serve">`;
   const chk=r=>`<button class="b ck" data-x="${esc(r.k)}" title="${r.ex?'Rimetti nel computo':'Escludi dal computo'}">${r.ex?'☐':'☑'}</button>`;
   const note=r=>(r.man?`<small class="cm-t">✋ aggiunta a mano</small>`:'')+(r.ed?`<small class="cm-t" style="color:${r.chg?'#e67700':'#1c7ed6'}">✎ corretta · dal disegno ${r.chg?'ora ':''}${cfq(r.m,r.u)} ${r.u}${r.chg?' ⚠':''} <a href="#" data-rs="${esc(r.k)}">ripristina</a></small>`:'');
   let h=multi?`<div class="seg wrap">${L.map(f=>`<button class="b ${P.fl===f.id?'on':''}" data-cf="${f.id}">${esc(f.name)}</button>`).join('')}<button class="b ${all?'on':''}" data-cf="all">Tutti i piani</button></div>`:'';
-  h+=`<div class="seg"><button class="b ${P.by==='cat'?'on':''}" data-by="cat">Per categoria</button><button class="b ${P.by==='loc'?'on':''}" data-by="loc">Per locale</button></div>`;
+  h+=`<div class="seg"><button class="b ${P.by==='cat'?'on':''}" data-by="cat">Per categoria</button><button class="b ${P.by==='loc'?'on':''}" data-by="loc">Per locale</button></div><div class="seg"><button class="b ${P.pz?'':'on'}" data-pz="0">Quantità</button><button class="b ${P.pz?'on':''}" data-pz="1">€ Prezzi</button></div>`;
+  if(P.pz)h+=`<div class="row" style="gap:6px;align-items:center;font-size:12.5px;margin:2px 0">Prezzario ± <input class="num" id="pzPct" inputmode="decimal" value="${String(+C.pct||0).replace('.',',')}" style="width:58px"> % <small style="opacity:.7">sconto o ricarico sui prezzi del prezzario</small></div>`;
   if(P.add)h+=cmpForm();
   h+=`<div class="hint" style="font-size:12px">Quantità dal disegno, da ricontrollare. ☑ toglie o rimette una riga; tocca il numero per correggerlo.${ex?` · <b>${ex}</b> escluse`:''}${ed?` · <b>${ed}</b> corrette`:''}${chg?` · <b style="color:#e67700">${chg} da rivedere: il disegno è cambiato</b>`:''}</div>`;
   if(!R.length)h+=`<div class="hint">Nessuna quantità: disegna muri, aree, porte e finestre, oppure ＋ Voce per scriverne una a mano.</div>`;
-  if(P.by==='cat'){for(const G of cmpByCat(R)){h+=`<div class="cm-c">${String(G.ci).padStart(2,'0')} · ${esc(CCATN[G.cat])}</div>`;
+  if(P.by==='cat'){for(const G of cmpByCat(R)){h+=`<div class="cm-c">${String(G.ci).padStart(2,'0')} · ${esc(CCATN[G.cat])}${P.pz?`<span class="pzs">${eur(pzTot(G.V.flatMap(v=>v.R)).t)} €</span>`:''}</div>`;
       for(const v of G.V){const one=v.R.length===1&&!all,r0=v.R[0],sub=!!v.par;
         h+=`<div class="cm-v${sub?' sub':''}${v.R.every(r=>r.ex)?' ex':''}"><div class="cm-h"><span class="cm-n">${v.n}</span><span class="cm-d">${esc(sub?'↳ '+v.d:v.d)}</span>`;
-        if(one)h+=`<span class="cm-q">${chk(r0)}${qIn(r0)}<span class="cm-u">${esc(v.u)}</span></span></div><div class="cm-l"><small>${esc(cmpLocName(r0,all))}</small>${note(r0)}${r0.man?` <a href="#" data-me="${r0.man.id}">modifica</a>`:''}</div></div>`;
+        if(one)h+=`<span class="cm-q">${chk(r0)}${qIn(r0)}<span class="cm-u">${esc(v.u)}</span></span></div><div class="cm-l"><small>${esc(cmpLocName(r0,all))}</small>${note(r0)}${r0.man?` <a href="#" data-me="${r0.man.id}">modifica</a>`:''}</div>${P.pz&&!sub?pzLine(v,cmpVK(r0)):''}</div>`;
         else{h+=`<span class="cm-q"><b>${cfq(v.tot,v.u)}</b><span class="cm-u">${esc(v.u)}</span></span></div>`;
-          for(const r of v.R)h+=`<div class="cm-r${r.ex?' ex':''}"><span class="cm-d">${esc(cmpLocName(r,all))}${note(r)}</span><span class="cm-q">${chk(r)}${qIn(r)}<span class="cm-u">${esc(r.u)}</span></span></div>`;h+='</div>'}}}}
-  else{const LO=new Map();for(const r of R){const k=cmpLocName(r,all);if(!LO.has(k))LO.set(k,[]);LO.get(k).push(r)}
+          for(const r of v.R)h+=`<div class="cm-r${r.ex?' ex':''}"><span class="cm-d">${esc(cmpLocName(r,all))}${note(r)}</span><span class="cm-q">${chk(r)}${qIn(r)}<span class="cm-u">${esc(r.u)}</span></span></div>`;h+=(P.pz&&!sub?pzLine(v,cmpVK(v.R[0])):'')+'</div>'}}}
+    if(P.pz&&R.length){const T=pzTot(R);h+=`<div class="cm-c pzT">Totale lavori${all?' · tutti i piani':''}<span class="pzs">${eur(T.t)} €</span></div>`+(T.miss?`<div class="hint" style="font-size:12px;color:#e67700">${T.miss} vo${T.miss===1?'ce':'ci'} senza prezzo (€ ?)</div>`:'')}}
+  else{if(P.pz)h+=`<div class="hint" style="font-size:12px">I prezzi si vedono e si cambiano nella vista «Per categoria».</div>`;const LO=new Map();for(const r of R){const k=cmpLocName(r,all);if(!LO.has(k))LO.set(k,[]);LO.get(k).push(r)}
     for(const[k,rs]of LO){h+=`<div class="cm-c">${esc(k)}</div>`;rs.sort((a,b)=>CCATI[a.cat]-CCATI[b.cat]);let cc=null;
       for(const r of rs){if(r.cat!==cc){cc=r.cat;h+=`<div class="lbl" style="margin:4px 0 0">${esc(CCATN[cc])}</div>`}
         h+=`<div class="cm-r${r.ex?' ex':''}${r.par?' sub':''}"><span class="cm-d">${esc(r.par?'↳ '+r.d:r.d)}${note(r)}${r.man?` <a href="#" data-me="${r.man.id}">modifica</a>`:''}</span><span class="cm-q">${chk(r)}${qIn(r)}<span class="cm-u">${esc(r.u)}</span></span></div>`}}}
   if(ed||ex)h+=`<div class="seg" style="margin-top:8px"><button class="b" id="cmRst">↺ Togli tutte le correzioni ed esclusioni</button></div>`;
-  const el=calcPanel('cmp','∑ Computo metrico',h,'<button class="b" id="cmAdd">＋ Voce</button><button class="b" id="cmCsv">⬇ CSV</button><button class="b" id="cmCp">Copia</button>');
+  const el=calcPanel('cmp','∑ Computo metrico',h,(P.pz?'<button class="b" id="cmQe" title="Quadro economico">Quadro</button>':'')+'<button class="b" id="cmAdd">＋ Voce</button><button class="b" id="cmCsv">⬇ CSV</button><button class="b" id="cmCp">Copia</button>');
   $('cBd').scrollTop=keep;
   el.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{P.fl=b.dataset.cf==='all'?'all':+b.dataset.cf;cmpRender()});
   el.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>{P.by=b.dataset.by;cmpRender()});
@@ -5936,6 +5953,10 @@ function cmpRender(){if(!P||P.mode!=='cmp')return;const C=cmpSt(),L=flSorted(),m
   if($('cmRst'))$('cmRst').onclick=()=>{pushUndo();const own=new Set(R.map(r=>r.k));for(const k of own){delete C.o[k];delete C.x[k]}save();cmpRender();flash('Correzioni tolte (Annulla le rimette)')};
   $('cmAdd').onclick=()=>{P.add=P.add?null:{};cmpRender();$('cBd').scrollTop=0};
   $('cmCsv').onclick=()=>cmpCsv(R,all);
+  el.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{P.pz=+b.dataset.pz;last.cmpPz=P.pz;save();cmpRender()});
+  el.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{P.pk=b.dataset.pk;P.ps={};cmpRender();$('cBd').scrollTop=0});
+  if($('pzPct'))$('pzPct').onchange=()=>{const x=num($('pzPct').value);pushUndo();C.pct=isFinite(x)&&x>-100?x:0;save();cmpRender()};
+  if($('cmQe'))$('cmQe').onclick=()=>{closePanel(true);openQe()};
   $('cmCp').onclick=async()=>{try{await navigator.clipboard.writeText(cmpTxt(R,all));$('cmCp').textContent='Copiato ✓'}catch(e){$('cmCp').textContent='Non riuscito'}};
   if(P.add)cmpFormWire(R)}
 /* modulo per aggiungere o modificare una voce scritta a mano */
@@ -5964,10 +5985,158 @@ function cmpTxt(R,all){let t='COMPUTO METRICO'+(all?' · TUTTI I PIANI':' · '+f
     t+=`${x.v.n}  ${x.v.par?'  '+x.v.d+' (di: '+x.v.par+')':x.v.d}\n`;for(const r of x.rs)t+=`      ${cmpLocName(r,all)}\t${cfq(r.q,r.u)} ${r.u}${r.ed?' (corretta)':''}${r.man?' (a mano)':''}\n`;
     if(x.rs.length>1)t+=`      Totale\t${cfq(x.rs.reduce((s,r)=>s+r.q,0),x.v.u)} ${x.v.u}\n`}
   return t+'\nQuantità ricavate dal disegno: da ricontrollare.\n'}
-function cmpCsv(R,all){const rows=[['N.','Categoria','Voce','Voce principale','Piano','Locale','U.M.','Quantità','Misurata dal disegno','Nota']];
+function cmpCsv(R,all){if(P&&P.pz)return pzCsv(R,all);const rows=[['N.','Categoria','Voce','Voce principale','Piano','Locale','U.M.','Quantità','Misurata dal disegno','Nota']];
   for(const x of cmpRowsOut(R,all)){if(x.cat)continue;for(const r of x.rs)rows.push([x.v.n,CCATN[r.cat],r.d,r.par,r.fln,r.loc,r.u,r.q,r.man?'':r.m,r.man?'aggiunta a mano':r.ed?'corretta a mano':'']);
     if(x.rs.length>1)rows.push([x.v.n,CCATN[x.rs[0].cat],'Totale '+x.v.d,'','','',x.v.u,x.rs.reduce((s,r)=>s+r.q,0),'',''])}
   const nm=all?'tutti_i_piani':(flSorted().find(f=>f.id===P.fl)||flCur()).name.replace(/\s+/g,'_');csvDl(`Computo_${nm}.csv`,rows)}
+/* ===== v1.1 · PREZZI NEL COMPUTO E QUADRO ECONOMICO (Silvio 16/12/2026: «Due tappe: prezzi, poi preventivo»)
+   Prezzo di ogni voce, in ordine: scelto da Silvio (S.cmp.p[chiave]) › Il mio listino (sul dispositivo, per descrizione|unità,
+   copiato nel progetto la prima volta che serve: così il progetto non cambia se cambia il listino) › proposta dal Prezzario
+   Regione Liguria 2026 (file prezzario_liguria_2026.json, 4.089 voci, prezzi con spese generali 15% e utile 10%).
+   S.cmp.p[k] = {src:'pz'|'lst'|'man', cc:[[codice,fattore]], p, mo (solo mano d'opera), mat (€ di materiale aggiunto alla sola posa), ds}
+   S.cmp.pct = ± % sui prezzi del prezzario. S.cmp.qe = quadro economico. Chiave voce = voce madre|voce|unità (come cmpByCat), 'man'+id per quelle a mano. ===== */
+const PZF='prezzario_liguria_2026.json',LSTK='solutioncad_listino_v1';
+let PZDB=null,PZI=null,PZP=null,PZERR='';
+function pzLoad(){if(PZDB)return Promise.resolve(PZDB);if(PZP)return PZP;
+  PZP=fetch(PZF).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{PZDB=d;PZI={};for(const x of d)PZI[x[0]]=x;PZERR='';return d})
+    .catch(()=>{PZP=null;PZERR='Prezzario non disponibile: si carica aprendo il CAD dal sito (tblue670.github.io/solution-cad) almeno una volta con la rete.';return null});return PZP}
+const eur=v=>{const x=Math.round((+v||0)*100)/100,a=Math.abs(x).toFixed(2).split('.');return(x<0?'−':'')+a[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+a[1]};
+const pzNrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let LSTC=null;function lstGet(){if(LSTC)return LSTC;try{LSTC=JSON.parse(localStorage.getItem(LSTK)||'{}')}catch(e){LSTC={}}return LSTC}
+function lstPut(L){LSTC=L;try{localStorage.setItem(LSTK,JSON.stringify(L))}catch(e){}}
+const lstKey=(d,u)=>pzNrm(d).replace(/\s+/g,' ').trim()+'|'+u;
+const cmpVK=r=>r.man?r.k:[r.par,r.d,r.u].join('|');
+/* proposta dal prezzario per le voci che il CAD sa riconoscere: [[codice,fattore]], need = solo posa (manca il materiale), zero = compreso altrove */
+function pzProp(v){if(v.par||v.man)return null;const d=v.d,u=v.u;let m;const n=x=>parseFloat(String(x).replace(',','.'));
+  if(/· esistente$/.test(d))return{cc:[],zero:'esistente: nessuna lavorazione',lab:'—'};
+  if(/· da chiudere$/.test(d))return{cc:[],zero:'nella voce «Chiusura di vani esistenti»'};
+  if(/^Foro passante .* · nuovo$/.test(d)&&u==='pz')return{cc:[],zero:'nella voce «Demolizione parziale del muro»'};
+  if(/^Skin /.test(d))return{cc:[],zero:'piastrelle della skin: prezzo nella voce del pavimento o del rivestimento'};
+  if((m=d.match(/^Demolizione muratura in (.+) sp\. ([\d,]+) cm/))&&u==='m²'){const t=n(m[2]);if(/cartongesso/i.test(m[1]))return{cc:[['25.A05.A30.010',1]]};return t<=10?{cc:[['25.A05.A30.010',1]]}:{cc:[['25.A05.A25.015',t/100]]}}
+  if((m=d.match(/^Nuova muratura in (.+) sp\. ([\d,]+) cm/))&&u==='m²'){const t=n(m[2]);if(/cartongesso/i.test(m[1]))return{cc:[['25.A58.B30.020',1]]};
+    const c=t<=6?'020':t<=8?'030':t<=10?'040':t<=15?'050':t<=20?'060':null;return c?{cc:[['25.A52.A20.'+c,1]]}:null}
+  if(d==='Apertura di nuovi vani nei muri'&&u==='m²')return{cc:[['25.A05.A80.040',1]]};
+  if(d==='Chiusura di vani esistenti'&&u==='m²')return{cc:[['25.A52.A20.030',1],['25.A54.B11.020',2],['25.A54.B11.030',2]]};
+  if(/^Demolizione parziale del muro/.test(d)&&u==='m³')return{cc:[['25.A05.A80.010',1]]};
+  if((m=d.match(/^Massetto · (.+) \(([\d,]+) cm\)/))&&u==='m²'){const t=n(m[2]);if(/Autolivellante/.test(m[1]))return t<=1?{cc:[['25.A66.A51.010',1]]}:t<=2?{cc:[['25.A66.A51.020',1]]}:t<=3?{cc:[['25.A66.A51.040',1]]}:null;
+    return{cc:t>4?[['25.A66.A10.010',1],['25.A66.A10.020',Math.round((t-4)*10)/10]]:[['25.A66.A10.010',1]]}}
+  if((m=d.match(/^Pavimento · ([^(]+)/))&&u==='m²'){const f=m[1].trim();if(f==='Parquet')return{cc:[['25.A66.C10.070',1]],need:1};
+    if(/Gres|Ceramica|Cotto|Pietra/.test(f))return{cc:[['25.A66.C10.040',1]],need:1};return null}
+  if(/^Lastra · /.test(d)&&u==='m²')return{cc:[['25.A58.A10.010',1]],need:1};
+  if(/^Controparete in cartongesso/.test(d)&&u==='m²')return{cc:[['25.A58.C10.010',1]]};
+  if(/^Rivestimento /.test(d)&&u==='m²')return{cc:[['25.A66.R10.010',1]],need:1};
+  if(/^Zoccolino/.test(d)&&u==='ml')return{cc:[['25.A66.Z10.025',1]],need:1};
+  if((/^Pittura · /.test(d)||/^Finitura parete .*Tinta/.test(d))&&u==='m²')return{cc:[['25.A90.B20.010',1]]};
+  if(/^Apertura traccia/.test(d)&&u==='ml')return{cc:[['25.A05.I10.050',1]]};
+  if(/^Chiusura traccia/.test(d)&&u==='ml')return{cc:[],zero:'compreso nella formazione della traccia (25.A05.I10.050)'};
+  if(/^Calcestruzzo armato · pilastro/.test(d)&&u==='m³')return{cc:[['20.A20.C01.010',1],['20.A28.C05.020',1]]};
+  if(/^Casseforme/.test(d)&&u==='m²')return{cc:[['20.A28.A15.010',1]]};
+  if((m=d.match(/^Porta .* · nuova apertura/))&&u==='pz')return{cc:[['25.A80.C10.010',1]],need:1};
+  if((m=d.match(/^(Finestra|Portafinestra)[^0-9]*([\d,]+)×([\d,]+).* · nuova apertura/))&&u==='pz')return{cc:[['25.A80.A30.010',Math.round(n(m[2])*n(m[3])/100)/100]],need:1};
+  return null}
+/* prezzo unitario dai codici: {p, mo, ds, miss} */
+function pzCalc(cc,pct){let p=0,mo=0,miss=[];const ds=[];for(const[c,f]of cc){const x=PZI&&PZI[c];if(!x){miss.push(c);continue}p+=x[2]*f;mo+=x[2]*f*(+x[3]||0)/100;ds.push(x[4])}
+  const k=1+(+pct||0)/100;return{p:p*k,mo:mo*k,ds:ds.join(' + '),miss}}
+const ccTxt=cc=>cc.map(([c,f])=>(f!==1?String(f).replace('.',',')+' × ':'')+c).join(' + ');
+/* prezzo di una voce: {p, src, c, ds, need, mo, zero, none} */
+function pzOf(v,k){const C=cmpSt(),o=C.p[k],pct=+C.pct||0;
+  if(o&&o.src!=='pz')return{p:+o.p||0,src:o.src,c:o.c||'',ds:o.ds||''};
+  if(!o){const L=lstGet()[lstKey(v.d,v.u)];if(L){C.p[k]={src:'lst',p:+L.p,c:L.c||'',ds:L.ds||''};return{p:+L.p,src:'lst',c:L.c||'',ds:L.ds||''}}}
+  const pr=o?{cc:o.cc||[],need:o.need}:pzProp(v);
+  if(!pr)return{p:0,src:null,none:1};
+  if(pr.zero)return{p:0,src:'pz',c:pr.zero,zero:1,lab:pr.lab};
+  if(!PZDB)return{p:0,src:'pz',c:ccTxt(pr.cc),wait:1};
+  const x=pzCalc(pr.cc,pct),mat=o?+o.mat||0:0,mo=o&&o.mo;
+  return{p:(mo?x.mo:x.p)+(mo?0:mat),src:'pz',c:ccTxt(pr.cc),ds:o&&o.ds||x.ds,need:pr.need&&!mat&&!mo,mo:!!mo,miss:x.miss.length}}
+/* totale lavori di un elenco di righe (solo le voci principali e quelle a mano, righe escluse fuori) */
+function pzTot(R){let t=0,miss=0;for(const G of cmpByCat(R))for(const v of G.V){if(v.par)continue;const r0=v.R.find(r=>!r.ex);if(!r0)continue;const z=pzOf(v,cmpVK(r0));if(z.p>0)t+=z.p*v.tot;else if(!z.zero)miss++}return{t,miss}}
+function pzChip(v,k){const z=pzOf(v,k);if(z.zero)return`<button class="b pzc pz0" data-pk="${esc(k)}" title="${esc(z.c)}">${z.lab||'compreso'}</button>`;
+  if(z.wait)return`<button class="b pzc" data-pk="${esc(k)}">LIG26 …</button>`;
+  if(!(z.p>0))return`<button class="b pzc pzn" data-pk="${esc(k)}">€ ?</button>`;
+  const lab=z.src==='lst'?'listino':z.src==='man'?'a mano':z.mo?'LIG26 m.o.':'LIG26';
+  return`<button class="b pzc ${z.src==='lst'?'pzl':''} ${z.need?'pzw':''}" data-pk="${esc(k)}" title="${esc(z.c||'')}${z.need?' · solo posa: manca il materiale':''}">${lab} · ${eur(z.p)}</button>`}
+function pzLine(v,k){const z=pzOf(v,k),imp=z.p>0?z.p*v.tot:0;
+  return`<div class="pzl0">${pzChip(v,k)}${z.zero?'':`<span class="pzu">€/${esc(v.u)}</span>`}<span class="pzi">${imp?eur(imp):''}</span></div>`}
+/* scheda del prezzo di una voce (dentro la finestra del computo) */
+function pzSheet(R){const k=P.pk,C=cmpSt(),rs=R.filter(r=>cmpVK(r)===k),r0=rs[0];if(!r0){P.pk=null;return''}
+  const v={d:r0.d,u:r0.u,par:r0.par,man:r0.man,tot:rs.filter(r=>!r.ex).reduce((s,r)=>s+r.q,0)};const z=pzOf(v,k),pr=pzProp(v),S0=P.ps;
+  if(!S0.init){S0.init=1;S0.tab='pz';S0.p=z.p>0?Math.round(z.p*100)/100:'';S0.ds=z.ds||'';S0.cc=C.p[k]&&C.p[k].cc||(pr&&pr.cc)||null;S0.mo=!!z.mo;S0.mat=C.p[k]&&+C.p[k].mat||'';S0.need=pr&&pr.need;S0.rem=1;S0.q=''}
+  let h=`<div class="pzh"><b>${esc(v.d)}</b><small>${cfq(v.tot,v.u)} ${esc(v.u)}${z.zero?' · '+esc(z.c):z.src?' · ora: '+(z.src==='lst'?'dal tuo listino':z.src==='man'?'scritto a mano':'Prezzario Liguria 2026'):''}</small></div>`;
+  h+=`<div class="pzbox"><div class="row" style="gap:6px;align-items:center;flex-wrap:wrap"><span class="lbl" style="margin:0">PREZZO €/${esc(v.u)}</span><input class="num" id="pzP" inputmode="decimal" value="${S0.p===''?'':eur(S0.p).replace(/\./g,'')}" style="width:104px">`;
+  if(S0.cc&&S0.cc.length&&PZDB)h+=`<button class="b ${S0.mo?'on':''}" id="pzMo" title="Solo la parte di mano d'opera del prezzario: materiali del committente">Solo m.o.</button>`;
+  h+=`<button class="b ${S0.rem?'on':''}" id="pzRem">${S0.rem?'☑':'☐'} Ricorda nel listino</button></div>`;
+  if(S0.cc&&S0.cc.length)h+=`<small style="display:block;opacity:.75">${esc(ccTxt(S0.cc))}</small>`;
+  if(S0.need&&!S0.mo)h+=`<div class="row" style="gap:6px;align-items:center"><span class="hint" style="font-size:12px;color:#e67700">Solo posa: aggiungi il materiale €/${esc(v.u)}</span><input class="num" id="pzMat" inputmode="decimal" value="${S0.mat===''?'':String(S0.mat).replace('.',',')}" style="width:84px"></div>`;
+  h+=`<span class="lbl">DESCRIZIONE PER IL PREVENTIVO</span><textarea class="txt" id="pzD" rows="2" style="width:100%;resize:vertical;font-family:inherit;font-size:13px">${esc(S0.ds)}</textarea></div>`;
+  h+=`<div class="seg"><button class="b ${S0.tab==='pz'?'on':''}" data-pt="pz">Prezzario Liguria 2026</button><button class="b ${S0.tab==='lst'?'on':''}" data-pt="lst">Il mio listino</button></div>`;
+  h+=`<input class="txt" id="pzQ" placeholder="🔍 cerca: parole o codice" value="${esc(S0.q)}" style="width:100%">`;
+  if(S0.tab==='pz'){if(!PZDB)h+=`<div class="hint">${PZERR?esc(PZERR):'Carico il prezzario…'}</div>`;
+    else{let it=[];if(!S0.q&&pr&&pr.cc.length)for(const[c]of pr.cc)if(PZI[c])it.push(PZI[c]);
+      if(S0.q){const T=pzNrm(S0.q).split(/\s+/).filter(Boolean);for(const x of PZDB){const s=pzNrm(x[0]+' '+x[4]);if(T.every(t=>s.includes(t)))it.push(x)}
+        const un=x=>pzNrm(x[1]).replace('mq','m²')===pzNrm(v.u)||(v.u==='pz'&&/cad/i.test(x[1]))||(v.u==='ml'&&x[1]==='m')?0:1;it.sort((a,b)=>un(a)-un(b)||((a[0].startsWith('25')?0:1)-(b[0].startsWith('25')?0:1))||(a[0]<b[0]?-1:1));}
+      const tot=it.length;it=it.slice(0,40);
+      h+=`<div class="lbl">${S0.q?`RISULTATI · ${tot}${tot>40?' (primi 40)':''}`:pr&&pr.cc.length?'PROPOSTA PER QUESTA VOCE':'SCRIVI PER CERCARE TRA LE 4.089 VOCI'}</div>`;
+      h+=it.map(x=>`<button class="pzr ${S0.cc&&S0.cc.length===1&&S0.cc[0][0]===x[0]?'on':''}" data-pc="${x[0]}"><span><b>${x[0]}</b> ${esc(x[4].length>150?x[4].slice(0,150)+'…':x[4])}</span><span class="r">${esc(x[1])}<br><b>${eur(x[2])}</b></span></button>`).join('')}}
+  if(S0.tab==='lst'){const L=lstGet(),T=pzNrm(S0.q).split(/\s+/).filter(Boolean),it=Object.entries(L).filter(([kk,x])=>T.every(t=>pzNrm(kk+' '+(x.c||'')+' '+(x.ds||'')).includes(t))).sort((a,b)=>(a[1].u===v.u?0:1)-(b[1].u===v.u?0:1)).slice(0,60);
+    h+=`<div class="lbl">IL MIO LISTINO · ${Object.keys(L).length} VOCI</div>`+(it.length?it.map(([kk,x])=>`<div class="pzr2"><button class="pzr" data-pl="${esc(kk)}"><span>${esc(x.d||kk.split('|')[0])}${x.c?` <small>${esc(x.c)}</small>`:''}</span><span class="r">${esc(x.u||'')}<br><b>${eur(x.p)}</b></span></button><button class="b" data-pld="${esc(kk)}" title="Togli dal listino">✕</button></div>`).join(''):`<div class="hint" style="font-size:12px">Vuoto: ogni prezzo usato con «Ricorda nel listino» finisce qui e viene proposto da solo nei progetti dopo, per la stessa voce.</div>`)}
+  return h}
+function pzFoot(){const C=cmpSt();return`<button class="b on" id="pzOk">✓ Usa</button>${C.p[P.pk]?'<button class="b" id="pzDel">Togli</button>':''}<button class="b" id="pzNo">↩ Computo</button>`}
+function pzSheetWire(R){const k=P.pk,C=cmpSt(),S0=P.ps,el=$('panel');const rs=R.filter(r=>cmpVK(r)===k),r0=rs[0];if(!r0)return;
+  const v={d:r0.d,u:r0.u,par:r0.par,man:r0.man};const re=(top)=>{const y=$('cBd').scrollTop;cmpRender();$('cBd').scrollTop=top?0:y};
+  const rp=()=>{if(S0.cc&&S0.cc.length&&PZDB){const x=pzCalc(S0.cc,C.pct);S0.p=Math.round((S0.mo?x.mo:x.p+(+S0.mat||0))*100)/100}};
+  el.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{S0.tab=b.dataset.pt;S0.q='';re()});
+  if($('pzQ')){let t=null;$('pzQ').oninput=()=>{S0.q=$('pzQ').value;clearTimeout(t);t=setTimeout(()=>{re();const q=$('pzQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)}}
+  el.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{const x=PZI[b.dataset.pc];S0.cc=[[x[0],1]];S0.need=/^(Solo|Sola) posa/i.test(x[4]);S0.mat='';S0.ds=x[4];S0.tab='pz';rp();re(1)});
+  el.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{const x=lstGet()[b.dataset.pl];if(!x)return;S0.cc=null;S0.mo=false;S0.need=0;S0.p=+x.p;S0.ds=x.ds||S0.ds;S0.fromL=x;re(1)});
+  el.querySelectorAll('[data-pld]').forEach(b=>b.onclick=()=>{const L=lstGet();delete L[b.dataset.pld];lstPut(L);re()});
+  $('pzP').onchange=()=>{const x=num($('pzP').value.replace(/\./g,'').replace(',','.'));S0.p=isFinite(x)&&x>=0?x:'';S0.cc=null;S0.mo=false;S0.need=0;S0.fromL=null;re()};
+  if($('pzMo'))$('pzMo').onclick=()=>{S0.mo=!S0.mo;rp();re()};
+  if($('pzMat'))$('pzMat').onchange=()=>{const x=num($('pzMat').value);S0.mat=isFinite(x)&&x>0?x:'';rp();re()};
+  $('pzD').oninput=()=>{S0.ds=$('pzD').value};
+  $('pzRem').onclick=()=>{S0.rem=!S0.rem;re()};
+  $('pzNo').onclick=()=>{P.pk=null;P.ps=null;re()};
+  if($('pzDel'))$('pzDel').onclick=()=>{pushUndo();delete C.p[k];P.pk=null;P.ps=null;save();re()};
+  $('pzOk').onclick=()=>{if(S0.p===''&&!(S0.cc&&S0.cc.length)){flash('Scegli una voce o scrivi il prezzo');return}pushUndo();
+    let o;if(S0.cc&&S0.cc.length)o={src:'pz',cc:S0.cc,mo:!!S0.mo,mat:+S0.mat||0,need:S0.need?1:0,ds:S0.ds};
+    else o={src:S0.fromL?'lst':'man',p:+S0.p||0,c:S0.fromL?S0.fromL.c||'':'',ds:S0.ds};C.p[k]=o;
+    if(S0.rem){const z=pzOf(v,k);if(z.p>0){const L=lstGet();L[lstKey(v.d,v.u)]={d:v.d,u:v.u,p:Math.round(z.p*100)/100,c:z.c||'',ds:S0.ds||'',t:Date.now()};lstPut(L)}}
+    P.pk=null;P.ps=null;save();re();flash('Prezzo applicato')}}
+function pzCsv(R,all){const rows=[['N.','Categoria','Codice','Voce','Descrizione per il preventivo','U.M.','Quantità','Prezzo €','Importo €','Origine del prezzo']];let T=0;
+  for(const x of cmpRowsOut(R,all)){if(x.cat||x.v.par)continue;const q=x.rs.reduce((s,r)=>s+r.q,0),z=pzOf(x.v,cmpVK(x.rs[0])),imp=z.p>0?z.p*q:0;T+=imp;
+    rows.push([x.v.n,CCATN[x.rs[0].cat],z.zero?'':z.c||'',x.v.d,z.ds||'',x.v.u,q,z.p>0?z.p:'',imp||'',z.zero?z.c:z.src==='lst'?'il mio listino':z.src==='man'?'a mano':z.src==='pz'?'Prezzario Liguria 2026'+(z.mo?' · solo mano d\'opera':''):'senza prezzo'])}
+  rows.push(['','','','Totale lavori','','','','',T,'']);const nm=all?'tutti_i_piani':(flSorted().find(f=>f.id===P.fl)||flCur()).name.replace(/\s+/g,'_');csvDl(`Computo_prezzi_${nm}.csv`,rows)}
+/* ---------- Calcoli › € Quadro economico ---------- */
+const QED={sic:{on:1,t:'c',v:0},sc:{on:0,v:0},iva:{on:1,v:10},st:{on:0,v:0},cas:{v:4},ivs:{v:22},imp:{on:0,v:5}};
+function qeSt(){const C=cmpSt();if(!C.qe){const b=last.qe||QED;C.qe=JSON.parse(JSON.stringify(b))}for(const k in QED)if(!C.qe[k])C.qe[k]={...QED[k]};return C.qe}
+function qeCalc(){const Q=qeSt(),R=cmpAll('all'),T=pzTot(R),A=T.t,B=Q.sic.on?(Q.sic.t==='%'?A*(+Q.sic.v||0)/100:+Q.sic.v||0):0,SC=Q.sc.on?A*(+Q.sc.v||0)/100:0,
+  I=A-SC+B,IV=Q.iva.on?I*(+Q.iva.v||0)/100:0,ST=Q.st.on?+Q.st.v||0:0,CA=Q.st.on?ST*(+Q.cas.v||0)/100:0,IVS=Q.st.on?(ST+CA)*(+Q.ivs.v||0)/100:0,IM=Q.imp.on?A*(+Q.imp.v||0)/100:0;
+  return{Q,A,miss:T.miss,B,SC,I,IV,ST,CA,IVS,IM,TOT:I+IV+ST+CA+IVS+IM}}
+function openQe(){pzLoad().then(()=>{if(P&&P.mode==='qe')qeRender()});flInit();calcBegin('qe',{});qeRender()}
+function qeRender(){if(!P||P.mode!=='qe')return;const X=qeCalc(),Q=X.Q;
+  const tg=(k,t)=>`<button class="b ck" data-qt="${k}" title="${Q[k].on?'Togli':'Metti'}">${Q[k].on?'☑':'☐'}</button><span class="qd">${t}</span>`;
+  const inp=(k,f,w)=>`<input class="num" data-qv="${k}" data-qf="${f||'v'}" inputmode="decimal" value="${String(Q[k][f||'v']).replace('.',',')}" style="width:${w||58}px">`;
+  const row=(l,v,cl)=>`<div class="qe ${cl||''}">${l}<span class="qn">${v}</span></div>`;
+  let h=row(`<span class="qd"><b>A · Lavori</b> <small>dal computo, tutti i piani</small></span>`,eur(X.A));
+  if(X.miss)h+=`<div class="hint" style="font-size:12px;color:#e67700">${X.miss} vo${X.miss===1?'ce':'ci'} senza prezzo: aprile dal computo (€ ?).</div>`;
+  h+=row(tg('sc','Sconto sui lavori')+inp('sc')+'<small>%</small>',X.SC?'− '+eur(X.SC):'—',Q.sc.on?'':'off');
+  h+=row(tg('sic','B · Sicurezza')+`<button class="b qs" id="qeSt" title="A corpo in euro o percentuale dei lavori">${Q.sic.t==='%'?'%':'€'}</button>`+inp('sic','v',74),Q.sic.on?eur(X.B):'—',Q.sic.on?'':'off');
+  h+=row(`<span class="qd"><b>Imponibile lavori</b></span>`,eur(X.I),'tot');
+  h+=row(tg('iva','IVA lavori')+`<span class="seg in">${[10,22,4,0].map(x=>`<button class="b ${+Q.iva.v===x?'on':''}" data-iv="${x}">${x?x+' %':'esente'}</button>`).join('')}</span>`,Q.iva.on?eur(X.IV):'—',Q.iva.on?'':'off');
+  h+=row(tg('st','C · Spese tecniche €')+inp('st','v',84),Q.st.on?eur(X.ST):'—',Q.st.on?'':'off');
+  if(Q.st.on)h+=row(`<span class="qd" style="padding-left:34px">Cassa ${inp('cas','v',44)}% + IVA ${inp('ivs','v',44)}%</span>`,eur(X.CA+X.IVS));
+  h+=row(tg('imp','D · Imprevisti')+inp('imp')+'<small>% di A</small>',Q.imp.on?eur(X.IM):'—',Q.imp.on?'':'off');
+  h+=row(`<span class="qd"><b>TOTALE</b></span>`,'<b>'+eur(X.TOT)+' €</b>','tot');
+  h+=`<div class="hint" style="font-size:12px">Prezzi del Prezzario Liguria 2026 comprensivi di spese generali (15%) e utile d'impresa (10%). Le scelte restano nel progetto e diventano quelle di partenza del progetto dopo.</div>`;
+  const el=calcPanel('qe','€ Quadro economico',h,'<button class="b" id="qeCmp">∑ Computo</button><button class="b" id="qeCp">Copia</button>');
+  const sv=()=>{last.qe=JSON.parse(JSON.stringify(Q));save();qeRender()};
+  el.querySelectorAll('[data-qt]').forEach(b=>b.onclick=()=>{pushUndo();Q[b.dataset.qt].on=Q[b.dataset.qt].on?0:1;sv()});
+  el.querySelectorAll('[data-qv]').forEach(i=>{i.onfocus=()=>i.select();i.onchange=()=>{const x=num(i.value);pushUndo();Q[i.dataset.qv][i.dataset.qf]=isFinite(x)&&x>=0?x:0;const o=Q[i.dataset.qv];if('on'in o&&x>0)o.on=1;sv()}});
+  el.querySelectorAll('[data-iv]').forEach(b=>b.onclick=()=>{pushUndo();Q.iva.v=+b.dataset.iv;Q.iva.on=1;sv()});
+  $('qeSt').onclick=()=>{pushUndo();Q.sic.t=Q.sic.t==='%'?'c':'%';sv()};
+  $('qeCmp').onclick=()=>{closePanel(true);openComp('all');P.pz=1;cmpRender()};
+  $('qeCp').onclick=async()=>{const t=['QUADRO ECONOMICO',`A Lavori\t${eur(X.A)}`,Q.sc.on?`Sconto ${Q.sc.v}%\t-${eur(X.SC)}`:'',Q.sic.on?`B Oneri della sicurezza\t${eur(X.B)}`:'',`Imponibile lavori\t${eur(X.I)}`,Q.iva.on?`IVA ${Q.iva.v}%\t${eur(X.IV)}`:'',Q.st.on?`C Spese tecniche\t${eur(X.ST)}\nCassa e IVA spese tecniche\t${eur(X.CA+X.IVS)}`:'',Q.imp.on?`D Imprevisti ${Q.imp.v}%\t${eur(X.IM)}`:'',`TOTALE\t${eur(X.TOT)} €`].filter(Boolean).join('\n');
+    try{await navigator.clipboard.writeText(t);$('qeCp').textContent='Copiato ✓'}catch(e){$('qeCp').textContent='Non riuscito'}}}
+
 /* ---------- tabelle nelle tavole (vista k:'tb', tb = loc | mu | ab | cm, fl = piano o 'all' per il computo) ---------- */
 const TBN={loc:'Tabella dei locali',mu:'Tabella dei muri',ab:'Abaco porte e finestre',cm:'Computo metrico (riepilogo)'};
 function tbData(v){const f=v.fl==='all'?null:(S.floors.find(x=>x.id===v.fl)||flCur());
@@ -6544,7 +6713,8 @@ bVer:{s:'verifica locali requisiti igienico sanitari dm 1975 altezza 270 240 sup
 bScm:{s:'superficie commerciale dpr 138 98 catastale vendita agenzia omi lorda balconi cantina giardino coefficienti',p:['Calcoli › 🏠 Superficie commerciale.','Usa le destinazioni scelte in Verifica locali: vani e accessori al 100%, balconi e terrazzi 30% fino a 25 m² e 10% oltre, cantine 50% o 25%, giardino 10% e 2%.','I muri contano per intero fino a 50 cm; verso parti comuni o altre proprietà a metà fino a 25 cm: disegna il vicino (o il vano scala) come locale e scegli «Parti comuni / altra proprietà».','Con più piani scegli «Tutti i piani». ⬇ CSV scarica la tabella.']},
 bAmet:{s:'analisi metrica tabella locali muri superfici volumi perimetri lunghezze spessori',p:['Calcoli › 📐 Analisi metrica.','«Locali»: superficie, perimetro, altezza, volume e finestre di ogni locale, con i totali.','«Muri»: muri raggruppati per stato e spessore, poi muro per muro con lunghezza, spessore, altezza e superficie netta.','⬇ CSV scarica la tabella aperta.']},
 bAbc:{s:'abaco porte finestre serramenti elenco misure',p:['Calcoli › ▤ Abaco porte e finestre (anche da Modifica).','Elenco per tipo, misure, davanzale e stato: tocca una riga per cambiarle tutte insieme.']},
-bComp:{s:'computo metrico quantità metri quadri categorie locale voci escludi correggi aggiungi voce csv excel misure',p:['Calcoli › ∑ Computo metrico.','Le voci sono ricavate dal disegno e ordinate per categoria (demolizioni, murature, massetti, pavimenti, serramenti…), ognuna con le righe di misura per locale e il totale. «Per locale» mostra invece tutto quello che c\'è in ogni stanza.','☑ toglie o rimette una riga. Tocca il numero per correggere la quantità: resta segnata ✎ col valore del disegno accanto; se poi cambi il disegno compare ⚠ da rivedere. «ripristina» torna al valore del disegno.','＋ Voce scrive una voce a mano (descrizione, categoria, locale, unità, quantità): resta salvata nel progetto; «modifica» per cambiarla o eliminarla.','⬇ CSV per Excel, Copia per incollare il testo. Il riepilogo va anche nelle tavole: Tavole › ➕ Aggiungi vista › ☷ Computo metrico.','Va sempre ricontrollato a mano. I prezzi arriveranno con il modulo economico, dopo la 1.0.']},
+bComp:{s:'computo metrico quantità metri quadri categorie locale voci escludi correggi aggiungi voce csv excel misure',p:['Calcoli › ∑ Computo metrico.','Le voci sono ricavate dal disegno e ordinate per categoria (demolizioni, murature, massetti, pavimenti, serramenti…), ognuna con le righe di misura per locale e il totale. «Per locale» mostra invece tutto quello che c\'è in ogni stanza.','☑ toglie o rimette una riga. Tocca il numero per correggere la quantità: resta segnata ✎ col valore del disegno accanto; se poi cambi il disegno compare ⚠ da rivedere. «ripristina» torna al valore del disegno.','＋ Voce scrive una voce a mano (descrizione, categoria, locale, unità, quantità): resta salvata nel progetto; «modifica» per cambiarla o eliminarla.','⬇ CSV per Excel, Copia per incollare il testo. Il riepilogo va anche nelle tavole: Tavole › ➕ Aggiungi vista › ☷ Computo metrico.','€ Prezzi: ogni voce ha il suo prezzo. LIG26 = proposto dal Prezzario Regione Liguria 2026 (comprende spese generali 15% e utile 10%), verde = dal tuo listino, a mano = scritto da te, € ? = da prezzare, arancio = solo posa: manca il materiale.','Tocca il prezzo: cerchi nel prezzario (parole o codice), scegli dal tuo listino o lo scrivi. «Solo m.o.» tiene solo la mano d\'opera. «Ricorda nel mio listino» lo propone da solo nei progetti dopo.','Prezzario ± % in alto: sconto o ricarico sui soli prezzi del prezzario. ⬇ CSV con prezzi e importi. € Quadro apre il quadro economico.','Va sempre ricontrollato a mano.']},
+  bQe:{s:'quadro economico prezzi totale iva sicurezza oneri spese tecniche imprevisti sconto preventivo costo lavori',p:['Calcoli › € Quadro economico.','A = totale dei lavori dal computo con i prezzi (tutti i piani). Sconto sui lavori, oneri della sicurezza (a corpo o % di A), IVA 10, 22, 4 % o esente, spese tecniche con cassa e IVA, imprevisti % di A.','☑ accende o spegne ogni riga. Le scelte restano nel progetto e diventano quelle di partenza dei progetti dopo.','Copia per incollare il quadro in un testo.']},
 /* ---------- Inserisci ---------- */
 dArea:{s:'pavimento controsoffitto soppalco foro nicchia superficie area poligono',p:['Inserisci › ▦ Area. Tocca i vertici del contorno (o usa una figura), poi Fine.','Scegli il tipo: pavimento, rivestimento, soppalco, controsoffitto, solaio, pilastro…','Sopra un\'altra cosa scegli ＋ Somma o − Sottrai (foro o nicchia) e la profondità.','Area selezionata: trascina = sposti, pallini = deformi, ⌨ = misure esatte.']},
 'fig:rett':{s:'rettangolo quadrato larghezza altezza figura',p:['Inserisci › ▭ Rettangolo. Tocca il primo spigolo.','Tocca lo spigolo opposto, oppure ⌨ e scrivi Larghezza × Altezza.','Alla fine scegli il Tipo: muri, linee, pavimento, controsoffitto…']},
@@ -7686,7 +7856,7 @@ $('bAdd').onclick=()=>{addMode=!addMode;updBar()};
 $('bTheme').onclick=()=>{setTheme(!dark);$('menu').classList.remove('show')};
 
 
-$('bComp').onclick=()=>{closeDD();openComp()};$('bVer').onclick=()=>{closeDD();openVer()};$('bScm').onclick=()=>{closeDD();openScm()};$('bDcf').onclick=()=>{closeDD();openDcf()};$('bAmet').onclick=()=>{closeDD();openAmet()};$('bAbc').onclick=()=>{closeDD();openAbaco()};$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione o prospetto: disegna una linea con la Matita e in Tipo scegli ✂ Sezione o ▥ Prospetto');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
+$('bComp').onclick=()=>{closeDD();openComp()};$('bQe').onclick=()=>{closeDD();openQe()};$('bVer').onclick=()=>{closeDD();openVer()};$('bScm').onclick=()=>{closeDD();openScm()};$('bDcf').onclick=()=>{closeDD();openDcf()};$('bAmet').onclick=()=>{closeDD();openAmet()};$('bAbc').onclick=()=>{closeDD();openAbaco()};$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione o prospetto: disegna una linea con la Matita e in Tipo scegli ✂ Sezione o ▥ Prospetto');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
 ['bMod','bMod2','bMod3'].forEach(id=>$(id).onclick=e=>{e.stopPropagation();document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));const m=$('mmenu');if(m.classList.contains('show'))m.classList.remove('show');else openMM($(id))});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#mmenu')&&!['bMod','bMod2','bMod3'].includes(e.target.id))$('mmenu').classList.remove('show')});
 $('bWFin').onclick=openWallFin;
@@ -7980,7 +8150,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.0',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}

@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.1 (16/12/2026): Computo › € Prezzi (proposta dal Prezzario Regione Liguria 2026, ± %, solo mano d'opera, Il mio listino, prezzo a mano, CSV con importi) e Calcoli › € Quadro economico.
 - v1.0 (14/12/2026): prima versione completa: rilievo, disegno, prospetti e sezioni, 3D, verifiche, computo, tavole e PDF, planimetria catastale.
 - v0.10.78: linea di sezione trascinabile (maniglia verde, pallini, 🗑), Vista › Mostra › Linee di sezione; altre 25 schede disegnate in ❓ Aiuto.
 - v0.10.77.1: ❓ Aiuto sul tablet senza tastiera automatica; 3D ridisegnato subito al cambio di misura (niente schermo nero).
