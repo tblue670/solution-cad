@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.1.5 (18/12/2026): ❓ Aiuto › Visita guidata, una bolla per ogni pulsante delle due righe in basso; tocco lungo su un pulsante = la sua bolla.
 - v1.1.4 (18/12/2026): mentre disegni, Rifai rimette il tratto tolto con Annulla.
 - v1.1.3 (18/12/2026): la riga delle istruzioni resta sempre in basso; con tastierino o Proprietà aperti si accorcia accanto.
 - v1.1.2 (18/12/2026): icone di Mano e Interfaccia in Impostazioni disegnate a linea come le altre.
