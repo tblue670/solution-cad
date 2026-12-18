@@ -393,6 +393,13 @@ body.cp-r #sb{bottom:0!important;right:64px}
 body.cp-r #main,body.cp-r #elev,body.cp-r #lt{bottom:34px!important;right:64px}
 body.cp-r #bhint{bottom:40px!important}body.cp-r #cbox{bottom:44px!important}body.cp-r #bsh{bottom:34px!important;right:64px}body.cp-r #panel{right:76px}
 </style><style>
+body.hand-r:not(.cp-r) #bot{flex-direction:row-reverse}
+body.hand-r:not(.cp-r) #bot>.grp{flex-direction:row-reverse}
+body.hand-r:not(.cp-r) #bot #gFix{border-right:0;padding-right:0;margin-right:0;border-left:2px solid #56606d;padding-left:3px;margin-left:2px}
+body.hand-r:not(.cp-r) #sb{flex-direction:row-reverse}
+body.hand-r:not(.cp-r) #sb #sbAid{margin-left:0;padding-left:0;border-left:0;margin-right:6px;padding-right:6px;border-right:1px solid #444a53}
+body.hand-r #bsh .sh-r,body.hand-r #bshG{justify-content:flex-end}
+</style><style>
 #sb{position:fixed;left:0;right:0;bottom:60px;height:34px;background:#24282e;border-top:1px solid #1b1e23;display:flex;align-items:center;gap:4px;padding:0 8px;z-index:9;color:#aeb5bf;font-size:12px;white-space:nowrap;overflow:hidden}
 #sb .b{height:28px;min-width:30px;font-size:12.5px;color:#d7dbe0;background:transparent;border:1px solid #444a53;border-radius:4px;padding:0 9px}#sb .b:hover{background:#3a4048}#sb .b.on{background:#3d4652;color:#fff}
 #sb .sp{flex:1;min-width:4px}
@@ -516,7 +523,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.1.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -681,6 +688,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   <button class="b" id="sMsr">⌨ Misure <small id="sMsrT"></small></button>
   <button class="b" id="sUiM">🖥 Interfaccia <small id="sUiMT"></small></button>
   <button class="b" id="sCmdP">▭ Comandi <small id="sCmdPT"></small></button>
+  <button class="b" id="sHand">✋ Mano <small id="sHandT"></small></button>
   <button class="b" id="sLsm" style="display:none">⌨ Misura dopo il tratto <small id="sLsmT"></small></button>
   <button class="b" id="sTop" style="display:none">☰ Barra in alto <small id="sTopT"></small></button>
   <button class="b" id="sUi" style="display:none">▦ Disposizione comandi <small id="sUiT"></small></button>
@@ -1608,7 +1616,7 @@ function kpIdleUpd(){try{sbIUpd()}catch(err){}const el=$('kpIdle');if(!el)return
   if(KP&&$('kp').style.display==='block'){const r=$('kp').getBoundingClientRect();if(r.height>0){el.style.display='flex';let t=r.top-48;if(t<54)t=r.bottom+6;el.style.left=Math.max(4,r.left)+'px';el.style.top=t+'px';el.style.bottom='auto';return}}
   el.style.display='flex';if(kpPos){el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'}else{el.style.left='12px';el.style.top='auto';el.style.bottom=getComputedStyle($('kp')).bottom}}
 const num=v=>parseFloat(String(v).replace(',','.'));
-function kpClamp(){const el=$('kp');if(!el||el.style.display!=='block'||el.classList.contains('min')||innerWidth<600)return;const r=el.getBoundingClientRect();if(!r.height)return;
+function kpClamp(){const el=$('kp');if(!el||el.style.display!=='block'||el.classList.contains('min')||innerWidth<600)return;if(last.hand==='dx'&&!kpPos&&!document.body.classList.contains('cp-r')){const w=el.offsetWidth||252;el.style.left=Math.max(0,innerWidth-Math.max(w,el.scrollWidth)-20)+'px'}const r=el.getBoundingClientRect();if(!r.height)return;
   let lim=innerHeight-6;for(const id of ['sb','bot']){const x=$(id);if(x&&x.offsetHeight){const q=x.getBoundingClientRect();if(q.top>innerHeight*0.5)lim=Math.min(lim,q.top-6)}}
   if(r.bottom>lim){el.style.top=Math.max(54,lim-r.height)+'px';el.style.bottom='auto'}if(r.top<54){el.style.top='54px';el.style.bottom='auto'}
   if(r.right>innerWidth-4)el.style.left=Math.max(0,innerWidth-4-r.width)+'px';if(r.left<0)el.style.left='0px'}
@@ -5811,6 +5819,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.1.1','18/12',[['Impostazioni › ✋ Mano: Destra porta la riga dei comandi e la riga grigia a specchio sul bordo destro; il tastierino si apre a destra','impostazioni']]],
  ['1.1','16/12',[['Computo › € Prezzi: ogni voce ha il prezzo proposto dal Prezzario Liguria 2026 (codice, ± %, solo mano d\'opera), dal tuo listino o scritto a mano','computo'],['Il mio listino: i prezzi che usi vengono proposti da soli nei progetti dopo',''],['Calcoli › € Quadro economico: lavori, sconto, sicurezza, IVA, spese tecniche, imprevisti','']]],
  ['1.0','14/12',[['Solution CAD 1.0: rilievo, disegno, prospetti e sezioni, 3D, verifiche, computo, tavole e PDF, planimetria catastale','aiuto'],['Prossimo passo: prezzi, Prezzario Liguria e preventivo','computo']]],
  ['0.10.78','14/12',[['Linea di sezione: maniglia verde = sposti parallela, pallini = allunghi o giri, 🗑 la elimina','sezione'],['Vista › Mostra › Linee di sezione per nasconderle',''],['❓ Aiuto: altre 25 schede disegnate (Finestra, Testo, Scala, Tetto, Stampa, Calco, Fasi, Verifica locali, Unisci, Rifila…)','stampa']]],
@@ -7847,6 +7856,10 @@ function cpApply(){const v=CMDPN[last.cmdPos]?last.cmdPos:'lati',wide=innerWidth
   if(c===c0&&r===r0)return;B.classList.toggle('cp-c',c);B.classList.toggle('cp-r',r);const A=$('sbAid');
   if(A){if(r)$('bot').appendChild(A);else{const sp=$('sb').querySelector('.sp');if(sp&&A.parentNode!==$('sb'))sp.before(A)}}
   requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));try{barOvf()}catch(e){}})}
+const HANDN={sx:'sinistra',dx:'destra'};
+function handApply(){const r=last.hand==='dx';document.body.classList.toggle('hand-r',r);try{$('sHandT').textContent=HANDN[r?'dx':'sx']}catch(e){}requestAnimationFrame(()=>{try{barOvf()}catch(e){}})}
+$('sHand').onclick=e=>{e.stopPropagation();pickOpt($('sHand'),Object.entries(HANDN).map(([k,v])=>[k,v==='destra'?'Destra: comandi sul bordo destro':'Sinistra: comandi sul bordo sinistro']),last.hand==='dx'?'dx':'sx',v=>{last.hand=v;save();handApply();kpClamp()})};
+setTimeout(handApply,0);
 $('sCmdP').onclick=e=>{e.stopPropagation();pickOpt($('sCmdP'),Object.entries(CMDPN),CMDPN[last.cmdPos]?last.cmdPos:'lati',v=>{last.cmdPos=v;save();cpApply()})};
 addEventListener('resize',()=>cpApply());setTimeout(cpApply,0);
 $('bFing').onclick=e=>{e.stopPropagation();pickOpt($('bFing'),Object.entries(FINGN).map(([k,v])=>[k,'☝ Cursore '+v]),last.fing||'fix',v=>{last.fing=v;fingUpd();save();setUpd();flash('Cursore '+FINGN[last.fing])})};
@@ -8150,7 +8163,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.1.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
