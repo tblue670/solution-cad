@@ -523,7 +523,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.1.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.1.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -803,11 +803,13 @@ const edgeById=id=>S.edges.find(e=>e.id===id);
 function save(){window.BKD=1;try{localStorage.setItem(LS,JSON.stringify({S,last,ortho,viewMode,dark}))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.S){S=d.S;setTimeout(flBtn,0);last=d.last||last;if(!last.chC30){last.chC30=1;if(last.chC==='in')last.chC='out'}if(!last.bub42){last.bub42=1;last.lsm='kp'}ortho=d.ortho!==false;viewMode=d.viewMode||viewMode;dark=!!d.dark;return true}}catch(e){}return false}
 let UNDOIN=0;
-function pushUndo(){undo.push(JSON.stringify(S));if(undo.length>150)undo.shift();redo=[]}
+function pushUndo(){undo.push(JSON.stringify(S));if(undo.length>150)undo.shift();redo=[];DRH=[]}
 function doUndo(){/* v0.10.72.1 (Silvio): con un comando acceso ↶ Annulla fa come l'Annulla del comando: passo in corso → lo toglie; se no → toglie l'ultima azione fatta (anche prima del comando) */
   if(CMD&&!draw&&!EMV&&!PMV&&!(EL&&EL.dp)&&!UNDOIN){UNDOIN=1;try{cmdBack()}finally{UNDOIN=0}return}
   if(EMV){const M=EMV;EMV=null;if(!M.pushed||!emvNz(M)){for(const id of M.ids){const w=(S.wa||[]).find(x=>x.id===id);if(w)w.pts=M.P0[id].map(q=>({u:q.u,v:q.v}))}if(M.pushed&&undo.length===M.ul){undo.pop();if(KP&&KP.mode==='wab')kpClose();renderElev();return}}}if(PMV){const z=!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y&&!PMV.det;if(KP&&KP.pmv){KP.onX=null;kpClose()}PMV=null;if(z)undo.pop();setTimeout(pfabUpd,0)}if(EL&&EL.dp&&EL.dp.a){EL.dp=null;renderElev();updBar();return}if(EL&&EL.dp&&EL.dp.pts&&EL.dp.pts.length){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null;renderElev();updBar();return}if(CMD&&undo.length<=CMD.undoLen)return;if(draw&&undoPoint())return;const cid=P&&P.mode==='cal'?P.id:null;if(KP)kpClose();if(P&&P.mode!=='print')closePanel(false);if(draw)finishChain(false);if(!undo.length)return;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());sel.clear();selA.clear();changed();if(cid&&calById(cid))openCal(cid)}
-function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());sel.clear();changed()}
+function redoPoint(){if(!DRH.length)return false;const r=DRH[DRH.length-1];if(!draw&&(r.u==null||tool!=='line'))return false;DRH.pop();
+  if(!draw){undo.push(r.u);draw={start:null,cur:null,newEdges:[],hist:[],own:[]}}draw.hist.push(r.h);S=JSON.parse(r.s);draw.start=r.start;draw.cur=r.cur;draw.newEdges=r.ne;draw.own=r.own;cursor=null;changed();return true}
+function doRedo(){if(redoPoint())return;if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());sel.clear();changed()}
 /* v0.10.30 · un'area legata a un locale che non esiste più (diviso da un tramezzo o da una linea) passa ai locali nati dentro di lei:
    la prima resta, per le altre nasce una copia con gli stessi strati e finiture. Se non c'è nessun locale dentro resta libera dove era. */
 function relinkAreas(){if(draw||(P&&P.mode==='new'))return;if(!S.aid)S.aid=1;
@@ -1467,7 +1469,7 @@ function setCursor(sx,sy,touch,excl,drag){
 function placePoint(sp){
   if(!draw){pushUndo();draw={start:null,cur:null,newEdges:[],hist:[],own:[]}}
   if(sp.type==='node'&&sp.id===draw.cur)return;
-  draw.hist.push({s:JSON.stringify(S),start:draw.start,cur:draw.cur,ne:[...draw.newEdges],own:[...draw.own]});
+  DRH=[];draw.hist.push({s:JSON.stringify(S),start:draw.start,cur:draw.cur,ne:[...draw.newEdges],own:[...draw.own]});
   /* v0.10.5.1: mentre si disegna il tocco su muri e nodi esistenti aggancia solo la posizione;
      il collegamento (spezzare il muro, unire i nodi) si fa alla conferma del Tipo, e solo per Muri e Linee */
   let id;
@@ -1481,17 +1483,21 @@ function placePoint(sp){
   }
   changed();
 }
+/* v1.1.4: tratti tolti con Annulla durante il disegno, per Rifai */
+let DRH=[];
 function undoPoint(){lsHide();
   if(!draw||!draw.hist||!draw.hist.length)return false;
-  const h=draw.hist.pop();S=JSON.parse(h.s);draw.start=h.start;draw.cur=h.cur;draw.newEdges=h.ne;draw.own=h.own||[];
-  if(draw.cur==null){draw=null;undo.pop();if(KP&&!editId)kpClose()}
+  const now={s:JSON.stringify(S),start:draw.start,cur:draw.cur,ne:[...draw.newEdges],own:[...(draw.own||[])]};
+  const h=draw.hist.pop();S=JSON.parse(h.s);draw.start=h.start;draw.cur=h.cur;draw.newEdges=h.ne;draw.own=h.own||[];now.h=h;
+  if(draw.cur==null){draw=null;now.u=undo.pop();if(KP&&!editId)kpClose()}
+  DRH.push(now);
   cursor=null;changed();return true;
 }
 function canClose(){return !!(draw&&draw.newEdges.length>=2&&draw.cur!==draw.start&&NM()[draw.start])}
 function closeFig(){if(!canClose()){flash('Servono almeno 2 tratti per chiudere');return}const s=NM()[draw.start];placePoint({type:'node',id:s.id,x:s.x,y:s.y});cursor=null;if(KP&&!editId)kpClose();render();updBar()}
 let areaIntent=false;
 function finishChain(ask){
-  if(!draw)return;
+  if(!draw)return;DRH=[];
   try{const c=NM()[draw.cur];window.__lastPt=c?{x:c.x,y:c.y}:null}catch(err){}
   const ne=draw.newEdges.filter(id=>edgeById(id)),st=draw.start;
   draw=null;lsHide();cleanOrphans();if(KP&&!editId)kpClose();
@@ -1537,7 +1543,7 @@ function lsKey(k){if(!LSTR)return;const e=lsEdge();if(!e){lsHide();return}
 function lsApply(e,L){const N=NM(),o=N[e.a===draw.cur?e.b:e.a],c=N[draw.cur];const L0=Math.hypot(c.x-o.x,c.y-o.y);if(!(L0>0)){lsHide();return}
   const x=r1(o.x+(c.x-o.x)/L0*L),y=r1(o.y+(c.y-o.y)/L0*L);
   if(draw.cur===draw.start||!draw.own.includes(draw.cur)){lsHide();flash('Questo punto è attaccato a un altro: correggi con ⌨ Misura');return}
-  draw.hist.push({s:JSON.stringify(S),start:draw.start,cur:draw.cur,ne:[...draw.newEdges],own:[...draw.own]});
+  DRH=[];draw.hist.push({s:JSON.stringify(S),start:draw.start,cur:draw.cur,ne:[...draw.newEdges],own:[...draw.own]});
   c.x=x;c.y=y;lsHide();cursor=null;changed();updBar();flash(`Tratto di ${fmt(L)} cm`)}
 function placeByLen(L,deg){
   const N=NM(),c=N[draw.cur],a=drawDir(deg);
@@ -1731,7 +1737,7 @@ function kpCorr(eid){const e=edgeById(eid);if(!e||!draw)return;const N=NM(),o=N[
     ok:()=>{const L=num(KP.fields[0].val),Av=KP.fields[1].val;if(!(L>0)){KP.msg='Scrivi la lunghezza';renderKp();return}
       if(draw.cur===draw.start||!draw.own.includes(draw.cur)){KP.msg='Questo punto è attaccato a un altro: non si sposta';renderKp();return}
       const a=(Av!==''&&!isNaN(num(Av)))?-num(Av)*Math.PI/180:Math.atan2(c.y-o.y,c.x-o.x);
-      draw.hist.push({s:JSON.stringify(S),start:draw.start,cur:draw.cur,ne:[...draw.newEdges],own:[...draw.own]});
+      DRH=[];draw.hist.push({s:JSON.stringify(S),start:draw.start,cur:draw.cur,ne:[...draw.newEdges],own:[...draw.own]});
       c.x=r1(o.x+Math.cos(a)*L);c.y=r1(o.y+Math.sin(a)*L);kpClose();cursor=null;changed();updBar();flash(`Tratto di ${fmt(L)} cm · tocca il punto successivo`)}})}
 let fixPt='a';
 /* ---------- v0.10.4: misure interne ----------
@@ -5819,6 +5825,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.1.4','18/12',[['Mentre disegni, Rifai rimette il tratto tolto con Annulla','annulla']]],
  ['1.1.3','18/12',[['La riga delle istruzioni resta sempre in basso: con il tastierino o le Proprietà aperte si accorcia accanto, non sale più a metà schermo','']]],
  ['1.1.2','18/12',[['Impostazioni › icone di Mano e Interfaccia disegnate a linea come le altre','impostazioni']]],
  ['1.1.1','18/12',[['Impostazioni › ✋ Mano: Destra porta la riga dei comandi e la riga grigia a specchio sul bordo destro; il tastierino si apre a destra','impostazioni']]],
@@ -8165,7 +8172,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.1.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.1.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
