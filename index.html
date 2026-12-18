@@ -400,6 +400,9 @@ body.cp-r #bhint{bottom:40px!important}body.cp-r #cbox{bottom:44px!important}bod
 #tourW .tourF{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:#6b7280}#tourW .tourF span{flex:1}
 #tourW .tourF .b{min-height:30px;padding:2px 10px;font-size:12.5px;color:#2b6fd6;background:#fff;border:1px solid #d6dae1;border-radius:7px}
 #tourW .tourA{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+.pvM{border:1px solid #e67700;border-radius:8px;padding:6px 8px;margin:8px 0}.pvM>b{color:#e67700}.pvM>small{display:block;opacity:.8;margin-bottom:4px}
+.pvMr{display:flex;align-items:center;gap:6px;border-top:1px solid rgba(128,128,128,.25);padding:3px 0;font-size:12.5px}.pvMr>span{flex:1}.pvMr small{opacity:.7;white-space:nowrap}
+#panel .pvMr .b{min-height:32px;padding:2px 8px;font-size:12.5px}
 </style><style>
 body.hand-r:not(.cp-r) #bot{flex-direction:row-reverse}
 body.hand-r:not(.cp-r) #bot>.grp{flex-direction:row-reverse}
@@ -531,7 +534,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.1.5</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -645,6 +648,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   <button class="b" id="bAmet">📐 Analisi metrica <small>locali e muri</small></button>
   <button class="b" id="bComp">∑ Computo metrico <small>per categoria e per locale, con prezzi</small></button>
   <button class="b" id="bQe">€ Quadro economico <small>lavori, sicurezza, IVA, spese tecniche</small></button>
+  <button class="b" id="bPrv">📄 Preventivo <small>PDF per il cliente dal computo con i prezzi</small></button>
   <button class="b" id="bAbc">▤ Abaco porte e finestre</button>
 </div>
 <div id="mDis" class="dd">
@@ -1991,7 +1995,7 @@ function preview(){
 }
 function closePanel(ok){
   if(!P)return;$('panel').classList.remove('wide');
-  if(P.mode==='ver'||P.mode==='scm'||P.mode==='amet'||P.mode==='cmp'||P.mode==='qe'||P.mode==='dp'){P=null;$('panel').style.display='none';render();return}
+  if(P.mode==='ver'||P.mode==='scm'||P.mode==='amet'||P.mode==='cmp'||P.mode==='qe'||P.mode==='prv'||P.mode==='dp'){P=null;$('panel').style.display='none';render();return}
   if(P.mode==='wa'&&selCp!=null){selCp=null;setTimeout(render,0)}
   if(P.mode==='txt'){closeTxt();return}
   if(P.mode==='luce'){closeLight();return}
@@ -5833,6 +5837,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.2','18/12',[['Calcoli › Preventivo: PDF A4 per il cliente con le voci del computo e i prezzi, sconto, sicurezza e IVA dal Quadro economico, condizioni, firme e pianta','preventivo'],['Le voci senza prezzo vengono elencate prima di creare il PDF: dai il prezzo o escludile','preventivo']]],
  ['1.1.5','18/12',[['❓ Aiuto › Visita guidata: una bolla spiega ogni pulsante delle due righe in basso; tocca dove vuoi per andare avanti','visita'],['Tocco lungo su un pulsante in basso: compare la sua bolla','visita']]],
  ['1.1.4','18/12',[['Mentre disegni, Rifai rimette il tratto tolto con Annulla','annulla']]],
  ['1.1.3','18/12',[['La riga delle istruzioni resta sempre in basso: con il tastierino o le Proprietà aperte si accorcia accanto, non sale più a metà schermo','']]],
@@ -6018,7 +6023,7 @@ function cmpRender(){if(!P||P.mode!=='cmp')return;if(P.pz==null)P.pz=last.cmpPz?
       for(const r of rs){if(r.cat!==cc){cc=r.cat;h+=`<div class="lbl" style="margin:4px 0 0">${esc(CCATN[cc])}</div>`}
         h+=`<div class="cm-r${r.ex?' ex':''}${r.par?' sub':''}"><span class="cm-d">${esc(r.par?'↳ '+r.d:r.d)}${note(r)}${r.man?` <a href="#" data-me="${r.man.id}">modifica</a>`:''}</span><span class="cm-q">${chk(r)}${qIn(r)}<span class="cm-u">${esc(r.u)}</span></span></div>`}}}
   if(ed||ex)h+=`<div class="seg" style="margin-top:8px"><button class="b" id="cmRst">↺ Togli tutte le correzioni ed esclusioni</button></div>`;
-  const el=calcPanel('cmp','∑ Computo metrico',h,(P.pz?'<button class="b" id="cmQe" title="Quadro economico">Quadro</button>':'')+'<button class="b" id="cmAdd">＋ Voce</button><button class="b" id="cmCsv">⬇ CSV</button><button class="b" id="cmCp">Copia</button>');
+  const el=calcPanel('cmp','∑ Computo metrico',h,(P.pz?'<button class="b" id="cmQe" title="Quadro economico">Quadro</button><button class="b" id="cmPv" title="Preventivo PDF">Preventivo</button>':'')+'<button class="b" id="cmAdd">＋ Voce</button><button class="b" id="cmCsv">⬇ CSV</button><button class="b" id="cmCp">Copia</button>');
   $('cBd').scrollTop=keep;
   el.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{P.fl=b.dataset.cf==='all'?'all':+b.dataset.cf;cmpRender()});
   el.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>{P.by=b.dataset.by;cmpRender()});
@@ -6033,7 +6038,7 @@ function cmpRender(){if(!P||P.mode!=='cmp')return;if(P.pz==null)P.pz=last.cmpPz?
   el.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{P.pz=+b.dataset.pz;last.cmpPz=P.pz;save();cmpRender()});
   el.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{P.pk=b.dataset.pk;P.ps={};cmpRender();$('cBd').scrollTop=0});
   if($('pzPct'))$('pzPct').onchange=()=>{const x=num($('pzPct').value);pushUndo();C.pct=isFinite(x)&&x>-100?x:0;save();cmpRender()};
-  if($('cmQe'))$('cmQe').onclick=()=>{closePanel(true);openQe()};
+  if($('cmQe'))$('cmQe').onclick=()=>{closePanel(true);openQe()};if($('cmPv'))$('cmPv').onclick=()=>{closePanel(true);openPrv()};
   $('cmCp').onclick=async()=>{try{await navigator.clipboard.writeText(cmpTxt(R,all));$('cmCp').textContent='Copiato ✓'}catch(e){$('cmCp').textContent='Non riuscito'}};
   if(P.add)cmpFormWire(R)}
 /* modulo per aggiungere o modificare una voce scritta a mano */
@@ -6171,17 +6176,131 @@ function pzSheetWire(R){const k=P.pk,C=cmpSt(),S0=P.ps,el=$('panel');const rs=R.
   if($('pzMat'))$('pzMat').onchange=()=>{const x=num($('pzMat').value);S0.mat=isFinite(x)&&x>0?x:'';rp();re()};
   $('pzD').oninput=()=>{S0.ds=$('pzD').value};
   $('pzRem').onclick=()=>{S0.rem=!S0.rem;re()};
-  $('pzNo').onclick=()=>{P.pk=null;P.ps=null;re()};
+  $('pzNo').onclick=()=>{if(P.back==='prv'){closePanel(true);openPrv();return}P.pk=null;P.ps=null;re()};
   if($('pzDel'))$('pzDel').onclick=()=>{pushUndo();delete C.p[k];P.pk=null;P.ps=null;save();re()};
   $('pzOk').onclick=()=>{if(S0.p===''&&!(S0.cc&&S0.cc.length)){flash('Scegli una voce o scrivi il prezzo');return}pushUndo();
     let o;if(S0.cc&&S0.cc.length)o={src:'pz',cc:S0.cc,mo:!!S0.mo,mat:+S0.mat||0,need:S0.need?1:0,ds:S0.ds};
     else o={src:S0.fromL?'lst':'man',p:+S0.p||0,c:S0.fromL?S0.fromL.c||'':'',ds:S0.ds};C.p[k]=o;
     if(S0.rem){const z=pzOf(v,k);if(z.p>0){const L=lstGet();L[lstKey(v.d,v.u)]={d:v.d,u:v.u,p:Math.round(z.p*100)/100,c:z.c||'',ds:S0.ds||'',t:Date.now()};lstPut(L)}}
-    P.pk=null;P.ps=null;save();re();flash('Prezzo applicato')}}
+    if(P.back==='prv'){closePanel(true);openPrv();flash('Prezzo applicato');return}P.pk=null;P.ps=null;save();re();flash('Prezzo applicato')}}
 function pzCsv(R,all){const rows=[['N.','Categoria','Codice','Voce','Descrizione per il preventivo','U.M.','Quantità','Prezzo €','Importo €','Origine del prezzo']];let T=0;
   for(const x of cmpRowsOut(R,all)){if(x.cat||x.v.par)continue;const q=x.rs.reduce((s,r)=>s+r.q,0),z=pzOf(x.v,cmpVK(x.rs[0])),imp=z.p>0?z.p*q:0;T+=imp;
     rows.push([x.v.n,CCATN[x.rs[0].cat],z.zero?'':z.c||'',x.v.d,z.ds||'',x.v.u,q,z.p>0?z.p:'',imp||'',z.zero?z.c:z.src==='lst'?'il mio listino':z.src==='man'?'a mano':z.src==='pz'?'Prezzario Liguria 2026'+(z.mo?' · solo mano d\'opera':''):'senza prezzo'])}
   rows.push(['','','','Totale lavori','','','','',T,'']);const nm=all?'tutti_i_piani':(flSorted().find(f=>f.id===P.fl)||flCur()).name.replace(/\s+/g,'_');csvDl(`Computo_prezzi_${nm}.csv`,rows)}
+/* ===== v1.2 · PREVENTIVO PDF (Silvio 18/12/2026, simulazione immagini/v1.2_sim/preventivo_pdf.png)
+   Calcoli › Preventivo (e pulsante nel computo con i prezzi). Voci dal computo con i prezzi, raggruppate per categoria;
+   sconto, sicurezza e IVA dal Quadro economico (niente doppioni); cliente, indirizzo, oggetto da Dati progetto;
+   intestazione e condizioni ricordate sul dispositivo (last.prv); numero progressivo (last.prv.next) fissato nel progetto (S.cmp.prv).
+   Voci: esistente = fuori; compreso = scritto «compreso»; senza prezzo = avviso con elenco (dai il prezzo o escludi): nessuna sparisce in silenzio.
+   PDF A4 vettoriale con pdfVec (senza librerie), pianta di ogni piano in una pagina a parte. ===== */
+const PRVC='Validità dell\'offerta: {gg} giorni dalla data.\nPagamento: 30% all\'accettazione, 40% a metà lavori, saldo a fine lavori.\nSono esclusi: pratiche edilizie e spese tecniche, oneri di occupazione del suolo pubblico, opere non descritte.\nEventuali varianti saranno concordate per iscritto.\nLe quantità sono ricavate dal disegno e vanno verificate in cantiere.';
+function prvDev(){const d=last.prv||{};return{gg:d.gg||30,mode:d.mode||'det',cond:d.cond!=null?d.cond:PRVC,img:d.img!=null?d.img:1,fir:d.fir!=null?d.fir:1,hd:d.hd!=null?d.hd:null,next:d.next||(new Date().getFullYear()+'/001')}}
+function prvSt(){const C=cmpSt();if(!C.prv)C.prv={};return C.prv}
+function prvHd0(){const T=dpTec();return[dpT(T.ts),dpT(T.tn),dpT(T.ta)].filter(Boolean).join('\n')}
+/* le voci del preventivo: {cats:[{n,t,V:[{d,u,q,p,imp,zero}]}], miss:[{k,d,u,q,keys}]} */
+function prvVoci(){const R=cmpAll('all'),cats=[],miss=[];
+  for(const G of cmpByCat(R)){const c={n:CCATN[G.cat],t:0,V:[]};
+    for(const v of G.V){if(v.par)continue;const r0=v.R.find(r=>!r.ex);if(!r0||!(v.tot>0))continue;const k=cmpVK(r0),z=pzOf(v,k);
+      if(z.zero){if(z.lab==='—')continue;c.V.push({d:v.d,u:v.u,q:v.tot,p:0,imp:0,zero:1});continue}
+      if(z.p>0){const imp=z.p*v.tot;c.V.push({d:dpT(z.ds)||v.d,u:v.u,q:v.tot,p:z.p,imp});c.t+=imp;continue}
+      miss.push({k,d:v.d,u:v.u,q:v.tot,rk:v.R.filter(r=>!r.ex).map(r=>r.k).filter(Boolean)})}
+    if(c.V.some(x=>!x.zero))cats.push(c)}
+  return{cats,miss}}
+function openPrv(){pzLoad().then(()=>{if(P&&P.mode==='prv')prvRender()});flInit();calcBegin('prv',{});prvRender()}
+function prvRender(){if(!P||P.mode!=='prv')return;const D=prvDev(),Q=prvSt(),I=dpInfo(),X=qeCalc(),VO=prvVoci();
+  if(Q.cli==null)Q.cli=dpT(I.cm);if(Q.ind==null)Q.ind=dpUbi();if(Q.ogg==null)Q.ogg=dpT(I.tit);
+  const num=Q.num||D.next,hd=D.hd!=null?D.hd:prvHd0();
+  const inp=(id,v,ph,w)=>`<input class="txt" id="${id}" value="${esc(v||'')}" placeholder="${esc(ph||'')}" style="width:${w||'100%'}">`;
+  let h=`<div class="row" style="gap:8px"><div style="flex:1"><span class="lbl">NUMERO</span>${inp('pvN',num)}</div><div style="width:110px"><span class="lbl">VALIDITÀ GIORNI</span><input class="num" id="pvG" inputmode="numeric" value="${D.gg}" style="width:100%"></div></div>`;
+  h+=`<span class="lbl">CLIENTE</span>${inp('pvC',Q.cli,'Nome del cliente')}<span class="lbl">INDIRIZZO LAVORI</span>${inp('pvI',Q.ind,'Via, comune')}<span class="lbl">OGGETTO</span>${inp('pvO',Q.ogg,'es. Ristrutturazione bagno')}`;
+  h+=`<span class="lbl">VOCI</span><div class="seg"><button class="b ${D.mode==='det'?'on':''}" data-pm="det">Quantità e prezzi</button><button class="b ${D.mode==='cat'?'on':''}" data-pm="cat">Solo totali per categoria</button></div>`;
+  const ql=[`Lavori ${eur(X.A)} €`];if(X.Q.sc.on&&X.SC)ql.push(`sconto ${String(X.Q.sc.v).replace('.',',')}%`);if(X.Q.sic.on&&X.B)ql.push('sicurezza '+(X.Q.sic.t==='%'?String(X.Q.sic.v).replace('.',',')+'%':eur(X.B)+' €'));ql.push(X.Q.iva.on?(+X.Q.iva.v?`IVA ${X.Q.iva.v}%`:'IVA esente'):'senza IVA');
+  h+=`<span class="lbl">IMPORTI DAL QUADRO ECONOMICO</span><div class="row" style="gap:6px;align-items:center"><span style="flex:1;font-size:12.5px">${esc(ql.join(' · '))} → <b>${eur(X.I+X.IV)} €</b></span><button class="b" id="pvQe">Quadro</button></div>`;
+  if(VO.miss.length){h+=`<div class="pvM"><b>${VO.miss.length} vo${VO.miss.length===1?'ce':'ci'} senza prezzo</b><small>Dagli il prezzo o escludila: senza una scelta tua non entra nel preventivo.</small>`;
+    h+=VO.miss.map((m,i)=>`<div class="pvMr"><span>${esc(m.d)} <small>${cfq(m.q,m.u)} ${esc(m.u)}</small></span><button class="b" data-mp="${i}">€ Prezzo</button><button class="b" data-mx="${i}">Escludi</button></div>`).join('')+'</div>'}
+  if(!VO.cats.length)h+=`<div class="hint" style="font-size:12px;color:#e67700">Nessuna voce con prezzo: dai i prezzi nel Computo (€ Prezzi).</div>`;
+  h+=`<span class="lbl">INTESTAZIONE <small style="text-transform:none;letter-spacing:0">· resta su questo dispositivo; logo da Dati progetto</small></span><textarea class="txt" id="pvH" rows="3" style="width:100%;resize:vertical;font-family:inherit;font-size:13px" placeholder="Ditta o studio&#10;Indirizzo · P.IVA&#10;Telefono · email">${esc(hd)}</textarea>`;
+  h+=`<span class="lbl">CONDIZIONI <small style="text-transform:none;letter-spacing:0">· restano per i prossimi preventivi; {gg} = giorni di validità</small></span><textarea class="txt" id="pvK" rows="5" style="width:100%;resize:vertical;font-family:inherit;font-size:12.5px">${esc(D.cond)}</textarea>`;
+  h+=`<div class="row" style="gap:6px;margin-top:6px"><button class="b ${D.img?'on':''}" id="pvP">${D.img?'☑':'☐'} Pianta</button><button class="b ${D.fir?'on':''}" id="pvF">${D.fir?'☑':'☐'} Firme</button></div>`;
+  const sh=typeof navigator.canShare==='function';
+  const el=calcPanel('prv','Preventivo',h,`<button class="b on" id="pvGo">Scarica PDF</button>${sh?'<button class="b" id="pvSh">Condividi</button>':''}<button class="b" id="pvCmp">∑ Computo</button>`);
+  const sv=()=>{save()},dv=f=>{const d={...prvDev(),...(last.prv||{})};f(d);last.prv=d;save()};
+  $('pvN').onchange=()=>{Q.num=dpT($('pvN').value);sv()};
+  $('pvG').onchange=()=>{const x=parseInt($('pvG').value);dv(d=>d.gg=x>0?x:30)};
+  $('pvC').onchange=()=>{Q.cli=$('pvC').value;sv()};$('pvI').onchange=()=>{Q.ind=$('pvI').value;sv()};$('pvO').onchange=()=>{Q.ogg=$('pvO').value;sv()};
+  $('pvH').onchange=()=>dv(d=>d.hd=$('pvH').value);$('pvK').onchange=()=>dv(d=>d.cond=$('pvK').value);
+  el.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{dv(d=>d.mode=b.dataset.pm);prvRender()});
+  $('pvP').onclick=()=>{dv(d=>d.img=d.img?0:1);prvRender()};$('pvF').onclick=()=>{dv(d=>d.fir=d.fir?0:1);prvRender()};
+  $('pvQe').onclick=()=>{closePanel(true);openQe()};
+  $('pvCmp').onclick=()=>{closePanel(true);openComp('all');P.pz=1;cmpRender()};
+  el.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{const m=VO.miss[+b.dataset.mp];closePanel(true);openComp('all');P.pz=1;P.pk=m.k;P.ps={};P.back='prv';cmpRender()});
+  el.querySelectorAll('[data-mx]').forEach(b=>b.onclick=()=>{const m=VO.miss[+b.dataset.mx],C=cmpSt();pushUndo();for(const k of m.rk)C.x[k]=1;save();prvRender();flash('Voce esclusa dal computo (↶ la rimette)')});
+  const go=share=>{['pvN','pvC','pvI','pvO','pvH','pvK','pvG'].forEach(id=>{const e=$(id);if(e&&e.onchange)e.onchange()});prvMake(share)};
+  $('pvGo').onclick=()=>go(false);if($('pvSh'))$('pvSh').onclick=()=>go(true)}
+/* ---------- il PDF ---------- */
+function prvW(s,sz,b){const c=PDFV.mc||(PDFV.mc=document.createElement('canvas').getContext('2d'));c.font=`${b?'700':'400'} 100px Helvetica, Arial, "Liberation Sans", sans-serif`;return c.measureText(String(s)).width*sz/100}
+function prvWrap(s,w,sz,b){const out=[];for(const par of String(s||'').split('\n')){let line='';for(const wd of par.split(/\s+/).filter(Boolean)){const t=line?line+' '+wd:wd;if(prvW(t,sz,b)<=w||!line){line=t;
+        while(prvW(line,sz,b)>w&&line.length>1){let k=line.length-1;while(k>1&&prvW(line.slice(0,k),sz,b)>w)k--;out.push(line.slice(0,k));line=line.slice(k)}}else{out.push(line);line=wd}}out.push(line)}return out}
+function prvImgSize(href){return new Promise(ok=>{if(!href)return ok(null);const im=new Image();im.onload=()=>ok({w:im.naturalWidth,h:im.naturalHeight});im.onerror=()=>ok(null);im.src=href})}
+async function prvBuild(){const D=prvDev(),Q=prvSt(),X=qeCalc(),VO=prvVoci(),T=dpTec(),LG=T.logo||null,ls=await prvImgSize(LG);
+  const num=Q.num||D.next,oggi=new Date().toLocaleDateString('it-IT'),F='Helvetica, Arial, sans-serif',e=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const W=210,H=297,L=16,R=194,TOP=14,BOT=281,fs=2.9,lh=3.8;const pages=[];let o='',y=0;
+  const tx=(x,y,s,sz,o2)=>{o2=o2||{};return`<text x="${x}" y="${y}" font-family="${F}" font-size="${sz||fs}"${o2.b?' font-weight="700"':''}${o2.i?' font-style="italic"':''}${o2.a?` text-anchor="${o2.a}"`:''} fill="${o2.c||'#111'}">${e(s)}</text>`};
+  const ln=(x1,y1,x2,y2,w,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'#111'}" stroke-width="${w||.2}"/>`;
+  const det=D.mode==='det',C={n:L+1,d:L+9,u:det?136:0,q:det?156:0,p:det?175:0,i:R-1},dw=det?C.u-C.d-2:R-12-C.d-18;
+  const thead=()=>{o+=`<rect x="${L}" y="${y}" width="${R-L}" height="5.2" fill="#ececec"/>`;const b=y+3.6,s=2.5;
+    o+=tx(C.n,b,'N.',s,{b:1})+tx(C.d,b,det?'Descrizione':'Descrizione dei lavori',s,{b:1});if(det)o+=tx(C.u,b,'U.M.',s,{b:1})+tx(C.q,b,'Quantità',s,{b:1,a:'end'})+tx(C.p,b,'Prezzo €',s,{b:1,a:'end'});o+=tx(C.i,b,'Importo €',s,{b:1,a:'end'});y+=5.2};
+  const page=(first)=>{if(o)pages.push(o);o='';y=TOP;if(!first){o+=tx(L,y+3,`Preventivo n. ${num} · ${Q.cli||''}`,2.5,{c:'#555'});y+=7}};
+  const need=h=>{if(y+h>BOT){page(false);return true}return false};
+  page(true);
+  /* intestazione */
+  let hx=L;if(LG&&ls){const k=Math.min(42/ls.w,20/ls.h),w=ls.w*k,h2=ls.h*k;o+=`<image href="${LG}" x="${L}" y="${y}" width="${w}" height="${h2}" preserveAspectRatio="none"/>`;hx=L+w+5}
+  const HL=String(D.hd!=null?D.hd:prvHd0()).split('\n').map(s=>s.trim()).filter(Boolean);let hy=y+4;HL.forEach((s,i)=>{for(const l of prvWrap(s,R-hx,i?2.7:3.8,!i)){o+=tx(hx,hy,l,i?2.7:3.8,{b:!i,c:i?'#333':'#111'});hy+=i?3.5:4.6}});
+  y=Math.max(hy,y+(LG&&ls?Math.min(42/ls.w,20/ls.h)*ls.h:0))+2;o+=ln(L,y,R,y,.45);y+=8;
+  o+=tx(L,y,`Preventivo n. ${num||'—'}`,5.2,{b:1});y+=5;o+=tx(L,y,`del ${oggi} · valido ${D.gg} giorni`,fs);y+=4;
+  /* cliente e oggetto */
+  const bw=(R-L-4)/2,cl=[Q.cli||'—',...prvWrap(Q.ind||'',bw-6,fs)].filter(Boolean),og=prvWrap(Q.ogg||'Lavori edili',bw-6,fs),bh=6+Math.max(cl.length,og.length)*lh+2;
+  o+=`<rect x="${L}" y="${y}" width="${bw}" height="${bh}" fill="none" stroke="#999" stroke-width=".25" rx="1"/><rect x="${L+bw+4}" y="${y}" width="${bw}" height="${bh}" fill="none" stroke="#999" stroke-width=".25" rx="1"/>`;
+  o+=tx(L+3,y+4.6,'Cliente',fs,{b:1})+tx(L+bw+7,y+4.6,'Oggetto',fs,{b:1});cl.forEach((s,i)=>o+=tx(L+3,y+4.6+lh*(i+1),s,fs));og.forEach((s,i)=>o+=tx(L+bw+7,y+4.6+lh*(i+1),s,fs));y+=bh+5;
+  /* voci */
+  thead();let n=0;
+  for(const c of VO.cats){need(16)&&thead();o+=`<rect x="${L}" y="${y}" width="${R-L}" height="5" fill="#f4f4f4"/>`+tx(L+1,y+3.5,c.n,fs,{b:1});y+=5;
+    for(const v of c.V){n++;const dl=prvWrap(det?v.d:v.d+`  (${cfq(v.q,v.u)} ${v.u})`,dw,fs),h=dl.length*lh+1.6;if(need(h))thead();const b=y+3.4;
+      o+=tx(C.n,b,String(n),fs);dl.forEach((s,i)=>o+=tx(C.d,b+i*lh,s,fs));
+      if(det){o+=tx(C.u,b,v.u,fs)+tx(C.q,b,cfq(v.q,v.u),fs,{a:'end'});if(!v.zero)o+=tx(C.p,b,eur(v.p),fs,{a:'end'})}
+      o+=tx(C.i,b,v.zero?'compreso':det?eur(v.imp):'',fs,{a:'end',i:v.zero,c:v.zero?'#555':'#111'});y+=h;o+=ln(L,y,R,y,.15,'#bbb')}
+    need(6);o+=tx(C.d,y+3.6,'Totale '+c.n,fs,{i:1})+tx(C.i,y+3.6,eur(c.t),fs,{a:'end',i:1,b:!det});y+=5;o+=ln(L,y,R,y,.3,'#777');y+=1.5}
+  if(!VO.cats.length){o+=tx(C.d,y+4,'Nessuna voce con prezzo.',fs,{i:1});y+=7}
+  /* totali */
+  const tr=[['Totale lavori',eur(X.A)]];const Qe=X.Q;
+  if(Qe.sc.on&&X.SC)tr.push([`Sconto ${String(Qe.sc.v).replace('.',',')}%`,'− '+eur(X.SC)]);
+  if(Qe.sic.on&&X.B)tr.push(['Oneri della sicurezza'+(Qe.sic.t==='%'?` ${String(Qe.sic.v).replace('.',',')}%`:''),eur(X.B)]);
+  tr.push(['Imponibile',eur(X.I)]);if(Qe.iva.on)tr.push([+Qe.iva.v?`IVA ${Qe.iva.v}%`:'IVA esente',eur(X.IV)]);
+  need(tr.length*4.6+10);y+=4;const tx0=L+(R-L)*.42;
+  tr.forEach(([a,b])=>{o+=tx(tx0,y,a,fs)+tx(R-1,y,'€ '+b,fs,{a:'end'});y+=4.4});o+=ln(tx0,y-2.4,R,y-2.4,.45);y+=1.8;o+=tx(tx0,y,'TOTALE',3.6,{b:1})+tx(R-1,y,'€ '+eur(X.I+X.IV),3.6,{b:1,a:'end'});y+=7;
+  /* condizioni e firme */
+  const cd=prvWrap(String(D.cond||'').replace(/\{gg\}/g,D.gg),R-L,2.7),hC=cd.join('').trim()?cd.length*3.6+6:0,hF=D.fir?18:0;if(hC+hF<BOT-TOP-10)need(hC+hF);if(hC){need(8);o+=ln(L,y,R,y,.25,'#999');y+=4;for(const s of cd){need(4)&&(y+=1);o+=tx(L,y,s,2.7,{c:'#222'});y+=3.6}y+=2}
+  if(D.fir){need(hF);y+=10;o+=ln(L,y,L+70,y,.25)+ln(R-70,y,R,y,.25)+tx(L+35,y+3.6,'La ditta',2.7,{a:'middle'})+tx(R-35,y+3.6,'Il cliente, per accettazione',2.7,{a:'middle'});y+=8}
+  pages.push(o);
+  /* piante: una pagina per piano con qualcosa disegnato */
+  const plans=[];if(D.img){for(const fl of flSorted()){const v0={k:'pl',fl:fl.id,fz:fzCur(),sc:50};let has=false;flWith(fl,()=>{has=(S.edges||[]).some(x=>x.kind==='wall')});if(!has)continue;
+    try{const B=shBounds(v0),aw=R-L,ah=BOT-TOP-24;let sc=[50,100,200,500,1000].find(s=>(B.x1-B.x0)*10/s<=aw&&(B.y1-B.y0)*10/s<=ah)||1000;const v={...v0,sc};const B2=shBounds(v);
+      v.cx=(B2.x0+B2.x1)/2;v.cy=(B2.y0+B2.y1)/2;v.w=Math.min(aw,Math.round((B2.x1-B2.x0)*10/sc)+2);v.h=Math.min(ah,Math.round((B2.y1-B2.y0)*10/sc)+2);
+      let sv=null;prWith(()=>{sv=new SvgCtx();sv.nid=900000+plans.length*1000;shDraw(v,sv)});
+      const x0=L+(aw-v.w)/2,y0=TOP+16;plans.push(tx(L,TOP+4,`Preventivo n. ${num} · ${Q.cli||''}`,2.5,{c:'#555'})+tx(L,TOP+11,`Pianta ${String(fl.name||'').toLowerCase()} · 1:${sc} (indicativa)`,3.6,{b:1})+
+        `<g transform="translate(${x0} ${y0}) scale(${1/PU})"><defs><clipPath id="pvc${plans.length}"><rect width="${v.w*PU}" height="${v.h*PU}"/></clipPath>${sv.defs.join('')}</defs><g clip-path="url(#pvc${plans.length})">${sv.out.join('\n')}</g></g>`)}catch(err){console.warn('pianta nel preventivo',err)}}}
+  const all=[...pages,...plans],N=all.length;
+  return{num,pages:all.map((b,i)=>({svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff"/>${b}${N>1?tx(R,H-8,`pag. ${i+1} di ${N}`,2.4,{a:'end',c:'#666'}):''}</svg>`,W,H}))}}
+async function prvMake(share){const D=prvDev(),Q=prvSt();flash('Preparo il preventivo…');
+  try{const B=await prvBuild();const blob=await pdfVec(B.pages,{title:'Preventivo '+B.num});
+    const fn=('Preventivo_'+B.num+(Q.cli?'_'+Q.cli:'')).replace(/[^\w\-àèéìòù ]+/gi,'-').trim().replace(/\s+/g,'_')+'.pdf';
+    Q.num=B.num;if(B.num===D.next){const m=B.num.match(/^(.*?)(\d+)(\D*)$/);const d={...D,...(last.prv||{})};d.next=m?m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]:B.num;last.prv=d;save()}
+    window.PRVLAST={n:blob.size,pages:B.pages.length,name:fn,svg:B.pages.map(p=>p.svg)};
+    if(share){const f=new File([blob],fn,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:fn});return}catch(e){if(e&&e.name==='AbortError')return}}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    flash(`Preventivo scaricato: ${fn} (${B.pages.length} pag.)`);if(P&&P.mode==='prv')prvRender()}
+  catch(e){console.warn('preventivo',e);flash('Non riesco a creare il preventivo: '+(e&&e.message||e))}}
+
 /* ---------- Calcoli › € Quadro economico ---------- */
 const QED={sic:{on:1,t:'c',v:0},sc:{on:0,v:0},iva:{on:1,v:10},st:{on:0,v:0},cas:{v:4},ivs:{v:22},imp:{on:0,v:5}};
 function qeSt(){const C=cmpSt();if(!C.qe){const b=last.qe||QED;C.qe=JSON.parse(JSON.stringify(b))}for(const k in QED)if(!C.qe[k])C.qe[k]={...QED[k]};return C.qe}
@@ -6791,6 +6910,7 @@ bScm:{s:'superficie commerciale dpr 138 98 catastale vendita agenzia omi lorda b
 bAmet:{s:'analisi metrica tabella locali muri superfici volumi perimetri lunghezze spessori',p:['Calcoli › 📐 Analisi metrica.','«Locali»: superficie, perimetro, altezza, volume e finestre di ogni locale, con i totali.','«Muri»: muri raggruppati per stato e spessore, poi muro per muro con lunghezza, spessore, altezza e superficie netta.','⬇ CSV scarica la tabella aperta.']},
 bAbc:{s:'abaco porte finestre serramenti elenco misure',p:['Calcoli › ▤ Abaco porte e finestre (anche da Modifica).','Elenco per tipo, misure, davanzale e stato: tocca una riga per cambiarle tutte insieme.']},
 bComp:{s:'computo metrico quantità metri quadri categorie locale voci escludi correggi aggiungi voce csv excel misure',p:['Calcoli › ∑ Computo metrico.','Le voci sono ricavate dal disegno e ordinate per categoria (demolizioni, murature, massetti, pavimenti, serramenti…), ognuna con le righe di misura per locale e il totale. «Per locale» mostra invece tutto quello che c\'è in ogni stanza.','☑ toglie o rimette una riga. Tocca il numero per correggere la quantità: resta segnata ✎ col valore del disegno accanto; se poi cambi il disegno compare ⚠ da rivedere. «ripristina» torna al valore del disegno.','＋ Voce scrive una voce a mano (descrizione, categoria, locale, unità, quantità): resta salvata nel progetto; «modifica» per cambiarla o eliminarla.','⬇ CSV per Excel, Copia per incollare il testo. Il riepilogo va anche nelle tavole: Tavole › ➕ Aggiungi vista › ☷ Computo metrico.','€ Prezzi: ogni voce ha il suo prezzo. LIG26 = proposto dal Prezzario Regione Liguria 2026 (comprende spese generali 15% e utile 10%), verde = dal tuo listino, a mano = scritto da te, € ? = da prezzare, arancio = solo posa: manca il materiale.','Tocca il prezzo: cerchi nel prezzario (parole o codice), scegli dal tuo listino o lo scrivi. «Solo m.o.» tiene solo la mano d\'opera. «Ricorda nel mio listino» lo propone da solo nei progetti dopo.','Prezzario ± % in alto: sconto o ricarico sui soli prezzi del prezzario. ⬇ CSV con prezzi e importi. € Quadro apre il quadro economico.','Va sempre ricontrollato a mano.']},
+  bPrv:{s:'preventivo pdf cliente offerta prezzi condizioni firme intestazione logo numero',p:['Calcoli › 📄 Preventivo (o Preventivo in fondo al Computo con i prezzi).','Numero progressivo: il prossimo preventivo prende da solo il numero dopo; il numero resta legato al progetto.','Cliente, indirizzo e oggetto arrivano da Dati progetto; si possono cambiare qui. Intestazione e condizioni restano sul dispositivo per i prossimi preventivi; il logo è quello di Dati progetto.','Sconto, sicurezza e IVA sono quelli del Quadro economico.','Voci: le esistenti non entrano, quelle comprese escono con «compreso», quelle senza prezzo sono elencate: € Prezzo per darlo, Escludi per toglierle dal computo.','Scarica PDF o Condividi: A4 con voci per categoria (con quantità e prezzi o solo totali), totali, condizioni, firme e, se spuntata, la pianta di ogni piano.']},
   bQe:{s:'quadro economico prezzi totale iva sicurezza oneri spese tecniche imprevisti sconto preventivo costo lavori',p:['Calcoli › € Quadro economico.','A = totale dei lavori dal computo con i prezzi (tutti i piani). Sconto sui lavori, oneri della sicurezza (a corpo o % di A), IVA 10, 22, 4 % o esente, spese tecniche con cassa e IVA, imprevisti % di A.','☑ accende o spegne ogni riga. Le scelte restano nel progetto e diventano quelle di partenza dei progetti dopo.','Copia per incollare il quadro in un testo.']},
 /* ---------- Inserisci ---------- */
 dArea:{s:'pavimento controsoffitto soppalco foro nicchia superficie area poligono',p:['Inserisci › ▦ Area. Tocca i vertici del contorno (o usa una figura), poi Fine.','Scegli il tipo: pavimento, rivestimento, soppalco, controsoffitto, solaio, pilastro…','Sopra un\'altra cosa scegli ＋ Somma o − Sottrai (foro o nicchia) e la profondità.','Area selezionata: trascina = sposti, pallini = deformi, ⌨ = misure esatte.']},
@@ -7937,7 +8057,7 @@ $('bAdd').onclick=()=>{addMode=!addMode;updBar()};
 $('bTheme').onclick=()=>{setTheme(!dark);$('menu').classList.remove('show')};
 
 
-$('bComp').onclick=()=>{closeDD();openComp()};$('bQe').onclick=()=>{closeDD();openQe()};$('bVer').onclick=()=>{closeDD();openVer()};$('bScm').onclick=()=>{closeDD();openScm()};$('bDcf').onclick=()=>{closeDD();openDcf()};$('bAmet').onclick=()=>{closeDD();openAmet()};$('bAbc').onclick=()=>{closeDD();openAbaco()};$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione o prospetto: disegna una linea con la Matita e in Tipo scegli ✂ Sezione o ▥ Prospetto');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
+$('bComp').onclick=()=>{closeDD();openComp()};$('bQe').onclick=()=>{closeDD();openQe()};$('bPrv').onclick=()=>{closeDD();openPrv()};$('bVer').onclick=()=>{closeDD();openVer()};$('bScm').onclick=()=>{closeDD();openScm()};$('bDcf').onclick=()=>{closeDD();openDcf()};$('bAmet').onclick=()=>{closeDD();openAmet()};$('bAbc').onclick=()=>{closeDD();openAbaco()};$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione o prospetto: disegna una linea con la Matita e in Tipo scegli ✂ Sezione o ▥ Prospetto');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
 ['bMod','bMod2','bMod3'].forEach(id=>$(id).onclick=e=>{e.stopPropagation();document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));const m=$('mmenu');if(m.classList.contains('show'))m.classList.remove('show');else openMM($(id))});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#mmenu')&&!['bMod','bMod2','bMod3'].includes(e.target.id))$('mmenu').classList.remove('show')});
 $('bWFin').onclick=openWallFin;
@@ -8231,7 +8351,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.1.5',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
