@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.1.3 (18/12/2026): la riga delle istruzioni resta sempre in basso; con tastierino o Proprietà aperti si accorcia accanto.
 - v1.1.2 (18/12/2026): icone di Mano e Interfaccia in Impostazioni disegnate a linea come le altre.
 - v1.1.1 (18/12/2026): Impostazioni › ✋ Mano: Destra porta la riga dei comandi e la riga grigia a specchio sul bordo destro, tastierino a destra.
 - v1.1 (16/12/2026): Computo › € Prezzi (proposta dal Prezzario Regione Liguria 2026, ± %, solo mano d'opera, Il mio listino, prezzo a mano, CSV con importi) e Calcoli › € Quadro economico.
