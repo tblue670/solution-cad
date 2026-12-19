@@ -654,13 +654,31 @@ body.spl-sw #main{flex-direction:row-reverse}
 </style>
 <style>/* v1.9 importa modello */#lib .seg.m3u{display:flex;gap:3px}#lib .seg.m3u .b{flex:1 1 auto;min-width:0;padding:0 6px;font-size:12.5px}</style>
 <style>/* v1.9.2 selezione 3D */#v3 .tools #b3sel.on{background:#2b6fd6;border-color:#2b6fd6;color:#fff}</style>
+<style>/* v1.10 foglio ortogonale */
+body:not(.fo) #foHd,body:not(.fo) .foQ,body:not(.fo) .foL{display:none!important}
+body.fo #main{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:40px minmax(0,1fr) minmax(0,1fr)}
+body.fo #foHd{display:flex;grid-column:1/3;grid-row:1;align-items:center;gap:6px;padding:0 8px;background:var(--panel,#fff);border-bottom:1px solid var(--bd);min-width:0}
+body.fo #foHd .foTi{font-weight:700;font-size:13px;white-space:nowrap}
+body.fo #foHd input{flex:1;min-width:60px;height:30px;font-size:13px;padding:0 8px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:inherit}
+body.fo #foHd .b{height:30px;padding:0 10px;font-size:13px;white-space:nowrap}
+body.fo #foHd #foSv{background:#2b6fd6;border-color:#2b6fd6;color:#fff}
+body.fo .foQ{display:block;position:relative;background:var(--plan);touch-action:none;overflow:hidden;min-height:0}
+body.fo .foQ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+body.fo #foF{grid-column:1;grid-row:2;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+body.fo #foS{grid-column:2;grid-row:2;border-bottom:1px solid var(--bd)}
+body.fo #plan{grid-column:1;grid-row:3;border-right:1px solid var(--bd);min-height:0}
+body.fo #v3{grid-column:2;grid-row:3;border:0!important;min-height:0}
+body.fo #spl{display:none!important}
+body.fo .foL{display:block;position:absolute;left:8px;top:6px;font:600 10.5px system-ui,sans-serif;letter-spacing:.04em;color:#7b8594;pointer-events:none;z-index:2}
+body.fo #v3 .foL3{top:auto;bottom:6px}
+</style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </head>
 <body>
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.9.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.10</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -685,9 +703,11 @@ body.spl-sw #main{flex-direction:row-reverse}
 <div id="sb"><button class="b" id="sbVal" title="Misura: tocca per il tastierino" style="display:none"></button><button class="b sbFx" id="sbK" title="Tastierino: misure dell'oggetto, del tratto o del comando">⌨</button><button class="b sbFx" id="sbP" title="Proprietà dell'oggetto selezionato"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="b vo-k" id="bFloor" title="Piani dell'edificio">🏢 <span id="bFloorT">Piano terra</span> ▾</button><button class="b" id="bLay" title="Livelli: visibili, congelati, sposta">☰ Livelli</button><span id="sbI"></span><button class="b" id="bFz" title="Fase: stato di fatto, progetto, comparativa">◧ <span id="bFzT">Stato di fatto</span> ▾</button><span id="sbAid"></span><span class="sp"></span><span id="sbSc" title="Scala di stampa (File › Impostazioni)"></span><span id="zm"><button class="b" id="zOut" title="Rimpicciolisci">−</button><button class="b" id="zPc" title="Scala sullo schermo: tocca per sceglierla"></button><button class="b" id="zIn" title="Ingrandisci">+</button><button class="b" id="zFit" title="Inquadra tutto (0)">⤢ <span class="zl">Inquadra</span></button></span></div>
 <div id="lt"></div>
 <div id="main">
-  <div id="plan"><canvas id="cv"></canvas><div id="pfab"><button id="pfKp" title="Misura dello spostamento">⌨</button></div><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div><div id="lstrip"></div></div>
+  <div id="foHd"><span class="foTi">Foglio ortogonale</span><input id="foNm" type="text" placeholder="Nome dell'arredo" autocomplete="off"><button class="b" id="foNew" title="Svuota il foglio per un arredo nuovo">Nuovo</button><button class="b on" id="foSv">Salva come arredo</button><button class="b" id="foX" title="Chiudi il foglio e torna al progetto">✕</button></div>
+  <div id="foF" class="foQ"><canvas id="foFc"></canvas><span class="foL">DI FRONTE</span></div><div id="foS" class="foQ"><canvas id="foSc"></canvas><span class="foL">DI FIANCO · DA SINISTRA</span></div>
+  <div id="plan"><canvas id="cv"></canvas><span class="foL foLp">DALL'ALTO · FRONTE IN BASSO</span><div id="pfab"><button id="pfKp" title="Misura dello spostamento">⌨</button></div><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div><div id="lstrip"></div></div>
   <div id="spl" title="Trascina per cambiare le dimensioni di pianta e 3D"><i></i><button id="splSw" title="Scambia di posto le due finestre">⇅</button></div>
-  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3sel" title="Selezione nel 3D: tocca un oggetto per selezionarlo, anche in pianta">☝</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3max" title="3D a tutto schermo · ritocca per tornare a pianta + 3D">⛶</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
+  <div id="v3"><span class="foL foL3">3D</span><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3sel" title="Selezione nel 3D: tocca un oggetto per selezionarlo, anche in pianta">☝</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3max" title="3D a tutto schermo · ritocca per tornare a pianta + 3D">⛶</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
@@ -871,6 +891,8 @@ body.spl-sw #main{flex-direction:row-reverse}
   <div class="mg">Prospetti e sezioni</div>
   <button class="b" id="vSecL">✂ Apri sezione o prospetto <small id="vSecN"></small></button>
   <button class="b" id="dElev">▥ Prospetto <small>un muro = la parete, più muri = insieme · W</small></button>
+  <div class="mg">Arredi</div>
+  <button class="b" id="vFo">⊞ Foglio ortogonale <small>costruisci un arredo in quattro viste</small></button>
   <div class="mg">Mostra / nascondi <small style="opacity:.7">(nascosto resta nel computo)</small></div>
   <div id="visL" style="display:flex;flex-direction:column;gap:6px"></div>
   <div class="mg">Aspetto</div>
@@ -944,7 +966,7 @@ let selA=new Set();
 
 const NM=()=>{const m={};for(const n of S.nodes)m[n.id]=n;return m};
 const edgeById=id=>S.edges.find(e=>e.id===id);
-function save(){window.BKD=1;try{localStorage.setItem(LS,JSON.stringify({S,last,ortho,viewMode,dark}))}catch(e){}}
+function save(){window.BKD=1;try{localStorage.setItem(LS,JSON.stringify({S:FO?Object.assign({},FO.home,{foS:S}):S,last,ortho,viewMode:FO?FO.vm:viewMode,dark}))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.S){S=d.S;setTimeout(flBtn,0);last=d.last||last;if(!last.chC30){last.chC30=1;if(last.chC==='in')last.chC='out'}if(!last.bub42){last.bub42=1;last.lsm='kp'}ortho=d.ortho!==false;viewMode=d.viewMode||viewMode;dark=!!d.dark;return true}}catch(e){}return false}
 let UNDOIN=0;
 function pushUndo(){undo.push(JSON.stringify(S));if(undo.length>150)undo.shift();redo=[];DRH=[]}
@@ -1294,7 +1316,7 @@ const fq=(q,u)=>u==='pz'?String(Math.round(q)):fm2(q);
 const cv=$('cv');let g=cv.getContext('2d');
 const toW=(sx,sy)=>({x:(sx-V.ox)/V.sc,y:(sy-V.oy)/V.sc});
 const toS=(x,y)=>({x:x*V.sc+V.ox,y:y*V.sc+V.oy});
-function fit(){
+function fit(){if(FO){foFit();return}
   const r=$('plan').getBoundingClientRect();
   if(!S.nodes.length){V.sc=0.6;V.ox=r.width/2;V.oy=r.height/2;render();return}
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n of [...S.nodes,...(S.roofs||[]).flatMap(r=>rfEave(r)||[]),...(S.secs||[]).flatMap(z=>{const L=szLbl(z);return[L.a,L.b]})]){x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)}
@@ -1529,7 +1551,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     fb.style.left=x+'px';fb.style.top=y+'px';fb.style.display='flex';
   }else fb.style.display='none';
   drawMarks();drawHov();
-  if(!S.edges.length&&!draw){g.fillStyle=TH.empty;g.font='15px system-ui,sans-serif';g.textAlign='center';{const y0=r.height*0.42;if(tool==='line'){hText('Tocca per mettere il primo punto',r.width/2,y0);hText('oppure Aiuto › Esempio',r.width/2,y0+22)}else hText('Premi ✎ Disegna per iniziare',r.width/2,y0)}}
+  if(!S.edges.length&&!draw&&!FO){g.fillStyle=TH.empty;g.font='15px system-ui,sans-serif';g.textAlign='center';{const y0=r.height*0.42;if(tool==='line'){hText('Tocca per mettere il primo punto',r.width/2,y0);hText('oppure Aiuto › Esempio',r.width/2,y0+22)}else hText('Premi ✎ Disegna per iniziare',r.width/2,y0)}}
 }
 
 /* ---------- aggancio ---------- */
@@ -4040,6 +4062,7 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
    <span class="lbl">Rotazione</span><div class="row" style="gap:6px;align-items:center"><button class="b" id="arRl" title="Ruota di 90° in senso antiorario">⟲ 90°</button><input class="num" id="arA" inputmode="decimal" value="${fmt(arDegOf(f))}" style="width:80px;flex:none"><span>°</span><button class="b" id="arRr" title="Ruota di 90° in senso orario">⟳ 90°</button></div>
    ${L.san?'<div class="hint" style="font-size:12px">Sanitario: va nel computo come fornitura e posa.</div>':''}
    <button class="b" id="arMy" style="width:100%">★ Salva nei miei</button>
+   <button class="b" id="arFo" style="width:100%">⊞ ${FO?'Smonta in pezzi':'Modifica nel foglio'}</button>
    ${f.W!==L.W||f.D!==L.D||f.H!==L.H?`<button class="b" id="arRs" style="width:100%">↺ Misure di base ${fmt(L.W)}×${fmt(L.D)}×${fmt(L.H)}</button>`:''}</div>
    <div class="ft"><button class="b warn" id="arDel">🗑 Elimina</button><button class="b on" id="pOk">OK</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;changed();renderAr()};
@@ -4049,7 +4072,7 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
   $('arRl').onclick=()=>{pushUndo();arRot(f,-90);re()};$('arRr').onclick=()=>{pushUndo();arRot(f,90);re()};
   if($('arRs'))$('arRs').onclick=()=>{pushUndo();arResize(f,L.W,L.D);f.H=L.H;re()};
   $('arMy').onclick=()=>{arMy().unshift({t:f.t,nm:arNm(f),W:f.W,D:f.D,H:f.H,z:+f.z||0});save();flash('«'+arNm(f)+'» salvato in ★ Miei')};
-  $('arDel').onclick=()=>{selAr=f.id;P=null;$('panel').style.display='none';arDel()};
+  $('arFo').onclick=()=>{if(FO)foSmonta(f);else foEnter({ar:JSON.parse(JSON.stringify(f)),fid:f.id})};$('arDel').onclick=()=>{selAr=f.id;P=null;$('panel').style.display='none';arDel()};
   $('pOk').onclick=()=>{P=null;$('panel').style.display='none';render();updBar()}}
 function arDel(){if(selAr==null)return;pushUndo();const f=(S.furn||[]).find(x=>x.id===selAr);S.furn=(S.furn||[]).filter(x=>x.id!==selAr);selAr=null;if(P&&P.mode==='ar'){P=null;$('panel').style.display='none'}if(KP)kpClose();dirty3d=true;changed();updBar();flash((f?arNm(f):'Arredo')+' eliminato')}
 /* ---- 3D: pezzi con materiali (da SimplyCAD), uniti per materiale e riusati per gli oggetti uguali ---- */
@@ -4227,7 +4250,7 @@ function arEar(P){const n=P.length;if(n<3)return[];let A=0;for(let i=0;i<n;i++){
   while(idx.length>3&&g++<5000){let cut=false;for(let i=0;i<idx.length;i++){const i0=idx[(i+idx.length-1)%idx.length],i1=idx[i],i2=idx[(i+1)%idx.length],a=P[i0],b=P[i1],c=P[i2];if(cr(a,b,c)<=1e-9)continue;
       let ok=true;for(const j of idx){if(j===i0||j===i1||j===i2)continue;const p=P[j];if(cr(a,b,p)>=0&&cr(b,c,p)>=0&&cr(c,a,p)>=0){ok=false;break}}if(!ok)continue;out.push([i0,i1,i2]);idx.splice(i,1);cut=true;break}if(!cut)break}
   if(idx.length===3)out.push([idx[0],idx[1],idx[2]]);return out}
-function arFromAreas(){const RM=rooms(),A=(S.areas||[]).filter(a=>selA.has(a.id)&&!isHole(a));if(!A.length){flash('Seleziona le aree che formano l\'arredo (per i volumi usa il Tipo Pilastro con la sua altezza)');return}
+function arFromAreas(){if(FO){foSave();return}const RM=rooms(),A=(S.areas||[]).filter(a=>selA.has(a.id)&&!isHole(a));if(!A.length){flash('Seleziona le aree che formano l\'arredo (per i volumi usa il Tipo Pilastro con la sua altezza)');return}
   const items=A.map(a=>({a,P:areaPoly(a,RM).map(q=>[q.x,q.y]),r:aRange(a)})).filter(o=>o.P.length>2);if(!items.length)return;
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,z0=1e9,z1=-1e9;for(const o of items){for(const[x,y]of o.P){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}z0=Math.min(z0,o.r[0]);z1=Math.max(z1,o.r[1])}
   const cx=(x0+x1)/2,cy=(y0+y1)/2,G=new Map(),pts=[];
@@ -5747,6 +5770,199 @@ function sel3dInit(){if(!T||T.selI)return;T.selI=1;const el=T.ren.domElement;let
   el.addEventListener('pointerdown',e=>{if(TOUR||!sel3dOn()){d=null;return}d=d&&d.id!==e.pointerId?{multi:1}:{id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now()}});
   el.addEventListener('pointerup',e=>{const p=d;d=null;if(!p||p.multi||p.id!==e.pointerId||TOUR||!sel3dOn())return;if(Date.now()-p.t>450||Math.hypot(e.clientX-p.x,e.clientY-p.y)>8)return;try{sel3dPick(e.clientX,e.clientY)}catch(_){}});
   el.addEventListener('pointercancel',()=>{d=null})}
+/* ===== v1.10 · FOGLIO ORTOGONALE (Silvio 19/12): Vista › Foglio ortogonale apre un foglio separato dal progetto, a quattro riquadri:
+   di fronte | di fianco (da sinistra)  /  dall'alto | 3D.  Dall'alto è il disegno di sempre; di fronte e di fianco: tocco = seleziona, ritocco = Proprietà,
+   trascino = sposta, pallini = misure, numeri = misura esatta, Rettangolo = nuovo pezzo. Il 3D è per guardare.
+   Salva come arredo → ★ Miei e i pezzi restano sul foglio; un arredo si riapre smontato (Modifica nel foglio).
+   Il progetto resta da parte in FO.home (salvataggi e file lo scrivono con il foglio in S.foS). ===== */
+let FO=null;const FOV={zb:0,sox:0,sc:0};let FOHIT={F:null,S:null};
+function foNewS(){return{nmOff:1,nodes:[],edges:[],areas:[],ops:[],wa:[],furn:[],nid:1,eid:1,aid:1,arid:1,oid:1,wid:1,vpp:true,floors:[{id:1,name:'Foglio',elev:0,h:300,d:null}],flCur:1,flId:2,foLib:{}}}
+function foLibReg(){for(const[k,v]of Object.entries(S.foLib||{}))SCLIB[k]=v}
+function foHome(fn){if(!FO)return fn();const cur=S;S=Object.assign({},FO.home,{foS:cur});try{return fn()}finally{S=cur}}
+const foPcs=()=>JSON.stringify({a:(S.areas||[]),f:(S.furn||[])});
+const foHas=()=>(S.areas||[]).some(a=>!isHole(a))||(S.furn||[]).length>0;
+const foDirty=()=>foHas()&&foPcs()!==S.foSv;
+function foEnter(src){
+  closeDD();if(EL)closeElev();if(CMD)endCmd(true);if(draw)finishChain(false);if(KP)kpClose();if(P)closePanel(true);if(ARLIB)closeLib();deselAll();
+  if(!FO){const H=S;FO={home:H,undo,redo,V:{sc:V.sc,ox:V.ox,oy:V.oy},vm:viewMode,cam:T?{p:T.cam.position.clone(),t:T.ctl.target.clone()}:null,fid:null};
+    S=H.foS&&Array.isArray(H.foS.areas)?H.foS:foNewS();delete H.foS;undo=[];redo=[];if(!S.foLib)S.foLib={};if(!S.furn)S.furn=[];if(S.nmOff==null)S.nmOff=1;foLibReg();
+    document.body.classList.add('fo');viewMode='split';$('plan').style.display='block';$('v3').style.display='block';try{splApply()}catch(_){}}
+  if(src&&src.ar){if(foDirty()){try{foSave(true)}catch(e){console.error(e)}}
+    pushUndo();S.areas=[];S.furn=[];S.foLib={};S.foKey=null;S.foSv=null;FO.fid=src.fid!=null?src.fid:null;FO.f0=src.fid!=null?{x:src.ar.x,y:src.ar.y,a:src.ar.a||0,z:+src.ar.z||0}:null;
+    const my=arMy().find(m=>m.t===src.ar.t&&m.src);if(my){S.foKey=src.ar.t}S.foNm=arNm(src.ar);
+    foPlace(src.ar,{x:0,y:0,a:0,z:0});S.foSv=my?foPcs():null}
+  $('foNm').value=S.foNm||'';dirty3d=true;flBtn();updBar();save();
+  requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{foFit();render();resize3d();fo3dFit()})})}
+function foExit(){if(!FO)return;if(EL)closeElev();if(CMD)endCmd(true);if(draw)finishChain(false);if(KP)kpClose();if(P)closePanel(true);if(ARLIB)closeLib();deselAll();
+  S.foNm=($('foNm').value||'').trim();const F=S,H=FO.home;if(foHas()||F.foSv)H.foS=F;S=H;undo=FO.undo;redo=FO.redo;Object.assign(V,FO.V);viewMode=FO.vm;
+  const cam=FO.cam;FO=null;document.body.classList.remove('fo');dirty3d=true;flBtn();setView(viewMode);
+  if(cam&&T){T.cam.position.copy(cam.p);T.ctl.target.copy(cam.t);T.ctl.update()}changed();requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));render();resize3d()})}
+/* l'arredo f (catalogo, importato o disegnato) messo nel foglio con la posizione X: i pezzi dritti diventano aree Pilastro, il resto un blocco */
+function foPlace(f,X){const c=Math.cos(X.a||0),s=Math.sin(X.a||0),W2=(u,v)=>({x:r1(X.x+u*c-v*s),y:r1(X.y+u*s+v*c)});
+  const my=arMy().find(m=>m.t===f.t&&m.src);
+  if(my){const sx=f.W/(my.W||f.W),sy=f.D/(my.D||f.D),sz=f.H/(my.H||f.H),src=my.src;Object.assign(S.foLib,src.foLib||{});foLibReg();
+    for(const a0 of src.areas||[]){const a=JSON.parse(JSON.stringify(a0));a.id=S.aid++;a.pts=a.pts.map(q=>W2(q.x*sx,q.y*sy));a.z=r1((+a.z||0)*sz+(X.z||0));if(a.h!=null)a.h=r1(a.h*sz);a.link=null;S.areas.push(a)}
+    for(const b0 of src.furn||[]){const b=JSON.parse(JSON.stringify(b0));b.id=S.arid++;const p=W2(b.x*sx,b.y*sy);b.x=p.x;b.y=p.y;b.a=(b.a||0)+(X.a||0);b.W=r1(b.W*sx);b.D=r1(b.D*sy);b.H=r1(b.H*sz);b.z=r1((+b.z||0)*sz+(X.z||0));if(!b.z)delete b.z;S.furn.push(b)}
+    return}
+  const f0={...f,x:0,y:0,a:0},P=arParts(f0),sz=f.H/(P.h*100),rest=[];
+  for(const p of P.parts){const cyl=p.k==='c'&&!(p.r2!=null&&Math.abs(p.r2-p.r)>0.002);
+    if((p.k==='b'&&!p.rx)||cyl){const Q=arShape(p).map(([x,y])=>{const w=arM(f0,P,x,y);return W2(w.x,w.y)});const a=newArea('sol',Q,null,'');a.z=r1((X.z||0)+p.z*100*sz);a.h=Math.max(0.1,r1(p.h*100*sz));a.color=p.c||'#c8a77e';a.mat='leg';if(p.m)a.arm=p.m}
+    else rest.push(p)}
+  if(rest.length){const key='fob_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),spec={k:key,g:'_fo',name:arNm(f),w:P.w,d:P.d,h:P.h,z:0,m3d:1,parts:rest};S.foLib[key]=spec;SCLIB[key]=spec;
+    const b={id:S.arid++,t:key,x:r1(X.x),y:r1(X.y),a:X.a||0,W:f.W,D:f.D,H:f.H,nm:arNm(f)};if(X.z)b.z=r1(X.z);S.furn.push(b)}}
+/* Smonta in pezzi (nel foglio): l'arredo selezionato diventa pezzi al suo posto */
+function foSmonta(f){if(!f)return;pushUndo();S.furn=S.furn.filter(x=>x!==f);const n0=S.areas.length;foPlace(f,{x:f.x,y:f.y,a:f.a||0,z:+f.z||0});selAr=null;selA.clear();
+  for(const a of S.areas.slice(n0))selA.add(a.id);if(P)closePanel(true);dirty3d=true;changed();updBar();flash('Arredo smontato in pezzi · ↶ Annulla lo rimette intero')}
+/* ---- Salva come arredo dal foglio: i pezzi restano, l'arredo va in ★ Miei (se viene da un arredo tuo lo aggiorna) ---- */
+function foSave(quiet){const A=(S.areas||[]).filter(a=>!isHole(a)&&(a.pts||[]).length>2),F=S.furn||[];if(!A.length&&!F.length){if(!quiet)flash('Il foglio è vuoto: disegna i pezzi dell\'arredo');return}
+  if(F.length&&!(T&&T.THREE)){flash('Aspetta che il 3D sia pronto, poi salva di nuovo');return}
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,z0=1e9,z1=-1e9;const it=foItems();for(const o of it){x0=Math.min(x0,o.x0);x1=Math.max(x1,o.x1);y0=Math.min(y0,o.y0);y1=Math.max(y1,o.y1);z0=Math.min(z0,o.z0);z1=Math.max(z1,o.z1)}
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,G=new Map(),hp=[],grp=(c,m)=>{const k=c+'|'+(m||'w');let a=G.get(k);if(!a)G.set(k,a={c,m:m||'w',a:[]});return a.a};
+  for(const a of A){const Q=a.pts.map(q=>[(q.x-cx)/100,(q.y-cy)/100]),r=aRange(a),zb=(r[0]-z0)/100,zt=(r[1]-z0)/100,TR=arEar(Q),arr=grp(a.color||'#c8b89a',a.arm),v=(q,z)=>arr.push(q[0],z,q[1]);
+    for(const[i,j,k]of TR){v(Q[i],zt);v(Q[k],zt);v(Q[j],zt);v(Q[i],zb);v(Q[j],zb);v(Q[k],zb)}
+    for(let i=0;i<Q.length;i++){const p=Q[i],q=Q[(i+1)%Q.length];v(p,zb);v(q,zb);v(q,zt);v(p,zb);v(q,zt);v(p,zt)}for(const q of Q)hp.push([q[0],-q[1]])}
+  if(F.length){const TH3=T.THREE,MK=new Map();ARMC.forEach((v,k)=>MK.set(v,k.split('|')));
+    for(const f of F){const P=arParts(f),su=f.W/(P.w*100),sv=f.H/(P.h*100),sw=f.D/(P.d*100),th=-(f.a||0),c=Math.cos(th),s=Math.sin(th),fz=(+f.z||0);
+      for(const q of arMerged(TH3,P,f.t+'|'+(P.key||''))){const ck=MK.get(q.mat)||['#'+q.mat.color.getHexString(),'w'],arr=grp(ck[0],ck[1]),p=q.pos;
+        for(let i=0;i<p.length;i+=3){const lx=p[i]*su,ly=p[i+1]*sv,lz=p[i+2]*sw,wx=lx*c+lz*s,wz=-lx*s+lz*c;arr.push(wx+(f.x-cx)/100,ly+(fz-z0)/100,wz+(f.y-cy)/100)}}
+      for(const q of arCorners(f))hp.push([(q.x-cx)/100,-(q.y-cy)/100])}}
+  const reuse=!quiet&&S.foKey&&ARM3.has(S.foKey)&&arMy().some(m=>m.t===S.foKey),key=reuse?S.foKey:'m3d_'+Date.now().toString(36);
+  const nDis=arMy().filter(m=>/^Arredo disegnato/.test(m.nm||'')).length+1,nm=quiet?('Bozza del foglio '+new Date().toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):((($('foNm')||{}).value||'').trim()||S.foNm||('Arredo disegnato '+nDis));
+  const m={key,name:nm,w:Math.max(0.01,(x1-x0)/100),d:Math.max(0.01,(y1-y0)/100),h:Math.max(0.01,(z1-z0)/100),tris:0,hull:m3Hull(hp),groups:[...G.values()].map(g=>({c:g.c,m:g.m,pos:new Float32Array(g.a)}))};
+  m3Reg(m);m3Put(m);
+  const src={areas:A.map(a=>{const b=JSON.parse(JSON.stringify(a));b.pts=b.pts.map(q=>({x:r1(q.x-cx),y:r1(q.y-cy)}));b.z=r1((+b.z||0)-z0);delete b.ly;delete b.link;return b}),
+    furn:F.map(f=>{const b=JSON.parse(JSON.stringify(f));b.x=r1(f.x-cx);b.y=r1(f.y-cy);b.z=r1((+f.z||0)-z0);delete b.ly;return b}),foLib:{}};
+  for(const f of F)if(S.foLib&&S.foLib[f.t])src.foLib[f.t]=S.foLib[f.t];
+  const W=Math.round(m.w*100),D=Math.round(m.d*100),Hh=Math.round(m.h*100);let e=arMy().find(x=>x.t===key);if(e)Object.assign(e,{nm,W,D,H:Hh,src});else arMy().unshift({t:key,nm,W,D,H:Hh,src});
+  if(quiet){save();return}
+  S.foKey=key;S.foNm=nm;S.foSv=foPcs();
+  /* arredo aperto dal progetto: si aggiorna al suo posto */
+  let upd=0;if(FO&&FO.fid!=null&&FO.f0){const hf=(FO.home.furn||[]).find(x=>x.id===FO.fid);if(hf){FO.undo.push(JSON.stringify(FO.home));const o=FO.f0,c=Math.cos(o.a),s=Math.sin(o.a);
+      hf.t=key;hf.W=W;hf.D=D;hf.H=Hh;delete hf.nm;hf.x=r1(o.x+cx*c-cy*s);hf.y=r1(o.y+cx*s+cy*c);const z=r1(o.z+z0);if(z)hf.z=z;else delete hf.z;upd=1}}
+  /* le altre copie dello stesso arredo nel progetto prendono le misure nuove */
+  if(reuse&&FO)for(const hf of FO.home.furn||[])if(hf.t===key&&hf.id!==FO.fid){hf.W=W;hf.D=D;hf.H=Hh}
+  dirty3d=true;save();render();flash(`«${esc(nm)}» salvato in ★ Miei${upd?' e aggiornato nel progetto':''}`)}
+/* ---- pezzi visti di fronte e di fianco: ingombri in pianta (x, y) e in quota (z) ---- */
+function foItems(){const out=[];
+  for(const a of S.areas||[]){if(isHole(a))continue;const P=a.pts||[];if(P.length<3)continue;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of P){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}
+    const[z0,z1]=aRange(a);out.push({k:'a',o:a,x0,x1,y0,y1,z0,z1,c:a.color||'#c8b89a'})}
+  for(const f of S.furn||[]){let P;try{P=arParts(f)}catch(_){continue}const fz=+f.z||0,sz=f.H/(P.h*100),parts=[];let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9,Z0=1e9,Z1=-1e9;
+    for(const p of P.parts){let Q;try{Q=arShape(p)}catch(_){continue}let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[u,v]of Q){const w=arM(f,P,u,v);x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);y0=Math.min(y0,w.y);y1=Math.max(y1,w.y)}
+      const zb=p.k==='s'?p.z-p.r*(p.sz||1):p.k==='h'?p.z-p.r:(p.z||0),o={x0,x1,y0,y1,z0:fz+zb*100*sz,z1:fz+arTop(p)*100*sz,c:p.c||'#bbb',g:p.m==='g'};parts.push(o);
+      X0=Math.min(X0,x0);X1=Math.max(X1,x1);Y0=Math.min(Y0,y0);Y1=Math.max(Y1,y1);Z0=Math.min(Z0,o.z0);Z1=Math.max(Z1,o.z1)}
+    if(parts.length)out.push({k:'f',o:f,x0:X0,x1:X1,y0:Y0,y1:Y1,z0:Z0,z1:Z1,parts})}
+  return out}
+function foSort(){const A=S.areas||[];for(let i=1;i<A.length;i++)if(aRange(A[i-1])[1]>aRange(A[i])[1]){A.sort((a,b)=>aRange(a)[1]-aRange(b)[1]);return}}
+const foIsSel=it=>it.k==='a'?selA.has(it.o.id):selAr===it.o.id;
+const foZ=z=>FOV.zb-z*V.sc,foIZ=sy=>(FOV.zb-sy)/V.sc;
+const foH=(v,h)=>v==='F'?h*V.sc+V.ox:h*V.sc+FOV.sox,foIH=(v,sx)=>v==='F'?(sx-V.ox)/V.sc:(sx-FOV.sox)/V.sc;
+const foR=(v,o)=>v==='F'?[o.x0,o.x1]:[o.y0,o.y1];
+function foCv(v){return $(v==='F'?'foFc':'foSc')}
+function foDraw(){if(!FO)return;if(FOV.sc&&FOV.sc!==V.sc){const c=foCv('F'),r=c&&c.parentNode.getBoundingClientRect(),r2=foCv('S').parentNode.getBoundingClientRect();
+    if(r&&r.height>2){const zc=(FOV.zb-r.height/2)/FOV.sc;FOV.zb=r.height/2+zc*V.sc}if(r2.width>2){const yc=(r2.width/2-FOV.sox)/FOV.sc;FOV.sox=r2.width/2-yc*V.sc}}FOV.sc=V.sc;
+  const L=foItems();foDrawV('F',L);foDrawV('S',L)}
+function foDrawV(v,L){const cv2=foCv(v);if(!cv2)return;const r=cv2.parentNode.getBoundingClientRect(),dpr=devicePixelRatio||1;if(r.width<2||r.height<2)return;const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+  if(cv2.width!==W||cv2.height!==H){cv2.width=W;cv2.height=H}const x=cv2.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,r.width,r.height);
+  const ink=dark?'#d4d9df':'#2b2f36',hit={rects:[],hd:[],lb:[]};
+  x.save();x.strokeStyle=dark?'#5b6573':'#9aa5b1';x.setLineDash([5,4]);x.lineWidth=1;x.beginPath();x.moveTo(0,foZ(0));x.lineTo(r.width,foZ(0));x.stroke();x.restore();
+  const R=[],dk=o=>v==='F'?[o.y1,o.y0]:[-o.x0,-o.x1];for(const it of L){if(it.k==='a')R.push({it,o:it,d:dk(it)});else for(const p of it.parts)R.push({it,o:p,d:dk(p),g:p.g})}
+  R.sort((a,b)=>(a.d[0]-b.d[0])||(a.d[1]-b.d[1]));
+  for(const q of R){const[h0,h1]=foR(v,q.o),X0=foH(v,h0),X1=foH(v,h1),Y0=foZ(q.o.z1),Y1=foZ(q.o.z0),on=foIsSel(q.it);
+    x.beginPath();x.rect(X0,Y0,Math.max(1,X1-X0),Math.max(1,Y1-Y0));x.fillStyle=q.g?'rgba(150,200,225,.35)':(on?'#fbd7bf':q.o.c);x.globalAlpha=q.g?1:0.96;x.fill();x.globalAlpha=1;
+    x.strokeStyle=on?'#e8590c':ink;x.lineWidth=on?1.8:0.9;x.stroke();hit.rects.push({it:q.it,X0,X1,Y0,Y1})}
+  const sl=L.filter(foIsSel);
+  if(sl.length===1&&tool==='sel'&&!foDrawing()){const o=sl[0],[h0,h1]=foR(v,o),X0=foH(v,h0),X1=foH(v,h1),Y0=foZ(o.z1),Y1=foZ(o.z0);
+    x.save();x.font='600 12px system-ui,sans-serif';x.fillStyle='#2b6fd6';x.strokeStyle='#2b6fd6';x.lineWidth=1;
+    let BX=X1,BX0=X0,BY=Y1;for(const q of hit.rects){BX=Math.max(BX,q.X1);BX0=Math.min(BX0,q.X0);BY=Math.max(BY,q.Y1)}const tw=fmt(h1-h0),th=fmt(o.z1-o.z0),wy=Math.min(r.height-10,BY+22),hx=BX+24<=r.width-22?BX+24:Math.max(22,BX0-18);
+    x.beginPath();x.moveTo(X0,wy-6);x.lineTo(X1,wy-6);x.moveTo(X0,wy-10);x.lineTo(X0,wy-2);x.moveTo(X1,wy-10);x.lineTo(X1,wy-2);x.moveTo(hx-6,Y0);x.lineTo(hx-6,Y1);x.moveTo(hx-10,Y0);x.lineTo(hx-2,Y0);x.moveTo(hx-10,Y1);x.lineTo(hx-2,Y1);x.stroke();
+    const tag=(t,cx,cy,k)=>{const w=x.measureText(t).width+10;x.fillStyle=dark?'#1f242b':'#fff';x.fillRect(cx-w/2,cy-9,w,18);x.fillStyle='#2b6fd6';x.textAlign='center';x.textBaseline='middle';x.fillText(t,cx,cy);hit.lb.push({k,x:cx-w/2,y:cy-9,w,h:18,it:o})};
+    tag(tw,(X0+X1)/2,wy-6,'h');tag(th,hx-6,(Y0+Y1)/2,'z');
+    [[X0,Y0],[X1,Y0],[X1,Y1],[X0,Y1]].forEach(([px,py],i)=>{x.beginPath();x.arc(px,py,5.5,0,7);x.fillStyle=dark?'#1f242b':'#fff';x.fill();x.strokeStyle='#e8590c';x.lineWidth=1.6;x.stroke();hit.hd.push({i,x:px,y:py,it:o})});x.restore()}
+  const d=FO.dr;if(d&&d.v===v&&d.a){const b=d.b||d.a,X0=foH(v,Math.min(d.a.h,b.h)),X1=foH(v,Math.max(d.a.h,b.h)),Y0=foZ(Math.max(d.a.z,b.z)),Y1=foZ(Math.min(d.a.z,b.z));
+    x.save();x.fillStyle='rgba(43,111,214,.12)';x.fillRect(X0,Y0,X1-X0,Y1-Y0);x.strokeStyle='#2b6fd6';x.lineWidth=1.5;x.setLineDash([5,3]);x.strokeRect(X0,Y0,X1-X0,Y1-Y0);x.setLineDash([]);
+      x.fillStyle='#2b6fd6';x.beginPath();x.arc(foH(v,d.a.h),foZ(d.a.z),4,0,7);x.fill();
+      if(d.b){x.font='600 12px system-ui,sans-serif';x.textAlign='center';x.textBaseline='bottom';x.fillText(fmt(Math.abs(b.h-d.a.h))+' × '+fmt(Math.abs(b.z-d.a.z)),(X0+X1)/2,Y0-4)}x.restore()}
+  if(!L.length&&v==='F'){x.save();x.fillStyle=dark?'#8b95a3':'#8a94a3';x.font='13px system-ui,sans-serif';x.textAlign='center';x.fillText('▭ Rettangolo: disegna i pezzi qui o in un\'altra vista',r.width/2,Math.min(r.height-30,foZ(0)+28));x.restore()}
+  FOHIT[v]=hit}
+const foDrawing=()=>!!(FO&&CMD&&CMD.k==='fig'&&CMD.ft==='rett');
+/* aggancio: ai bordi degli altri pezzi e a terra entro 10 px, altrimenti al cm */
+function foSnapH(v,h,skip){let b=null,bd=6/V.sc;for(const o of foItems()){if(skip&&skip.has(o.o))continue;for(const e of foR(v,o)){const d=Math.abs(e-h);if(d<bd){bd=d;b=e}}}return b!=null?b:Math.round(h)}
+function foSnapZ(z,skip){let b=null,bd=6/V.sc;if(Math.abs(z)<bd){bd=Math.abs(z);b=0}for(const o of foItems()){if(skip&&skip.has(o.o))continue;for(const e of[o.z0,o.z1]){const d=Math.abs(e-z);if(d<bd){bd=d;b=e}}}return b!=null?b:Math.round(z)}
+function foPt(v,sx,sy){return{h:foSnapH(v,foIH(v,sx)),z:Math.max(0,foSnapZ(foIZ(sy)))}}
+function foBox(){const L=foItems();if(!L.length)return null;const b={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,z0:1e9,z1:-1e9};for(const o of L)for(const k of['x0','y0','z0'])b[k]=Math.min(b[k],o[k]);for(const o of L)for(const k of['x1','y1','z1'])b[k]=Math.max(b[k],o[k]);return b}
+function foMake(v,a,b){const h0=Math.min(a.h,b.h),h1=Math.max(a.h,b.h),z0=Math.min(a.z,b.z),z1=Math.max(a.z,b.z);if(h1-h0<0.5||z1-z0<0.5){flash('Pezzo troppo piccolo: tocca l\'angolo opposto');return false}
+  const bb=foBox();let d0=-25,d1=25;if(bb){[d0,d1]=v==='F'?[bb.y0,bb.y1]:[bb.x0,bb.x1]}
+  const pts=v==='F'?[{x:h0,y:d0},{x:h1,y:d0},{x:h1,y:d1},{x:h0,y:d1}]:[{x:d0,y:h0},{x:d1,y:h0},{x:d1,y:h1},{x:d0,y:h1}];
+  pushUndo();const ar=newArea('sol',pts,null,'');ar.z=r1(z0);ar.h=r1(z1-z0);ar.color=last.foC||'#c8a77e';ar.mat='leg';selA.clear();selA.add(ar.id);selAr=null;dirty3d=true;changed();updBar();return true}
+/* sposta e misure dei pezzi nelle viste di fronte e di fianco */
+const zOk=a=>['sol','sop','cso'].includes(a.type);
+function foGeo(o){return o.k==='a'?{pts:o.o.pts.map(q=>({...q})),z:+o.o.z||0,h:+o.o.h||0}:{x:o.o.x,y:o.o.y,z:+o.o.z||0,W:o.o.W,D:o.o.D,H:o.o.H}}
+function foMoveTo(v,A,sx,sy){let dh=(sx-A.sx)/V.sc,dz=(A.sy-sy)/V.sc;const skip=new Set(A.its.map(o=>o.o)),m=A.its[0];
+  {const[h0,h1]=foR(v,m),a=foSnapH(v,h0+dh,skip)-h0,b=foSnapH(v,h1+dh,skip)-h1;dh=Math.abs(a-dh)<=Math.abs(b-dh)?a:b;dh=Math.round(dh*10)/10}
+  {const a=foSnapZ(m.z0+dz,skip)-m.z0,b=foSnapZ(m.z1+dz,skip)-m.z1;dz=Math.abs(a-dz)<=Math.abs(b-dz)?a:b;dz=Math.round(dz*10)/10}
+  A.its.forEach((o,i)=>{const g=A.g0[i];if(o.k==='a'){o.o.pts=g.pts.map(q=>v==='F'?{x:r1(q.x+dh),y:q.y}:{x:q.x,y:r1(q.y+dh)});if(zOk(o.o))o.o.z=r1(Math.max(o.o.type==='sol'?0:-1e9,g.z+dz))}
+    else{if(v==='F')o.o.x=r1(g.x+dh);else o.o.y=r1(g.y+dh);const z=r1(Math.max(0,g.z+dz));if(z)o.o.z=z;else delete o.o.z}});dirty3d=true;render()}
+function foAxis(f,v){const k=Math.round((((f.a||0)%Math.PI)+Math.PI)%Math.PI/(Math.PI/2));if(Math.abs((((f.a||0)%(Math.PI/2))+Math.PI/2)%(Math.PI/2))>0.01&&Math.abs((((f.a||0)%(Math.PI/2))+Math.PI/2)%(Math.PI/2)-Math.PI/2)>0.01)return null;
+  const alongX=k%2===0;return v==='F'?(alongX?'W':'D'):(alongX?'D':'W')}
+function foSetBox(v,o,g,h0,h1,z0,z1){const[o0,o1]=foR(v,o);if(h1-h0<0.5||z1-z0<0.5)return false;
+  if(o.k==='a'){const a=o.o,k=(h1-h0)/((o1-o0)||1),ax=v==='F'?'x':'y';a.pts=g.pts.map(q=>({...q,[ax]:r1(h0+(q[ax]-o0)*k)}));if(a.type==='sol'){a.z=r1(z0);a.h=r1(z1-z0)}else if(zOk(a))a.z=r1(a.type==='sop'?z1:z0);return true}
+  const f=o.o,ax=foAxis(f,v);if(!ax){flash('Arredo ruotato di sbieco: cambia le misure nelle Proprietà');return false}
+  const c=(h0+h1)/2-(o0+o1)/2;f[ax]=r1(h1-h0);if(v==='F')f.x=r1(f.x+c);else f.y=r1(f.y+c);const dz0=z0-o.z0;f.H=r1(z1-z0);const z=r1((+f.z||0)+dz0);if(z>0)f.z=z;else delete f.z;return true}
+function foSize(v,A,sx,sy){const o=A.it,[o0,o1]=foR(v,o),i=A.hd.i;let h=foSnapH(v,foIH(v,sx),new Set([o.o])),z=Math.max(0,foSnapZ(foIZ(sy),new Set([o.o])));
+  const fh=i===0||i===3?o1:o0,fz=i===0||i===1?A.z0:A.z1;if(o.k==='f'){Object.assign(o.o,A.g0)}else{o.o.pts=A.g0.pts.map(q=>({...q}));o.o.z=A.g0.z;o.o.h=A.g0.h}
+  const it=foItems().find(q=>q.o===o.o)||o;foSetBox(v,it,A.g0,Math.min(h,fh),Math.max(h,fh),Math.min(z,fz),Math.max(z,fz));dirty3d=true;render()}
+function foKpDim(v,lb){const o=lb.it,[o0,o1]=foR(v,o),isH=lb.k==='h',cur=isH?o1-o0:o.z1-o.z0;
+  kpOpen({mode:'fo',title:isH?(v==='F'?'Larghezza del pezzo':'Profondità del pezzo'):'Altezza del pezzo',okLabel:'OK',fields:[{label:(isH?(v==='F'?'Larghezza':'Profondità'):'Altezza')+' cm',val:fmt(cur)}],ok:()=>{const n=num(KP.fields[0].val);if(!(n>0)){KP.msg='Scrivi una misura maggiore di zero';renderKp();return}kpClose();
+    pushUndo();const g=foGeo(o),it=foItems().find(q=>q.o===o.o)||o;if(isH)foSetBox(v,it,g,o0,o0+n,o.z0,o.z1);else foSetBox(v,it,g,o0,o1,o.z0,o.z0+n);dirty3d=true;changed();updBar()}})}
+function foHitAt(v,sx,sy){const H=FOHIT[v];if(!H)return null;for(let i=H.rects.length-1;i>=0;i--){const q=H.rects[i];if(sx>=q.X0-3&&sx<=q.X1+3&&sy>=q.Y0-3&&sy<=q.Y1+3)return q.it}return null}
+function foSel(it){if(!it){deselAll();return}TSEL.clear();sel.clear();selA.clear();selAr=null;if(it.k==='a')selA.add(it.o.id);else selAr=it.o.id;if(P)closePanel(true);dirty3d=true;render();updBar()}
+function foPtrInit(v){const c=foCv(v),pts=new Map();let A=null;const pos=e=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  c.addEventListener('contextmenu',e=>e.preventDefault());
+  c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);const p=pos(e),touch=e.pointerType!=='mouse';pts.set(e.pointerId,p);
+    if(pts.size===2){if(A&&(A.k==='move'||A.k==='size')&&A.started){S=JSON.parse(undo.pop());dirty3d=true}const[a,b]=[...pts.values()];
+      A={k:'pinch',d0:Math.hypot(a.x-b.x,a.y-b.y)||1,m0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},sc0:V.sc,ox0:V.ox,oy0:V.oy,sox0:FOV.sox,zb0:FOV.zb};return}
+    if(pts.size>2)return;
+    if(e.button===1||e.button===2){A={k:'pan',sx:p.x,sy:p.y,ox0:V.ox,sox0:FOV.sox,zb0:FOV.zb,moved:true};return}
+    if(foDrawing()){A={k:'draw',sx:p.x,sy:p.y};const q=foPt(v,p.x,p.y);if(FO.dr&&FO.dr.v===v&&FO.dr.a)FO.dr.b=q;render();return}
+    if(tool==='sel'){const H=FOHIT[v]||{hd:[],lb:[]},hd=H.hd.find(h=>Math.hypot(h.x-p.x,h.y-p.y)<(touch?24:11));
+      if(hd){const o=foItems().find(q=>q.o===hd.it.o);A={k:'size',hd,it:o,g0:foGeo(o),z0:o.z0,z1:o.z1,sx:p.x,sy:p.y,started:false};return}
+      const lb=H.lb.find(b=>p.x>=b.x-4&&p.x<=b.x+b.w+4&&p.y>=b.y-4&&p.y<=b.y+b.h+4);if(lb){A={k:'lbl',lb,sx:p.x,sy:p.y};return}
+      const it=foHitAt(v,p.x,p.y);if(it&&foIsSel(it)){const its=foItems().filter(foIsSel);A={k:'move',its,g0:its.map(foGeo),sx:p.x,sy:p.y,started:false,it};return}
+      A={k:'tap',it,sx:p.x,sy:p.y,ox0:V.ox,sox0:FOV.sox,zb0:FOV.zb,moved:false};return}
+    A={k:'tap',it:null,sx:p.x,sy:p.y,ox0:V.ox,sox0:FOV.sox,zb0:FOV.zb,moved:false}});
+  c.addEventListener('pointermove',e=>{const p=pos(e);if(!pts.has(e.pointerId)){if(foDrawing()&&FO.dr&&FO.dr.v===v&&FO.dr.a&&e.pointerType==='mouse'){FO.dr.b=foPt(v,p.x,p.y);render()}return}pts.set(e.pointerId,p);if(!A)return;
+    if(A.k==='pinch'&&pts.size>=2){const[a,b]=[...pts.values()],m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},sc=Math.max(0.05,Math.min(40,A.sc0*Math.hypot(a.x-b.x,a.y-b.y)/A.d0)),k=sc/A.sc0;
+      const pr=$('plan').getBoundingClientRect(),fr=foCv('F').parentNode.getBoundingClientRect();V.sc=sc;
+      if(v==='F'){V.ox=m.x-(A.m0.x-A.ox0)*k;FOV.sox=A.sox0}else{FOV.sox=m.x-(A.m0.x-A.sox0)*k;V.ox=fr.width/2-(fr.width/2-A.ox0)*k}
+      V.oy=pr.height/2-(pr.height/2-A.oy0)*k;FOV.zb=m.y+(A.zb0-A.m0.y)*k;FOV.sc=sc;render();return}
+    if(A.k==='draw'){if(FO.dr&&FO.dr.v===v&&FO.dr.a){FO.dr.b=foPt(v,p.x,p.y);render()}return}
+    if(A.k==='move'){if(!A.started){if(Math.hypot(p.x-A.sx,p.y-A.sy)<6)return;pushUndo();A.started=true}foMoveTo(v,A,p.x,p.y);return}
+    if(A.k==='size'){if(!A.started){if(Math.hypot(p.x-A.sx,p.y-A.sy)<3)return;pushUndo();A.started=true}foSize(v,A,p.x,p.y);return}
+    if(A.k==='tap'||A.k==='pan'||A.k==='lbl'){if(A.k!=='pan'&&Math.hypot(p.x-A.sx,p.y-A.sy)<8)return;if(A.k==='lbl')A={k:'tap',it:null,sx:A.sx,sy:A.sy,ox0:V.ox,sox0:FOV.sox,zb0:FOV.zb};A.moved=true;
+      if(v==='F')V.ox=A.ox0+(p.x-A.sx);else FOV.sox=A.sox0+(p.x-A.sx);FOV.zb=A.zb0+(p.y-A.sy);render()}});
+  const up=e=>{const p=pos(e);pts.delete(e.pointerId);if(!A)return;const a=A;if(a.k==='pinch'){if(!pts.size)A=null;return}A=null;
+    if(a.k==='draw'){if(e.type==='pointercancel')return;const q=foPt(v,p.x,p.y);if(!FO.dr||FO.dr.v!==v||!FO.dr.a){FO.dr={v,a:q,b:null};render();return}
+      if(foMake(v,FO.dr.a,q))FO.dr=null;else FO.dr.b=null;render();return}
+    if(a.k==='move'||a.k==='size'){if(a.started){changed();updBar()}else if(a.k==='move'){if(a.it.k==='a')openArea(a.it.o.id);else openAr(a.it.o.id)}return}
+    if(a.k==='lbl'){foKpDim(v,a.lb);return}
+    if(a.k==='tap'&&!a.moved&&e.type!=='pointercancel'){foSel(a.it)}};
+  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  c.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e),k=Math.exp(-e.deltaY*0.0015),sc=Math.max(0.05,Math.min(40,V.sc*k)),kk=sc/V.sc,pr=$('plan').getBoundingClientRect(),fr=foCv('F').parentNode.getBoundingClientRect();
+    if(v==='F')V.ox=p.x-(p.x-V.ox)*kk;else{FOV.sox=p.x-(p.x-FOV.sox)*kk;V.ox=fr.width/2-(fr.width/2-V.ox)*kk}V.oy=pr.height/2-(pr.height/2-V.oy)*kk;FOV.zb=p.y+(FOV.zb-p.y)*kk;V.sc=sc;FOV.sc=sc;render()},{passive:false})}
+/* inquadra: stessa scala nelle tre viste, il pezzo al centro di ognuna */
+function foFit(){if(!FO)return;const b=foBox()||{x0:-50,x1:50,y0:-30,y1:30,z0:0,z1:90},pr=$('plan').getBoundingClientRect(),fr=foCv('F').parentNode.getBoundingClientRect(),sr=foCv('S').parentNode.getBoundingClientRect();
+  if(pr.width<2||fr.width<2)return;const bx=Math.max(20,b.x1-b.x0),by=Math.max(20,b.y1-b.y0),bz=Math.max(20,b.z1-b.z0);
+  const sc=Math.max(0.05,Math.min(8,pr.width*0.75/bx,pr.height*0.75/by,fr.width*0.75/bx,fr.height*0.7/bz,sr.width*0.75/by));
+  V.sc=sc;V.ox=pr.width/2-(b.x0+b.x1)/2*sc;V.oy=pr.height/2-(b.y0+b.y1)/2*sc;FOV.sox=sr.width/2-(b.y0+b.y1)/2*sc;FOV.zb=fr.height/2+(b.z0+b.z1)/2*sc;FOV.sc=sc;render()}
+function fo3dFit(){if(!FO||!T)return;const b=foBox()||{x0:-50,x1:50,y0:-30,y1:30,z0:0,z1:90},cx=(b.x0+b.x1)/200,cy=(b.y0+b.y1)/200,cz=(b.z0+b.z1)/200,R=Math.max(0.5,(b.x1-b.x0)/100,(b.y1-b.y0)/100,(b.z1-b.z0)/100)*1.25;
+  T.auto=false;T.ctl.target.set(cx,cz,cy);T.cam.position.set(cx+R*0.95,cz+R*0.8,cy+R*1.45);T.ctl.update();T.need=1}
+function foInit(){foPtrInit('F');foPtrInit('S');
+  $('vFo').onclick=()=>{closeDD();if(FO)return;foEnter()};$('foX').onclick=()=>foExit();$('foSv').onclick=()=>foSave();
+  $('foNm').onchange=()=>{S.foNm=$('foNm').value.trim();save()};
+  $('foNew').onclick=()=>{if(!foHas()){flash('Il foglio è già vuoto');return}pushUndo();S.areas=[];S.furn=[];S.foLib={};S.foKey=null;S.foSv=null;S.foNm='';$('foNm').value='';FO.fid=null;FO.f0=null;deselAll();dirty3d=true;changed();foFit();fo3dFit();flash('Foglio vuoto · ↶ Annulla riporta i pezzi')};
+  /* i comandi che lavorano sul progetto chiudono prima il foglio */
+  document.addEventListener('click',e=>{if(FO&&e.target&&e.target.closest&&e.target.closest('#bNew,#bOpen,#bBk,#bDp,#bSv,#bCalIn,#bCalSet,#bPrint,#bDcf,#bVer,#bScm,#bAmet,#bComp,#bQe,#bPrv,#bAbc,#dElev,#vSecL'))foExit()},true);
+  addEventListener('resize',()=>{if(FO)requestAnimationFrame(render)})}
 function deselAll(){TSEL.clear();sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;selL=null;selAr=null;if(P)closePanel(true);dirty3d=true;render();updBar()}
 function secondary(sx,sy){
   if(KP){kpKey('OK');return}
@@ -6620,7 +6836,7 @@ const bkReq=(st,mode,fn)=>bkDb().then(db=>new Promise((ok,ko)=>{const t=db.trans
 const bkList=()=>bkReq('c','readonly',o=>o.getAll()).then(L=>(L||[]).sort((a,b)=>b.t-a.t)).catch(()=>[]);
 const bkWalls=S0=>(S0.edges||[]).filter(e=>e.kind==='wall'&&!e.imp).length+((S0.floors||[]).reduce((s,f)=>s+((f.d&&f.d.edges)||[]).filter(e=>e.kind==='wall'&&!e.imp).length,0));
 function bkStamp(t){const d=new Date(t),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}`}
-async function bkPut(why){try{if(!pjHas())return false;const txt=JSON.stringify({app:'Solution CAD',ver:pjVer(),S}),n0=bkWalls(S),nm0=last.fname||'';const L=await bkList();if(L[0]&&L[0].txt===txt){BKT=Date.now();window.BKD=0;return false}
+async function bkPut(why){try{if(!pjHas())return false;const txt=foHome(()=>JSON.stringify({app:'Solution CAD',ver:pjVer(),S})),n0=foHome(()=>bkWalls(S)),nm0=last.fname||'';const L=await bkList();if(L[0]&&L[0].txt===txt){BKT=Date.now();window.BKD=0;return false}
     const c={t:Date.now(),why:why||'automatica',nm:nm0,n:n0,txt};await bkReq('c','readwrite',o=>o.add(c));BKT=c.t;window.BKD=0;
     const old=(await bkList()).slice(BKN);if(old.length)await bkReq('c','readwrite',o=>{old.forEach(x=>o.delete(x.id));return null});
     await bkFolder(c);return true}catch(e){return false}}
@@ -6656,6 +6872,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.10','19/12',[['Vista › Foglio ortogonale: un foglio a parte con quattro riquadri (di fronte, di fianco, dall\'alto e 3D) per costruire i tuoi arredi con aree e Pilastri. Nelle viste di fronte e di fianco tocchi per selezionare, trascini per spostare, usi i pallini o tocchi le misure per cambiarle; con ▭ Rettangolo disegni un pezzo nuovo','⊞'],['Salva come arredo nel foglio: l\'arredo va in ★ Miei e i pezzi restano sul foglio per correggerlo e salvarlo di nuovo','🪑'],['Proprietà dell\'arredo › Modifica nel foglio: qualunque arredo si apre smontato in pezzi; salvato, si aggiorna anche nel progetto. Le parti curve (sanitari, sfere, modelli importati) restano un blocco unico','⊞']]],
  ['1.9.2','19/12',[['Selezione nel 3D: tocca un arredo, un muro, una porta, una finestra o un\'area e diventa arancione nel 3D e in pianta, con la stessa barra dei comandi; tocca di nuovo per le Proprietà. Trascinare gira sempre la vista. Il pulsante ☝ nella barra del 3D accende e spegne la selezione','☝']]],
  ['1.9.1','19/12',[['Pilastro tondo selezionato: solo il contorno, la maniglia verde al centro per spostarlo e un pallino sul bordo che cambia il diametro (Ø scritto accanto)','◯']]],
  ['1.9','19/12',[['Arredi con modelli 3D dettagliati: 100 arredi a pezzi con i loro materiali (sanitari, cucina, camera, soggiorno, pranzo, studio, esterno, impianti), anche in pianta col loro disegno','🪑'],['📥 Importa nella libreria arredi: modelli 3D GLB, glTF e OBJ scaricati dal web (gratuiti, licenza CC0) o dei produttori; finiscono in ★ Miei e viaggiano nel file del progetto','📥'],['Arredi tuoi: disegna le parti come aree (per i volumi il Tipo Pilastro con la sua altezza), selezionale e premi Salva come arredo','✎'],['Apri file aggiunge accanto anche gli arredi del file','📂']]],
@@ -7240,7 +7457,7 @@ function fzRun(fn,force){if(FZON)return fn();const F=force||FZFORCE,fz=F?F.fz||'
 /* a schermo: niente selezionato che la fase nasconde */
 function fzPrune(){const fz=fzCur();if(fz==='cmp')return;for(const id of [...sel]){const e=edgeById(id);if(e&&!fzKeepE(e,fz))sel.delete(id)}
   const hid=new Set((S.ops||[]).filter(o=>!fzKeepO(o,fz)).map(o=>o.id));if(selOp!=null&&hid.has(selOp))selOp=null;for(const id of [...selOps])if(hid.has(id))selOps.delete(id)}
-function render(){if(!RFD++)RFC={};try{return render1()}finally{if(!--RFD)RFC=null}}
+function render(){if(FO&&!RFD)try{foSort()}catch(_){}if(!RFD++)RFC={};try{return render1()}finally{if(!--RFD){RFC=null;if(FO)try{foDraw()}catch(e){console.error(e)}}}}
 function render1(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();hintUpd();return r}
 /* v0.10.46 (Silvio 10/12): riga di istruzioni in basso: una frase corta che dice cosa puoi fare adesso, a ogni passo */
 function hintTxt(){if(SZSEL!=null&&tool==='sel'&&!CMD&&!EL&&!VO)return act&&act.k==='szmv'&&act.started?`spostata di ${fmt(r1(Math.abs(act.d||0)))} cm · ↶ = torna`:'Maniglia verde = sposti parallela · pallini = allunghi o giri · tocca ancora = apri';const t=hintTxt0(),p=tsHint();return p?(t?p+' · '+t:p):t}
@@ -7781,7 +7998,7 @@ dRoof:{s:'tetto falde timpano copertura pendenza sporto',p:['Inserisci › 🏠 
 dDoor:{s:'porta battente scorrevole doppia apertura P',p:['Inserisci › 🚪 Porta (o Finestra). Nella riga scegli il tipo e con ⌨ le misure.','Tocca il muro: la porta apre dal lato dove tocchi. ⇄ Verso e ⟜ Cerniera nella riga la girano.','Toccala: trascina = sposti lungo il muro; i pallini sugli stipiti cambiano la larghezza.','Tocca un pallino = rosso, quello stipite resta fermo. ⌨ = larghezza, altezza, davanzale e distanze.']},
 dWin:{s:'finestra portafinestra davanzale vasistas F',p:['Inserisci › 🪟 Finestra (tasto F). Nella riga scegli il tipo e con ⌨ larghezza, altezza e davanzale.','Tocca il muro dal lato giusto; ⇄ Verso e ⟜ Cerniera nella riga la girano.','Toccala: trascina = sposti lungo il muro, pallini sugli stipiti = larghezza, pallino rosso = stipite fermo; ⌨ = misure e distanze.']},
 dVano:{s:'vano apertura passaggio varco senza serramento V',p:['Inserisci › ▭ Vano libero (tasto V).','Tocca il muro: è un\'apertura senza serramento. Se è larga almeno metà del muro unisce i due locali (Proprietà › Unisce i locali).']},
-dArr:{s:'arredi mobili divano letto cucina bagno sanitari wc lavabo doccia vasca tavolo sedia armadio scrivania libreria auto pensile base forno frigorifero importa glb gltf obj modello salva come arredo calorifero caldaia',p:['Inserisci › 🪑 Arredi: la libreria si apre nella colonna di lavoro. Cerca per nome o scegli la categoria (★ Miei = quelli salvati da te).','Tocca un arredo, poi tocca nel disegno: vicino a un muro si appoggia al filo interno e si gira da solo (con Aggancio spento resta dove lo metti).','Toccalo: trascina = sposti, pallini agli angoli = misure, ⌨ = larghezza, profondità e altezza; Modifica › Ruota lo gira di 90°. Tocca di nuovo = Proprietà (nome, quota da terra, rotazione, ★ Salva nei miei).','Nel 3D ogni arredo è un modello a pezzi con i suoi materiali; i sanitari e la rubinetteria vanno nel computo come fornitura e posa.','📥 Importa (accanto alla ricerca): scegli un modello 3D GLB, glTF o OBJ (con il suo .mtl) scaricato dal web con licenza libera (CC0: Poly Haven, Kenney, Quaternius) o dal sito di un produttore; controlli unità, fronte e larghezza, poi lo posi. Resta in ★ Miei e si salva nel file del progetto.','Arredo tuo: disegna le parti come aree (per i volumi il Tipo Pilastro, con quota e altezza; il fronte è il lato in basso), selezionale e premi Altro › Salva come arredo. Le aree diventano un arredo in ★ Miei; ↶ Annulla le riporta.']},
+vFo:{s:'foglio ortogonale arredo arredi mobile costruisci viste fronte fianco alto pezzi smonta modifica nel foglio',p:['Vista › ⊞ Foglio ortogonale: si apre un foglio a parte, diviso in quattro: di fronte, di fianco (da sinistra), dall\'alto (il fronte è in basso) e 3D. Il progetto resta com\'è.','Disegna i pezzi con i comandi di sempre: aree, ■ Pilastro, cerchi, materiale e colore. Con ▭ Rettangolo puoi disegnarli anche di fronte o di fianco: tocca due angoli.','Di fronte e di fianco: tocca un pezzo per selezionarlo, trascinalo per spostarlo (anche su e giù), usa i pallini per le misure o tocca un numero per scriverlo. Tocca di nuovo per le Proprietà.','Salva come arredo: l\'arredo va in ★ Miei con il nome scritto in alto; i pezzi restano sul foglio per correggerlo. Nuovo svuota il foglio, ✕ torna al progetto.','Per cambiare un arredo già messo nel progetto: Proprietà › Modifica nel foglio. Le parti dritte diventano pezzi; le parti curve (sanitari, sfere, modelli importati) restano un blocco che sposti o misuri. Salvando, l\'arredo si aggiorna anche nel progetto.']},dArr:{s:'arredi mobili divano letto cucina bagno sanitari wc lavabo doccia vasca tavolo sedia armadio scrivania libreria auto pensile base forno frigorifero importa glb gltf obj modello salva come arredo calorifero caldaia',p:['Inserisci › 🪑 Arredi: la libreria si apre nella colonna di lavoro. Cerca per nome o scegli la categoria (★ Miei = quelli salvati da te).','Tocca un arredo, poi tocca nel disegno: vicino a un muro si appoggia al filo interno e si gira da solo (con Aggancio spento resta dove lo metti).','Toccalo: trascina = sposti, pallini agli angoli = misure, ⌨ = larghezza, profondità e altezza; Modifica › Ruota lo gira di 90°. Tocca di nuovo = Proprietà (nome, quota da terra, rotazione, ★ Salva nei miei).','Nel 3D ogni arredo è un modello a pezzi con i suoi materiali; i sanitari e la rubinetteria vanno nel computo come fornitura e posa.','📥 Importa (accanto alla ricerca): scegli un modello 3D GLB, glTF o OBJ (con il suo .mtl) scaricato dal web con licenza libera (CC0: Poly Haven, Kenney, Quaternius) o dal sito di un produttore; controlli unità, fronte e larghezza, poi lo posi. Resta in ★ Miei e si salva nel file del progetto.','Arredo tuo: disegna le parti come aree (per i volumi il Tipo Pilastro, con quota e altezza; il fronte è il lato in basso), selezionale e premi Altro › Salva come arredo. Le aree diventano un arredo in ★ Miei; ↶ Annulla le riporta.']},
 dGal:{s:'galleria serramenti misure pronte modelli salvati porte finestre',p:['Inserisci › ★ Galleria serramenti.','Tocca una voce: imposta tipo e misure e parte l\'inserimento sul muro.','Per salvare un tuo serramento: apri il suo pannello e premi ★ Salva in galleria.']},
 bSkLib:{s:'skin finiture materiali piastrelle pittura texture libreria',p:['Inserisci › 🎨 Skin e finiture.','Scegli o crea una finitura (pittura, piastrella con misure e fuga, foto).','Assegnala a un\'area o a una parete dal loro pannello.']},
 /* ---------- Quote ---------- */
@@ -9346,7 +9563,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.9.2',S,CI:calImgsFor(S),M3:m3Used()},null,1);
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.10',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -9809,7 +10026,7 @@ function pjMerge(I,CI){const cl=x=>JSON.parse(JSON.stringify(x)),A=k=>Array.isAr
   const add=(k,L)=>{if(!L.length)return;if(!Array.isArray(S[k]))S[k]=[];S[k].push(...L)};
   add('nodes',nodes.filter(n=>[...nm.values()].includes(n.id)));add('edges',E);add('ops',O);add('wa',W);add('areas',areas);add('dims',D);add('txts',txts);add('lights',lights);add('stairs',stairs);add('roofs',roofs);add('cals',cals);add('vims',vims);add('furn',furn);
   return{n:E.filter(e=>e.kind==='wall').length,fl:Array.isArray(I.floors)?I.floors.length:1}}
-async function loadPj(f){try{let d=JSON.parse(await f.text());if(!d.S&&Array.isArray(d.walls)){const r=scImport(d);d={S:r.S};setTimeout(()=>scReport(r.rep),300)}if(!d.S||!Array.isArray(d.S.nodes))throw 0;if(d.M3)try{m3In(d.M3)}catch(_){}
+async function loadPj(f){if(FO)foExit();try{let d=JSON.parse(await f.text());if(!d.S&&Array.isArray(d.walls)){const r=scImport(d);d={S:r.S};setTimeout(()=>scReport(r.rep),300)}if(!d.S||!Array.isArray(d.S.nodes))throw 0;if(d.M3)try{m3In(d.M3)}catch(_){}
   if(pjHas()){bkPut('prima di Apri file');pushUndo();const r=pjMerge(d.S,d.CI);if(!S.areas)S.areas=[];sel.clear();selA.clear();dirty3d=true;changed();fit();fit3d();const nmF=String(f.name||'file').replace(/\.json$/i,'');
     flash(`«${nmF}» aggiunto accanto al disegno (${r.n} muri)${r.fl>1?' · solo il piano che era attivo nel file':''} · ↶ Annulla lo toglie · per aprirlo da solo premi prima Nuovo`,6000);return 'merge'}
   pushUndo();S=d.S;if(d.CI)for(const[k,v]of Object.entries(d.CI))calPut(k,v);if(!S.areas)S.areas=[];sel.clear();selA.clear();changed();fit();fit3d();return true}catch(e){flash('File non valido: non è un progetto Solution CAD o SimplyCAD');return false}}
@@ -10140,7 +10357,7 @@ function tourStep(){const now=performance.now(),dt=Math.min(0.1,(now-TOUR.t)/100
   const rel=e=>{if(e.pointerId!==jid)return;jid=null;JV.x=JV.y=0;kn.style.transform=''};jy.addEventListener('pointerup',rel);jy.addEventListener('pointercancel',rel)}
 document.addEventListener('keyup',e=>KEYS.delete(e.key.toLowerCase()));
 function fit3d(){
-  if(!T)return;
+  if(!T)return;if(FO){fo3dFit();return}
   let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9,hm=2.7;
   for(const n of S.nodes){x0=Math.min(x0,n.x/100);z0=Math.min(z0,n.y/100);x1=Math.max(x1,n.x/100);z1=Math.max(z1,n.y/100)}
   for(const e of S.edges)if(e.kind==='wall')hm=Math.max(hm,e.h/100);
@@ -10158,7 +10375,7 @@ if(had&&S.edges.length)tool='sel';
 if(innerWidth<760&&!had)viewMode='plan';
 setTheme(dark);setView(viewMode);try{bcuInit()}catch(e){console.error(e)}
 requestAnimationFrame(()=>{fit();updBar()});
-init3d();
+init3d();try{foInit()}catch(e){console.error(e)}
 /* ===================== RILIEVO (schizzo + misure → pianta in scala) · algoritmi portati da SimplyCAD v34.17 ===================== */
 const SVD2R=Math.PI/180;
 let GPD=null;document.addEventListener('pointerdown',e=>{GPD=e.target},true);['mousedown','mouseup','click'].forEach(k=>document.addEventListener(k,e=>{if(e.isTrusted&&GPD&&GPD.tagName==='CANVAS'&&e.target!==GPD&&(k!=='mousedown'||e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents)){e.stopImmediatePropagation();e.preventDefault()}},true));
