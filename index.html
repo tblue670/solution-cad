@@ -599,7 +599,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.5.5</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.5.6</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1256,6 +1256,9 @@ const fmt=v=>(Math.round(v*10)/10).toString().replace('.',',');
 const haloC=()=>dark?'rgba(14,17,22,.9)':'rgba(255,255,255,.92)';
 let HALO=null;/* alone forzato (testi colorati): contrario del colore del testo */
 const haloFor=c=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c||'');if(!m)return haloC();const L=(0.299*parseInt(m[1],16)+0.587*parseInt(m[2],16)+0.114*parseInt(m[3],16))/255;return L>0.55?'rgba(20,22,26,.85)':'rgba(255,255,255,.92)'};
+function tagBg(){return dark&&!PRT?'rgba(28,32,38,.82)':'rgba(255,255,255,.84)'}
+/* v1.5.6 scritta su targhetta chiara (nomi di locali e aree) */
+function hTag(t,x,y){const w=g.measureText(t).width,al=g.textAlign,x0=al==='center'?x-w/2:al==='right'?x-w:x,fs=g.fillStyle;g.fillStyle=tagBg();g.fillRect(x0-4,y-8,w+8,16);g.fillStyle=fs;g.fillText(t,x,y)}
 function hText(t,x,y){g.save();g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle=HALO||haloC();g.strokeText(t,x,y);g.restore();g.fillText(t,x,y)}
 function hStroke(){g.save();g.strokeStyle=HALO||haloC();g.lineWidth=g.lineWidth+2.5;g.stroke();g.restore();g.stroke()}
 /* lettere A/B/C sui muri selezionati: dove va lo spessore rispetto alla linea disegnata */
@@ -1369,15 +1372,15 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   const wideOf=P2=>{let a=1e9,b=-1e9;for(const q of P2){const t=toS(q.x,q.y).x;a=Math.min(a,t);b=Math.max(b,t)}return b-a};
   const CSO=(()=>{const C=!PRT&&!(P&&P.snap)&&circSel();return C?toS(C.O.x,C.O.y):null})();
   RMLB=[];for(const rm of !S.nmOff?RM.filter(rmVis):[]){lyAl('e',rmRep(rm)||{kind:'wall'});const c=(q=>CSO&&Math.hypot(q.x-CSO.x,q.y-CSO.y)<30?{x:q.x,y:q.y+32}:q)(toS(rm.lx??rm.cx,rm.ly??rm.cy));g.textAlign='center';g.textBaseline='middle';if(wideOf(rm.net)<60)continue;
-    g.fillStyle=TH.roomTx;g.font='600 13px system-ui,sans-serif';{const w=Math.max(60,g.measureText(rm.name).width+16);RMLB.push({k:rmKey(rm),x:c.x-w/2,y:c.y-18,w,h:36})}if(RMDRAG&&RMDRAG===rmKey(rm)){g.save();g.strokeStyle='#3d8bd6';g.setLineDash([4,3]);g.strokeRect(c.x-RMLB[RMLB.length-1].w/2,c.y-18,RMLB[RMLB.length-1].w,36);g.restore()}hText(rm.name,c.x,c.y-8);
-    g.font='12px system-ui,sans-serif';hText(fm2(rm.area)+' m²',c.x,c.y+8)}
+    g.fillStyle=TH.roomTx;g.font='500 12.5px system-ui,sans-serif';{const w=Math.max(60,g.measureText(rm.name).width+16);RMLB.push({k:rmKey(rm),x:c.x-w/2,y:c.y-18,w,h:36})}if(RMDRAG&&RMDRAG===rmKey(rm)){g.save();g.strokeStyle='#3d8bd6';g.setLineDash([4,3]);g.strokeRect(c.x-RMLB[RMLB.length-1].w/2,c.y-18,RMLB[RMLB.length-1].w,36);g.restore()}
+    {const at=fm2(rm.area)+' m²',w1=g.measureText(rm.name).width;g.font='400 11px system-ui,sans-serif';const w2=g.measureText(at).width,tw=Math.max(w1,w2)+12,fs=g.fillStyle;g.fillStyle=tagBg();g.fillRect(c.x-tw/2,c.y-16,tw,32);g.fillStyle=fs;g.font='500 12.5px system-ui,sans-serif';g.fillText(rm.name,c.x,c.y-7);g.font='400 11px system-ui,sans-serif';g.fillText(at,c.x,c.y+8)}}
   // etichette aree
   {const cnt={},LBX=RMLB.map(b=>({x:b.x,y:b.y,w:b.w,h:b.h}));const lbHit=(x,y,w,h)=>LBX.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y);for(const a of S.nmOff?[]:AR){if(!lyV('a',a))continue;if(a.type==='sla'&&!selA.has(a.id))continue;lyAl('a',a);const P2=areaPoly(a,RM);let cx=0,cy=0;const A2=shoe(P2);
     if(Math.abs(A2)>1){for(let k=0;k<P2.length;k++){const p=P2[k],q=P2[(k+1)%P2.length],f=p.x*q.y-q.x*p.y;cx+=(p.x+q.x)*f;cy+=(p.y+q.y)*f}cx/=6*A2;cy/=6*A2}
     const key=a.link?a.link.join(','):'a'+a.id;const k=cnt[key]=(cnt[key]||0)+1;
     let c=toS(cx,cy);const off=a.link?14+k*16:(k-1)*16;if(a.link){const rl=RM.find(r=>rmKey(r)===key);if(rl)c=toS(rl.lx??rl.cx,rl.ly??rl.cy)}
-    g.textAlign='center';g.textBaseline='middle';g.font=(selA.has(a.id)?'700 ':'')+'12px system-ui,sans-serif';g.fillStyle=selA.has(a.id)?'#c2410c':TH.roomTx;
-    const lt=`${isHole(a)?'− Foro ('+ATY[a.type]+', '+HDM[a.dm||'self']+')':AIC[a.type]+' '+ATY[a.type]}${a.link?'':' · '+aName(a)}${finOf(a)&&a.type!=='lib'?' · '+finOf(a):a.type==='lib'?' · '+finOf(a):''}${a.link?'':' · '+fm2(Math.abs(A2)/10000)+' m²'}`;const tw=g.measureText(lt).width;if(tw+8<=wideOf(P2)){let y=c.y+off;if(!a.link){for(const d of [0,16,-16,32,-32,48,-48,64,-64]){const yy=c.y+off+d,w=toW(c.x,yy);if(!pip(w.x,w.y,P2))continue;if(!lbHit(c.x-tw/2-4,yy-8,tw+8,16)){y=yy;break}}}LBX.push({x:c.x-tw/2-4,y:y-8,w:tw+8,h:16});hText(lt,c.x,y)}}}
+    g.textAlign='center';g.textBaseline='middle';g.font=(selA.has(a.id)?'600 ':'400 ')+'11.5px system-ui,sans-serif';g.fillStyle=selA.has(a.id)?'#c2410c':TH.roomTx;
+    const lt=`${isHole(a)?'− Foro ('+ATY[a.type]+', '+HDM[a.dm||'self']+')':AIC[a.type]+' '+ATY[a.type]}${a.link?'':' · '+aName(a)}${finOf(a)&&a.type!=='lib'?' · '+finOf(a):a.type==='lib'?' · '+finOf(a):''}${a.link?'':' · '+fm2(Math.abs(A2)/10000)+' m²'}`;const tw=g.measureText(lt).width;if(tw+8<=wideOf(P2)){let y=c.y+off;if(!a.link){for(const d of [0,16,-16,32,-32,48,-48,64,-64]){const yy=c.y+off+d,w=toW(c.x,yy);if(!pip(w.x,w.y,P2))continue;if(!lbHit(c.x-tw/2-4,yy-8,tw+8,16)){y=yy;break}}}LBX.push({x:c.x-tw/2-4,y:y-8,w:tw+8,h:16});hTag(lt,c.x,y)}}}
   lyRst();drawOps();lyRst();
   for(const h of (S.areas||[]).filter(isHole)){const[r0,r1]=holeRange(h);if(!(r0<100&&r1>100)||!lyV('a',h))continue;lyAl('a',h);const p=areaPoly(h,RM).map(q=>toS(q.x,q.y));if(p.length<3)continue; /* foro che passa il piano di taglio: buca anche i muri in pianta */
     g.save();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fillStyle=dark?'#14181d':'#fbfcfd';g.fill();g.clip();g.strokeStyle='rgba(208,48,48,.55)';g.lineWidth=1;
@@ -5970,6 +5973,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.5.6','19/12',[['Nomi di locali e aree più fini, su una targhetta chiara: si leggono anche sui pavimenti scuri','T']]],
  ['1.5.5','19/12',[['Impostazioni più ordinate: la posizione dei comandi si sceglie solo in «Barra degli strumenti»','▭']]],
  ['1.5.4','19/12',[['Impostazioni › Finestre: «Agganciate al lato» oppure «Mobili» (pannelli e tastierino dove li sposti tu)','▯']]],
  ['1.5.3','19/12',[['Chiudendo le Proprietà si chiude anche il tastierino aperto da una loro casella','⌨']]],
@@ -8648,7 +8652,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.5.5',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.5.6',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
