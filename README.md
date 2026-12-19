@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.4.6 (19/12/2026): nelle caselle dei pannelli si scrive con la tastiera del tablet, poi Conferma (niente tastierino con OK in mezzo).
 - v1.4.5 (19/12/2026): porte e finestre, Altro › Taglia e poi tocco sul muro dove incollarle (con tutte le misure).
 - v1.4.4 (19/12/2026): con il pallino rosso l'altro estremo si tira a mano (lunghezza e angolo), anche con la bolla aperta.
 - v1.4.3 (19/12/2026): prospetto, tocco nel locale dall'altra parte gira la faccia; pallino rosso anche a bolla chiusa; Parallela trascinata con copia completa (porte, finestre, rivestimenti, nicchie).
