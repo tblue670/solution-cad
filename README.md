@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.5.5 (19/12/2026): tolta Impostazioni › Comandi (doppione di Barra degli strumenti).
 - v1.5.4 (19/12/2026): Impostazioni › Finestre: Agganciate al lato / Mobili.
 - v1.5.3 (19/12/2026): chiudendo le Proprietà si chiude anche il tastierino aperto da una loro casella.
 - v1.5.2 (19/12/2026): Proprietà, casella in modifica col tastierino con bordo blu.
