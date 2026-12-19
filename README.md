@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.4.12 (19/12/2026): barre a sinistra o a destra in colonna anche con Mano destra.
 - v1.4.11 (19/12/2026): nomi in Impostazioni: Barra degli strumenti e Barra di stato.
 - v1.4.10 (19/12/2026): Impostazioni › Riga nera e Riga grigia separate: in basso, in alto, a sinistra o a destra.
 - v1.4.9 (19/12/2026): Impostazioni › Riga grigia: in basso oppure in alto sotto il menu (il tastierino si apre lì sotto).

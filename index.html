@@ -437,11 +437,11 @@ body.sv #sb .sp{display:none}
 body.sv #sb .b{max-width:58px;overflow:hidden;text-overflow:ellipsis;height:auto!important;min-height:30px}
 body.sv #sb #sbK{flex-direction:column;height:auto;padding:4px 2px}
 </style><style>
-body.hand-r:not(.cp-r) #bot{flex-direction:row-reverse}
-body.hand-r:not(.cp-r) #bot>.grp{flex-direction:row-reverse}
-body.hand-r:not(.cp-r) #bot #gFix{border-right:0;padding-right:0;margin-right:0;border-left:2px solid #56606d;padding-left:3px;margin-left:2px}
-body.hand-r:not(.cp-r) #sb{flex-direction:row-reverse}
-body.hand-r:not(.cp-r) #sb #sbAid{margin-left:0;padding-left:0;border-left:0;margin-right:6px;padding-right:6px;border-right:1px solid #444a53}
+body.hand-r:not(.cp-r):not(.bv) #bot{flex-direction:row-reverse}
+body.hand-r:not(.cp-r):not(.bv) #bot>.grp{flex-direction:row-reverse}
+body.hand-r:not(.cp-r):not(.bv) #bot #gFix{border-right:0;padding-right:0;margin-right:0;border-left:2px solid #56606d;padding-left:3px;margin-left:2px}
+body.hand-r:not(.cp-r):not(.sv) #sb{flex-direction:row-reverse}
+body.hand-r:not(.cp-r):not(.sv) #sb #sbAid{margin-left:0;padding-left:0;border-left:0;margin-right:6px;padding-right:6px;border-right:1px solid #444a53}
 body.hand-r #bsh .sh-r,body.hand-r #bshG{justify-content:flex-end}
 </style><style>
 #sb{position:fixed;left:0;right:0;bottom:60px;height:34px;background:#24282e;border-top:1px solid #1b1e23;display:flex;align-items:center;gap:4px;padding:0 8px;z-index:9;color:#aeb5bf;font-size:12px;white-space:nowrap;overflow:hidden}
@@ -567,7 +567,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.11</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.12</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -5938,6 +5938,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.4.12','19/12',[['Barre a sinistra o a destra: ora i comandi stanno in colonna anche con Mano destra','▭']]],
  ['1.4.11','19/12',[['Impostazioni: «Barra degli strumenti» (Disegna, Seleziona, Annulla…) e «Barra di stato» (misure, piano, livelli, aiuti): ognuna in basso, in alto, a sinistra o a destra','▭']]],
  ['1.4.10','19/12',[['Impostazioni: barra degli strumenti e barra di stato, ognuna in basso, in alto, a sinistra o a destra. Tastierino e pannelli si aprono accanto alle righe','▭']]],
  ['1.4.9','19/12',[['Impostazioni › Riga grigia: in basso oppure in alto sotto il menu. In alto il tastierino si apre lì vicino, sotto la riga','▭']]],
@@ -8579,7 +8580,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.11',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.12',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
