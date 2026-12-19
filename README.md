@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.4.4 (19/12/2026): con il pallino rosso l'altro estremo si tira a mano (lunghezza e angolo), anche con la bolla aperta.
 - v1.4.3 (19/12/2026): prospetto, tocco nel locale dall'altra parte gira la faccia; pallino rosso anche a bolla chiusa; Parallela trascinata con copia completa (porte, finestre, rivestimenti, nicchie).
 - v1.4.2 (19/12/2026): prospetto, area appoggiata al bordo di una parete storta: niente più «Non entra nella parete» con misure giuste.
 - v1.4.1 (19/12/2026): lunghezza e angolo accanto al pallino del muro mentre lo tiri (angolo dal muro attaccato, scatto 90°/45°/15° con Angolo acceso), bolla aggiornata in tempo reale; maniglia tra pianta e 3D; ⛶ 3D a tutto schermo.

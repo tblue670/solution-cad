@@ -536,7 +536,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -4884,8 +4884,8 @@ function cvMove(ev){
       if(last.lenFree&&sel.size===1){const e=edgeById([...sel][0]);if(e&&(e.a===act.id||e.b===act.id)){const end=e.a===act.id?'a':'b';if(detachEnd(e,end)){act.id=e[end];act.det=1}}}}
     setCursor(sx,sy,act.touch,act.id,true);const n=NM()[act.id];
     {const F=compFor(act.id);if(F){if(!act.comp){const N0=NM();act.comp={f:F.f,L:Math.hypot(N0[act.id].x-N0[F.f].x,N0[act.id].y-N0[F.f].y),a0:Math.atan2(N0[act.id].y-N0[F.f].y,N0[act.id].x-N0[F.f].x)*180/Math.PI}}
-      const N0=NM(),q=N0[act.comp.f];let an=Math.atan2(cursor.y-q.y,cursor.x-q.x)*180/Math.PI;an=compSnap(an);act.comp.an=an;
-      n.x=r1(q.x+Math.cos(an*Math.PI/180)*act.comp.L);n.y=r1(q.y+Math.sin(an*Math.PI/180)*act.comp.L);cursor=null;ndLive(act);dirty3d=true;render();return}}
+      const N0=NM(),q=N0[act.comp.f];let an=Math.atan2(cursor.y-q.y,cursor.x-q.x)*180/Math.PI;an=compSnap(an);act.comp.an=an;const Lc=Math.max(1,Math.round(Math.hypot(cursor.x-q.x,cursor.y-q.y)));/* v1.4.4 (Silvio): si tira anche a mano, non solo ruota */
+      n.x=r1(q.x+Math.cos(an*Math.PI/180)*Lc);n.y=r1(q.y+Math.sin(an*Math.PI/180)*Lc);cursor=null;ndLive(act);dirty3d=true;render();return}}
     {const R=cursor.type==='node'?null:ndRef(act.id);if(R){const q=ndSnap(R,cursor);cursor.x=r1(q.x);cursor.y=r1(q.y)}}
     n.x=cursor.x;n.y=cursor.y;ndLive(act);dirty3d=true;render();
   }
@@ -4949,7 +4949,7 @@ function endPtr(ev,cancel){
   else if(a.k==='qful'){qFulTap(a.i)}
   else if(a.k==='qdrag'){if(a.started){changed();flash('Linea di quota spostata')}else tapSelect(a.sx,a.sy,a.touch,false)}
   else if(a.k==='node'){
-    if(a.started&&a.comp){cursor=null;changed();flash('Ruotato di '+fmt(r1(Math.abs(((a.comp.an-(a.comp.a0??a.comp.an))+540)%360-180)))+'° attorno al pallino rosso');kpEditRef()}
+    if(a.started&&a.comp){cursor=null;changed();kpEditRef()}
     else if(a.started){if(cursor.type==='node'&&cursor.id!==a.id)mergeNodes(cursor.id,a.id);
       else if(cursor.type==='edge'){const e=edgeById(cursor.id);if(e){const nid=splitEdge(e,cursor.x,cursor.y);mergeNodes(nid,a.id)}}
       else{try{autoJoin([a.id])}catch(err){}}
@@ -5886,6 +5886,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.4.4','19/12',[['Pallino rosso: trascinando l\'altro estremo il muro si allunga, si accorcia e gira a mano (prima girava soltanto)','⌨']]],
  ['1.4.3','19/12',[['Prospetto: nella piantina basta toccare il locale dall\'altra parte del muro per girare sulla sua faccia','⌨'],['Pallino rosso (resta fermo): si mette toccando l\'estremo del muro selezionato anche a bolla chiusa e resta quando apri la bolla; il dito che trema non lo sposta più','⌨'],['Parallela: tocchi il muro, trascini e la copia segue il dito con la distanza scritta; ⌨ corregge la copia appena messa. Copia anche porte, finestre, rivestimenti, nicchie e fori','⌨']]],
  ['1.4.2','19/12',[['Prospetto: un\'area appoggiata al bordo di una parete storta non dà più «Non entra nella parete» quando le misure sono giuste','⌨']]],
  ['1.4.1','19/12',[['3D: nuovo pulsante ⛶ = 3D a tutto schermo, ritoccato torna a pianta + 3D (⤢ resta Inquadra, come nella riga in basso)','⛶'],['Pianta + 3D: la maniglia fra le due finestre si trascina per allargare l\'una o l\'altra (su e giù col tablet in verticale, destra e sinistra in orizzontale)','◫'],['Tirando il pallino di un muro vedi lunghezza e angolo accanto al pallino, e la bolla aperta si aggiorna mentre muovi. L\'angolo si misura dal muro attaccato all\'altro estremo (90° = a squadra, in blu); con Angolo 90°/45°/15° acceso scatta su quei valori rispetto a quel muro','⊾']]],
@@ -6450,7 +6451,7 @@ function render1(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun
 function hintTxt(){if(SZSEL!=null&&tool==='sel'&&!CMD&&!EL&&!VO)return act&&act.k==='szmv'&&act.started?`spostata di ${fmt(r1(Math.abs(act.d||0)))} cm · ↶ = torna`:'Maniglia verde = sposti parallela · pallini = allunghi o giri · tocca ancora = apri';const t=hintTxt0(),p=tsHint();return p?(t?p+' · '+t:p):t}
 function hintTxt0(){try{
   if(VO)return null;if(CMD)return CMDH?CMDH.t:null;
-  if(act&&act.k==='node'&&act.comp)return 'Il muro gira attorno al pallino rosso e tiene la lunghezza · stacca il dito per finire';
+  if(act&&act.k==='node'&&act.comp)return 'Il pallino rosso resta fermo: tira o gira l\'altro estremo · stacca il dito per finire';
   if(act&&act.k==='node'&&act.started)return 'Porta il pallino dove vuoi · su un altro pallino si attacca';
   if(PMV)return 'Tocca nel vuoto = confermi · ↶ = annulli · ⌨ = cm esatti';
   if(EL){if(EL.tool!=='sel')return null;if(EMV&&EMV.pushed)return 'Tocca nel vuoto = confermi · ↶ = annulli · ⌨ = cm esatti';
@@ -6467,7 +6468,7 @@ function hintTxt0(){try{
   if(sel.size===1){const e=edgeById([...sel][0]);if(!e)return null;if(!PMV&&!(KP&&KP.tab==='s')&&freeEnds(e).length)return 'Anello arancione = estremo staccato · trascina il pallino sull\'altro per attaccarlo';
     if(KP&&KP.mode==='edit'&&editId===e.id){
       if(KP.tab==='s')return 'Trascina o scrivi la distanza · tocca nel vuoto = confermi';
-      if(FULC&&FULC.e===e.id&&(FULC.a||FULC.b))return 'Pallino rosso = resta fermo · trascina l\'altro = ruoti · ritocca = togli';
+      if(FULC&&FULC.e===e.id&&(FULC.a||FULC.b))return 'Pallino rosso = resta fermo · trascina l\'altro = tiri o giri · ritocca = togli';
       return last.lenFree?'⛓ acceso: si stacca e lavora da solo · tocca un pallino = fulcro':'Trascina = sposti · tocca un pallino = fulcro'+(e.kind==='wall'?' · tocca L1, Asse o L2 = lato da misurare':' (senza = resta fermo il centro)')}
     if(!KP)return 'Trascina = sposti · pallini = deformi · ⌨ = misure · ☰ = proprietà';
     return e.kind==='wall'?'Trascina = sposti · pallini = deformi · ⌨ = misure esatte':'Trascina = sposti · pallini = deformi · ⌨ = lunghezza'}
@@ -8494,7 +8495,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.3',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.4',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
