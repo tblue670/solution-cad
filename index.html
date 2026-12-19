@@ -627,13 +627,24 @@ body.wc-on #panel:not(.cmp),body.wc-on #lib,body.wc-on.wc-k #kp,body.wc-on #mSet
 #panel .ft .b{min-height:36px}
 body.wc-on #mSet .wcHd{padding:4px 4px 4px 10px}
 </style>
+<style>/* v1.7.1 scambia le finestre divise */
+body.spl-sw #main{flex-direction:row-reverse}
+@media (orientation:portrait){body.spl-sw #main{flex-direction:column-reverse}}
+#splSw{position:absolute;left:78%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid var(--bd);background:var(--surf);color:var(--ink);font-size:17px;line-height:1;padding:0;z-index:7;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer;touch-action:manipulation}
+@media (orientation:landscape){#splSw{left:50%;top:78%}}
+#emini:not(.dock) #mSw{display:none}
+#elev.dockL.esw #ewrap{left:0;right:36%}
+#elev.dockL.esw #emini.dock{left:auto!important;right:0!important;border-width:0 0 1px 1px}
+#elev.dockT.esw #ewrap{top:0;bottom:36%}
+#elev.dockT.esw #emini.dock{top:auto!important;bottom:0!important;border-width:1px 0 0 0}
+</style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </head>
 <body>
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.7</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.7.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -659,14 +670,14 @@ body.wc-on #mSet .wcHd{padding:4px 4px 4px 10px}
 <div id="lt"></div>
 <div id="main">
   <div id="plan"><canvas id="cv"></canvas><div id="pfab"><button id="pfKp" title="Misura dello spostamento">⌨</button></div><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div><div id="lstrip"></div></div>
-  <div id="spl" title="Trascina per cambiare le dimensioni di pianta e 3D"><i></i></div>
+  <div id="spl" title="Trascina per cambiare le dimensioni di pianta e 3D"><i></i><button id="splSw" title="Scambia di posto le due finestre">⇅</button></div>
   <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3max" title="3D a tutto schermo · ritocca per tornare a pianta + 3D">⛶</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
 <div id="elB"><button class="b" id="elBk">◀ Torna al prospetto</button><button class="b" id="elBx" title="Non tornare">✕</button></div>
 <div id="elev"><div id="ewrap"><canvas id="ecv"></canvas><div id="efab"><button id="efKp" title="Misure">⌨</button><button class="u" id="efUp" title="Annulla ultimo punto">↶</button></div><div id="etnav"><button class="b" id="ePrev" title="Parete precedente">◀</button><div id="etitle"></div><button class="b" id="eNext" title="Parete successiva">▶</button></div><div class="etools"><button class="b" id="eSh" title="Metti il prospetto nella tavola di stampa">➕ Tavola</button><button class="b" id="eFit" title="Adatta">⤢</button><button class="b" id="eX" title="Chiudi il prospetto">✕</button></div></div>
-  <div id="emini" class="win"><div class="mh" id="emHd"><span>Pianta</span><button id="mBig" title="Ingrandisci">⤢</button><button id="mFitB" title="Inquadra pianta e prospetto">⤢</button><button id="mDock" title="Affianca al prospetto">◫</button><button id="mXE" title="Chiudi il prospetto e torna alla pianta">✕</button><button id="mIcon" title="Chiudi (resta l'icona per riaprirla)">✕</button></div><canvas id="mcv"></canvas></div></div>
+  <div id="emini" class="win"><div class="mh" id="emHd"><span>Pianta</span><button id="mBig" title="Ingrandisci">⤢</button><button id="mFitB" title="Inquadra pianta e prospetto">⤢</button><button id="mSw" title="Scambia di posto pianta e prospetto">⇄</button><button id="mDock" title="Affianca al prospetto">◫</button><button id="mXE" title="Chiudi il prospetto e torna alla pianta">✕</button><button id="mIcon" title="Chiudi (resta l'icona per riaprirla)">✕</button></div><canvas id="mcv"></canvas></div></div>
 
 <div id="bot">
   <button class="ar arl" id="botArL" title="Torna indietro">‹</button>
@@ -4294,7 +4305,7 @@ function elStash(why){if(!EL)return;ELB={eid:EL.eid,side:EL.side,sel:EL.sel,ev:{
 function elBack(){const b=ELB;ELB=null;showElB();if(!b)return;if(TOUR){TOUR.prev=b.view;const t=TOUR;endTour()}if(viewMode!==b.view)setView(b.view);openElev(b.eid,b.side);if(EL){if(b.sel!=null&&(S.wa||[]).some(w=>w.id===b.sel))EL.sel=b.sel;Object.assign(EV,b.ev);renderElev();updBar()}}
 function closeElev(){if(!EL)return;if(EMV)emvEnd(true);if(KP)kpClose();if(P&&P.mode==='wa')closePanel(true);EL=null;eact=null;ecur=null;$('elev').style.display='none';updBar();render();resize3d();if(SZRET!=null){const id=SZRET;SZRET=null;if(szList().some(x=>x.id===id))setTimeout(()=>szOpen(id),0)}}
 function layoutElev(fitToo){if(!EL)return;const el=$('elev'),mn=$('emini'),m=last.mini||(last.mini={st:'win'}),land=innerWidth>=innerHeight;
-  el.classList.toggle('dockL',m.st==='dock'&&land);el.classList.toggle('dockT',m.st==='dock'&&!land);mn.className=m.st;el.classList.toggle('emDock',m.st==='dock');
+  el.classList.toggle('dockL',m.st==='dock'&&land);el.classList.toggle('dockT',m.st==='dock'&&!land);mn.className=m.st;el.classList.toggle('emDock',m.st==='dock');el.classList.toggle('esw',m.st==='dock'&&!!m.sw);{const b=$('mSw');if(b){b.textContent=land?'⇄':'⇅';if(!b._b){b._b=1;b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();const mm=last.mini||(last.mini={st:'win'});mm.sw=!mm.sw;save();layoutElev(true)}}}}
   if(m.st!=='dock'&&m.x!=null){mn.style.left=m.x+'px';mn.style.top=m.y+'px'}else{mn.style.left='';mn.style.top=''}
   $('mBig').classList.toggle('on',m.st==='big');$('mDock').classList.toggle('on',m.st==='dock');$('mIcon').textContent=m.st==='icon'?'▢':'✕';
   if(fitToo)elFit();renderElev();requestAnimationFrame(()=>{if(fitToo)elFit();renderElev()})}
@@ -6021,6 +6032,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.7.1','19/12',[['Finestre divise: il pulsante ⇅ sulla maniglia scambia di posto pianta e 3D; nel prospetto ⇄ scambia la piantina affiancata','⇅']]],
  ['1.7','19/12',[['Interfaccia più compatta: barre più basse, colonna più stretta, tastierino più piccolo: più spazio per il disegno','▭'],['Proprietà più corte: tipo e materiali su una riga, la tavolozza dei colori si apre solo con «Suo»','☰']]],
  ['1.6','19/12',[['Sposta e Copia sono comandi: selezioni, tocchi Sposta o Copia e scrivi distanza e angolo (e il numero di copie)','✥'],['Il tastierino ⌨ serve solo alle misure dell\'oggetto: niente più linguette','⌨']]],
  ['1.5.6','19/12',[['Nomi di locali e aree più fini, su una targhetta chiara: si leggono anche sui pavimenti scuri','T']]],
@@ -8702,7 +8714,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.7',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.7.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -9313,11 +9325,12 @@ async function init3d(){
 const splPort=()=>matchMedia('(orientation:portrait)').matches;
 function b3maxUpd(){const b=$('b3max');if(b){b.classList.toggle('on',viewMode==='3d');b.title=viewMode==='3d'?'Torna a pianta + 3D':'3D a tutto schermo'}}
 setTimeout(()=>{const b=$('b3max');if(b)b.onclick=()=>{setView(viewMode==='3d'?'split':'3d')};b3maxUpd()},0);
-function splApply(){b3maxUpd();const sp=$('spl');if(!sp)return;const on=viewMode==='split'&&$('plan').style.display!=='none'&&$('v3').style.display!=='none';sp.style.display=on?'block':'none';
+function splApply(){b3maxUpd();const sp=$('spl');if(!sp)return;const on=viewMode==='split'&&$('plan').style.display!=='none'&&$('v3').style.display!=='none';sp.style.display=on?'block':'none';document.body.classList.toggle('spl-sw',on&&!!last.splSw);{const b=$('splSw');if(b)b.textContent=splPort()?'⇅':'⇄'}
   const f=splPort()?last.splV:last.splH;$('plan').style.flex=on&&f?`0 0 calc(${(f*100).toFixed(2)}% - 7px)`:'';$('v3').style.borderTop=on?'0':'';$('v3').style.borderLeft=on?'0':''}
 (()=>{const sp=$('spl');if(!sp)return;let drg=null,raf=0;
+  {const b=$('splSw');if(b){b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();last.splSw=!last.splSw;save();splApply();requestAnimationFrame(()=>{render();resize3d()})}}}
   sp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();sp.setPointerCapture(e.pointerId);drg={id:e.pointerId};sp.classList.add('on')});
-  sp.addEventListener('pointermove',e=>{if(!drg)return;const r=$('main').getBoundingClientRect(),pt=splPort();let f=pt?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;f=Math.max(.15,Math.min(.85,f));if(pt)last.splV=f;else last.splH=f;splApply();if(!raf)raf=requestAnimationFrame(()=>{raf=0;render();resize3d()})});
+  sp.addEventListener('pointermove',e=>{if(!drg)return;const r=$('main').getBoundingClientRect(),pt=splPort();let f=pt?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;if(last.splSw)f=1-f;f=Math.max(.15,Math.min(.85,f));if(pt)last.splV=f;else last.splH=f;splApply();if(!raf)raf=requestAnimationFrame(()=>{raf=0;render();resize3d()})});
   const end=()=>{if(!drg)return;drg=null;sp.classList.remove('on');save();render();resize3d()};sp.addEventListener('pointerup',end);sp.addEventListener('pointercancel',end);
   sp.addEventListener('dblclick',()=>{if(splPort())delete last.splV;else delete last.splH;save();splApply();render();resize3d()});
   addEventListener('resize',()=>{splApply()});setTimeout(splApply,0)})();
