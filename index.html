@@ -536,7 +536,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -4394,7 +4394,7 @@ function kpRectVals(f){if(!KP)return null;const c=KP.cmp||{a:0,b:f.L},F={};for(c
   const TOL=1.01,cl=(v,lo,hi)=>v<lo&&v>=lo-TOL?lo:v>hi&&v<=hi+TOL?hi:v;KP.why=null;
   if(u0<c.a-0.01||u1>c.b+0.01){const need=r1(u1-u0),room=r1(c.b-c.a)-(F.Sinistra||0)-(F.Destra||0);u0=cl(u0,c.a,c.b);u1=cl(u1,c.a,c.b);if(u0<c.a-0.01||u1>c.b+0.01)KP.why=`Non entra in larghezza: spazio ${fmt(r1(room))} cm, chiesti ${fmt(need)} (${fmt(r1(need-room))} cm in più)`}
   if(v0<-0.01||v1>f.H+0.01){const need=r1(v1-v0),room=r1(f.H)-(F.Terra||0)-(F.Soffitto||0);v0=cl(v0,0,f.H);v1=cl(v1,0,f.H);if(v0<-0.01||v1>f.H+0.01)KP.why=`Non entra in altezza: parete alta ${fmt(r1(f.H))} cm, ${fmt(r1(room))} libera, chiesti ${fmt(need)}`}
-  const R={u0:r1(u0),u1:r1(u1),v0:r1(v0),v1:r1(v1)};
+  const cz=(v,lo,hi)=>Math.max(lo,Math.min(hi,v)),R={u0:cz(r1(u0),c.a,c.b),u1:cz(r1(u1),c.a,c.b),v0:cz(r1(v0),0,f.H),v1:cz(r1(v1),0,f.H)}; /* v1.4.2: il decimo arrotondato non deve uscire dal bordo (zona lunga 401,18: 401,2 veniva rifiutato) */
   return(R.u1-R.u0>=1&&R.v1-R.v0>=1&&R.u0>=c.a-0.01&&R.v0>=-0.01&&R.u1<=c.b+0.01&&R.v1<=f.H+0.01)?R:null}
 /* v0.10.9.14 · come SimplyCAD moveSide: il lato i si sposta parallelo a sé stesso di dist (lungo la sua normale sinistra); i lati vicini si allungano o si accorciano */
 function moveSideXY(P0,i,dist){const P=P0.map(q=>({...q})),n=P.length,j=(i+1)%n,a=P[i],c=P[j],L=Math.hypot(c.x-a.x,c.y-a.y);if(L<1e-6)return P;
@@ -5870,6 +5870,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.4.2','19/12',[['Prospetto: un\'area appoggiata al bordo di una parete storta non dà più «Non entra nella parete» quando le misure sono giuste','⌨']]],
  ['1.4.1','19/12',[['3D: nuovo pulsante ⛶ = 3D a tutto schermo, ritoccato torna a pianta + 3D (⤢ resta Inquadra, come nella riga in basso)','⛶'],['Pianta + 3D: la maniglia fra le due finestre si trascina per allargare l\'una o l\'altra (su e giù col tablet in verticale, destra e sinistra in orizzontale)','◫'],['Tirando il pallino di un muro vedi lunghezza e angolo accanto al pallino, e la bolla aperta si aggiorna mentre muovi. L\'angolo si misura dal muro attaccato all\'altro estremo (90° = a squadra, in blu); con Angolo 90°/45°/15° acceso scatta su quei valori rispetto a quel muro','⊾']]],
  ['1.4','19/12',[['Mentre disegni, in basso: Muro, Linea, Area con un tocco (spessore e tipo dell\'ultima volta); Altro apre la scheda completa (Traccia, Scavo, Muri e pavimento…). Le forme aperte, come una tettoia a 3 muri, restano possibili','✎'],['Cerchio più semplice: una sola misura, il diametro Ø. Pallino al centro = sposta, pallino sul bordo = allarga o stringe. Pilastro tondo con Ø e altezza nella stessa riga, cilindro liscio in 3D','cer']]],
  ['1.3','19/12',[['File › Importa pianta › DXF: le linee del DXF sul livello Calco, scelta per layer, unità lette dal file (mm, cm, m), poi Riconosci muri','dxf']]],
@@ -8476,7 +8477,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.1',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.2',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
