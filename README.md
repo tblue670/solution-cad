@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.5.1 (19/12/2026): tastierino e Proprietà nella barra degli strumenti chiari come le altre icone.
 - v1.5 (19/12/2026): colonna di lavoro dal lato della mano (Proprietà, Livelli, schede, Verifiche, Impostazioni e tastierino nello stesso posto); ⌨ e ☰ nella barra degli strumenti; Impostazioni › Finestre per tornare come prima.
 - v1.4.14 (19/12/2026): barra degli strumenti laterale più stretta (50 px).
 - v1.4.13 (19/12/2026): barra di stato solo in basso o in alto, mai a specchio; barra degli strumenti in 4 posizioni.

@@ -455,7 +455,8 @@ body.wc-on #mSet .wcHd{display:flex;align-items:center;justify-content:space-bet
 body.wc-on #mSet .wcHd .x{min-width:36px;min-height:34px}
 
 #gKP{display:flex;gap:1px;padding-right:3px;margin-right:2px;border-right:2px solid #56606d}
-#bot #gKP .sbFx{min-width:46px;height:44px;font-size:19px;color:inherit;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:2px}
+#bot #gKP .sbFx{min-width:46px;height:44px;font-size:19px;color:var(--barInk);border-radius:6px;display:flex;align-items:center;justify-content:center;gap:2px}
+#bot #gKP .sbFx.dis{opacity:.45}
 #bot #gKP .sbFx.on{box-shadow:inset 0 -3px 0 #3d8bd6;color:#3d8bd6}
 #bot #gKP #sbK b{font-size:11px;margin-left:2px}
 body.bv #bot #gKP{flex-direction:column;border-right:0;padding-right:0;margin-right:0;border-bottom:2px solid #56606d;padding-bottom:4px;margin-bottom:4px}
@@ -595,7 +596,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.5</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.5.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -5966,6 +5967,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.5.1','19/12',[['Tastierino e Proprietà nella barra degli strumenti chiari come le altre icone','⌨']]],
  ['1.5','19/12',[['Colonna di lavoro: Proprietà, Livelli, scheda del locale, Verifiche e Impostazioni si aprono tutti nello stesso posto, dal lato della mano, alti quanto lo schermo','▯'],['Il tastierino sta in fondo alla stessa colonna, anche quando tocchi una casella delle Proprietà: niente più salti da un lato all\'altro','⌨'],['Computo e Preventivo a pagina intera. Impostazioni › Finestre: «Libere» rimette tutto come prima','▭'],['Proprietà del muro più corte: il disegno dei muri (pieni, doppia linea…) vale per tutti e resta in Vista › Aspetto','☰']]],
  ['1.4.14','19/12',[['Barra degli strumenti a sinistra o a destra più stretta (50 px invece di 64)','▭']]],
  ['1.4.13','19/12',[['Barra di stato: solo in basso o in alto, sempre nello stesso ordine anche con Mano destra. La barra degli strumenti resta in 4 posizioni e segue la mano','▭']]],
@@ -8639,7 +8641,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.5',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.5.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
