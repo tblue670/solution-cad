@@ -183,7 +183,7 @@ input[type=range]{width:100%}
 .qe .qd{flex:1 1 auto}.qe .qn{margin-left:auto;white-space:nowrap;text-align:right;min-width:88px}
 .qe.off .qn,.qe.off .qd{opacity:.45}.qe.tot{border-top:2px solid currentColor;font-weight:700}
 .qe .seg.in{display:inline-flex;gap:2px;margin:0}#panel .qe .seg.in .b,#panel .qe .b.qs{min-width:36px;padding:2px 6px;min-height:34px;white-space:nowrap}
-#fab,#efab{position:absolute;display:none;gap:6px;z-index:5}#pfab{position:fixed;display:none;z-index:30}#pfab button{width:52px;height:52px;border-radius:50%;border:2px solid #0f9d58;background:var(--surf);color:#0f9d58;font-size:22px;box-shadow:0 3px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}#bAMv{display:none!important}
+#fab,#efab{position:absolute;display:none;gap:6px;z-index:5}#pfab{position:fixed;display:none;z-index:30}#pfab button{width:52px;height:52px;border-radius:50%;border:2px solid #0f9d58;background:var(--surf);color:#0f9d58;font-size:22px;box-shadow:0 3px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
 #lstrip{position:absolute;display:none;z-index:6;background:var(--surf);border:1.5px solid var(--acc);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.22);padding:3px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #lstrip .r{display:flex;gap:2px}#lstrip .r+.r{margin-top:2px}
 #lstrip button{min-width:27px;height:30px;border:1px solid var(--bd);border-radius:6px;background:var(--surf);color:var(--ink);font:600 14px system-ui,sans-serif;padding:0 2px;cursor:pointer;touch-action:manipulation}
@@ -210,7 +210,7 @@ body.ui-pc #sb .b,body.ui-pc #bot .b,body.ui-pc #top .b{height:28px;min-height:2
 #sbI{display:none;align-items:center;gap:4px}body.sbI #sbI{display:flex}body.sbI #bFz,body.sbI #sbSc{display:none!important}body.sbI #bFloor{flex:0 0 auto!important}body.sbI #bFloorT .flL{display:none}body.sbI #bFloorT{display:inline-block;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}body.sbI #bLay .lyT{display:none}#bLay .lyT{display:inline-block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}#sbI .b{display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}#sbI .b b{font-weight:700}#sbI .sg{display:flex}#sbI .sg .b{border-radius:0;margin:0}#sbI .sg .b:first-child{border-radius:7px 0 0 7px}#sbI .sg .b:last-child{border-radius:0 7px 7px 0}#sbI .b.on{background:var(--acc,#1c7ed6);color:#fff;border-color:var(--acc,#1c7ed6)}#sbI .b.ed{outline:2px solid var(--acc,#1c7ed6)}
 #kpIdle{position:fixed;z-index:35;display:none;min-width:52px;height:42px;border-radius:21px;border:1px solid var(--bd);background:#c9ced6;color:#555;font-size:19px;align-items:stretch;justify-content:center;opacity:.8;cursor:move;touch-action:none;overflow:hidden;user-select:none}#kpIdle span{display:flex;align-items:center;gap:6px;padding:0 14px}#kpIdle b{font-size:15px;font-variant-numeric:tabular-nums}#kpIdle .pp{border-left:1px solid rgba(0,0,0,.25);padding:0 14px}#kpIdle.act{background:var(--acc,#1c7ed6);color:#fff;opacity:1;border-color:transparent;box-shadow:0 3px 10px rgba(0,0,0,.25)}#kpIdle.act .pp{border-left-color:rgba(255,255,255,.45)}#kpIdle .on{background:rgba(0,0,0,.22)}#bot .b.prop{display:none!important}#kp .x#kpMin{display:none}
 #pfab,#fKp,#efKp{display:none!important}
-@media (max-width:599px){#kp:not(.min){left:0!important;right:0!important;width:auto!important;top:auto!important;border-radius:14px 14px 0 0}#kp .keys .b{height:40px}#kp .grip{display:none}}#kp .kpTb{display:flex;gap:4px}#kp .kpTb button{border:0;background:none;padding:6px 12px;border-radius:8px;font:inherit;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer}#kp .kpTb button.on{background:var(--acc);color:#fff}#kp .hd{gap:4px}
+@media (max-width:599px){#kp:not(.min){left:0!important;right:0!important;width:auto!important;top:auto!important;border-radius:14px 14px 0 0}#kp .keys .b{height:40px}#kp .grip{display:none}}#kp .kpTb{display:flex;gap:4px}#kp .kpTi{font-size:13px;font-weight:600;flex:1}#kp .kpTb button{border:0;background:none;padding:6px 12px;border-radius:8px;font:inherit;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer}#kp .kpTb button.on{background:var(--acc);color:#fff}#kp .hd{gap:4px}
 #kp .x{border:0;background:none;font-size:18px;width:32px;height:28px;cursor:pointer;color:var(--mut)}
 #kp .x.on{background:#0b62c4;color:#fff;border-radius:8px}
 #kp .flds{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0}
@@ -599,7 +599,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.5.6</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.6</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -648,11 +648,11 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   </div>
   <div class="grp" id="gSel">
     <span class="hint" id="hSel"></span>
-    <button class="b k big" id="bWhat"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bSim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bLen" style="display:none!important"><i>📏</i><span>Misura</span></button><button class="b k big" id="bMod2"><i>⚒</i><span>Modifica</span></button><button class="b k " id="bElev"><i>▥</i><span>Prospetto</span></button><button class="b k " id="bMkArea"><i>▦</i><span>Area</span></button><button class="b k " id="bWFin"><i>🎨</i><span>Finiture</span></button><button class="b k " id="bSwap"><i>⇄</i><span>Muri</span></button><button class="b k " id="bTrim" data-qc="taglia"><i>✂</i><span>Rifila</span></button><button class="b k alt" id="bDetach"><i>⛓</i><span>Stacca</span></button><button class="b k alt" id="bCut"><i>✂</i><span>Taglia</span></button><button class="b k alt" id="bQcChiudi" data-qc="chiudi"><i>🧲</i><span>Chiudi muri</span></button><button class="b k alt" data-qc="estendi"><i>↦</i><span>Estendi</span></button><button class="b k alt" data-qc="angolo"><i>⌐</i><span>Angolo</span></button><button class="b k alt" data-qc="spezza"><i>⫶</i><span>Dividi in un punto</span></button><button class="b k alt" data-qc="dividi"><i>┼</i><span>Dividi in parti</span></button><button class="b k alt" id="bAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k alt" id="bChain"><i>⛓</i><span>Tutta la figura</span></button><button class="b k warn" id="bDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bDesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreS"><i>⋯</i><span>Altro</span></button>
+    <button class="b k big" id="bWhat"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bSim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bLen" style="display:none!important"><i>📏</i><span>Misura</span></button><button class="b k big" id="bMod2"><i>⚒</i><span>Modifica</span></button><button class="b k " id="bElev"><i>▥</i><span>Prospetto</span></button><button class="b k " id="bMkArea"><i>▦</i><span>Area</span></button><button class="b k " id="bWFin"><i>🎨</i><span>Finiture</span></button><button class="b k " id="bSwap"><i>⇄</i><span>Muri</span></button><button class="b k " id="bTrim" data-qc="taglia"><i>✂</i><span>Rifila</span></button><button class="b k alt" id="bDetach"><i>⛓</i><span>Stacca</span></button><button class="b k alt" id="bMvW"><i>✥</i><span>Sposta</span></button><button class="b k alt" id="bCpW"><i>⧉</i><span>Copia</span></button><button class="b k alt" id="bCut"><i>✂</i><span>Taglia</span></button><button class="b k alt" id="bQcChiudi" data-qc="chiudi"><i>🧲</i><span>Chiudi muri</span></button><button class="b k alt" data-qc="estendi"><i>↦</i><span>Estendi</span></button><button class="b k alt" data-qc="angolo"><i>⌐</i><span>Angolo</span></button><button class="b k alt" data-qc="spezza"><i>⫶</i><span>Dividi in un punto</span></button><button class="b k alt" data-qc="dividi"><i>┼</i><span>Dividi in parti</span></button><button class="b k alt" id="bAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k alt" id="bChain"><i>⛓</i><span>Tutta la figura</span></button><button class="b k warn" id="bDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bDesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreS"><i>⋯</i><span>Altro</span></button>
   </div>
   <div class="grp" id="gArea">
     <span class="hint" id="hArea"></span>
-    <button class="b k big" id="bAProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bASim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bAZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bAMv"><i>✥</i><span>Sposta</span></button><button class="b k " id="bACut"><i>✂</i><span>Taglia</span></button><button class="b k " id="bMod3"><i>⚒</i><span>Modifica</span></button><button class="b k alt" id="bAAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k warn" id="bADel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bADesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreA"><i>⋯</i><span>Altro</span></button>
+    <button class="b k big" id="bAProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bASim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bAZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bAMv"><i>✥</i><span>Sposta</span></button><button class="b k " id="bACp"><i>⧉</i><span>Copia</span></button><button class="b k " id="bACut"><i>✂</i><span>Taglia</span></button><button class="b k " id="bMod3"><i>⚒</i><span>Modifica</span></button><button class="b k alt" id="bAAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k warn" id="bADel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bADesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreA"><i>⋯</i><span>Altro</span></button>
   </div>
   <div class="grp" id="gSt">
     <span class="hint" id="hSt"></span>
@@ -660,7 +660,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   </div>
   <div class="grp" id="gOp">
     <span class="hint" id="hOp"></span>
-    <button class="b k big" id="bOProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bOSim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bOZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bOMis"><i>📏</i><span>Misure</span></button><button class="b k " id="bOMv"><i>✥</i><span>Sposta</span></button><button class="b k " id="bOCut"><i>✂</i><span>Taglia</span></button><button class="b k " id="bOFlip"><i>⇄</i><span>Verso</span></button><button class="b k " id="bOHinge"><i>⟜</i><span>Cerniera</span></button><button class="b k " id="bOSt"><i>◐</i><span>Esistente</span></button><button class="b k warn" id="bODel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bODesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreO"><i>⋯</i><span>Altro</span></button>
+    <button class="b k big" id="bOProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bOSim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bOZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bOMis"><i>📏</i><span>Misure</span></button><button class="b k " id="bOMv"><i>✥</i><span>Sposta</span></button><button class="b k " id="bOCp"><i>⧉</i><span>Copia</span></button><button class="b k " id="bOCut"><i>✂</i><span>Taglia</span></button><button class="b k " id="bOFlip"><i>⇄</i><span>Verso</span></button><button class="b k " id="bOHinge"><i>⟜</i><span>Cerniera</span></button><button class="b k " id="bOSt"><i>◐</i><span>Esistente</span></button><button class="b k warn" id="bODel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bODesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreO"><i>⋯</i><span>Altro</span></button>
   </div>
   <div class="grp" id="gNone">
     <span class="hint" id="hNone">Tocca una linea, un muro o dentro un locale · trascina per spostare la vista · due dita per lo zoom</span>
@@ -1762,7 +1762,7 @@ function renderKp(){
     if(kpPos){el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'}kpDragOn($('kpHd'),el,()=>{last.kpMin=0;save();renderKp()});render();if(EL)renderElev();return}
   el.classList.remove('min');
   const tb=KP.tab?kpTabOk():null;
-  let h=`<div class="hd" id="kpHd"><span class="grip" title="Trascina per spostare la bolla">⠿⠿</span>${tb?`<span class="kpTb">${tb.map(([k,l])=>`<button class="${KP.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</span>${KP.mode==='edit'&&KP.tab==='m'?`<button class="x ${last.lenFree?'on':''}" id="kpLf" title="Stacca: gli altri muri attaccati restano fermi">⛓</button>`:''}<button class="x" id="kpPr" title="Proprietà: tipo, spessore, materiale">☰</button>`:`<span>${KP.title}</span>`}<button class="x" id="kpMin" title="Riduci la bolla">▾</button><button class="x" id="kpX" title="Chiudi">✕</button></div><div class="flds ${KP.fcls||''}">`;
+  let h=`<div class="hd" id="kpHd"><span class="grip" title="Trascina per spostare la bolla">⠿⠿</span>${tb?`<span class="kpTi">${KP.tab==='s'?(kpCpOn()?'Copia':'Sposta'):'Misure'}</span>${KP.mode==='edit'&&KP.tab==='m'?`<button class="x ${last.lenFree?'on':''}" id="kpLf" title="Stacca: gli altri muri attaccati restano fermi">⛓</button>`:''}<button class="x" id="kpPr" title="Proprietà: tipo, spessore, materiale">☰</button>`:`<span>${KP.title==='Sposta'&&kpCpOn()?'Copia':KP.title}</span>`}<button class="x" id="kpMin" title="Riduci la bolla">▾</button><button class="x" id="kpX" title="Chiudi">✕</button></div><div class="flds ${KP.fcls||''}">`;
   KP.fields.forEach((f,i)=>{h+=`<button class="fld ${i===KP.act?'on':''}" data-f="${i}"><small>${f.label}</small><b>${f.val||'&nbsp;'}</b></button>`});
   h+=`</div><div class="ext">${KP.extra?KP.extra():''}${KP.msg?`<div class="msg2">${KP.msg}</div>`:''}</div><div class="keys">`;
   for(const k of ['7','8','9','⌫','4','5','6','C','1','2','3','±','0',',','OK'])h+=`<button class="b ${k==='OK'?'ok':''}" data-key="${k}">${k==='OK'?(KP.okLabel||'OK'):k}</button>`;
@@ -2834,8 +2834,8 @@ function renderWallFin(){
 /* Ogni comando ha un riquadro istruzioni con Annulla (torna a com'era prima del comando) e Fine.
    I punti si scelgono col cursore sfalsato e l'aggancio; i valori col tastierino. */
 const CMDL=[
-  {g:'Trasforma',k:'sposta',ic:'✥',n:'Sposta',d:'da un punto a un altro',hid:1},
-  {g:'Trasforma',k:'copia',ic:'⧉',n:'Copia',d:'anche più copie di seguito',hid:1},
+  {g:'Trasforma',k:'sposta',ic:'✥',n:'Sposta',d:'distanza e angolo, o trascini'},
+  {g:'Trasforma',k:'copia',ic:'⧉',n:'Copia',d:'distanza, angolo e numero di copie'},
   {g:'Trasforma',k:'cut',ic:'✂',n:'Taglia',d:'quello che hai selezionato va dove tocchi'},
   {g:'Trasforma',k:'ruota',ic:'⟳',n:'Ruota',d:'attorno a un punto'},
   {g:'Trasforma',k:'specchia',ic:'⇋',n:'Specchia',d:'rispetto a una linea'},
@@ -2869,9 +2869,23 @@ function openMM(anchor){const m=$('mmenu');
   m.style.left=Math.max(6,Math.min(innerWidth-m.offsetWidth-6,r.left))+'px';m.style.top=(r.top>innerHeight/2?Math.max(58,r.top-mh-6):r.bottom+6)+'px';
   m.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{m.classList.remove('show');startCmd(b.dataset.cmd)});
 }
+/* v1.6 Sposta / Copia: aprono il tastierino dello spostamento sulla selezione (stesso meccanismo del trascinamento) */
+function kpCpOn(){return !!((typeof PMV!=='undefined'&&PMV&&PMV.copy)||(KP&&KP.cp)||(typeof EMV!=='undefined'&&EMV&&EMV.copy))}
+function mvHas(){return !!(sel.size||selA.size||(typeof selOp!=='undefined'&&selOp!=null)||(typeof selDim!=='undefined'&&selDim!=null)||poCur()||(EL&&typeof bubKey==='function'&&bubKey()))}
+function mvCmd(cp){if(!mvHas()){flash(cp?'Seleziona prima cosa copiare':'Seleziona prima cosa spostare');return}
+  if(typeof P!=='undefined'&&P)closePanel(true);
+  if(KP&&!(KP.tab==='s'||KP.title==='Sposta'||(typeof PMV!=='undefined'&&PMV))){BUB.want=null;kpClose()}
+  if(!KP)pillTap('k');
+  if(KP&&KP.tab&&KP.tab!=='s')kpGoTab('s');
+  if(!KP){flash('Questo oggetto si sposta trascinandolo');return}
+  const cb=document.querySelector('#kpCopy,#kpOCp');
+  if(cp&&!kpCpOn()){if(cb)cb.click();else flash('Questo oggetto non si copia da qui')}
+  else if(!cp&&kpCpOn()&&cb)cb.click();
+  try{sbFxUpd()}catch(e){}}
 function selNodes(){const s=new Set();S.edges.forEach(e=>{if(sel.has(e.id)){s.add(e.a);s.add(e.b)}});return s}
 const NEEDSEL=['sposta','copia','ruota','specchia','scala','serie'];
 function startCmd(k){
+  if(k==='sposta'||k==='copia'){mvCmd(k==='copia');return}
   if(k==='cut'){cutSel();return}
   if(k==='piani'){setTimeout(()=>flMenu($('bMod'),1),0);return}
   if(k==='elimina'&&xsN()){xsDelete();return}
@@ -4857,7 +4871,7 @@ function updBar(){try{$('xLine').classList.toggle('on',EL?(EL.tool==='poly'||EL.
   const showOp=tool==='sel'&&selOp!=null;$('gOp').classList.toggle('show',showOp);
   const showSt=tool==='sel'&&selSt!=null&&(S.stairs||[]).some(x=>x.id===selSt);$('gSt').classList.toggle('show',showSt);
   if(showSt){const s0=S.stairs.find(x=>x.id===selSt),bad=stairChecks(s0).some(c=>c[0]==='bad');$('hSt').textContent=`𝄜 ${stairName(s0)} · ${stairP(s0).n} alzate da ${fmt(r1(stairRiseOf(s0)*100))} cm${bad?' · 🔴 verifiche':''}`}
-  if(showOp){const op=S.ops.find(o=>o.id===selOp),G=op&&opGeom(op),ng=opGrp().length;if(op&&G){$('hOp').textContent=ng>1?`${ng} selezionate · ${opGrp().every(o=>opEq(o,op))?opName(op)+' '+fmt(G.w)+'×'+fmt(+op.h):'tipi diversi'}`:`${OPT[op.ty].ic} ${opName(op)} ${fmt(G.w)}×${fmt(+op.h)}`;$('bOMis').style.display=$('bOMv').style.display='none';$('bOSt').querySelector('span').textContent={es:'Esistente',new:'Nuova',close:'Da chiudere'}[op.st];
+  if(showOp){const op=S.ops.find(o=>o.id===selOp),G=op&&opGeom(op),ng=opGrp().length;if(op&&G){$('hOp').textContent=ng>1?`${ng} selezionate · ${opGrp().every(o=>opEq(o,op))?opName(op)+' '+fmt(G.w)+'×'+fmt(+op.h):'tipi diversi'}`:`${OPT[op.ty].ic} ${opName(op)} ${fmt(G.w)}×${fmt(+op.h)}`;$('bOMis').style.display='none';$('bOSt').querySelector('span').textContent={es:'Esistente',new:'Nuova',close:'Da chiudere'}[op.st];
     const fl=OPT[op.ty].g!=='vano';$('bOFlip').style.display=$('bOHinge').style.display=fl?'':'none'}}
   const showSel=tool==='sel'&&sel.size>0;
   $('gArea').classList.toggle('show',showA);
@@ -5973,6 +5987,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.6','19/12',[['Sposta e Copia sono comandi: selezioni, tocchi Sposta o Copia e scrivi distanza e angolo (e il numero di copie)','✥'],['Il tastierino ⌨ serve solo alle misure dell\'oggetto: niente più linguette','⌨']]],
  ['1.5.6','19/12',[['Nomi di locali e aree più fini, su una targhetta chiara: si leggono anche sui pavimenti scuri','T']]],
  ['1.5.5','19/12',[['Impostazioni più ordinate: la posizione dei comandi si sceglie solo in «Barra degli strumenti»','▭']]],
  ['1.5.4','19/12',[['Impostazioni › Finestre: «Agganciate al lato» oppure «Mobili» (pannelli e tastierino dove li sposti tu)','▯']]],
@@ -7131,8 +7146,8 @@ sQE:{s:'fine quota freccia tick pallino',p:['⚙ › 📐 Quote nuove: fine (tra
 sQm:{s:'quote interne esterne impostazioni',p:['⚙ › 📐 Quote: interne o esterne di base.']},
 sCso:{s:'controsoffitti 3d trasparenti pieni',p:['⚙ › ▧ Controsoffitti: come si vedono nel 3D (da sotto, trasparenti, pieni).']},
 /* ---------- Modifica ---------- */
-'cmd:sposta':{s:'spostare muovere traslare',p:['Seleziona gli elementi (o tocca prima Modifica › ✥ Sposta e poi selezionali, «Avanti ▶»).','Tocca il punto base, poi il punto di arrivo, oppure ⌨ scrivi distanza e angolo.']},
-'cmd:copia':{s:'copiare duplicare',p:['Modifica › ⧉ Copia con gli elementi selezionati.','Tocca il punto base, poi dove mettere la copia: puoi farne più di seguito. «Fine» per chiudere.']},
+'cmd:sposta':{s:'spostare muovere traslare',p:['Seleziona quello che vuoi spostare, poi Modifica › ✥ Sposta (o Sposta nell\'Altro).','Scrivi la distanza e l\'angolo (0° = destra, 90° = su), oppure trascina col dito: l\'anteprima verde mostra dove va.','Tocca nel vuoto o OK per confermare; ↶ annulla. Puoi anche trascinare subito l\'oggetto selezionato senza il comando.']},
+'cmd:copia':{s:'copiare duplicare serie ripeti',p:['Seleziona quello che vuoi copiare, poi Modifica › ⧉ Copia (o Copia nell\'Altro).','Scrivi distanza, angolo e quante copie: vanno tutte allo stesso passo. Puoi anche trascinare per scegliere la direzione.','Dopo OK puoi ripetere la copia con gli stessi valori; ✕ per finire.']},
 'cmd:ruota':{s:'ruotare girare angolo',p:['Modifica › ⟳ Ruota con gli elementi selezionati.','Tocca il centro di rotazione, poi la direzione, oppure ⌨ scrivi l\'angolo. «Copia: sì» lascia l\'originale.']},
 'cmd:specchia':{s:'specchiare simmetria ribaltare',p:['Modifica › ⇋ Specchia con gli elementi selezionati.','Tocca i due punti della linea di specchio. «Tieni l\'originale» sceglie se resta anche l\'originale.']},
 'cmd:scala':{s:'scalare ingrandire ridurre fattore',p:['Modifica › ⤡ Scala con gli elementi selezionati.','Tocca il punto fisso, poi scrivi il fattore o tocca le due misure.']},
@@ -8012,7 +8027,7 @@ function kpMove(){if(P)closePanel(true);
     pushUndo();if(st){st.x=r1(st.x+dx);st.y=r1(st.y+dy);delete st.anc}
     let det=0;for(const a of as){if(a.link){a.pts=areaPoly(a).map(q=>({x:q.x,y:q.y}));a.link=null;det++}a.pts=a.pts.map(q=>({x:r1(q.x+dx),y:r1(q.y+dy)}));if(a.so&&a.so.ox!=null){a.so.ox+=dx;a.so.oy+=dy}}
     kpClose();changed();flash(det?'Area staccata dal locale e spostata':`Spostato di ${fmt(dx)} · ${fmt(-dy)} cm`)}})}
-$('bOMv').onclick=kpMove;$('bOCut').onclick=()=>cutSel();$('bCut').onclick=()=>cutSel();$('bACut').onclick=()=>cutSel();$('bAMv').onclick=kpMove;$('pfKp').onclick=()=>{if(!PMV){const h=pmHandle();if(!h)return;pmStart(h)}pmKp();pfabUpd()};$('bSMv').onclick=kpMove;
+$('bOMv').onclick=()=>mvCmd(false);$('bOCp').onclick=()=>mvCmd(true);$('bMvW').onclick=()=>mvCmd(false);$('bCpW').onclick=()=>mvCmd(true);$('bACp').onclick=()=>mvCmd(true);$('bOCut').onclick=()=>cutSel();$('bCut').onclick=()=>cutSel();$('bACut').onclick=()=>cutSel();$('bAMv').onclick=()=>mvCmd(false);$('pfKp').onclick=()=>{if(!PMV){const h=pmHandle();if(!h)return;pmStart(h)}pmKp();pfabUpd()};$('bSMv').onclick=kpMove;
 $('bOProp').onclick=()=>openOp(selOp);$('bOMis').onclick=()=>opKp(selOp,'m');
 $('bOFlip').onclick=()=>{const L=opGrp();if(L.length){pushUndo();for(const op of L)op.side=-(op.side||1);changed()}};
 $('bOHinge').onclick=()=>{const L=opGrp();if(L.length){pushUndo();for(const op of L)op.hinge=1-(op.hinge||0);changed()}};
@@ -8081,8 +8096,8 @@ for(const id of ['bSnap','eSnap'])$(id).onclick=()=>{last.nosnap=!last.nosnap;sa
 const GRIDS=[1,5,10,25,50,0];for(const id of ['bGrid','eGrid'])$(id).onclick=()=>pickOpt($(id),GRIDS.map(v=>[v,v?'# Passo '+v+' cm':'Griglia spenta']),last.grid==null?1:last.grid,v=>{last.grid=v;save();updBar();render();if(EL)renderElev();flash(last.grid===0?'Griglia spenta: il punto va dove lo porti (al millimetro), restano gli agganci a nodi e muri':last.grid>1?`Aggancio alla griglia ogni ${last.grid} cm (le misure scritte restano esatte)`:'Griglia di 1 cm')});
 /* v0.10.20.1 · comandi della selezione (Impostazioni, scelta di Silvio): c = barra corta + griglia Altro (base), p = barretta vicino alla selezione, f = barra completa */
 const BARN={u:'riga unica: fissi a sinistra, selezione a destra',f:'riga con tutti i comandi'};
-const BPRIM={gSel:['bWhat','bMod2','bDel','bDesel'],gArea:['bAProp','bAMv','bMod3','bADel','bADesel'],gOp:['bOProp','bOMv','bOFlip','bOHinge','bODel','bODesel']};
-const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bLen','bOMis','bSwap','bTrim','bDetach','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bOCut','bCut','bACut','bAAdd','bAdd']]];
+const BPRIM={gSel:['bWhat','bMod2','bDel','bDesel'],gArea:['bAProp','bMod3','bADel','bADesel'],gOp:['bOProp','bOFlip','bOHinge','bODel','bODesel']};
+const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bLen','bOMis','bSwap','bTrim','bDetach','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bMvW','bCpW','bACp','bOCp','bOCut','bCut','bACut','bAAdd','bAdd']]];
 for(const g in BPRIM){const G=$(g);G.classList.add('pill');G.querySelectorAll('.b.k').forEach(b=>{if(!BPRIM[g].includes(b.id)&&!b.classList.contains('more')&&!b.classList.contains('alt'))b.classList.add('sec')})}
 function barMode(){if(!last.barU32){last.barU32=1;last.bar='u';last.ui='c';last.top='mix';save()}last.bar='u';const v='u';const B=document.body;B.classList.toggle('bar-f',v==='f');B.classList.remove('bar-p','bar-m');B.classList.toggle('bar-u',true);palDock(false);return v}
 /* v0.10.28 · Silvio: comandi base fissi in basso, comandi del momento in una palette che sposti tu (non segue la selezione) */
@@ -8652,7 +8667,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.5.6',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.6',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}

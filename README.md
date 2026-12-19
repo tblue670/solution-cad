@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.6 (19/12/2026): Sposta e Copia tornano comandi (distanza, angolo, numero di copie); il tastierino serve solo alle misure.
 - v1.5.6 (19/12/2026): nomi di locali e aree più fini su targhetta chiara.
 - v1.5.5 (19/12/2026): tolta Impostazioni › Comandi (doppione di Barra degli strumenti).
 - v1.5.4 (19/12/2026): Impostazioni › Finestre: Agganciate al lato / Mobili.
