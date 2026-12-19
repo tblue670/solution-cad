@@ -652,13 +652,14 @@ body.spl-sw #main{flex-direction:row-reverse}
 #lib .arc small{display:block;font:400 10px system-ui,sans-serif;color:var(--mut)}
 #lib .arx{position:absolute;top:1px;right:3px;font-size:12px;color:var(--mut);padding:2px 4px}
 </style>
+<style>/* v1.9 importa modello */#lib .seg.m3u{display:flex;gap:3px}#lib .seg.m3u .b{flex:1 1 auto;min-width:0;padding:0 6px;font-size:12.5px}</style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </head>
 <body>
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.8</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.9</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -711,7 +712,7 @@ body.spl-sw #main{flex-direction:row-reverse}
   </div>
   <div class="grp" id="gArea">
     <span class="hint" id="hArea"></span>
-    <button class="b k big" id="bAProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bASim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bAZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bAMv"><i>✥</i><span>Sposta</span></button><button class="b k " id="bACp"><i>⧉</i><span>Copia</span></button><button class="b k " id="bACut"><i>✂</i><span>Taglia</span></button><button class="b k " id="bMod3"><i>⚒</i><span>Modifica</span></button><button class="b k alt" id="bAAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k warn" id="bADel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bADesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreA"><i>⋯</i><span>Altro</span></button>
+    <button class="b k big" id="bAProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bASim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bAZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bAMv"><i>✥</i><span>Sposta</span></button><button class="b k " id="bACp"><i>⧉</i><span>Copia</span></button><button class="b k " id="bACut"><i>✂</i><span>Taglia</span></button><button class="b k " id="bASvAr"><i>🪑</i><span>Salva come arredo</span></button><button class="b k " id="bMod3"><i>⚒</i><span>Modifica</span></button><button class="b k alt" id="bAAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k warn" id="bADel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bADesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreA"><i>⋯</i><span>Altro</span></button>
   </div>
   <div class="grp" id="gSt">
     <span class="hint" id="hSt"></span>
@@ -794,7 +795,7 @@ body.spl-sw #main{flex-direction:row-reverse}
   <button class="b" id="dVano">▭ Vano libero <small>V</small></button>
   <button class="b" id="dGal">★ Galleria serramenti <small>misure pronte e i tuoi</small></button>
   <div class="mg">Arredi</div>
-  <button class="b" id="dArr">🪑 Arredi <small>cucina, bagno, camera, soggiorno, ufficio, esterno</small></button>
+  <button class="b" id="dArr">🪑 Arredi <small>cucina, bagno, camera, soggiorno, pranzo, studio, esterno</small></button>
   <div class="mg">Impianti</div>
   <button class="b" id="dLuce">💡 Punto luce <small>potenza e colore · si accende nel 3D con Notte</small></button>
   <div class="mg">Materiali</div>
@@ -3672,85 +3673,315 @@ function stairSetKind(s, v) {
 function stairRiseOf(s) { return (+s.H > 0 ? +s.H : 300) / 100 / stairP(s).n; }
 /* ---- parte di Solution CAD ---- */
 let selSt=null;
-/* ===== v1.8 · ARREDI (simulazione approvata da Silvio 19/12): Inserisci › Arredi nella colonna di lavoro (cerca, categorie, ★ Miei),
-   tocco arredo + tocco nel disegno, aggancio al filo interno del muro, selezione con pallini e ⌨ Larghezza/Profondità/Altezza,
-   stesse azioni degli altri oggetti (Sposta, Copia, Ruota, Elimina), 3D a volumi semplici, livello Arredi, sanitari nel computo.
-   Arredo: {id, t (chiave libreria), x, y (cm, centro), a (rad), W, D, H, z (cm da terra), nm (nome), ly}
-   Coordinate locali: u lungo la larghezza, v lungo la profondità; lo schienale (lato che va al muro) è a v = -D/2. ===== */
+/* ===== v1.9 · ARREDI con i modelli a pezzi di SimplyCAD (Silvio 19/12: «i volumi semplici no, prendili da SimplyCAD»).
+   Inserisci › Arredi nella colonna di lavoro (cerca, categorie, ★ Miei); tocco arredo + tocco nel disegno; aggancio al filo interno del muro
+   (tavoli, sedie e oggetti liberi no); selezione con pallini e ⌨ Larghezza/Profondità/Altezza; stesse azioni degli altri oggetti.
+   Arredo: {id, t (chiave del catalogo), x, y (cm, centro), a (rad), W, D, H (cm), z (cm da terra), nm (nome), ly}
+   Pianta = vista dall'alto dei pezzi; 3D = pezzi con materiali (legno, tessuto, ceramica, metallo, vetro).
+   Coordinate locali: u lungo la larghezza, v lungo la profondità; il retro (lato che va al muro) è a v = -D/2 (nel catalogo y+ = retro → v = -y). ===== */
 let ARCAT='Soggiorno',ARQ='';
-const ARCATS=['Cucina','Bagno','Camera','Soggiorno','Ufficio','Esterno'];
-const arR=(x,y,w,h,o)=>Object.assign({pts:[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]},o||{});
-const arE=(cx,cy,rx,ry,o)=>{const p=[];for(let i=0;i<28;i++){const a=Math.PI*2*i/28;p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}return Object.assign({pts:p},o||{})};
-const arL=(x1,y1,x2,y2,o)=>Object.assign({pts:[[x1,y1],[x2,y2]],ln:1},o||{});
-const arSed=(x,y,a)=>{const c=Math.cos(a),s=Math.sin(a),T=p=>p.map(([u,v])=>[x+u*c-v*s,y+u*s+v*c]);return [{pts:T([[-21,-21],[21,-21],[21,21],[-21,21]])},{pts:T([[-21,-15],[21,-15]]),ln:1}]};
-/* volumi 3D: [u, v, w, d, z0, z1] nelle misure di base */
-const arTab=(x,y,w,d,h)=>[[x,y,w,d,h-4,h],[x+3,y+3,5,5,0,h-4],[x+w-8,y+3,5,5,0,h-4],[x+3,y+d-8,5,5,0,h-4],[x+w-8,y+d-8,5,5,0,h-4]];
-const arCh=(x,y,up)=>[[x-21,y-21,42,42,0,45],up?[x-21,y-21,42,5,45,90]:[x-21,y+16,42,5,45,90]];
-const ARL={
- cucina:{n:'Cucina lineare',c:'Cucina',W:330,D:62,H:90,d:()=>[arR(-165,-31,330,62),arR(-165,-31,62,62),arL(-165,-31,-103,31),arL(-103,-31,-165,31),arR(-60,-22,80,44),arR(-55,-18,34,36,{f:0}),arR(-15,-18,30,36,{f:0}),arR(55,-26,60,52,{f:0}),arE(70,-12,8,8,{f:0}),arE(100,-12,8,8,{f:0}),arE(70,12,8,8,{f:0}),arE(100,12,8,8,{f:0})]},
- frigo:{n:'Frigorifero',c:'Cucina',W:60,D:65,H:185,d:()=>[arR(-30,-32.5,60,65),arR(-26,-28.5,52,50,{f:0}),arL(-30,25,30,25)]},
- lavello:{n:'Lavello',c:'Cucina',W:120,D:60,H:90,d:()=>[arR(-60,-30,120,60),arR(-52,-20,46,40,{f:0}),arR(2,-20,46,40,{f:0}),arE(0,-25,3,3,{f:0})]},
- cottura:{n:'Piano cottura',c:'Cucina',W:60,D:60,H:90,d:()=>[arR(-30,-30,60,60),arE(-14,-12,9,9,{f:0}),arE(14,-12,7,7,{f:0}),arE(-14,14,7,7,{f:0}),arE(14,14,9,9,{f:0})]},
- isola:{n:'Isola',c:'Cucina',W:180,D:90,H:90,d:()=>[arR(-90,-45,180,90),arR(-84,-39,168,78,{f:0,dash:1})]},
- tavolo4:{n:'Tavolo 4 posti',c:'Cucina',W:120,D:150,H:75,d:()=>[arR(-60,-40,120,80),...arSed(-28,-61,0),...arSed(28,-61,0),...arSed(-28,61,Math.PI),...arSed(28,61,Math.PI)],b:()=>[...arTab(-60,-40,120,80,75),...arCh(-28,-61,1),...arCh(28,-61,1),...arCh(-28,61,0),...arCh(28,61,0)]},
- sedia:{n:'Sedia',c:'Cucina',W:45,D:45,H:90,d:()=>arSed(0,0,0),b:()=>arCh(0,0,1)},
- wc:{n:'Vaso WC',c:'Bagno',W:38,D:58,H:40,san:1,d:()=>[arR(-19,-29,38,16),arE(0,5,16,22),arE(0,6,10,15,{f:0})],b:()=>[[-19,-29,38,16,0,80],[-16,-13,32,42,0,40]]},
- bidet:{n:'Bidet',c:'Bagno',W:38,D:55,H:40,san:1,d:()=>[arE(0,0,18,26),arE(0,2,10,16,{f:0}),arE(0,-18,3,3,{f:0})]},
- lavabo:{n:'Lavabo',c:'Bagno',W:60,D:46,H:85,san:1,d:()=>[arR(-30,-23,60,46),arE(0,3,20,14,{f:0}),arE(0,-14,3,3,{f:0})],b:()=>[[-30,-23,60,46,70,85],[-12,-23,24,14,0,70]]},
- mobbagno:{n:'Mobile lavabo',c:'Bagno',W:80,D:50,H:85,san:1,d:()=>[arR(-40,-25,80,50),arE(0,3,24,15,{f:0}),arE(0,-17,3,3,{f:0})]},
- doccia:{n:'Piatto doccia 80×80',c:'Bagno',W:80,D:80,H:6,san:1,d:()=>[arR(-40,-40,80,80),arL(-40,-40,40,40,{w:.6}),arL(40,-40,-40,40,{w:.6}),arE(0,0,5,5)]},
- doccia2:{n:'Piatto doccia 120×80',c:'Bagno',W:120,D:80,H:6,san:1,d:()=>[arR(-60,-40,120,80),arL(-60,-40,60,40,{w:.6}),arL(60,-40,-60,40,{w:.6}),arE(0,0,5,5)]},
- vasca:{n:'Vasca',c:'Bagno',W:170,D:75,H:55,san:1,d:()=>[arR(-85,-37.5,170,75),arE(0,0,75,28,{f:0})]},
- lavatrice:{n:'Lavatrice',c:'Bagno',W:60,D:60,H:85,d:()=>[arR(-30,-30,60,60),arE(0,4,20,20,{f:0}),arL(-30,-22,30,-22)]},
- letto2:{n:'Letto matrimoniale',c:'Camera',W:170,D:210,H:50,d:()=>[arR(-85,-105,170,210),arR(-75,-98,68,34),arR(7,-98,68,34),arL(-85,-50,85,-50),arL(-85,-50,-60,-30,{dash:1}),arL(85,-50,60,-30,{dash:1})],b:()=>[[-85,-105,170,210,0,50],[-85,-105,170,6,0,100]]},
- letto15:{n:'Letto una piazza e mezza',c:'Camera',W:120,D:200,H:50,d:()=>[arR(-60,-100,120,200),arR(-50,-93,100,32),arL(-60,-45,60,-45)],b:()=>[[-60,-100,120,200,0,50],[-60,-100,120,6,0,100]]},
- letto1:{n:'Letto singolo',c:'Camera',W:90,D:200,H:50,d:()=>[arR(-45,-100,90,200),arR(-35,-93,70,32),arL(-45,-45,45,-45)],b:()=>[[-45,-100,90,200,0,50],[-45,-100,90,6,0,100]]},
- comodino:{n:'Comodino',c:'Camera',W:45,D:40,H:50,d:()=>[arR(-22.5,-20,45,40),arE(0,0,8,8,{f:0})]},
- armadio:{n:'Armadio',c:'Camera',W:240,D:60,H:240,d:()=>[arR(-120,-30,240,60),arL(-120,0,120,0,{dash:1}),arL(0,-30,0,30),arL(-60,-30,-60,30,{w:.5}),arL(60,-30,60,30,{w:.5})]},
- armadio2:{n:'Armadio 2 ante',c:'Camera',W:100,D:60,H:240,d:()=>[arR(-50,-30,100,60),arL(-50,0,50,0,{dash:1}),arL(0,-30,0,30)]},
- cassett:{n:'Cassettiera',c:'Camera',W:100,D:50,H:80,d:()=>[arR(-50,-25,100,50),arL(-50,8,50,8,{w:.6}),arL(-50,16,50,16,{w:.6})]},
- divano3:{n:'Divano 3 posti',c:'Soggiorno',W:220,D:90,H:85,d:()=>[arR(-110,-45,220,90),arR(-110,-45,220,22),arR(-110,-23,20,68),arR(90,-23,20,68),arL(-30,-23,-30,45),arL(30,-23,30,45)],b:()=>[[-110,-45,220,90,0,42],[-110,-45,220,22,42,85],[-110,-23,20,68,42,62],[90,-23,20,68,42,62]]},
- divano2:{n:'Divano 2 posti',c:'Soggiorno',W:160,D:90,H:85,d:()=>[arR(-80,-45,160,90),arR(-80,-45,160,22),arR(-80,-23,20,68),arR(60,-23,20,68),arL(0,-23,0,45)],b:()=>[[-80,-45,160,90,0,42],[-80,-45,160,22,42,85],[-80,-23,20,68,42,62],[60,-23,20,68,42,62]]},
- divanoL:{n:'Divano angolare',c:'Soggiorno',W:250,D:200,H:85,d:()=>[{pts:[[-125,-100],[125,-100],[125,100],[35,100],[35,-10],[-125,-10]]},arR(-125,-100,250,22),arR(103,-78,22,178),arL(-40,-78,-40,-10),arL(35,-78,35,-10),arL(35,30,103,30)],b:()=>[[-125,-100,250,90,0,42],[35,-10,90,110,0,42],[-125,-100,250,22,42,85],[103,-78,22,178,42,85]]},
- poltrona:{n:'Poltrona',c:'Soggiorno',W:85,D:85,H:85,d:()=>[arR(-42.5,-42.5,85,85),arR(-42.5,-42.5,85,20),arR(-42.5,-22.5,16,65),arR(26.5,-22.5,16,65)],b:()=>[[-42.5,-42.5,85,85,0,42],[-42.5,-42.5,85,20,42,85],[-42.5,-22.5,16,65,42,62],[26.5,-22.5,16,65,42,62]]},
- tavolo6:{n:'Tavolo 6 posti',c:'Soggiorno',W:180,D:150,H:75,d:()=>[arR(-80,-45,160,90),...arSed(-45,-66,0),...arSed(0,-66,0),...arSed(45,-66,0),...arSed(-45,66,Math.PI),...arSed(0,66,Math.PI),...arSed(45,66,Math.PI)],b:()=>[...arTab(-80,-45,160,90,75),...arCh(-45,-66,1),...arCh(0,-66,1),...arCh(45,-66,1),...arCh(-45,66,0),...arCh(0,66,0),...arCh(45,66,0)]},
- tondo:{n:'Tavolo tondo',c:'Soggiorno',W:156,D:156,H:75,d:()=>[arE(0,0,50,50),...arSed(0,-71,0),...arSed(0,71,Math.PI),...arSed(-71,0,-Math.PI/2),...arSed(71,0,Math.PI/2)],b:()=>[[-35,-35,70,70,71,75],[-4,-4,8,8,0,71],[-21,-92,42,42,0,45],[-21,50,42,42,0,45],[-92,-21,42,42,0,45],[50,-21,42,42,0,45]]},
- tavolino:{n:'Tavolino',c:'Soggiorno',W:100,D:60,H:45,d:()=>[arR(-50,-30,100,60),arR(-44,-24,88,48,{f:0})]},
- tv:{n:'Mobile TV',c:'Soggiorno',W:160,D:45,H:50,d:()=>[arR(-80,-22.5,160,45),arR(-60,-21,120,6,{k:1})]},
- libreria:{n:'Libreria',c:'Soggiorno',W:120,D:35,H:200,d:()=>[arR(-60,-17.5,120,35),arL(-20,-17.5,-20,17.5),arL(20,-17.5,20,17.5)]},
- camino:{n:'Camino',c:'Soggiorno',W:120,D:50,H:110,d:()=>[arR(-60,-25,120,50),arR(-40,-25,80,32,{f:0}),arL(-40,7,40,7,{dash:1})]},
- tappeto:{n:'Tappeto',c:'Soggiorno',W:200,D:140,H:1,d:()=>[arR(-100,-70,200,140,{dash:1,f:0}),arR(-92,-62,184,124,{f:0})]},
- pianta:{n:'Pianta in vaso',c:'Soggiorno',W:50,D:50,H:120,d:()=>[arE(0,0,24,24),arE(0,0,14,14,{f:0}),arL(-18,-18,18,18),arL(-18,18,18,-18)]},
- scrivania:{n:'Scrivania',c:'Ufficio',W:140,D:110,H:75,d:()=>[arR(-70,-55,140,70),...arSed(0,34,Math.PI)],b:()=>[...arTab(-70,-55,140,70,75),...arCh(0,34,0)]},
- sedufficio:{n:'Sedia da ufficio',c:'Ufficio',W:60,D:60,H:100,d:()=>[arE(0,0,30,30,{f:0,dash:1}),arR(-22,-20,44,40),arR(-22,-24,44,8)],b:()=>[[-22,-20,44,40,0,48],[-22,-24,44,8,48,100]]},
- archivio:{n:'Archivio',c:'Ufficio',W:100,D:45,H:120,d:()=>[arR(-50,-22.5,100,45),arL(0,-22.5,0,22.5),arL(-50,15,50,15,{w:.6})]},
- riunioni:{n:'Tavolo riunioni',c:'Ufficio',W:240,D:184,H:75,d:()=>[arR(-120,-50,240,100),...[-80,0,80].flatMap(x=>[...arSed(x,-71,0),...arSed(x,71,Math.PI)])],b:()=>[...arTab(-120,-50,240,100,75),...[-80,0,80].flatMap(x=>[...arCh(x,-71,1),...arCh(x,71,0)])]},
- auto:{n:'Auto',c:'Esterno',W:180,D:450,H:150,d:()=>[{pts:[[-80,-225],[80,-225],[90,-200],[90,200],[80,225],[-80,225],[-90,200],[-90,-200]]},arR(-72,-120,144,70,{f:0}),arR(-72,60,144,50,{f:0}),arL(-90,-130,90,-130,{w:.5})],b:()=>[[-90,-225,180,450,15,90],[-75,-130,150,250,90,150]]},
- sdraio:{n:'Sdraio',c:'Esterno',W:60,D:190,H:40,d:()=>[arR(-30,-95,60,190),arR(-30,-95,60,60),arL(-30,-35,30,-35)]},
- ombrellone:{n:'Ombrellone',c:'Esterno',W:250,D:250,H:230,d:()=>[arE(0,0,125,125,{f:0,dash:1}),arE(0,0,5,5),arL(-125,0,125,0,{w:.5}),arL(0,-125,0,125,{w:.5})],b:()=>[[-3,-3,6,6,0,225],[-88,-88,176,176,222,230]]},
- barbecue:{n:'Barbecue',c:'Esterno',W:100,D:55,H:100,d:()=>[arR(-50,-27.5,100,55),arR(-40,-20,80,40,{f:0}),arL(-40,-10,40,-10,{w:.5}),arL(-40,0,40,0,{w:.5}),arL(-40,10,40,10,{w:.5})]},
- tavest:{n:'Tavolo da esterno',c:'Esterno',W:150,D:150,H:75,d:()=>[arE(0,0,45,45),...arSed(0,-66,0),...arSed(0,66,Math.PI),...arSed(-66,0,-Math.PI/2),...arSed(66,0,Math.PI/2)],b:()=>[[-32,-32,64,64,71,75],[-4,-4,8,8,0,71],[-21,-87,42,42,0,45],[-21,45,42,42,0,45],[-87,-21,42,42,0,45],[45,-21,42,42,0,45]]},
-};
-function arDef(f){return ARL[f.t]||ARL.tavolino}
-function arNm(f){return f?(f.nm||arDef(f).n):'Arredo'}
+const ARCATS=['Cucina','Bagno','Camera','Soggiorno','Pranzo','Studio','Esterno','Impianti'];
+/* Catalogo arredi 3D a pezzi (portato da SimplyCAD v26.5–v28: misure in metri dal centro, x larghezza, y profondità con y+ = retro verso il muro, z da terra) */
+const SCLIB=(function(){
+  /* ---------------------------------------------------------------- costruttori dei pezzi */
+  const B = (x, y, z, w, d, h, c, m, o) => Object.assign({k: 'b', x, y, z, w, d, h, c, m}, o || {});
+  const C = (x, y, z, r, h, c, m, o) => Object.assign({k: 'c', x, y, z, r, h, c, m}, o || {});
+  const S = (x, y, z, r, c, m, o) => Object.assign({k: 's', x, y, z, r, c, m}, o || {});
+  const H = (x, y, z, r, l, c, m, o) => Object.assign({k: 'h', x, y, z, r, l, c, m, ax: 'x'}, o || {});
+  const LA = (x, y, z, pts, c, m, o) => Object.assign({k: 'l', x, y, z, pts, c, m, r: Math.max(...pts.map(q => q[0])), h: Math.max(...pts.map(q => q[1]))}, o || {});   /* v26.8: solido di rotazione (profilo [raggio, quota]) */
+  const HY = (x, y, z, r, l, c, m, o) => Object.assign({k: 'h', x, y, z, r, l, c, m, ax: 'y'}, o || {});
+  const WH = '#ffffff', CH = '#d1d5db', DK = '#1f2937', GL = '#bfe3f0', INOX = '#c0c4c8';
+  const mix = (x, y, z, o) => [C(x, y, z, 0.022, 0.03, CH, 'm', o), C(x, y + 0.01, z + 0.03, 0.016, 0.1, CH, 'm', o), HY(x, y - 0.05, z + 0.12, 0.011, 0.11, CH, 'm', o), H(x, y + 0.02, z + 0.135, 0.008, 0.07, CH, 'm', Object.assign({p: 0}, o || {}))];   /* miscelatore monocomando */
+  const handleV = (x, y, z, l) => C(x, y, z, 0.008, l, CH, 'm', {p: 0});
+  const handleH = (x, y, z, l) => H(x, y, z, 0.008, l, CH, 'm', {p: 0});
+
+  /* ---------------------------------------------------------------- famiglie parametriche */
+  /* v26.8 · sanitari con forme morbide: tazza e catino come solidi di rotazione (profilo raggio/quota), ovali */
+  const BOWL_T = [[0, 0], [0.11, 0], [0.115, 0.02], [0.105, 0.12], [0.12, 0.24], [0.16, 0.33], [0.18, 0.38], [0.188, 0.4], [0.175, 0.408], [0.13, 0.39], [0.07, 0.3], [0, 0.27]];
+  const BOWL_S = [[0, 0], [0.09, 0], [0.14, 0.04], [0.172, 0.12], [0.186, 0.19], [0.178, 0.205], [0.13, 0.19], [0.07, 0.12], [0, 0.1]];
+  const SEAT = [[0.12, 0], [0.18, 0], [0.19, 0.012], [0.182, 0.022], [0.12, 0.022], [0.112, 0.01], [0.12, 0]];
+  const LID = [[0, 0], [0.18, 0], [0.188, 0.008], [0.175, 0.02], [0, 0.024]];
+  function wc(susp) {   /* WC: tazza ovale, sedile, coperchio, cassetta o placca */
+    const P = [];
+    if (susp) { P.push(B(0, 0.22, 0.2, 0.34, 0.1, 0.22, WH, 'c', {main: 1, rr: 0.03})); P.push(B(0, 0.29, 0.95, 0.25, 0.015, 0.16, '#e5e7eb', 'm', {p: 0, rr: 0.01})); P.push(LA(0, -0.035, 0.2, BOWL_S, WH, 'c', {sy: 1.42, main: 1})); }
+    else { P.push(LA(0, -0.04, 0, BOWL_T, WH, 'c', {sy: 1.38, main: 1})); P.push(B(0, 0.255, 0.39, 0.37, 0.16, 0.38, WH, 'c', {main: 1, rr: 0.035})); P.push(C(0, 0.255, 0.77, 0.022, 0.012, CH, 'm')); }
+    const zs = susp ? 0.405 : 0.408;
+    P.push(LA(0, -0.045, zs, SEAT, '#f8fafc', 'p', {sy: 1.4}), LA(0, -0.045, zs + 0.022, LID, '#f8fafc', 'p', {sy: 1.4}));
+    return P;
+  }
+  function bidet(susp) {
+    const P = [];
+    if (susp) { P.push(B(0, 0.22, 0.2, 0.34, 0.1, 0.22, WH, 'c', {main: 1, rr: 0.03}), LA(0, -0.035, 0.2, BOWL_S.map(q => [q[0], q[1] * 1.15]), WH, 'c', {sy: 1.4, main: 1})); }
+    else P.push(LA(0, -0.03, 0, BOWL_T.map(q => [q[0], q[1] * 0.98]), WH, 'c', {sy: 1.35, main: 1}));
+    return P.concat(mix(0, 0.17, susp ? 0.43 : 0.4));
+  }
+  function basin(w, d, z, under) {   /* lavabo: corpo, vasca incassata, piletta, miscelatore */
+    const P = [B(0, 0, z, w, d, 0.15, WH, 'c', {main: 1, rr: 0.04}), B(0, -0.02, z + 0.149, w * 0.7, d * 0.62, 0.004, '#e8eef4', 'c', {rr: 0.06}), C(0, -0.02, z + 0.152, 0.02, 0.002, '#9ca3af', 'm', {p: 0})];
+    if (under === 'col') P.push(C(0, 0.1, 0, 0.09, z, WH, 'c', {sy: 0.9}));
+    if (under === 'sif') P.push(C(0, 0.12, z - 0.25, 0.02, 0.25, CH, 'm', {p: 0}));
+    return P.concat(mix(0, d / 2 - 0.07, z + 0.15));
+  }
+  function vanity(w) {   /* mobile bagno sospeso con lavabo integrato, due cassetti, specchio */
+    const d = 0.46, z = 0.3, h = 0.52;
+    const P = [B(0, 0, z, w, d, h - 0.02, '#d6c7b0', 'w', {main: 1}), B(0, -d / 2 + 0.001, z + 0.26, w - 0.02, 0.002, 0.005, '#8a7a64', 'w', {p: 0}),
+      handleH(0, -d / 2 - 0.015, z + 0.4, Math.min(0.3, w * 0.4)), handleH(0, -d / 2 - 0.015, z + 0.15, Math.min(0.3, w * 0.4)),
+      B(0, 0, z + h - 0.02, w, d, 0.05, WH, 'c', {rr: 0.02}), B(0, -0.03, z + h + 0.029, w * 0.6, d * 0.6, 0.003, '#e8eef4', 'c', {rr: 0.06}),
+      B(0, d / 2 - 0.01, 1.05, Math.min(w, 1.0), 0.02, 0.7, '#d7eef5', 'g', {p: 0})];
+    return P.concat(mix(0, d / 2 - 0.08, z + h + 0.03));
+  }
+  function showerTray(w, d, walk) {   /* piatto doccia con box in vetro (o parete fissa walk-in), colonna doccia */
+    const P = [B(0, 0, 0, w, d, 0.04, WH, 'c', {main: 1}), C(0, 0, 0.041, 0.04, 0.002, '#9ca3af', 'm', {p: 0})];
+    const H2 = 1.95, t = 0.008;
+    if (walk) P.push(B(-w / 2 + 0.005, 0.1 * d, 0.04, t, d * 0.8, H2, GL, 'g'), B(-w / 2 + 0.005, 0.1 * d, 0.04 + H2 - 0.02, 0.02, d * 0.8, 0.02, CH, 'm', {p: 0}));
+    else { P.push(B(0, -d / 2 + 0.005, 0.04, w, t, H2, GL, 'g'), B(-w / 2 + 0.005, 0, 0.04, t, d, H2, GL, 'g'), B(0, -d / 2 + 0.005, 0.04 + H2 - 0.02, w, 0.02, 0.02, CH, 'm', {p: 0}), B(-w / 2 + 0.005, 0, 0.04 + H2 - 0.02, 0.02, d, 0.02, CH, 'm', {p: 0}), handleV(w * 0.1, -d / 2 - 0.02, 0.95, 0.3)); }
+    P.push(C(w / 2 - 0.15, d / 2 - 0.03, 0.9, 0.012, 1.15, CH, 'm', {p: 0}), HY(w / 2 - 0.15, d / 2 - 0.15, 2.05, 0.01, 0.25, CH, 'm', {p: 0}), C(w / 2 - 0.15, d / 2 - 0.28, 2.02, 0.11, 0.012, CH, 'm', {dash: 1}), B(w / 2 - 0.15, d / 2 - 0.035, 1.05, 0.08, 0.05, 0.12, CH, 'm', {p: 0}));
+    return P;
+  }
+  function tub(w, d) {   /* vasca rettangolare: pareti, fondo, bordo, miscelatore */
+    const t = 0.07, h = 0.56;
+    return [B(0, -d / 2 + t / 2, 0, w, t, h, WH, 'c', {main: 1}), B(0, d / 2 - t / 2, 0, w, t, h, WH, 'c', {main: 1}), B(-w / 2 + t / 2, 0, 0, t, d - 2 * t, h, WH, 'c', {main: 1}), B(w / 2 - t / 2, 0, 0, t, d - 2 * t, h, WH, 'c', {main: 1}),
+      B(0, 0, 0, w - 2 * t, d - 2 * t, 0.12, '#eef2f6', 'c'), C(-w / 2 + 0.2, 0, 0.121, 0.025, 0.002, '#9ca3af', 'm', {p: 0})].concat(mix(-w / 2 + 0.05, 0, h, {p: 0}));
+  }
+  function carcass(w, d, h, opt) {   /* modulo cucina: fianchi, zoccolo, frontale, maniglie, top */
+    opt = opt || {}; const zo = 0.1, top = opt.top !== false ? 0.04 : 0, P = [];
+    P.push(B(0, 0.02, 0, w - 0.01, d - 0.08, zo, '#3f3f46', 'p', {p: 0}));
+    P.push(B(0, 0, zo, w - 0.004, d - 0.02, h - zo - top, opt.c || '#f4f4f2', 'p', {main: 1}));
+    const fr = opt.fronts || [h - zo - top], z0 = zo; let z = z0;
+    fr.forEach((fh, i) => { P.push(B(0, -d / 2 + 0.005, z + 0.002, w - 0.008, 0.006, fh - 0.004, opt.c || '#f4f4f2', 'p', {p: 0, main: 1})); if (opt.handles !== false) P.push(handleH(0, -d / 2 - 0.012, z + fh - 0.05, Math.min(0.32, w * 0.55))); z += fh; });
+    if (top) P.push(B(0, -0.01, h - top, w, d + 0.02, top, opt.tc || '#a8a29e', 'st'));
+    return P;
+  }
+  function wallUnit(w, h, z) {   /* pensile */
+    return [B(0, 0, z, w - 0.004, 0.34, h, '#f4f4f2', 'p', {main: 1, dash: 1}), B(0, -0.172, z + 0.002, w - 0.008, 0.006, h - 0.004, '#f4f4f2', 'p', {p: 0, main: 1}), handleH(0, -0.185, z + 0.05, Math.min(0.32, w * 0.55))];
+  }
+  function hob(w, n) {   /* piano cottura a induzione/gas: vetro nero e fuochi */
+    const P = [B(0, -0.01, 0.901, w - 0.08, 0.5, 0.008, '#111827', 'g2')];
+    const pos = n === 5 ? [[-0.22, 0.1], [-0.22, -0.12], [0.22, 0.1], [0.22, -0.12], [0, -0.01]] : n === 3 ? [[-0.2, 0], [0.12, 0.1], [0.12, -0.12]] : [[-0.14, 0.1], [-0.14, -0.12], [0.14, 0.1], [0.14, -0.12]];
+    const k = (w - 0.1) / 0.5; pos.forEach(([x, y], i) => P.push(C(x * Math.min(1.5, k), y, 0.909, i === 4 ? 0.1 : 0.08, 0.002, '#4b5563', 'p')));
+    return P;
+  }
+  function sofa(w, d, seats, opt) {   /* divano: base, cuscini seduta e schienale, braccioli, piedini */
+    opt = opt || {}; const arm = 0.18, P = [], sh = 0.42, bw = w - 2 * arm, sd = d - 0.22;
+    P.push(B(0, 0.02, 0.06, w, d - 0.04, 0.3, '#5b6474', 'f', {main: 1, rr: 0.03}));
+    P.push(B(-w / 2 + arm / 2, 0, 0.06, arm, d, 0.58, '#5b6474', 'f', {main: 1, rr: 0.05}), B(w / 2 - arm / 2, 0, 0.06, arm, d, 0.58, '#5b6474', 'f', {main: 1, rr: 0.05}));
+    P.push(B(0, d / 2 - 0.11, 0.36, bw, 0.2, 0.44, '#5b6474', 'f', {main: 1, rr: 0.05}));
+    for (let i = 0; i < seats; i++) { const cw = bw / seats, x = -bw / 2 + cw * (i + 0.5); P.push(B(x, -0.1, 0.36, cw - 0.012, sd - 0.03, 0.12, '#6b7486', 'f', {main: 1, rr: 0.05})); P.push(B(x, d / 2 - 0.25, 0.48, cw - 0.03, 0.14, 0.38, '#6b7486', 'f', {main: 1, rr: 0.06})); }
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => P.push(C(a * (w / 2 - 0.06), b * (d / 2 - 0.06), 0, 0.02, 0.06, DK, 'w', {p: 0})));
+    return P;
+  }
+  function bed(w, l, opt) {   /* letto: giroletto, materasso, testiera, cuscini, piumone */
+    opt = opt || {}; const P = [], hb = 1.0, fr = opt.box ? 0.38 : 0.3;
+    P.push(B(0, 0, opt.box ? 0 : 0.08, w, l, opt.box ? fr : fr - 0.08, '#8b6b4a', 'w', {main: 1}));
+    if (!opt.box) [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => P.push(B(a * (w / 2 - 0.04), b * (l / 2 - 0.04), 0, 0.06, 0.06, 0.08, '#6b4f35', 'w', {p: 0})));
+    P.push(B(0, l / 2 - 0.04, 0, w + 0.04, 0.08, hb, '#8b6b4a', 'w', {main: 1}));
+    P.push(B(0, -0.03, fr, w - 0.06, l - 0.14, 0.2, '#f5f5f4', 'f', {rr: 0.06}));
+    P.push(B(0, -0.18, fr + 0.2, w - 0.02, l - 0.62, 0.035, '#cbd5e1', 'f', {rr: 0.03}));
+    const np = w > 1.2 ? 2 : 1, pw = (w - 0.2) / np; for (let i = 0; i < np; i++) P.push(B(-((w - 0.2) / 2) + pw * (i + 0.5), l / 2 - 0.28, fr + 0.2, pw - 0.06, 0.34, 0.12, '#ffffff', 'f', {rx: -0.25, rr: 0.05}));
+    return P;
+  }
+  function table(w, d, h, opt) {   /* tavolo: piano e gambe (o colonna centrale per i tondi) */
+    opt = opt || {}; const t = 0.04, P = [];
+    if (opt.round) { P.push(C(0, 0, h - t, w / 2, t, '#8b6f47', 'w', {sy: d / w, main: 1}), C(0, 0, 0.03, 0.05, h - t - 0.03, DK, 'm', {p: 0}), C(0, 0, 0, 0.25, 0.03, DK, 'm', {p: 0})); return P; }
+    P.push(B(0, 0, h - t, w, d, t, opt.c || '#8b6f47', opt.m || 'w', {main: 1}));
+    const lw = opt.lw || 0.05; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => P.push(B(a * (w / 2 - lw / 2 - 0.04), b * (d / 2 - lw / 2 - 0.04), 0, lw, lw, h - t, opt.lc || '#3f3f46', opt.lm || 'm', {p: 0})));
+    P.push(B(0, -d / 2 + 0.06, h - t - 0.08, w - 0.2, 0.02, 0.08, opt.c || '#8b6f47', 'w', {p: 0}), B(0, d / 2 - 0.06, h - t - 0.08, w - 0.2, 0.02, 0.08, opt.c || '#8b6f47', 'w', {p: 0}));
+    return P;
+  }
+  function chair(opt) {   /* sedia: seduta, schienale, 4 gambe */
+    opt = opt || {}; const c = opt.c || '#8b6f47', m = opt.m || 'w';
+    const P = [B(0, -0.02, 0.44, 0.44, 0.42, 0.04, c, m, {main: 1, rr: 0.015}), B(0, 0.19, 0.48, 0.42, 0.03, 0.42, c, m, {main: 1, rr: 0.012})];
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => P.push(B(a * 0.19, b * 0.18 - 0.02, 0, 0.03, 0.03, 0.44, opt.lc || c, m, {p: 0})));
+    if (opt.pad) P.push(B(0, -0.02, 0.48, 0.42, 0.4, 0.03, opt.pad, 'f', {rr: 0.015}));
+    return P;
+  }
+  function wardrobe(w, d, h, doors, slide) {   /* armadio: corpo, ante (battenti o scorrevoli), maniglie, zoccolo */
+    const P = [B(0, 0, 0, w, d - 0.02, h, '#e7e1d7', 'w', {main: 1})], dw = w / doors;
+    for (let i = 0; i < doors; i++) {
+      const x = -w / 2 + dw * (i + 0.5), yy = slide ? -d / 2 + (i % 2 ? 0.035 : 0.005) : -d / 2 + 0.005;
+      P.push(B(x, yy, 0.06, (slide ? dw + 0.03 : dw - 0.006), 0.02, h - 0.08, '#efe9df', 'w', {p: 0, main: 1}));
+      if (!slide) P.push(handleV(x + (i % 2 ? -1 : 1) * (dw / 2 - 0.05), -d / 2 - 0.02, h * 0.42, 0.3)); else P.push(handleV(x + (i % 2 ? -1 : 1) * (dw / 2 - 0.04), yy - 0.015, h * 0.4, 0.5));
+    }
+    return P;
+  }
+  function drawers(w, d, h, n, c) {   /* cassettiera / comodino */
+    const P = [B(0, 0, 0.05, w, d, h - 0.05, c || '#a0825a', 'w', {main: 1}), B(0, 0.02, 0, w - 0.06, d - 0.08, 0.05, DK, 'w', {p: 0})], fh = (h - 0.07) / n;
+    for (let i = 0; i < n; i++) { P.push(B(0, -d / 2 + 0.004, 0.06 + fh * i, w - 0.02, 0.008, fh - 0.01, c || '#a0825a', 'w', {p: 0, main: 1})); P.push(handleH(0, -d / 2 - 0.012, 0.06 + fh * (i + 0.5), Math.min(0.25, w * 0.4))); }
+    return P;
+  }
+  function shelves(w, d, h, n, c, closedLow) {   /* libreria: fianchi, ripiani, schiena */
+    const t = 0.025, P = [B(-w / 2 + t / 2, 0, 0, t, d, h, c, 'w', {main: 1}), B(w / 2 - t / 2, 0, 0, t, d, h, c, 'w', {main: 1}), B(0, d / 2 - 0.005, 0, w, 0.01, h, c, 'w', {p: 0})];
+    for (let i = 0; i <= n; i++) P.push(B(0, 0, Math.min(h - t, i * (h - t) / n), w - 2 * t, d - 0.01, t, c, 'w', {main: 1}));
+    if (closedLow) P.push(B(0, -d / 2 + 0.005, 0.02, w - 0.05, 0.01, h / n - 0.02, c, 'w', {p: 0}));
+    for (let i = 0; i < n; i++) for (let j = 0; j < 5; j++) P.push(B(-w / 2 + 0.1 + j * 0.05 + (i % 2) * 0.15, 0.02, i * (h - t) / n + t, 0.035, d * 0.7, (h / n) * 0.65, ['#7c2d12', '#1e3a8a', '#14532d', '#78350f', '#334155'][(i + j) % 5], 'p', {p: 0}));
+    return P;
+  }
+
+  const wl = (w, d) => [[-w / 2 + 0.05, 0, w / 2 - 0.05, 0, 1], [-w / 2, -d / 2 + 0.025, w / 2, -d / 2 + 0.025]];   /* armadio: asta appendiabiti tratteggiata e filo delle ante */
+  /* ---------------------------------------------------------------- catalogo */
+  const L = {};
+  const def = (k, g, name, icon, w, d, h, color, parts, o) => { L[k] = Object.assign({k, g, name, icon, w, d, h, color, parts}, o || {}); };
+  /* BAGNO · sanitari (misure medie Geberit 2025) */
+  def('toilet', 'Bagno', 'WC a terra con cassetta', '🚽', 0.38, 0.67, 0.78, WH, wc(false));
+  def('wc_sosp', 'Bagno', 'WC sospeso', '🚽', 0.36, 0.54, 0.42, WH, wc(true), {z: 0});
+  def('bidet', 'Bagno', 'Bidet a terra', '🚽', 0.38, 0.55, 0.4, WH, bidet(false));
+  def('bidet_sosp', 'Bagno', 'Bidet sospeso', '🚽', 0.36, 0.52, 0.42, WH, bidet(true));
+  def('washbasin', 'Bagno', 'Lavabo con colonna 60', '🚰', 0.6, 0.46, 0.85, WH, basin(0.6, 0.46, 0.7, 'col'));
+  def('lav_sosp', 'Bagno', 'Lavabo sospeso 60', '🚰', 0.6, 0.45, 0.85, WH, basin(0.6, 0.45, 0.7, 'sif'));
+  def('lav_mob60', 'Bagno', 'Mobile bagno con lavabo 60', '🚰', 0.6, 0.46, 0.85, '#d6c7b0', vanity(0.6));
+  def('lav_mob80', 'Bagno', 'Mobile bagno con lavabo 80', '🚰', 0.8, 0.46, 0.85, '#d6c7b0', vanity(0.8));
+  def('lav_mob100', 'Bagno', 'Mobile bagno con lavabo 100', '🚰', 1.0, 0.46, 0.85, '#d6c7b0', vanity(1.0));
+  def('shower', 'Bagno', 'Doccia 90×90 con box', '🚿', 0.9, 0.9, 2.0, GL, showerTray(0.9, 0.9));
+  def('doccia_80', 'Bagno', 'Doccia 80×80 con box', '🚿', 0.8, 0.8, 2.0, GL, showerTray(0.8, 0.8));
+  def('doccia_70x90', 'Bagno', 'Doccia 70×90 con box', '🚿', 0.9, 0.7, 2.0, GL, showerTray(0.9, 0.7));
+  def('doccia_80x120', 'Bagno', 'Doccia walk-in 80×120', '🚿', 1.2, 0.8, 2.0, GL, showerTray(1.2, 0.8, true));
+  def('doccia_90x140', 'Bagno', 'Doccia walk-in 90×140', '🚿', 1.4, 0.9, 2.0, GL, showerTray(1.4, 0.9, true));
+  def('bathtub', 'Bagno', 'Vasca 170×75', '🛁', 1.7, 0.75, 0.58, WH, tub(1.7, 0.75));
+  def('vasca_160', 'Bagno', 'Vasca 160×70', '🛁', 1.6, 0.7, 0.58, WH, tub(1.6, 0.7));
+  def('vasca_free', 'Bagno', 'Vasca freestanding', '🛁', 1.7, 0.8, 0.6, WH, [LA(0, 0, 0, [[0, 0], [0.3, 0], [0.37, 0.22], [0.405, 0.5], [0.42, 0.6], [0.395, 0.6], [0.37, 0.42], [0.31, 0.2], [0, 0.16]], WH, 'c', {sx: 2.02, sy: 0.95, main: 1}), C(0.95, 0, 0, 0.02, 0.95, CH, 'm', {p: 0}), HY(0.95, -0.06, 0.95, 0.012, 0.13, CH, 'm', {p: 0})]);
+  def('lavatoio', 'Bagno', 'Lavatoio 60×50', '🚰', 0.6, 0.5, 0.85, WH, [B(0, 0, 0, 0.6, 0.5, 0.85, '#e5e7eb', 'p', {main: 1}), B(0, -0.03, 0.849, 0.48, 0.36, 0.002, '#cbd5e1', 'c')].concat(mix(0, 0.2, 0.85)));
+  def('towel_rad', 'Bagno', 'Scaldasalviette', '🧺', 0.5, 0.08, 1.2, '#e5e7eb', (() => { const P = [C(-0.23, 0, 0, 0.015, 1.2, '#e5e7eb', 'm', {main: 1}), C(0.23, 0, 0, 0.015, 1.2, '#e5e7eb', 'm', {main: 1})]; for (let i = 0; i < 12; i++) P.push(H(0, 0, 0.08 + i * 0.095 + (i > 5 ? 0.06 : 0), 0.01, 0.46, '#e5e7eb', 'm', {p: 0, main: 1})); return P; })(), {z: 0.15});
+  def('specchio', 'Bagno', 'Specchio contenitore', '🪞', 0.8, 0.14, 0.7, '#d7eef5', [B(0, 0, 0, 0.8, 0.14, 0.7, '#f4f4f2', 'p', {main: 1, dash: 1}), B(0, -0.071, 0.01, 0.78, 0.004, 0.68, '#d7eef5', 'g', {p: 0}), B(0, -0.06, -0.02, 0.6, 0.03, 0.02, '#fff7d6', 'e', {p: 0})], {z: 1.2});
+  def('washer', 'Bagno', 'Lavatrice', '🌀', 0.6, 0.6, 0.85, '#f1f5f9', [B(0, 0, 0, 0.6, 0.58, 0.85, '#f1f5f9', 'p', {main: 1}), HY(0, -0.3, 0.42, 0.18, 0.02, '#cbd5e1', 'm', {p: 0}), HY(0, -0.305, 0.42, 0.14, 0.012, '#1e293b', 'g2', {p: 0}), B(0, -0.29, 0.76, 0.56, 0.02, 0.08, '#e2e8f0', 'p', {p: 0}), HY(0.2, -0.305, 0.77, 0.025, 0.02, CH, 'm', {p: 0})]);
+  def('dryer', 'Bagno', 'Asciugatrice', '🌀', 0.6, 0.6, 0.85, '#f1f5f9', [B(0, 0, 0, 0.6, 0.58, 0.85, '#f1f5f9', 'p', {main: 1}), HY(0, -0.3, 0.45, 0.2, 0.02, '#cbd5e1', 'm', {p: 0}), HY(0, -0.305, 0.45, 0.16, 0.012, '#334155', 'g2', {p: 0}), B(0, -0.29, 0.76, 0.56, 0.02, 0.08, '#e2e8f0', 'p', {p: 0})]);
+  /* RUBINETTERIA (si appoggiano o si fissano al muro) */
+  def('miscelatore', 'Rubinetteria', 'Miscelatore lavabo', '🚰', 0.06, 0.16, 0.16, CH, mix(0, 0.05, 0), {z: 0.85});
+  def('colonna_doccia', 'Rubinetteria', 'Colonna doccia con soffione', '🚿', 0.3, 0.4, 2.1, CH, [C(0, 0.18, 0, 0.012, 1.15, CH, 'm', {main: 1}), B(0, 0.165, 0.15, 0.09, 0.05, 0.12, CH, 'm', {main: 1}), HY(0, 0.05, 1.15, 0.01, 0.26, CH, 'm', {p: 0}), C(0, -0.08, 1.12, 0.12, 0.012, CH, 'm', {main: 1}), C(0.08, 0.16, 0.7, 0.012, 0.25, CH, 'm', {p: 0})], {z: 0.9});
+  def('soffione', 'Rubinetteria', 'Soffione a soffitto 30', '🚿', 0.3, 0.3, 0.3, CH, [C(0, 0, 0, 0.15, 0.012, CH, 'm', {main: 1}), C(0, 0, 0.012, 0.01, 0.29, CH, 'm', {p: 0})], {z: 2.1});
+  def('rubinetto_est', 'Rubinetteria', 'Rubinetto da esterno', '🚰', 0.08, 0.14, 0.1, '#b08d57', [C(0, 0.04, 0, 0.025, 0.1, '#b08d57', 'm', {main: 1}), HY(0, -0.02, 0.04, 0.012, 0.1, '#b08d57', 'm'), H(0, 0.04, 0.1, 0.006, 0.07, '#dc2626', 'p', {p: 0})], {z: 0.6});
+  /* CUCINA · moduli da 60 */
+  def('counter', 'Cucina', 'Piano cucina 240 (4 basi)', '🍳', 2.4, 0.6, 0.9, '#f4f4f2', [].concat(...[0, 1, 2, 3].map(i => carcass(0.6, 0.6, 0.9).map(p => Object.assign({}, p, {x: p.x - 0.9 + i * 0.6})))), {gen: (w, d, h) => { const n = Math.max(1, Math.round(w / 0.6)), mw = w / n; return [].concat(...Array.from({length: n}, (_, i) => carcass(mw, d, h).map(p => Object.assign({}, p, {x: p.x - w / 2 + mw * (i + 0.5)})))); }});
+  def('base60', 'Cucina', 'Base 60 con anta', '🗄️', 0.6, 0.6, 0.9, '#f4f4f2', carcass(0.6, 0.6, 0.9));
+  def('base_cass', 'Cucina', 'Base 60 cassettiera', '🗄️', 0.6, 0.6, 0.9, '#f4f4f2', carcass(0.6, 0.6, 0.9, {fronts: [0.24, 0.26, 0.26]}));
+  def('base90', 'Cucina', 'Base 90 con due ante', '🗄️', 0.9, 0.6, 0.9, '#f4f4f2', carcass(0.9, 0.6, 0.9));
+  def('angolo', 'Cucina', 'Base ad angolo 100', '🗄️', 1.0, 0.6, 0.9, '#f4f4f2', carcass(1.0, 0.6, 0.9));
+  def('pensile60', 'Cucina', 'Pensile 60', '🗄️', 0.6, 0.35, 0.72, '#f4f4f2', wallUnit(0.6, 0.72, 0), {z: 1.45});
+  def('pensile90', 'Cucina', 'Pensile 90', '🗄️', 0.9, 0.35, 0.72, '#f4f4f2', wallUnit(0.9, 0.72, 0), {z: 1.45});
+  def('colonna_forno', 'Cucina', 'Colonna forno e microonde', '🔥', 0.6, 0.6, 2.2, '#f4f4f2', carcass(0.6, 0.6, 2.2, {top: false, fronts: [0.6, 0.6, 0.4, 0.5]}).concat([B(0, -0.31, 0.72, 0.56, 0.01, 0.56, '#1f2937', 'g2', {p: 0}), handleH(0, -0.33, 1.24, 0.45), B(0, -0.31, 1.32, 0.56, 0.01, 0.38, '#1f2937', 'g2', {p: 0})]));
+  def('fridge', 'Cucina', 'Frigorifero combinato 60', '🧊', 0.6, 0.65, 1.85, INOX, [B(0, 0.01, 0, 0.6, 0.62, 1.85, INOX, 'm', {main: 1}), B(0, -0.31, 0.02, 0.598, 0.02, 0.62, INOX, 'm', {p: 0}), B(0, -0.31, 0.66, 0.598, 0.02, 1.17, INOX, 'm', {p: 0}), handleV(0.26, -0.34, 0.3, 0.3), handleV(0.26, -0.34, 0.8, 0.45)]);
+  def('frigo_sbs', 'Cucina', 'Frigorifero side by side 90', '🧊', 0.91, 0.72, 1.78, INOX, [B(0, 0.01, 0, 0.91, 0.69, 1.78, INOX, 'm', {main: 1}), B(-0.23, -0.355, 0.02, 0.45, 0.02, 1.74, INOX, 'm', {p: 0}), B(0.23, -0.355, 0.02, 0.45, 0.02, 1.74, INOX, 'm', {p: 0}), handleV(-0.03, -0.38, 0.6, 0.6), handleV(0.03, -0.38, 0.6, 0.6), B(-0.23, -0.367, 1.1, 0.16, 0.005, 0.25, '#1f2937', 'g2', {p: 0})]);
+  def('stove', 'Cucina', 'Base con piano cottura 60', '🔥', 0.6, 0.6, 0.9, '#f4f4f2', carcass(0.6, 0.6, 0.9).concat(hob(0.6, 4)));
+  def('piano75', 'Cucina', 'Piano cottura 75 (5 fuochi)', '🔥', 0.75, 0.6, 0.9, '#f4f4f2', carcass(0.75, 0.6, 0.9).concat(hob(0.75, 5)));
+  def('piano90', 'Cucina', 'Piano cottura 90 (5 fuochi)', '🔥', 0.9, 0.6, 0.9, '#f4f4f2', carcass(0.9, 0.6, 0.9).concat(hob(0.9, 5)));
+  def('oven', 'Cucina', 'Base con forno 60', '🔥', 0.6, 0.6, 0.9, '#f4f4f2', carcass(0.6, 0.6, 0.9, {fronts: [0.15, 0.61]}).concat([B(0, -0.31, 0.3, 0.56, 0.01, 0.46, '#1f2937', 'g2', {p: 0}), handleH(0, -0.33, 0.72, 0.45), B(0, -0.31, 0.77, 0.56, 0.01, 0.06, '#9ca3af', 'm', {p: 0})]));
+  def('dishwasher', 'Cucina', 'Lavastoviglie 60', '🍽️', 0.6, 0.6, 0.9, '#f4f4f2', carcass(0.6, 0.6, 0.9).concat([B(0, -0.305, 0.12, 0.58, 0.008, 0.08, '#d1d5db', 'm', {p: 0})]));
+  def('sink', 'Cucina', 'Base con lavello 1 vasca 80', '🚰', 0.8, 0.6, 0.9, '#f4f4f2', carcass(0.8, 0.6, 0.9).concat([B(-0.08, -0.02, 0.901, 0.42, 0.4, 0.004, INOX, 'm'), B(0.25, -0.02, 0.901, 0.22, 0.4, 0.004, '#d1d5db', 'm', {p: 0}), C(-0.08, -0.02, 0.906, 0.03, 0.002, '#6b7280', 'm', {p: 0})], mix(-0.08, 0.22, 0.9)));
+  def('sink2', 'Cucina', 'Base con lavello 2 vasche 120', '🚰', 1.2, 0.6, 0.9, '#f4f4f2', carcass(1.2, 0.6, 0.9).concat([B(-0.32, -0.02, 0.901, 0.36, 0.4, 0.004, INOX, 'm'), B(0.08, -0.02, 0.901, 0.36, 0.4, 0.004, INOX, 'm'), B(0.42, -0.02, 0.901, 0.24, 0.4, 0.004, '#d1d5db', 'm', {p: 0})], mix(-0.12, 0.22, 0.9)));
+  def('cappa', 'Cucina', 'Cappa a parete 90', '💨', 0.9, 0.5, 1.0, INOX, [B(0, 0, 0, 0.9, 0.5, 0.08, INOX, 'm', {main: 1, dash: 1}), C(0, 0.08, 0.08, 0.2, 0.25, INOX, 'm', {r2: 0.14, sy: 1.4, p: 0}), B(0, 0.12, 0.33, 0.26, 0.24, 0.67, INOX, 'm', {p: 0}), B(0, -0.2, -0.002, 0.7, 0.06, 0.002, '#fff7d6', 'e', {p: 0})], {z: 1.6});
+  def('island', 'Cucina', 'Isola cucina 180', '🍳', 1.8, 0.9, 0.9, '#f4f4f2', [B(0, 0.04, 0, 1.7, 0.76, 0.1, '#3f3f46', 'p', {p: 0}), B(0, 0, 0.1, 1.8, 0.86, 0.76, '#f4f4f2', 'p', {main: 1}), B(0, -0.03, 0.86, 1.86, 0.98, 0.04, '#a8a29e', 'st'), handleH(-0.45, -0.445, 0.78, 0.3), handleH(0.45, -0.445, 0.78, 0.3)]);
+  def('microonde', 'Cucina', 'Microonde da appoggio', '🔥', 0.5, 0.4, 0.3, '#1f2937', [B(0, 0, 0, 0.5, 0.4, 0.3, '#1f2937', 'p', {main: 1}), B(-0.06, -0.201, 0.04, 0.34, 0.004, 0.22, '#0f172a', 'g2', {p: 0})], {z: 0.9});
+  def('sgabello', 'Cucina', 'Sgabello alto', '🪑', 0.4, 0.4, 0.78, '#3f3f46', [C(0, 0, 0.72, 0.19, 0.06, '#3f3f46', 'f', {main: 1}), C(0, 0, 0.02, 0.025, 0.7, CH, 'm', {p: 0}), C(0, 0, 0, 0.2, 0.02, CH, 'm', {p: 0}), C(0, 0, 0.28, 0.17, 0.015, CH, 'm', {p: 0})]);
+  /* SOGGIORNO */
+  def('sofa_2', 'Soggiorno', 'Divano 2 posti 170', '🛋️', 1.7, 0.92, 0.84, '#5b6474', sofa(1.7, 0.92, 2));
+  def('sofa_3', 'Soggiorno', 'Divano 3 posti 220', '🛋️', 2.2, 0.95, 0.84, '#5b6474', sofa(2.2, 0.95, 3));
+  def('sofa_angolo', 'Soggiorno', 'Divano angolare 270×170', '🛋️', 2.7, 1.7, 0.84, '#5b6474', (() => { const P = sofa(2.7, 0.95, 3).map(p => Object.assign({}, p, {y: p.y + 0.375})); P.push(B(1.35 - 0.475, -0.475, 0.06, 0.95, 0.75, 0.3, '#5b6474', 'f', {main: 1}), B(1.35 - 0.475, -0.475, 0.36, 0.91, 0.73, 0.12, '#6b7486', 'f', {main: 1}), B(1.35 - 0.09, -0.475, 0.06, 0.18, 0.75, 0.58, '#5b6474', 'f', {main: 1})); return P; })());
+  def('chaise', 'Soggiorno', 'Divano con penisola 260×160', '🛋️', 2.6, 1.6, 0.84, '#5b6474', (() => { const P = sofa(2.6, 0.95, 3).map(p => Object.assign({}, p, {y: p.y + 0.325})); P.push(B(1.3 - 0.4, -0.475, 0.06, 0.8, 0.65, 0.3, '#5b6474', 'f', {main: 1}), B(1.3 - 0.4, -0.475, 0.36, 0.77, 0.63, 0.12, '#6b7486', 'f', {main: 1})); return P; })());
+  def('armchair', 'Soggiorno', 'Poltrona', '🪑', 0.85, 0.85, 0.82, '#5b6474', sofa(0.85, 0.85, 1));
+  def('pouf', 'Soggiorno', 'Pouf', '🟤', 0.5, 0.5, 0.42, '#a16207', [LA(0, 0, 0, [[0, 0], [0.235, 0], [0.25, 0.03], [0.25, 0.37], [0.235, 0.415], [0.15, 0.42], [0, 0.42]], '#a16207', 'f', {main: 1})]);
+  def('tavolino', 'Soggiorno', 'Tavolino da salotto 110×60', '☕', 1.1, 0.6, 0.4, '#8b6f47', table(1.1, 0.6, 0.4, {lw: 0.04}).concat([B(0, 0, 0.1, 1.0, 0.5, 0.02, '#8b6f47', 'w', {p: 0})]));
+  def('tv', 'Soggiorno', 'TV 55"', '📺', 1.24, 0.25, 0.78, '#111827', [B(0, 0.08, 0.06, 1.24, 0.03, 0.72, '#111827', 'p', {main: 1}), B(0, 0.064, 0.08, 1.2, 0.002, 0.68, '#0b1220', 'g2', {p: 0}), B(-0.45, -0.02, 0, 0.06, 0.2, 0.02, '#374151', 'm'), B(0.45, -0.02, 0, 0.06, 0.2, 0.02, '#374151', 'm'), B(-0.45, 0.06, 0, 0.03, 0.03, 0.08, '#374151', 'm', {p: 0}), B(0.45, 0.06, 0, 0.03, 0.03, 0.08, '#374151', 'm', {p: 0})]);
+  def('tv_stand', 'Soggiorno', 'Mobile TV 180', '📺', 1.8, 0.42, 0.5, '#3f3f46', drawers(1.8, 0.42, 0.5, 1, '#3f3f46').concat([B(0, -0.215, 0.06, 0.004, 0.006, 0.42, DK, 'w', {p: 0})]));
+  L.credenza = {k: 'credenza', g: 'Soggiorno', name: 'Madia / credenza 180', icon: '🗄️', w: 1.8, d: 0.45, h: 0.8, color: '#a0825a', parts: wardrobe(1.8, 0.45, 0.7, 3).map(p => Object.assign({}, p, {z: p.z + 0.1, h: p.k === 'b' && p.h > 0.6 ? 0.7 : p.h})).concat([B(-0.8, 0, 0, 0.04, 0.4, 0.1, DK, 'm', {p: 0}), B(0.8, 0, 0, 0.04, 0.4, 0.1, DK, 'm', {p: 0})])};
+  def('bookshelf', 'Soggiorno', 'Libreria 120', '📚', 1.2, 0.35, 2.0, '#a0825a', shelves(1.2, 0.35, 2.0, 5, '#a0825a', true), {gen: (w, d, h) => shelves(w, d, h, Math.max(1, Math.round(h / 0.38)), '#a0825a', true)});
+  def('vetrina', 'Soggiorno', 'Vetrina', '🗄️', 1.0, 0.42, 1.9, '#a0825a', shelves(1.0, 0.42, 1.9, 4, '#a0825a').concat([B(0, -0.205, 0.02, 0.97, 0.006, 1.86, '#d7eef5', 'g', {p: 0})]));
+  def('piano', 'Soggiorno', 'Pianoforte verticale', '🎹', 1.5, 0.6, 1.25, '#111827', [B(0, 0.12, 0, 1.5, 0.36, 1.25, '#111827', 'p', {main: 1}), B(0, -0.12, 0.7, 1.46, 0.3, 0.05, '#111827', 'p', {main: 1}), B(0, -0.15, 0.75, 1.3, 0.16, 0.015, '#f8fafc', 'p'), B(-0.66, -0.12, 0, 0.06, 0.26, 0.7, '#111827', 'p'), B(0.66, -0.12, 0, 0.06, 0.26, 0.7, '#111827', 'p')]);
+  def('plant', 'Soggiorno', 'Pianta in vaso', '🪴', 0.5, 0.5, 1.2, '#4a7c59', [LA(0, 0, 0, [[0, 0], [0.14, 0], [0.19, 0.32], [0.205, 0.35], [0.185, 0.35], [0.16, 0.3], [0, 0.3]], '#b45309', 'p'), S(0, 0, 0.75, 0.25, '#3f7d4e', 'f', {sz: 1.3, main: 1}), S(0.1, 0.06, 0.95, 0.16, '#4a8c5c', 'f', {p: 0}), S(-0.09, -0.05, 1.02, 0.15, '#2f6b3f', 'f', {p: 0})]);
+  def('plant_small', 'Soggiorno', 'Pianta piccola', '🪴', 0.3, 0.3, 0.55, '#4a7c59', [LA(0, 0, 0, [[0, 0], [0.09, 0], [0.125, 0.2], [0.135, 0.22], [0.12, 0.22], [0, 0.19]], '#b45309', 'p'), S(0, 0, 0.36, 0.14, '#3f7d4e', 'f', {sz: 1.2, main: 1})]);
+  def('lamp_terra', 'Soggiorno', 'Lampada da terra', '💡', 0.4, 0.4, 1.65, '#f5f0e1', [C(0, 0, 0, 0.16, 0.03, DK, 'm'), C(0, 0, 0.03, 0.012, 1.35, DK, 'm', {p: 0}), LA(0, 0, 1.35, [[0.2, 0], [0.13, 0.3]], '#f5f0e1', 'f', {main: 1}), C(0, 0, 1.36, 0.08, 0.004, '#fff3c4', 'e', {p: 0})]);
+  def('lamp_tavolo', 'Soggiorno', 'Lampada da tavolo', '💡', 0.3, 0.3, 0.5, '#f5f0e1', [LA(0, 0, 0, [[0, 0], [0.06, 0], [0.085, 0.08], [0.07, 0.2], [0.03, 0.25], [0, 0.25]], '#94a3b8', 'c'), LA(0, 0, 0.25, [[0.15, 0], [0.1, 0.22]], '#f5f0e1', 'f', {main: 1}), C(0, 0, 0.26, 0.05, 0.004, '#fff3c4', 'e', {p: 0})], {z: 0.75});
+  /* PRANZO */
+  def('table_dining', 'Pranzo', 'Tavolo 160×90', '🍽️', 1.6, 0.9, 0.75, '#8b6f47', table(1.6, 0.9, 0.75));
+  def('tavolo_180', 'Pranzo', 'Tavolo 180×90', '🍽️', 1.8, 0.9, 0.75, '#8b6f47', table(1.8, 0.9, 0.75));
+  def('tavolo_140', 'Pranzo', 'Tavolo 140×80', '🍽️', 1.4, 0.8, 0.75, '#8b6f47', table(1.4, 0.8, 0.75));
+  def('table_round', 'Pranzo', 'Tavolo tondo Ø120', '🍽️', 1.2, 1.2, 0.75, '#8b6f47', table(1.2, 1.2, 0.75, {round: 1}));
+  def('chair', 'Pranzo', 'Sedia', '🪑', 0.45, 0.47, 0.9, '#8b6f47', chair());
+  def('sedia_imb', 'Pranzo', 'Sedia imbottita', '🪑', 0.45, 0.47, 0.9, '#8b6f47', chair({pad: '#9ca3af'}));
+  /* CAMERA */
+  def('bed_double', 'Camera', 'Letto matrimoniale 160×200', '🛏️', 1.7, 2.12, 1.0, '#8b6b4a', bed(1.7, 2.12));
+  def('letto_cont', 'Camera', 'Letto contenitore 160×200', '🛏️', 1.72, 2.14, 1.05, '#8b6b4a', bed(1.72, 2.14, {box: 1}));
+  def('letto_120', 'Camera', 'Letto 1 piazza e mezza 120×200', '🛏️', 1.3, 2.1, 1.0, '#8b6b4a', bed(1.3, 2.1));
+  def('bed_single', 'Camera', 'Letto singolo 90×200', '🛏️', 1.0, 2.1, 1.0, '#8b6b4a', bed(1.0, 2.1));
+  def('bunk', 'Camera', 'Letto a castello', '🛏', 1.0, 2.05, 1.65, '#c8a882', (() => { const P = [], y = 0; [0.25, 1.15].forEach(z => { P.push(B(0, 0, z, 1.0, 2.05, 0.08, '#c8a882', 'w', {main: 1}), B(0, 0, z + 0.08, 0.92, 1.95, 0.16, '#f5f5f4', 'f')); }); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => P.push(B(a * 0.47, b * 1.0, 0, 0.06, 0.06, 1.65, '#c8a882', 'w', {p: 0}))); for (let i = 0; i < 5; i++) P.push(H(0.47, -0.6, 0.3 + i * 0.25, 0.012, 0.06, '#a0825a', 'w', {p: 0})); return P; })());
+  def('nightstand', 'Camera', 'Comodino', '🛏️', 0.5, 0.4, 0.5, '#a0825a', drawers(0.5, 0.4, 0.5, 2));
+  def('dresser', 'Camera', 'Cassettiera 100', '🗄️', 1.0, 0.5, 0.85, '#a0825a', drawers(1.0, 0.5, 0.85, 4));
+  def('wardrobe', 'Camera', 'Armadio 4 ante 200', '🚪', 2.0, 0.6, 2.4, '#e7e1d7', wardrobe(2.0, 0.6, 2.4, 4), {l2: wl(2.0, 0.6), gen: (w, d, h) => wardrobe(w, d, h, Math.max(1, Math.round(w / 0.5))), l2gen: wl});
+  def('armadio_100', 'Camera', 'Armadio 2 ante 100', '🚪', 1.0, 0.6, 2.4, '#e7e1d7', wardrobe(1.0, 0.6, 2.4, 2), {l2: wl(1.0, 0.6), gen: (w, d, h) => wardrobe(w, d, h, Math.max(1, Math.round(w / 0.5))), l2gen: wl});
+  def('armadio_300', 'Camera', 'Armadio 6 ante 300', '🚪', 3.0, 0.6, 2.4, '#e7e1d7', wardrobe(3.0, 0.6, 2.4, 6), {l2: wl(3.0, 0.6), gen: (w, d, h) => wardrobe(w, d, h, Math.max(1, Math.round(w / 0.5))), l2gen: wl});
+  def('armadio_scorr', 'Camera', 'Armadio ante scorrevoli 250', '🚪', 2.5, 0.66, 2.4, '#e7e1d7', wardrobe(2.5, 0.66, 2.4, 2, true), {l2: wl(2.5, 0.66), gen: (w, d, h) => wardrobe(w, d, h, Math.max(2, Math.round(w / 1.25)), true), l2gen: wl});
+  def('cabina', 'Camera', 'Cabina armadio a U 200×180', '👔', 2.0, 1.8, 2.3, '#e7e1d7', (() => { const P = [], c = '#e7e1d7'; [[0, 0.65, 2.0, 0.5], [-0.75, -0.25, 0.5, 1.3], [0.75, -0.25, 0.5, 1.3]].forEach(([x, y, w, d]) => { P.push(B(x, y, 0, w, d, 0.02, c, 'w', {main: 1}), B(x, y, 2.28, w, d, 0.02, c, 'w', {p: 0}), B(x, y, 0.9, w, d, 0.02, c, 'w', {p: 0})); }); P.push(H(0, 0.65, 1.85, 0.012, 1.9, CH, 'm', {p: 0}), HY(-0.75, -0.25, 1.85, 0.012, 1.2, CH, 'm', {p: 0}), HY(0.75, -0.25, 1.85, 0.012, 1.2, CH, 'm', {p: 0})); return P; })());
+  def('culla', 'Camera', 'Lettino bambino 60×120', '👶', 0.66, 1.26, 0.9, '#f5f0e1', [B(0, 0, 0.3, 0.66, 1.26, 0.04, '#f5f0e1', 'w', {main: 1}), B(0, 0, 0.34, 0.6, 1.2, 0.12, '#ffffff', 'f'), B(0, 0.61, 0, 0.66, 0.04, 0.9, '#f5f0e1', 'w', {main: 1}), B(0, -0.61, 0, 0.66, 0.04, 0.9, '#f5f0e1', 'w', {main: 1}), B(-0.31, 0, 0.3, 0.03, 1.2, 0.6, '#f5f0e1', 'w', {p: 0}), B(0.31, 0, 0.3, 0.03, 1.2, 0.6, '#f5f0e1', 'w', {p: 0})]);
+  /* STUDIO */
+  def('desk', 'Studio', 'Scrivania 140×70 con cassettiera', '🖥️', 1.4, 0.7, 0.75, '#e7e1d7', [B(0, 0, 0.72, 1.4, 0.7, 0.03, '#e7e1d7', 'w', {main: 1}), B(-0.68, 0, 0, 0.03, 0.66, 0.72, '#e7e1d7', 'w', {p: 0}), B(0.68, 0, 0, 0.03, 0.66, 0.72, '#e7e1d7', 'w', {p: 0}), B(0, 0.3, 0.35, 1.34, 0.02, 0.35, '#e7e1d7', 'w', {p: 0})].concat(drawers(0.4, 0.55, 0.6, 3, '#d6cfc4').map(p => Object.assign({}, p, {x: p.x + 0.42, p: 0}))).concat([B(-0.25, 0.15, 0.75, 0.55, 0.05, 0.33, '#111827', 'p', {p: 0}), B(-0.25, 0.18, 0.75, 0.2, 0.15, 0.01, '#111827', 'p', {p: 0}), B(-0.25, -0.12, 0.75, 0.42, 0.14, 0.012, '#e5e7eb', 'p', {p: 0})]));
+  def('scrivania_120', 'Studio', 'Scrivania 120×60', '🖥️', 1.2, 0.6, 0.75, '#e7e1d7', table(1.2, 0.6, 0.75, {c: '#e7e1d7', lc: '#9ca3af'}));
+  def('sedia_uff', 'Studio', 'Sedia da ufficio', '🪑', 0.62, 0.62, 1.05, '#1f2937', (() => { const P = [B(0, -0.02, 0.45, 0.48, 0.46, 0.08, '#1f2937', 'f', {main: 1}), B(0, 0.22, 0.6, 0.44, 0.06, 0.45, '#1f2937', 'f', {main: 1, rx: 0.12}), C(0, 0, 0.08, 0.025, 0.37, CH, 'm', {p: 0})]; for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; P.push(B(Math.cos(a) * 0.14, Math.sin(a) * 0.14, 0.05, 0.3, 0.035, 0.03, '#374151', 'p', {ry: a, p: 0}), S(Math.cos(a) * 0.28, Math.sin(a) * 0.28, 0.025, 0.025, DK, 'p', {p: 0})); } return P; })());
+  def('libreria_bassa', 'Studio', 'Libreria bassa 80', '📚', 0.8, 0.35, 0.8, '#a0825a', shelves(0.8, 0.35, 0.8, 2, '#a0825a'), {gen: (w, d, h) => shelves(w, d, h, Math.max(1, Math.round(h / 0.38)), '#a0825a')});
+  def('schedario', 'Studio', 'Cassettiera ufficio su ruote', '🗄️', 0.42, 0.55, 0.6, '#9ca3af', drawers(0.42, 0.55, 0.6, 3, '#9ca3af'));
+  /* ESTERNO E GARAGE */
+  def('tavolo_est', 'Esterno', 'Tavolo da esterno 160×90', '⛱️', 1.6, 0.9, 0.75, '#9a7b58', table(1.6, 0.9, 0.75, {c: '#9a7b58', lc: '#4b5563'}));
+  def('sedia_est', 'Esterno', 'Sedia da esterno', '🪑', 0.55, 0.58, 0.85, '#4b5563', chair({c: '#4b5563', m: 'm'}));
+  def('lettino', 'Esterno', 'Lettino prendisole', '🏖️', 0.7, 1.95, 0.35, '#9a7b58', [B(0, -0.2, 0.25, 0.65, 1.4, 0.04, '#9a7b58', 'w', {main: 1}), B(0, 0.68, 0.32, 0.65, 0.55, 0.04, '#9a7b58', 'w', {main: 1, rx: 0.55}), B(0, -0.2, 0.29, 0.6, 1.35, 0.05, '#e5e7eb', 'f'), B(-0.3, -0.85, 0, 0.04, 0.04, 0.25, '#4b5563', 'm', {p: 0}), B(0.3, -0.85, 0, 0.04, 0.04, 0.25, '#4b5563', 'm', {p: 0}), HY(-0.3, 0.75, 0.1, 0.1, 0.04, DK, 'p', {p: 0, ax: 'x'}), H(0, 0.75, 0.1, 0.05, 0.62, DK, 'p', {p: 0})]);
+  def('ombrellone', 'Esterno', 'Ombrellone Ø300', '⛱️', 3.0, 3.0, 2.5, '#e7e1d7', [C(0, 0, 0, 0.25, 0.08, '#4b5563', 'st', {p: 0}), C(0, 0, 0.08, 0.02, 2.35, '#d6d3d1', 'm', {p: 0}), C(0, 0, 2.05, 1.5, 0.4, '#e7e1d7', 'f', {r2: 0.03, main: 1})]);
+  def('barbecue', 'Esterno', 'Barbecue', '🔥', 1.2, 0.55, 1.15, '#1f2937', [B(0, 0, 0.1, 0.65, 0.5, 0.75, '#1f2937', 'm', {main: 1}), C(0, 0, 0.85, 0.25, 0.2, '#111827', 'm', {sx: 1.25, p: 0}), B(-0.48, 0, 0.82, 0.3, 0.45, 0.03, '#6b7280', 'm'), B(0.48, 0, 0.82, 0.3, 0.45, 0.03, '#6b7280', 'm'), H(0, -0.3, 0.6, 0.008, 0.4, CH, 'm', {p: 0})]);
+  def('auto', 'Esterno', 'Automobile', '🚗', 1.8, 4.4, 1.5, '#64748b', [B(0, 0, 0.3, 1.8, 4.4, 0.55, '#64748b', 'p', {main: 1}), B(0, 0.2, 0.85, 1.6, 2.2, 0.55, '#64748b', 'p', {main: 1, p: 0}), B(0, 0.2, 0.88, 1.62, 2.1, 0.48, '#1e293b', 'g2', {p: 0}), HY(-0.82, 1.35, 0.33, 0.33, 0.24, '#111827', 'p', {ax: 'x', p: 0}), HY(0.82, 1.35, 0.33, 0.33, 0.24, '#111827', 'p', {ax: 'x', p: 0}), HY(-0.82, -1.35, 0.33, 0.33, 0.24, '#111827', 'p', {ax: 'x', p: 0}), HY(0.82, -1.35, 0.33, 0.33, 0.24, '#111827', 'p', {ax: 'x', p: 0}), B(-0.6, -2.19, 0.6, 0.3, 0.03, 0.1, '#fff7d6', 'e', {p: 0}), B(0.6, -2.19, 0.6, 0.3, 0.03, 0.1, '#fff7d6', 'e', {p: 0})]);
+  def('bici', 'Esterno', 'Bicicletta', '🚲', 0.6, 1.75, 1.0, '#1f2937', [HY(0, 0.6, 0.35, 0.34, 0.03, '#111827', 'p', {ax: 'x'}), HY(0, -0.6, 0.35, 0.34, 0.03, '#111827', 'p', {ax: 'x'}), HY(0, 0, 0.6, 0.02, 1.0, '#dc2626', 'm', {p: 0}), C(0, 0.2, 0.6, 0.012, 0.3, '#dc2626', 'm', {p: 0}), H(0, -0.5, 1.0, 0.012, 0.55, DK, 'm')]);
+  /* IMPIANTI con aspetto dettagliato (restano nella libreria impianti) */
+  def('radiatore', 'Impianti', 'Calorifero', '♨', 0.8, 0.1, 0.6, '#e5e7eb', (() => { const P = []; for (let i = 0; i < 10; i++) P.push(B(-0.36 + i * 0.08, 0, 0, 0.07, 0.08, 0.6, '#eceef0', 'p', {main: 1})); P.push(H(0, 0, 0.03, 0.02, 0.8, '#eceef0', 'p', {p: 0}), H(0, 0, 0.57, 0.02, 0.8, '#eceef0', 'p', {p: 0}), C(-0.42, 0, -0.02, 0.012, 0.06, CH, 'm', {p: 0}), C(0.42, 0, -0.02, 0.012, 0.06, CH, 'm', {p: 0})); return P; })(), {z: 0.12, gen: (w, d, h) => { const n = Math.max(2, Math.round(w / 0.08)), ew = w / n, P = []; for (let i = 0; i < n; i++) P.push(B(-w / 2 + ew * (i + 0.5), 0, 0, ew - 0.008, d * 0.8, h, '#eceef0', 'p', {main: 1, rr: 0.01})); P.push(H(0, 0, 0.03, 0.02, w, '#eceef0', 'p', {p: 0}), H(0, 0, h - 0.03, 0.02, w, '#eceef0', 'p', {p: 0}), C(-w / 2 - 0.02, 0, -0.02, 0.012, 0.06, CH, 'm', {p: 0}), C(w / 2 + 0.02, 0, -0.02, 0.012, 0.06, CH, 'm', {p: 0})); return P; }});
+  def('caldaia', 'Impianti', 'Caldaia murale a condensazione', '🔥', 0.42, 0.3, 0.7, '#f1f5f9', [B(0, 0, 0, 0.42, 0.3, 0.7, '#f1f5f9', 'p', {main: 1}), B(0, -0.151, 0.08, 0.3, 0.004, 0.08, '#1f2937', 'g2', {p: 0}), C(0, 0.05, 0.7, 0.05, 0.25, '#e5e7eb', 'm', {p: 0}), C(-0.12, 0.05, -0.12, 0.012, 0.12, CH, 'm', {p: 0}), C(0, 0.05, -0.12, 0.012, 0.12, CH, 'm', {p: 0}), C(0.12, 0.05, -0.12, 0.012, 0.12, CH, 'm', {p: 0})], {z: 1.3});
+  def('scaldabagno', 'Impianti', 'Scaldabagno elettrico 80 l', '🔥', 0.45, 0.47, 0.8, '#f1f5f9', [C(0, 0, 0, 0.225, 0.8, '#f1f5f9', 'p', {main: 1}), B(0, -0.2, 0.05, 0.12, 0.06, 0.08, '#e5e7eb', 'p', {p: 0})], {z: 1.4});
+  def('stufa_pellet', 'Impianti', 'Stufa a pellet', '🔥', 0.5, 0.52, 1.0, '#374151', [B(0, 0, 0, 0.5, 0.52, 1.0, '#374151', 'm', {main: 1}), B(0, -0.262, 0.35, 0.36, 0.006, 0.4, '#111827', 'g2', {p: 0}), B(0, -0.264, 0.42, 0.24, 0.004, 0.18, '#f97316', 'e', {p: 0}), C(0, 0.2, 1.0, 0.04, 0.4, '#1f2937', 'm', {dash: 1})]);
+  def('lav_colonna', 'Bagno', 'Lavatrice con asciugatrice a colonna', '🌀', 0.6, 0.62, 1.75, '#f1f5f9', [B(0, 0, 0, 0.6, 0.6, 0.85, '#f1f5f9', 'p', {main: 1}), B(0, 0, 0.88, 0.6, 0.6, 0.85, '#f1f5f9', 'p', {main: 1}), B(0, 0, 0.85, 0.6, 0.62, 0.03, '#9ca3af', 'm', {p: 0}), HY(0, -0.3, 0.42, 0.18, 0.02, '#cbd5e1', 'm', {p: 0}), HY(0, -0.305, 0.42, 0.14, 0.012, '#1e293b', 'g2', {p: 0}), HY(0, -0.3, 1.3, 0.2, 0.02, '#cbd5e1', 'm', {p: 0}), HY(0, -0.305, 1.3, 0.16, 0.012, '#334155', 'g2', {p: 0})]);
+  def('scaffale', 'Esterno', 'Scaffale metallico garage 100×40', '🗄️', 1.0, 0.4, 1.8, '#9ca3af', (() => { const P = []; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => P.push(B(a * 0.48, b * 0.18, 0, 0.035, 0.035, 1.8, '#9ca3af', 'm', {main: 1}))); for (let i = 0; i < 5; i++) P.push(B(0, 0, 0.1 + i * 0.4, 1.0, 0.4, 0.02, '#cbd5e1', 'm', {p: i === 4 ? 1 : 0})); return P; })());
+  def('cassapanca', 'Camera', 'Cassapanca', '🧺', 1.0, 0.45, 0.48, '#a0825a', [B(0, 0, 0.04, 1.0, 0.45, 0.4, '#a0825a', 'w', {main: 1}), B(0, 0, 0.44, 1.02, 0.47, 0.04, '#8b6b4a', 'w'), B(-0.45, 0, 0, 0.06, 0.4, 0.04, DK, 'w', {p: 0}), B(0.45, 0, 0, 0.06, 0.4, 0.04, DK, 'w', {p: 0})]);
+  return L;
+})();
+
+/* due oggetti che il catalogo non aveva a pezzi */
+(()=>{const B=(x,y,z,w,d,h,c,m,o)=>Object.assign({k:'b',x,y,z,w,d,h,c,m},o||{});
+  SCLIB.tappeto={k:'tappeto',g:'Soggiorno',name:'Tappeto 200×140',w:2,d:1.4,h:0.01,color:'#9a6b4f',parts:[B(0,0,0,2,1.4,0.01,'#9a6b4f','f',{main:1}),B(0,0,0.002,1.84,1.24,0.01,'#b98a6c','f',{dash:1})]};
+  SCLIB.camino={k:'camino',g:'Soggiorno',name:'Caminetto 130',w:1.3,d:0.45,h:1.1,color:'#b9a58c',parts:[B(0,0.02,0,1.3,0.41,1.1,'#b9a58c','st',{main:1}),B(0,-0.2,0.08,0.7,0.06,0.6,'#1f2937','p',{p:0}),B(0,-0.05,1.1,1.4,0.5,0.06,'#a8957c','st')]};})();
+/* oggetti v1.8 → modelli del catalogo */
+const ARALIAS={cucina:'counter',frigo:'fridge',lavello:'sink',cottura:'stove',isola:'island',tavolo4:'tavolo_140',sedia:'chair',wc:'toilet',lavabo:'washbasin',mobbagno:'lav_mob80',doccia:'doccia_80',doccia2:'doccia_80x120',vasca:'bathtub',lavatrice:'washer',letto2:'bed_double',letto15:'letto_120',letto1:'bed_single',comodino:'nightstand',armadio:'wardrobe',armadio2:'armadio_100',cassett:'dresser',divano3:'sofa_3',divano2:'sofa_2',divanoL:'sofa_angolo',poltrona:'armchair',tavolo6:'tavolo_180',tondo:'table_round',tv:'tv_stand',libreria:'bookshelf',pianta:'plant',scrivania:'desk',sedufficio:'sedia_uff',archivio:'schedario',riunioni:'tavolo_180',sdraio:'lettino',tavest:'tavolo_est'};
+/* oggetti che non si appoggiano al muro (come SimplyCAD) e sanitari che vanno nel computo */
+const ARFREE=new Set(['table_dining','tavolo_180','tavolo_140','table_round','chair','sedia_imb','island','pouf','tavolino','plant','plant_small','lamp_terra','lamp_tavolo','sgabello','tavolo_est','sedia_est','lettino','ombrellone','barbecue','auto','bici','vasca_free','sedia_uff','armchair','microonde','tappeto']);
+const ARSAN=new Set(['toilet','wc_sosp','bidet','bidet_sosp','washbasin','lav_sosp','lav_mob60','lav_mob80','lav_mob100','shower','doccia_80','doccia_70x90','doccia_80x120','doccia_90x140','bathtub','vasca_160','vasca_free','lavatoio','miscelatore','colonna_doccia','soffione','rubinetto_est']);
+function arCat(L){return L.g==='Rubinetteria'?'Bagno':L.g}
+function arSpec(f){if(!SCLIB[f.t]&&ARALIAS[f.t])f.t=ARALIAS[f.t];const L=SCLIB[f.t];if(L&&L.parts)return L;
+  const w=(f.W||60)/100,d=(f.D||60)/100,h=(f.H||80)/100;return{k:f.t,name:f.nm||'Arredo',w,d,h,parts:[{k:'b',x:0,y:0,z:0,w,d,h,c:'#d8d2c8',m:'w',main:1}]}}
+function arNm(f){return f?(f.nm||arSpec(f).name):'Arredo'}
 function arMy(){if(!Array.isArray(last.arMy))last.arMy=[];return last.arMy}
-/* punto locale (u,v) del disegno di base → mondo */
-function arW(f,u,v){const L=arDef(f),su=f.W/L.W,sv=f.D/L.D,x=u*su,y=v*sv,c=Math.cos(f.a||0),s=Math.sin(f.a||0);return{x:f.x+x*c-y*s,y:f.y+x*s+y*c}}
+/* pezzi alle misure vere (armadi, librerie, cucine: si ricalcolano ante e ripiani) */
+const ARGC=new Map();
+function arParts(f){const L=arSpec(f);if(!L.gen)return{parts:L.parts,w:L.w,d:L.d,h:L.h,l2:L.l2};const r3=v=>Math.round(v*1000)/1000,w=r3(f.W/100),d=r3(f.D/100),h=r3(f.H/100),k=f.t+'|'+w+'x'+d+'x'+h;let G=ARGC.get(k);
+  if(!G){let P=L.parts,l2=L.l2;try{P=L.gen(w,d,h);if(L.l2gen)l2=L.l2gen(w,d)}catch(_){}G={parts:P,w,d,h,l2,key:k};ARGC.set(k,G);if(ARGC.size>200)ARGC.delete(ARGC.keys().next().value)}return G}
+/* punto locale in metri del catalogo (x, y con y+ = retro) → mondo in cm */
+function arM(f,P,x,y){const su=f.W/(P.w*100),sv=f.D/(P.d*100),u=x*100*su,v=-y*100*sv,c=Math.cos(f.a||0),s=Math.sin(f.a||0);return{x:f.x+u*c-v*s,y:f.y+u*s+v*c}}
 function arCorners(f){return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const c=Math.cos(f.a||0),s=Math.sin(f.a||0),x=i*f.W/2,y=j*f.D/2;return{x:f.x+x*c-y*s,y:f.y+x*s+y*c}})}
 function arAt(w){for(const f of [...(S.furn||[])].reverse()){if(!lyE('f',f))continue;const c=Math.cos(-(f.a||0)),s=Math.sin(-(f.a||0)),dx=w.x-f.x,dy=w.y-f.y,u=dx*c-dy*s,v=dx*s+dy*c;if(Math.abs(u)<=f.W/2&&Math.abs(v)<=f.D/2)return f}return null}
-function arNew(t,x,y,a){const L=ARL[t];if(!L)return null;if(!S.furn)S.furn=[];if(!S.arid)S.arid=1;const f={id:S.arid++,t,x:r1(x),y:r1(y),a:a||0,W:L.W,D:L.D,H:L.H,z:0};S.furn.push(f);lyActSet(f);return f}
-/* disegno in pianta */
-function arPaint(f,col,fill,dash,gg){gg=gg||g;const L=arDef(f),lw=Math.max(0.7,Math.min(1.4,V.sc*1.2));gg.save();gg.lineJoin='round';
-  for(const p of L.d()){gg.beginPath();p.pts.forEach(([u,v],i)=>{const w=arW(f,u,v),q=toS(w.x,w.y);i?gg.lineTo(q.x,q.y):gg.moveTo(q.x,q.y)});if(!p.ln)gg.closePath();
-    if(!p.ln&&p.f!==0){gg.fillStyle=p.k?(dark?'#d4d9df':'#2b2f36'):fill;gg.fill()}gg.strokeStyle=col;gg.lineWidth=lw*(p.w||1);gg.setLineDash(dash||p.dash?[4,3]:[]);gg.stroke()}
+function arNew(t,x,y,a){if(!SCLIB[t]&&ARALIAS[t])t=ARALIAS[t];const L=SCLIB[t];if(!L)return null;if(!S.furn)S.furn=[];if(!S.arid)S.arid=1;const f={id:S.arid++,t,x:r1(x),y:r1(y),a:a||0,W:Math.round(L.w*100),D:Math.round(L.d*100),H:Math.round(L.h*100)};if(L.z)f.z=Math.round(L.z*100);S.furn.push(f);lyActSet(f);return f}
+/* contorni dall'alto dei pezzi, in coordinate del catalogo (metri): poligoni [[x,y]…] */
+function arShape(p){const E=(cx,cy,rx,ry)=>{const o=[];for(let i=0;i<32;i++){const a=Math.PI*2*i/32;o.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}return o};
+  if(p.k==='b'){const hw=p.w/2,hd=p.d/2,ry=p.ry||0,c=Math.cos(ry),s=Math.sin(ry);let Q;const rr=p.rr?Math.min(p.rr,hw,hd):0;
+    if(rr>0.004){Q=[];for(const [cx,cy,a0] of [[hw-rr,hd-rr,0],[-hw+rr,hd-rr,Math.PI/2],[-hw+rr,-hd+rr,Math.PI],[hw-rr,-hd+rr,Math.PI*1.5]])for(let i=0;i<=4;i++){const a=a0+Math.PI/2*i/4;Q.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)])}}
+    else Q=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]];
+    return Q.map(([u,v])=>[p.x+u*c-v*s,p.y+u*s+v*c])}
+  if(p.k==='l')return E(p.x,p.y,p.r*(p.sx||1),p.r*(p.sy||1));
+  if(p.k==='c'){const r=Math.max(p.r,p.r2!=null?p.r2:0);return E(p.x,p.y,r*(p.sx||1),r*(p.sy||1))}
+  if(p.k==='s')return E(p.x,p.y,p.r,p.r);
+  if(p.k==='mesh'){const H=window.arHull?arHull(p.ref):null;if(H&&H.length>2)return H.map(q=>[(p.x||0)+q[0],(p.y||0)+q[1]]);return [[-p.w/2,-p.d/2],[p.w/2,-p.d/2],[p.w/2,p.d/2],[-p.w/2,p.d/2]]}
+  const L2=p.l/2;return p.ax==='x'?[[p.x-L2,p.y-p.r],[p.x+L2,p.y-p.r],[p.x+L2,p.y+p.r],[p.x-L2,p.y+p.r]]:[[p.x-p.r,p.y-L2],[p.x+p.r,p.y-L2],[p.x+p.r,p.y+L2],[p.x-p.r,p.y+L2]]}
+function arTop(p){return p.k==='s'?p.z+p.r*(p.sz||1):p.k==='h'?p.z+p.r:p.z+(p.h||0)}
+/* disegno in pianta: pezzi dal più basso al più alto, bianchi con contorno (come i blocchi CAD) */
+function arPaint(f,col,fill,dash,gg){gg=gg||g;const P=arParts(f),lw=Math.max(0.6,Math.min(1.3,V.sc*1.1));gg.save();gg.lineJoin='round';
+  const L=P.parts.filter(p=>p.p!==0).map(p=>({p,t:arTop(p)})).sort((a,b)=>a.t-b.t);
+  for(const {p} of L){const Q=arShape(p);gg.beginPath();Q.forEach(([x,y],i)=>{const w=arM(f,P,x,y),q=toS(w.x,w.y);i?gg.lineTo(q.x,q.y):gg.moveTo(q.x,q.y)});gg.closePath();
+    if(p.m!=='g'){gg.fillStyle=fill;gg.fill()}gg.strokeStyle=p.m==='g'&&!dash?'rgba(56,150,200,.9)':col;gg.lineWidth=lw;gg.setLineDash(dash||p.dash?[4,3]:[]);gg.stroke()}
+  for(const l of P.l2||[]){const a=arM(f,P,l[0],l[1]),b=arM(f,P,l[2],l[3]),A=toS(a.x,a.y),B2=toS(b.x,b.y);gg.beginPath();gg.moveTo(A.x,A.y);gg.lineTo(B2.x,B2.y);gg.setLineDash(dash||l[4]?[6,4]:[]);gg.strokeStyle=col;gg.lineWidth=lw;gg.stroke()}
   gg.restore()}
 function drawFurn(){for(const f of S.furn||[]){if(!lyV('f',f))continue;lyAl('f',f);const on=selAr===f.id||(xsOn()&&XS.ar&&XS.ar.has(f.id));
-  arPaint(f,on?'#e8590c':(dark?'#d4d9df':'#2b2f36'),on?'rgba(232,89,12,.10)':(dark?'rgba(36,41,48,.95)':'#fff'))}}
+  arPaint(f,on?'#e8590c':(dark&&!PRT?'#d4d9df':'#2b2f36'),on?'#fde9dc':(dark&&!PRT?'#2a3038':'#fff'))}}
 function drawArSel(){if(PRT||selAr==null||tool!=='sel'||CMD)return;const f=(S.furn||[]).find(x=>x.id===selAr);if(!f)return;g.save();
   for(const q of arCorners(f)){const p=toS(q.x,q.y);g.fillStyle=TH.nodeF||'#fff';g.strokeStyle='#e8590c';g.lineWidth=1.5;g.beginPath();g.arc(p.x,p.y,5,0,7);g.fill();g.stroke()}g.restore()}
-/* aggancio al filo interno del muro: lo schienale (v = -D/2) si appoggia alla faccia del muro più vicina e si gira da solo; vicino a un muro di fianco si accosta */
 function arSegs(){const G=geom(),out=[];for(const e of S.edges){if(e.kind!=='wall'||!lyV('e',e)||!G[e.id])continue;const P2=G[e.id];for(let i=0;i<P2.length;i++){const A=P2[i],B=P2[(i+1)%P2.length],L=Math.hypot(B.x-A.x,B.y-A.y);if(L<15)continue;out.push({A,B,L,t:{x:(B.x-A.x)/L,y:(B.y-A.y)/L},P:P2})}}return out}
-function arSnap(f,pt){f.x=pt.x;f.y=pt.y;if(last.nosnap)return null;const SG=arSegs();let best=null,bd=f.D/2+35;
+function arSnap(f,pt){f.x=pt.x;f.y=pt.y;if(last.nosnap||ARFREE.has(f.t))return null;const SG=arSegs();let best=null,bd=f.D/2+35;
   for(const s of SG){const k=(pt.x-s.A.x)*s.t.x+(pt.y-s.A.y)*s.t.y;if(k<-10||k>s.L+10)continue;const fx=s.A.x+s.t.x*k,fy=s.A.y+s.t.y*k,d=Math.hypot(pt.x-fx,pt.y-fy);if(d<1||d>=bd)continue;
     if(pip(pt.x,pt.y,s.P))continue;const n={x:(pt.x-fx)/d,y:(pt.y-fy)/d};if(pip(fx+n.x*3,fy+n.y*3,s.P))continue;bd=d;best={s,n,fx,fy}}
   if(!best)return null;const{s,n}=best;f.a=Math.atan2(-n.x,n.y);f.x=r1(best.fx+n.x*f.D/2);f.y=r1(best.fy+n.y*f.D/2);
@@ -3761,32 +3992,34 @@ function arSnap(f,pt){f.x=pt.x;f.y=pt.y;if(last.nosnap)return null;const SG=arSe
   if(sh){f.x=r1(sh.x);f.y=r1(sh.y)}return best}
 /* ---- inserimento ---- */
 function startAr(t){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);if(CMD)endCmd(true);tool='sel';selOp=null;$('mDis').classList.remove('show');
-  const L=ARL[t]||{};const my=typeof t==='object'?t:null;
-  CMD={k:'ar',t:my?my.t:t,my,ic:'🪑',n:'Inserisci: '+(my?my.nm:L.n),step:'ap',snap:JSON.stringify(S),undoLen:undo.length,copies:0,a:0};showCbox();render();updBar();if(ARLIB)renderArLib()}
-function arGhost(c,cur){if(!cur)return null;const my=c.my,L=ARL[c.t];if(!L)return null;const f={t:c.t,x:cur.x,y:cur.y,a:c.a||0,W:my?my.W:L.W,D:my?my.D:L.D,H:my?my.H:L.H};f.sn=!!arSnap(f,cur);return f}
+  const my=typeof t==='object'?t:null,L=SCLIB[my?my.t:t]||{};
+  CMD={k:'ar',t:my?my.t:t,my,ic:'🪑',n:'Inserisci: '+(my?my.nm:L.name),step:'ap',snap:JSON.stringify(S),undoLen:undo.length,copies:0,a:0};showCbox();render();updBar();if(ARLIB)renderArLib()}
+function arGhost(c,cur){if(!cur)return null;const my=c.my,L=SCLIB[c.t];if(!L)return null;const f={t:c.t,x:cur.x,y:cur.y,a:c.a||0,W:my?my.W:Math.round(L.w*100),D:my?my.D:Math.round(L.d*100),H:my?my.H:Math.round(L.h*100)};f.sn=!!arSnap(f,cur);return f}
 function drawArPrev(){if(!CMD||CMD.k!=='ar'||!cursor)return;const f=arGhost(CMD,cursor);if(!f)return;arPaint(f,'#0f9d58','rgba(15,157,88,.10)',true)}
-function arPlace(cur){const c=CMD,gh=arGhost(c,cur);if(!gh)return;pushUndo();const f=arNew(c.t,gh.x,gh.y,gh.a);if(c.my){f.W=c.my.W;f.D=c.my.D;f.H=c.my.H;if(c.my.z)f.z=c.my.z;if(c.my.nm!==ARL[c.t].n)f.nm=c.my.nm}
+function arPlace(cur){const c=CMD,gh=arGhost(c,cur);if(!gh)return;pushUndo();const f=arNew(c.t,gh.x,gh.y,gh.a);if(c.my){f.W=c.my.W;f.D=c.my.D;f.H=c.my.H;if(c.my.z)f.z=c.my.z;if(c.my.nm!==SCLIB[c.t].name)f.nm=c.my.nm}
   if(!gh.sn)c.a=gh.a;CMD=null;cursor=null;$('cbox').style.display='none';sel.clear();selA.clear();poSel('ar',f.id);dirty3d=true;changed();updBar();if(ARLIB)renderArLib();flash(arNm(f)+' inserito')}
 function arText(){const c=CMD;return 'Tocca nel disegno dove metterlo'}
 /* ---- libreria nella colonna di lavoro ---- */
-function openArLib(){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();$('mDis').classList.remove('show');LIBT=null;ED=null;PH=null;ARLIB=1;renderArLib();$('lib').style.display='flex'}
-function arThumb(L,W,D){const s=Math.min(64/W,46/D),sw=(1.1/s).toFixed(2);return `<svg width="74" height="52" viewBox="${(-37/s).toFixed(1)} ${(-26/s).toFixed(1)} ${(74/s).toFixed(1)} ${(52/s).toFixed(1)}" style="color:var(--ink)"><g transform="scale(${(W/L.W).toFixed(3)},${(D/L.D).toFixed(3)})">${L.d().map(p=>`<${p.ln?'polyline':'polygon'} points="${p.pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="${p.ln||p.f===0?'none':p.k?'currentColor':'var(--surf)'}" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" ${p.dash?'stroke-dasharray="3 3"':''}/>`).join('')}</g></svg>`}
+function openArLib(){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();$('mDis').classList.remove('show');LIBT=null;ED=null;PH=null;ARLIB=1;M3IMP=null;renderArLib();$('lib').style.display='flex'}
+function arThumb(L,W,D){const f={t:L.k,x:0,y:0,a:0,W,D,H:Math.round(L.h*100)},P=arParts(f),s=Math.min(66/W,46/D),M=(x,y)=>{const q=arM(f,P,x,y);return (q.x*s).toFixed(1)+','+(q.y*s).toFixed(1)};
+  const Ls=P.parts.filter(p=>p.p!==0).map(p=>({p,t:arTop(p)})).sort((a,b)=>a.t-b.t);
+  return `<svg width="74" height="52" viewBox="-37 -26 74 52" style="color:var(--ink)">${Ls.map(({p})=>`<polygon points="${arShape(p).map(([x,y])=>M(x,y)).join(' ')}" fill="${p.m==='g'?'none':'var(--surf)'}" stroke="currentColor" stroke-width=".8" ${p.dash?'stroke-dasharray="2 2"':''}/>`).join('')}${(P.l2||[]).map(l=>`<line x1="${M(l[0],l[1]).split(',')[0]}" y1="${M(l[0],l[1]).split(',')[1]}" x2="${M(l[2],l[3]).split(',')[0]}" y2="${M(l[2],l[3]).split(',')[1]}" stroke="currentColor" stroke-width=".7" ${l[4]?'stroke-dasharray="2 2"':''}/>`).join('')}</svg>`}
 function renderArLib(){const el=$('lib'),q=ARQ.trim().toLowerCase(),c=CMD&&CMD.k==='ar'?CMD:null;
-  let items;if(q)items=[...arMy().map((m,i)=>({my:m,i})),...Object.keys(ARL).map(k=>({k}))].filter(it=>(it.my?it.my.nm:ARL[it.k].n+' '+ARL[it.k].c).toLowerCase().includes(q));
-  else if(ARCAT==='Miei')items=arMy().map((m,i)=>({my:m,i}));else items=Object.keys(ARL).filter(k=>ARL[k].c===ARCAT).map(k=>({k}));
-  const card=it=>{const L=ARL[it.my?it.my.t:it.k];if(!L)return '';const W=it.my?it.my.W:L.W,D=it.my?it.my.D:L.D,nm=it.my?it.my.nm:L.n,on=c&&(it.my?c.my===it.my:!c.my&&c.t===it.k);
+  let items;if(q)items=[...arMy().map((m,i)=>({my:m,i})),...Object.keys(SCLIB).filter(k=>SCLIB[k].parts&&!SCLIB[k].m3d).map(k=>({k}))].filter(it=>(it.my?it.my.nm:SCLIB[it.k].name+' '+arCat(SCLIB[it.k])).toLowerCase().includes(q));
+  else if(ARCAT==='Miei')items=arMy().map((m,i)=>({my:m,i}));else items=Object.keys(SCLIB).filter(k=>SCLIB[k].parts&&arCat(SCLIB[k])===ARCAT).map(k=>({k}));
+  const card=it=>{const L=SCLIB[it.my?it.my.t:it.k];if(!L)return '';const W=it.my?it.my.W:Math.round(L.w*100),D=it.my?it.my.D:Math.round(L.d*100),nm=it.my?it.my.nm:L.name,on=c&&(it.my?c.my===it.my:!c.my&&c.t===it.k);
     return `<div class="arc${on?' on':''}" ${it.my?`data-arm="${it.i}"`:`data-ark="${it.k}"`}>${arThumb(L,W,D)}<b>${esc(nm)}</b><small>${fmt(W)}×${fmt(D)}</small>${it.my?`<span class="arx" data-arx="${it.i}" title="Togli dai miei">✕</span>`:''}</div>`};
   el.innerHTML=`<div class="hd" id="lHd"><span style="flex:1">Arredi</span><button class="x" id="lX">✕</button></div><div class="bd arlib">
-   <input id="arQ" type="search" autocomplete="off" placeholder="⌕ Cerca: letto, wc, tavolo…" value="${esc(ARQ)}">
+   <div class="row" style="gap:6px"><input id="arQ" type="search" autocomplete="off" placeholder="⌕ Cerca: letto, wc, tavolo…" value="${esc(ARQ)}"><button class="b" id="arImp" style="flex:none" title="Importa un modello 3D (GLB, glTF, OBJ)">📥 Importa</button></div>
    <div class="seg wrap arcats">${['Miei',...ARCATS].map(k=>`<button class="b ${!q&&ARCAT===k?'on':''}" data-arc="${k}">${k==='Miei'?'★ Miei':k}</button>`).join('')}</div>
-   ${items.length?`<div class="argrid">${items.map(card).join('')}</div>`:`<div class="hint" style="font-size:12px">${q?'Nessun arredo trovato':'Qui trovi gli arredi salvati con ★ Salva nei miei (dalle Proprietà di un arredo)'}</div>`}
+   ${items.length?`<div class="argrid">${items.map(card).join('')}</div>`:`<div class="hint" style="font-size:12px">${q?'Nessun arredo trovato':'Qui trovi gli arredi salvati con ★ Salva nei miei, i modelli 3D importati con 📥 Importa e gli arredi che disegni tu: seleziona le aree e premi Salva come arredo'}</div>`}
    <div class="hint" style="font-size:11.5px;line-height:1.35">Tocca un arredo, poi tocca nel disegno dove metterlo. Vicino a un muro si appoggia al filo interno e si gira da solo.</div></div>`;
-  $('lX').onclick=()=>closeLib();
+  $('lX').onclick=()=>closeLib();$('arImp').onclick=()=>m3Pick();
   const qi=$('arQ');qi.oninput=()=>{ARQ=qi.value;const p=qi.selectionStart;renderArLib();const n=$('arQ');n.focus();try{n.setSelectionRange(p,p)}catch(_){}};
   el.querySelectorAll('[data-arc]').forEach(b=>b.onclick=()=>{ARCAT=b.dataset.arc;ARQ='';renderArLib()});
   el.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>{const k=b.dataset.ark;if(c&&!c.my&&c.t===k){endCmd(true);renderArLib();return}startAr(k)});
   el.querySelectorAll('[data-arm]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-arx]'))return;const m=arMy()[+b.dataset.arm];if(!m)return;if(c&&c.my===m){endCmd(true);renderArLib();return}startAr(m)});
-  el.querySelectorAll('[data-arx]').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=arMy()[+b.dataset.arx];arMy().splice(+b.dataset.arx,1);save();if(c&&c.my===m)endCmd(true);renderArLib();flash('Tolto dai miei arredi')})}
+  el.querySelectorAll('[data-arx]').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=arMy()[+b.dataset.arx];arMy().splice(+b.dataset.arx,1);if(m&&ARM3.has(m.t)&&!arMy().some(x=>x.t===m.t)&&!(S.furn||[]).some(f=>f.t===m.t)){ARM3.delete(m.t);delete SCLIB[m.t];m3Del(m.t)}save();if(c&&c.my===m)endCmd(true);renderArLib();flash('Tolto dai miei arredi')})}
 /* ---- misure: ridimensiona tenendo fermo lo schienale ---- */
 function arResize(f,W,D){const c=Math.cos(f.a||0),s=Math.sin(f.a||0),dv=(D-f.D)/2;f.x=r1(f.x-s*dv);f.y=r1(f.y+c*dv);f.W=W;f.D=D}
 function arRot(f,deg){f.a=(((f.a||0)+deg*Math.PI/180)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);if(Math.abs(f.a-2*Math.PI)<1e-6)f.a=0}
@@ -3797,7 +4030,7 @@ function kpAr(o,ob){const F=[{label:'Larghezza',val:fmt(ob.W)},{label:'Profondit
   return{F,ok}}
 /* ---- Proprietà ---- */
 function openAr(id){const f=(S.furn||[]).find(x=>x.id===id);if(!f)return;if(ARLIB)closeLib();if(KP)kpClose();if(P&&P.mode!=='ar')closePanel(true);P={mode:'ar',id};renderAr()}
-function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('panel').style.display='none';return}const L=arDef(f);
+function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('panel').style.display='none';return}const L0=arSpec(f),L={n:L0.name,W:Math.round(L0.w*100),D:Math.round(L0.d*100),H:Math.round(L0.h*100),san:ARSAN.has(f.t)};
   const nf=(id,l,v)=>`<div><span class="lbl">${l}</span><input class="num" id="${id}" inputmode="decimal" value="${v}"></div>`;
   $('panel').innerHTML=`<div class="hd" id="pHd">🪑 ${esc(arNm(f))}</div><div class="bd">
    <span class="lbl">Nome</span><input id="arNm" type="text" value="${esc(arNm(f))}">
@@ -3818,14 +4051,52 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
   $('arDel').onclick=()=>{selAr=f.id;P=null;$('panel').style.display='none';arDel()};
   $('pOk').onclick=()=>{P=null;$('panel').style.display='none';render();updBar()}}
 function arDel(){if(selAr==null)return;pushUndo();const f=(S.furn||[]).find(x=>x.id===selAr);S.furn=(S.furn||[]).filter(x=>x.id!==selAr);selAr=null;if(P&&P.mode==='ar'){P=null;$('panel').style.display='none'}if(KP)kpClose();dirty3d=true;changed();updBar();flash((f?arNm(f):'Arredo')+' eliminato')}
-/* ---- 3D: volumi semplici ---- */
-function arSolids(f){const L=arDef(f),su=f.W/L.W,sv=f.D/L.D,sz=L.H>0?f.H/L.H:1,z0=+f.z||0,B=L.b?L.b():[[-L.W/2,-L.D/2,L.W,L.D,0,L.H]];
-  return B.map(([u,v,w,d,a,b])=>({pts:[[u,v],[u+w,v],[u+w,v+d],[u,v+d]].map(([x,y])=>{const c=Math.cos(f.a||0),s=Math.sin(f.a||0),X=x*su,Y=y*sv;return{x:f.x+X*c-Y*s,y:f.y+X*s+Y*c}}),h0:z0+a*sz,h1:z0+Math.max(b*sz,a*sz+0.5)}))}
-function ar3d(THREE,group,EDG3,mEdge){for(const f of S.furn||[]){if(!lyV('f',f))continue;const L=arDef(f),on=selAr===f.id,mat=new THREE.MeshStandardMaterial({color:on?0xf4a261:L.san?0xf6f6f3:0xd8d2c8,roughness:L.san?.35:.85});mat.userData.tmp=1;
-  for(const so of arSolids(f)){const sh=new THREE.Shape(so.pts.map(q=>new THREE.Vector2(q.x/100,-q.y/100))),geo=new THREE.ExtrudeGeometry(sh,{depth:Math.max(0.5,so.h1-so.h0)/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);
-    const m=new THREE.Mesh(geo,mat);m.position.y=so.h0/100;m.castShadow=true;m.receiveShadow=true;group.add(m);if(EDG3&&mEdge){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),mEdge);ed.position.copy(m.position);group.add(ed)}}}}
+/* ---- 3D: pezzi con materiali (da SimplyCAD), uniti per materiale e riusati per gli oggetti uguali ---- */
+const ARMC=new Map(),ARGEO=new Map(),ARMG=new Map();
+function arMat(THREE,c,m,ds){const key=c+'|'+m+(ds?'|2':'');let r=ARMC.get(key);if(r)return r;const col=new THREE.Color(c);if(m!=='e'&&m!=='g'&&col.r+col.g+col.b>2.7)col.multiplyScalar(0.84);
+  if(m==='g')r=new THREE.MeshStandardMaterial({color:col,roughness:0.05,metalness:0.1,transparent:true,opacity:0.28,depthWrite:false,side:THREE.DoubleSide});
+  else if(m==='g2')r=new THREE.MeshStandardMaterial({color:col,roughness:0.08,metalness:0.3});
+  else if(m==='e')r=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:0.9,roughness:0.4});
+  else if(m==='m')r=new THREE.MeshStandardMaterial({color:col,roughness:0.3,metalness:0.55});
+  else if(m==='c')r=new THREE.MeshStandardMaterial({color:col,roughness:0.12,metalness:0.02});
+  else if(m==='f')r=new THREE.MeshStandardMaterial({color:col,roughness:0.95});
+  else if(m==='w')r=new THREE.MeshStandardMaterial({color:col,roughness:0.62});
+  else if(m==='st')r=new THREE.MeshStandardMaterial({color:col,roughness:0.35,metalness:0.05});
+  else r=new THREE.MeshStandardMaterial({color:col,roughness:0.5});
+  if(ds)r.side=THREE.DoubleSide;r.userData={libShared:1};ARMC.set(key,r);return r}
+function arGeo(THREE,p){const key=p.k+'|'+[p.w,p.d,p.h,p.r,p.r2,p.l,p.half,p.rr].join(',')+(p.k==='l'?JSON.stringify(p.pts):'')+(p.k==='mesh'?'|'+p.ref+':'+p.gi:'');let g=ARGEO.get(key);if(g)return g;
+  if(p.k==='mesh'){g=window.arMeshGeo?arMeshGeo(THREE,p.ref,p.gi):new THREE.BoxGeometry(p.w,p.h,p.d)}
+  else if(p.k==='b'&&p.rr){const bv=Math.min(p.rr,p.h/3,p.w/4,p.d/4),w=p.w-2*bv,d=p.d-2*bv,rc=Math.max(0.001,Math.min(p.rr-bv*0.5,w/2-0.001,d/2-0.001)),sh=new THREE.Shape();
+    sh.moveTo(-w/2+rc,-d/2);sh.lineTo(w/2-rc,-d/2);sh.quadraticCurveTo(w/2,-d/2,w/2,-d/2+rc);sh.lineTo(w/2,d/2-rc);sh.quadraticCurveTo(w/2,d/2,w/2-rc,d/2);sh.lineTo(-w/2+rc,d/2);sh.quadraticCurveTo(-w/2,d/2,-w/2,d/2-rc);sh.lineTo(-w/2,-d/2+rc);sh.quadraticCurveTo(-w/2,-d/2,-w/2+rc,-d/2);
+    g=new THREE.ExtrudeGeometry(sh,{depth:Math.max(0.001,p.h-2*bv),bevelEnabled:bv>0.0005,bevelThickness:bv,bevelSize:bv,bevelSegments:3,curveSegments:5});g.rotateX(-Math.PI/2);g.translate(0,-(p.h-2*bv)/2,0)}
+  else if(p.k==='l')g=new THREE.LatheGeometry(p.pts.map(q=>new THREE.Vector2(Math.max(0,q[0]),q[1])),36);
+  else if(p.k==='b')g=new THREE.BoxGeometry(p.w,p.h,p.d);
+  else if(p.k==='c')g=new THREE.CylinderGeometry(p.r2!=null?p.r2:p.r,p.r,p.h,Math.max(12,Math.min(40,Math.round(p.r*160))));
+  else if(p.k==='s')g=new THREE.SphereGeometry(p.r,24,16,0,Math.PI*2,0,p.half?Math.PI/2:Math.PI);
+  else g=new THREE.CylinderGeometry(p.r,p.r,p.l,Math.max(10,Math.min(32,Math.round(p.r*200))));
+  ARGEO.set(key,g);return g}
+function arMeshOf(THREE,p){const m=new THREE.Mesh(arGeo(THREE,p),arMat(THREE,p.c,p.m,!!p.half||p.k==='l'||p.k==='mesh'));
+  if(p.k==='b'){m.position.set(p.x,p.z+p.h/2,-p.y);if(p.ry)m.rotation.y=p.ry;if(p.rx)m.rotation.x=p.rx}
+  else if(p.k==='c'){m.position.set(p.x,p.z+p.h/2,-p.y);if(p.sx||p.sy)m.scale.set(p.sx||1,1,p.sy||1)}
+  else if(p.k==='l'){m.position.set(p.x,p.z,-p.y);if(p.sx||p.sy)m.scale.set(p.sx||1,1,p.sy||1)}
+  else if(p.k==='s'){m.position.set(p.x,p.z,-p.y);if(p.sz)m.scale.set(1,p.sz,1);if(p.half===1)m.rotation.x=Math.PI}
+  else if(p.k==='mesh')m.position.set(p.x||0,p.z||0,-(p.y||0));
+  else{m.position.set(p.x,p.z,-p.y);if(p.ax==='x')m.rotation.z=Math.PI/2;else m.rotation.x=Math.PI/2}
+  if(p.m!=='g'&&p.m!=='e'){m.castShadow=true;m.receiveShadow=true}if(p.m==='g')m.renderOrder=2;return m}
+function arMerged(THREE,P,key){let r=ARMG.get(key);if(r)return r;const B2=new Map();
+  for(const p of P.parts){try{const m=arMeshOf(THREE,p);m.updateMatrix();let gg=m.geometry.clone();gg.applyMatrix4(m.matrix);if(gg.index)gg=gg.toNonIndexed();
+    const k=m.material.uuid+'|'+m.castShadow+'|'+(m.renderOrder||0);let b=B2.get(k);if(!b)B2.set(k,b={mat:m.material,cast:m.castShadow,ro:m.renderOrder,list:[]});b.list.push(gg)}catch(_){}}
+  r=[];B2.forEach(b=>{let n=0;b.list.forEach(gg=>n+=gg.attributes.position.count);const Pp=new Float32Array(n*3),N=new Float32Array(n*3);let o=0;
+    b.list.forEach(gg=>{Pp.set(gg.attributes.position.array,o*3);if(gg.attributes.normal)N.set(gg.attributes.normal.array,o*3);o+=gg.attributes.position.count;gg.dispose()});
+    r.push({pos:Pp,nor:N,mat:b.mat,cast:b.cast,ro:b.ro})});ARMG.set(key,r);if(ARMG.size>300)ARMG.delete(ARMG.keys().next().value);return r}
+function ar3d(THREE,group,EDG3,mEdge){const selM=new THREE.MeshStandardMaterial({color:0xf4a261,roughness:.6});selM.userData.tmp=1;
+  for(const f of S.furn||[]){if(!lyV('f',f))continue;const P=arParts(f),on=selAr===f.id,gr=new THREE.Group();gr.position.set(f.x/100,(+f.z||0)/100,f.y/100);gr.rotation.y=-(f.a||0);
+    const inner=new THREE.Group();inner.scale.set(f.W/(P.w*100),f.H/(P.h*100),f.D/(P.d*100));gr.add(inner);
+    for(const q of arMerged(THREE,P,f.t+'|'+(P.key||''))){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(q.pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(q.nor,3));
+      const m=new THREE.Mesh(geo,on&&q.mat.opacity===1?selM:q.mat);m.castShadow=q.cast;m.receiveShadow=q.cast;if(q.ro)m.renderOrder=q.ro;inner.add(m)}
+    group.add(gr)}}
 /* ---- computo: solo i sanitari, come fornitura e posa ---- */
-function arQty(RM){const out=[];for(const f of S.furn||[]){const L=arDef(f);if(!L.san)continue;out.push({loc:cmpLocOf(f.x,f.y,RM)||'Generale',d:`${arNm(f)} · fornitura e posa`,q:1,u:'pz'})}return out}
+function arQty(RM){const out=[];for(const f of S.furn||[]){arSpec(f);if(!ARSAN.has(f.t))continue;out.push({loc:cmpLocOf(f.x,f.y,RM)||'Generale',d:`${arNm(f)} · fornitura e posa`,q:1,u:'pz'})}return out}
 /* ---- pallini agli angoli: cambiano le misure tenendo fermo l'angolo opposto ---- */
 function arHandleAt(sx,sy,touch){if(selAr==null||tool!=='sel'||CMD||PRT)return null;const f=(S.furn||[]).find(x=>x.id===selAr);if(!f||!lyE('f',f))return null;const C=arCorners(f);
   for(let i=0;i<4;i++){const p=toS(C[i].x,C[i].y);if(Math.hypot(p.x-sx,p.y-sy)<(touch?24:11))return{f,i,O:C[(i+2)%4]}}return null}
@@ -3833,6 +4104,143 @@ function arSzMove(act,sx,sy){const f=(S.furn||[]).find(x=>x.id===act.id);if(!f)r
   const c0=fpos(sx,sy,act.touch),w=toW(c0.x,c0.y),c=Math.cos(f.a||0),s=Math.sin(f.a||0),dx=w.x-act.O.x,dy=w.y-act.O.y,gs=V.sc>1.5?1:5;
   let u=dx*c+dy*s,v=-dx*s+dy*c;const su=Math.sign(u)||1,sv=Math.sign(v)||1;const W=Math.max(5,Math.round(Math.abs(u)/gs)*gs),D=Math.max(5,Math.round(Math.abs(v)/gs)*gs);
   f.W=W;f.D=D;const hu=su*W/2,hv=sv*D/2;f.x=r1(act.O.x+hu*c-hv*s);f.y=r1(act.O.y+hu*s+hv*c);cursor={x:w.x,y:w.y,type:'free',touch:act.touch,fx:sx,fy:sy,drag:true};dirty3d=true;render();try{bubLive()}catch(_){}}
+/* ---- modelli 3D importati (GLB, glTF, OBJ) e arredi disegnati: lettura senza librerie, salvati sul dispositivo e nel file progetto ---- */
+const ARM3=new Map(),ARM3G=new Map();let M3IMP=null;
+const m3b64=ab=>{const u=new Uint8Array(ab);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const m3ab=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
+let M3DB=null;const m3db=()=>M3DB||(M3DB=new Promise((res,rej)=>{try{const r=indexedDB.open('solutioncad_m3d',1);r.onupgradeneeded=()=>r.result.createObjectStore('m',{keyPath:'key'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+const m3tx=(mode,fn)=>m3db().then(d=>new Promise((res,rej)=>{const t=d.transaction('m',mode),r=fn(t.objectStore('m'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}));
+function m3Put(m){return m3tx('readwrite',s=>s.put({key:m.key,name:m.name,w:m.w,d:m.d,h:m.h,tris:m.tris,hull:m.hull,groups:m.groups.map(g=>({c:g.c,m:g.m,pos:g.pos}))})).catch(()=>{})}
+function m3Del(k){return m3tx('readwrite',s=>s.delete(k)).catch(()=>{})}
+function m3Reg(m){ARM3.set(m.key,m);for(const k of [...ARM3G.keys()])if(k.startsWith(m.key+':'))ARM3G.delete(k);for(const k of [...ARMG.keys()])if(k.startsWith(m.key+'|'))ARMG.delete(k);
+  SCLIB[m.key]={k:m.key,g:'Miei',name:m.name,w:m.w,d:m.d,h:m.h,z:0,m3d:1,parts:m.groups.map((g,i)=>({k:'mesh',ref:m.key,gi:i,x:0,y:0,z:0,w:m.w,d:m.d,h:m.h,c:g.c,m:g.m||'w',p:i?0:1}))}}
+window.arHull=ref=>{const m=ARM3.get(ref);return m?m.hull:null};
+window.arMeshGeo=(THREE,ref,gi)=>{const k=ref+':'+gi;let g=ARM3G.get(k);if(g)return g;const m=ARM3.get(ref);g=new THREE.BufferGeometry();const p=m&&m.groups[gi]?m.groups[gi].pos:new Float32Array(0);
+  g.setAttribute('position',new THREE.BufferAttribute(p instanceof Float32Array?p:new Float32Array(p),3));g.computeVertexNormals();g.computeBoundingSphere();g.userData={libShared:1};ARM3G.set(k,g);return g};
+function m3Used(){const o={};for(const f of S.furn||[]){const m=ARM3.get(f.t);if(m&&!o[m.key])o[m.key]={key:m.key,name:m.name,w:m.w,d:m.d,h:m.h,tris:m.tris,hull:m.hull,groups:m.groups.map(g=>({c:g.c,m:g.m,b64:m3b64((g.pos instanceof Float32Array?g.pos:new Float32Array(g.pos)).buffer)}))}}return Object.keys(o).length?o:undefined}
+function m3In(o){if(!o)return;let n=0;for(const m of Object.values(o)){try{if(ARM3.has(m.key))continue;const mm={...m,groups:m.groups.map(g=>({c:g.c,m:g.m,pos:new Float32Array(m3ab(g.b64))}))};m3Reg(mm);m3Put(mm);n++;if(!arMy().some(x=>x.t===mm.key))arMy().push({t:mm.key,nm:mm.name,W:Math.round(mm.w*100),D:Math.round(mm.d*100),H:Math.round(mm.h*100)})}catch(e){}}if(n){save();dirty3d=true}}
+m3db().then(()=>m3tx('readonly',s=>s.getAll())).then(L=>{(L||[]).forEach(m=>{try{m3Reg(m)}catch(_){}});if((L||[]).length&&(S.furn||[]).some(f=>ARM3.has(f.t))){dirty3d=true;render()}}).catch(()=>{});
+/* lettura dei file */
+const m3hex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const m3l2s=v=>Math.round(255*Math.pow(Math.max(0,Math.min(1,v)),1/2.2));
+const M4={id:()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
+  mul:(a,b)=>{const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o},
+  trs:(t,q,s)=>{t=t||[0,0,0];q=q||[0,0,0,1];s=s||[1,1,1];const[x,y,z,w]=q,x2=x+x,y2=y+y,z2=z+z,xx=x*x2,xy=x*y2,xz=x*z2,yy=y*y2,yz=y*z2,zz=z*z2,wx=w*x2,wy=w*y2,wz=w*z2;
+    return[(1-(yy+zz))*s[0],(xy+wz)*s[0],(xz-wy)*s[0],0,(xy-wz)*s[1],(1-(xx+zz))*s[1],(yz+wx)*s[1],0,(xz+wy)*s[2],(yz-wx)*s[2],(1-(xx+yy))*s[2],0,t[0],t[1],t[2],1]},
+  ap:(m,x,y,z)=>[m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]]};
+async function m3TexAvg(j,bufs,ti){try{const tex=j.textures[ti],img=j.images[tex.source];let blob;
+  if(img.bufferView!=null){const bv=j.bufferViews[img.bufferView];blob=new Blob([bufs[bv.buffer||0].slice(bv.byteOffset||0,(bv.byteOffset||0)+bv.byteLength)],{type:img.mimeType||'image/png'})}
+  else if(img.uri&&img.uri.startsWith('data:'))blob=await (await fetch(img.uri)).blob();else return null;
+  const bm=await createImageBitmap(blob),c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(bm,0,0,16,16);
+  const d=x.getImageData(0,0,16,16).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<30)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}return n?[r/n,g/n,b/n]:null}catch(_){return null}}
+async function m3FromJSON(j,bufs){
+  if((j.extensionsRequired||[]).some(e=>/draco|meshopt|quantiz/i.test(e)))throw new Error('Il modello è compresso (Draco o Meshopt): scaricalo o esportalo senza compressione');
+  const CT={5120:[1,'getInt8'],5121:[1,'getUint8'],5122:[2,'getInt16'],5123:[2,'getUint16'],5125:[4,'getUint32'],5126:[4,'getFloat32']},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
+  const acc=i=>{const a=j.accessors[i],n=NC[a.type]||1;if(a.bufferView==null)return{d:new Float64Array(a.count*n),n,count:a.count};
+    const bv=j.bufferViews[a.bufferView],buf=bufs[bv.buffer||0];if(!buf)throw new Error('Dati del modello mancanti');
+    const[bs,fn]=CT[a.componentType],st=bv.byteStride||n*bs,base=(bv.byteOffset||0)+(a.byteOffset||0),dv=new DataView(buf),out=new Float64Array(a.count*n);
+    for(let k=0;k<a.count;k++)for(let c=0;c<n;c++){let v=dv[fn](base+k*st+c*bs,true);if(a.normalized)v=a.componentType===5121?v/255:a.componentType===5123?v/65535:a.componentType===5120?Math.max(v/127,-1):Math.max(v/32767,-1);out[k*n+c]=v}
+    return{d:out,n,count:a.count}};
+  const mats=[],G=new Map();
+  const colOf=async mi=>{if(mi==null)return['#b8b8b8','w'];if(mats[mi])return mats[mi];const m=j.materials[mi]||{},p=m.pbrMetallicRoughness||{},f=p.baseColorFactor||[1,1,1,1];
+    let rgb=[m3l2s(f[0]),m3l2s(f[1]),m3l2s(f[2])];if(p.baseColorTexture&&j.textures){const t=await m3TexAvg(j,bufs,p.baseColorTexture.index);if(t)rgb=[t[0]*f[0],t[1]*f[1],t[2]*f[2]]}
+    const kind=(f[3]<0.6||m.alphaMode==='BLEND'&&f[3]<0.9)?'g':(p.metallicFactor??1)>0.6?'m':'w';return(mats[mi]=[m3hex(rgb[0],rgb[1],rgb[2]),kind])};
+  const walk=async(ni,par,depth)=>{if(depth>64)return;const nd=j.nodes[ni],L=nd.matrix?nd.matrix.slice():M4.trs(nd.translation,nd.rotation,nd.scale),W=M4.mul(par,L);
+    if(nd.mesh!=null)for(const pr of j.meshes[nd.mesh].primitives){if(pr.mode!=null&&pr.mode!==4)continue;if(pr.attributes.POSITION==null)continue;
+      const Pa=acc(pr.attributes.POSITION),I=pr.indices!=null?acc(pr.indices):null,[c,kind]=await colOf(pr.material),key=c+'|'+kind;let arr=G.get(key);if(!arr)G.set(key,arr={c,m:kind,a:[]});
+      const V=[];for(let k=0;k<Pa.count;k++)V.push(M4.ap(W,Pa.d[k*3],Pa.d[k*3+1],Pa.d[k*3+2]));
+      const cnt=I?I.count:Pa.count;for(let k=0;k+2<cnt;k+=3)for(let q=0;q<3;q++){const v=V[I?I.d[k+q]:k+q];if(v)arr.a.push(v[0],v[1],v[2])}}
+    for(const ch of nd.children||[])await walk(ch,W,depth+1)};
+  const sc=j.scenes&&j.scenes[j.scene||0],roots=sc?sc.nodes:(j.nodes||[]).map((_,i)=>i).filter(i=>!(j.nodes||[]).some(n=>(n.children||[]).includes(i)));
+  for(const r of roots)await walk(r,M4.id(),0);
+  return[...G.values()].map(g=>({c:g.c,m:g.m,pos:g.a}))}
+async function m3FromGLB(buf){const dv=new DataView(buf);if(dv.byteLength<20||dv.getUint32(0,true)!==0x46546C67)throw new Error('Non è un file GLB valido');
+  let off=12,json=null,bin=null;while(off+8<=dv.byteLength){const len=dv.getUint32(off,true),ty=dv.getUint32(off+4,true),ch=buf.slice(off+8,off+8+len);if(ty===0x4E4F534A)json=JSON.parse(new TextDecoder().decode(ch));else if(ty===0x004E4942)bin=ch;off+=8+len}
+  if(!json)throw new Error('Il file GLB non contiene un modello');
+  return m3FromJSON(json,(json.buffers||[{}]).map((b,i)=>i===0&&!b.uri?bin:b.uri&&b.uri.startsWith('data:')?m3ab(b.uri.split(',')[1]):null))}
+async function m3FromGLTF(text,files){const j=JSON.parse(text);const bufs=[];for(const b of j.buffers||[]){if(b.uri&&b.uri.startsWith('data:')){bufs.push(m3ab(b.uri.split(',')[1]));continue}
+    const f=(files||[]).find(x=>x.name===decodeURIComponent(b.uri||''));if(f){bufs.push(await f.arrayBuffer());continue}throw new Error('Questo .gltf usa un file .bin separato: sceglilo insieme al .gltf, oppure scarica il modello in formato .glb')}
+  return m3FromJSON(j,bufs)}
+function m3FromOBJ(text,mtl){const Kd={},Dd={};let cur=null;
+  (mtl||'').split(/\r?\n/).forEach(l=>{const t=l.trim().split(/\s+/);if(t[0]==='newmtl')cur=t.slice(1).join(' ');else if(t[0]==='Kd'&&cur)Kd[cur]=m3hex(+t[1]*255,+t[2]*255,+t[3]*255);else if(t[0]==='d'&&cur)Dd[cur]=+t[1]});
+  const V=[],G=new Map();let col='#b8b8b8',kind='w',k=0;const PAL=['#b8b8b8','#8b6f47','#9ca3af','#d6c7a1','#4b5563','#e5e7eb'];
+  text.split(/\r?\n/).forEach(l=>{if(l.startsWith('v ')){const t=l.trim().split(/\s+/);V.push([+t[1],+t[2],+t[3]])}
+    else if(l.startsWith('usemtl')){const n=l.slice(6).trim();col=Kd[n]||PAL[(k++)%PAL.length];kind=Dd[n]!=null&&Dd[n]<0.6?'g':'w'}
+    else if(l.startsWith('f ')){const ids=l.trim().split(/\s+/).slice(1).map(s=>{const i=parseInt(s.split('/')[0],10);return i<0?V.length+i:i-1}),key=col+'|'+kind;let arr=G.get(key);if(!arr)G.set(key,arr={c:col,m:kind,a:[]});
+      for(let i=1;i+1<ids.length;i++)[ids[0],ids[i],ids[i+1]].forEach(q=>{const v=V[q];if(v)arr.a.push(v[0],v[1],v[2])})}});
+  return[...G.values()].map(g=>({c:g.c,m:g.m,pos:g.a}))}
+function m3Hull(P){if(P.length<3)return P;P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+  for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  return lo.slice(0,-1).concat(up.slice(0,-1)).map(q=>[Math.round(q[0]*1e4)/1e4,Math.round(q[1]*1e4)/1e4])}
+/* metri, base a terra, centrato; fronte = lato in basso nella pianta */
+function m3Norm(raw,o){const zup=!!o.zup,rot=((o.rot||0)%4+4)%4,cs=[1,0,-1,0][rot],sn=[0,1,0,-1][rot];
+  let x0=1e30,y0=1e30,z0=1e30,x1=-1e30,y1=-1e30,z1=-1e30;const T=(x,y,z)=>{if(zup){const t=y;y=z;z=-t}return[x*cs+z*sn,y,-x*sn+z*cs]};
+  raw.forEach(g=>{for(let i=0;i<g.pos.length;i+=3){const[x,y,z]=T(g.pos[i],g.pos[i+1],g.pos[i+2]);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z}});
+  if(!(x1>=x0))throw new Error('Il file non contiene superfici');
+  const big=Math.max(x1-x0,y1-y0,z1-z0),u=o.unit&&o.unit!=='auto'?{m:1,cm:0.01,mm:0.001,in:0.0254}[o.unit]:big<=10?1:big<=300?0.01:0.001,k=u*(o.scale||1);
+  const cx=(x0+x1)/2,cz=(z0+z1)/2,groups=[],pts=[],fx=[];let tris=0;const step=Math.max(1,Math.floor(raw.reduce((a,g)=>a+g.pos.length/3,0)/30000));
+  raw.forEach(g=>{const out=new Float32Array(g.pos.length);let n=0;
+    for(let i=0;i<g.pos.length;i+=3){const[x,y,z]=T(g.pos[i],g.pos[i+1],g.pos[i+2]),X=(x-cx)*k,Y=(y-y0)*k,Z=(z-cz)*k;out[i]=X;out[i+1]=Y;out[i+2]=Z;if((n++%step)===0){pts.push([X,-Z]);fx.push([X,Y])}}
+    tris+=g.pos.length/9;groups.push({c:g.c,m:g.m,pos:out})});
+  return{groups,w:Math.max(0.01,(x1-x0)*k),d:Math.max(0.01,(z1-z0)*k),h:Math.max(0.01,(y1-y0)*k),hull:m3Hull(pts),hx:m3Hull(fx),tris:Math.round(tris)}}
+async function m3Read(files){const F=[...files],main=F.find(f=>/\.(glb|gltf|obj)$/i.test(f.name));if(!main)throw new Error('Scegli un file .glb, .gltf o .obj');
+  const ext=main.name.split('.').pop().toLowerCase();let raw;
+  if(ext==='glb')raw=await m3FromGLB(await main.arrayBuffer());else if(ext==='gltf')raw=await m3FromGLTF(await main.text(),F);
+  else{const m=F.find(f=>/\.mtl$/i.test(f.name));raw=m3FromOBJ(await main.text(),m?await m.text():'')}
+  raw=raw.filter(g=>g.pos.length>=9);if(!raw.length)throw new Error('Il file non contiene superfici');
+  return{raw,name:main.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim()}}
+function m3Pick(){const inp=document.createElement('input');inp.type='file';inp.multiple=true;if(!matchMedia('(pointer:coarse)').matches)inp.accept='.glb,.gltf,.obj,.mtl,.bin';inp.style.display='none';document.body.appendChild(inp);
+  inp.onchange=async()=>{const fs=inp.files;inp.remove();if(!fs||!fs.length)return;flash('Lettura del modello…');
+    try{const r=await m3Read(fs);M3IMP={raw:r.raw,name:r.name,o:{unit:'auto',zup:false,rot:0,scale:1},M:null};renderM3Imp()}catch(e){flash(e&&e.message?e.message:'File non leggibile')}};
+  inp.click()}
+/* finestra di importazione, nella colonna degli arredi */
+function renderM3Imp(){const I=M3IMP,el=$('lib');if(!I)return;let err='';try{I.M=m3Norm(I.raw,I.o)}catch(e){I.M=null;err=e.message}const M=I.M;
+  const UN=[['auto','Automatica'],['m','m'],['cm','cm'],['mm','mm'],['in','pollici']];
+  el.innerHTML=`<div class="hd" id="lHd"><span style="flex:1">Importa modello 3D</span><button class="x" id="lX">✕</button></div><div class="bd arlib">
+   <span class="lbl">Nome</span><input id="m3N" type="text" value="${esc(I.name)}">
+   <canvas id="m3C" width="520" height="220" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#d9dde3);border-radius:6px"></canvas>
+   <div class="hint" id="m3I" style="font-size:12px">${M?`Misure <b>${fmt(Math.round(M.w*100))} × ${fmt(Math.round(M.d*100))} × ${fmt(Math.round(M.h*100))} cm</b> (L × P × H) · ${M.tris.toLocaleString('it-IT')} triangoli${M.tris>150000?' · modello pesante, sul tablet può rallentare':''}`:esc(err)}</div>
+   <span class="lbl">Unità del file</span><div class="seg m3u">${UN.map(([k,n])=>`<button class="b ${I.o.unit===k?'on':''}" data-m3u="${k}">${n}</button>`).join('')}</div>
+   <div class="row" style="gap:8px;align-items:flex-end"><div><span class="lbl">Larghezza cm</span><input class="num" id="m3W" inputmode="decimal" value="${M?fmt(Math.round(M.w*100)):''}"></div>
+    <button class="b" id="m3R" style="flex:none">↻ Ruota il fronte</button></div>
+   <label class="row" style="gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="m3Z" ${I.o.zup?'checked':''} style="width:auto;flex:none"> Asse Z verticale (file esportati da programmi CAD)</label>
+   <div class="hint" style="font-size:11.5px;line-height:1.35">Il fronte è il lato in basso nella vista dall'alto: vicino a un muro il retro va contro il muro. Usa modelli con licenza libera (CC0), per esempio da Poly Haven, Kenney o Quaternius, oppure quelli dei produttori.</div>
+   <div class="row" style="gap:8px"><button class="b" id="m3No">Annulla</button><button class="b on" id="m3Ok" ${M?'':'disabled'}>Aggiungi e posiziona</button></div></div>`;
+  $('lX').onclick=$('m3No').onclick=()=>{M3IMP=null;renderArLib()};
+  el.querySelectorAll('[data-m3u]').forEach(b=>b.onclick=()=>{I.o.unit=b.dataset.m3u;I.o.scale=1;I.name=$('m3N').value;renderM3Imp()});
+  $('m3Z').onchange=e=>{I.o.zup=e.target.checked;I.name=$('m3N').value;renderM3Imp()};
+  $('m3R').onclick=()=>{I.o.rot=(I.o.rot+1)%4;I.name=$('m3N').value;renderM3Imp()};
+  $('m3W').onchange=e=>{const v=num(e.target.value);if(v>0&&I.M){I.o.scale=(I.o.scale||1)*(v/100)/I.M.w;I.name=$('m3N').value;renderM3Imp()}};
+  $('m3Ok').onclick=()=>{if(!I.M)return;if(I.M.tris>600000){flash('Modello troppo pesante (oltre 600.000 triangoli): cerca una versione semplificata');return}
+    const m={...I.M,key:'m3d_'+Date.now().toString(36),name:($('m3N').value||'Modello 3D').trim()};m3Reg(m);m3Put(m);
+    const my={t:m.key,nm:m.name,W:Math.round(m.w*100),D:Math.round(m.d*100),H:Math.round(m.h*100)};arMy().push(my);save();M3IMP=null;ARCAT='Miei';ARQ='';startAr(my)};
+  if(M){const c=$('m3C'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+    const box=(P,ox,lab,flip)=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),a0=Math.min(...xs),a1=Math.max(...xs),b0=Math.min(...ys),b1=Math.max(...ys),s=Math.min((W/2-40)/Math.max(0.01,a1-a0),(H-80)/Math.max(0.01,b1-b0));
+      x.beginPath();P.forEach((p,i)=>{const X=ox+W/4+(p[0]-(a0+a1)/2)*s,Y=H/2+4-(p[1]-(b0+b1)/2)*s;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fillStyle='#eef2f7';x.fill();x.strokeStyle='#2b6fd6';x.lineWidth=3;x.stroke();
+      x.fillStyle='#6b7280';x.font='600 22px system-ui,sans-serif';x.textAlign='center';x.fillText(lab,ox+W/4,24);if(flip){x.fillText('fronte',ox+W/4,H-8)}};
+    box(M.hull,0,'Dall\'alto',1);box(M.hx,W/2,'Di fronte',0)}}
+/* ---- «Salva come arredo»: le aree selezionate diventano un arredo (ogni area con la sua quota e altezza) ---- */
+function arEar(P){const n=P.length;if(n<3)return[];let A=0;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];A+=a[0]*b[1]-b[0]*a[1]}const idx=[...Array(n).keys()];if(A<0)idx.reverse();
+  const out=[],cr=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);let g=0;
+  while(idx.length>3&&g++<5000){let cut=false;for(let i=0;i<idx.length;i++){const i0=idx[(i+idx.length-1)%idx.length],i1=idx[i],i2=idx[(i+1)%idx.length],a=P[i0],b=P[i1],c=P[i2];if(cr(a,b,c)<=1e-9)continue;
+      let ok=true;for(const j of idx){if(j===i0||j===i1||j===i2)continue;const p=P[j];if(cr(a,b,p)>=0&&cr(b,c,p)>=0&&cr(c,a,p)>=0){ok=false;break}}if(!ok)continue;out.push([i0,i1,i2]);idx.splice(i,1);cut=true;break}if(!cut)break}
+  if(idx.length===3)out.push([idx[0],idx[1],idx[2]]);return out}
+function arFromAreas(){const RM=rooms(),A=(S.areas||[]).filter(a=>selA.has(a.id)&&!isHole(a));if(!A.length){flash('Seleziona le aree che formano l\'arredo (per i volumi usa il Tipo Pilastro con la sua altezza)');return}
+  const items=A.map(a=>({a,P:areaPoly(a,RM).map(q=>[q.x,q.y]),r:aRange(a)})).filter(o=>o.P.length>2);if(!items.length)return;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,z0=1e9,z1=-1e9;for(const o of items){for(const[x,y]of o.P){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}z0=Math.min(z0,o.r[0]);z1=Math.max(z1,o.r[1])}
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,G=new Map(),pts=[];
+  for(const o of items){const c=o.a.color||'#c8b89a',arr=G.get(c)||(G.set(c,[]),G.get(c)),Q=o.P.map(([x,y])=>[(x-cx)/100,(y-cy)/100]),zb=(o.r[0]-z0)/100,zt=(o.r[1]-z0)/100,T=arEar(Q);
+    const v=(q,z)=>arr.push(q[0],z,q[1]);
+    for(const[i,j,k]of T){v(Q[i],zt);v(Q[k],zt);v(Q[j],zt);v(Q[i],zb);v(Q[j],zb);v(Q[k],zb)}
+    for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length];v(a,zb);v(b,zb);v(b,zt);v(a,zb);v(b,zt);v(a,zt)}
+    for(const q of Q)pts.push([q[0],-q[1]])}
+  const n=(arMy().filter(m=>/^Arredo disegnato/.test(m.nm||'')).length)+1;
+  const m={key:'m3d_'+Date.now().toString(36),name:'Arredo disegnato '+n,w:Math.max(0.01,(x1-x0)/100),d:Math.max(0.01,(y1-y0)/100),h:Math.max(0.01,(z1-z0)/100),tris:0,hull:m3Hull(pts),
+    groups:[...G.entries()].map(([c,a])=>({c,pos:new Float32Array(a)}))};
+  m3Reg(m);m3Put(m);pushUndo();const ids=new Set(A.map(a=>a.id));S.areas=S.areas.filter(a=>!ids.has(a.id));selA.clear();
+  const f=arNew(m.key,cx,cy,0);f.z=Math.round(z0)||0;arMy().push({t:m.key,nm:m.name,W:f.W,D:f.D,H:f.H,z:f.z||undefined});save();selAr=f.id;dirty3d=true;changed();render();updBar();openAr(f.id);
+  flash('Arredo salvato nei miei: dagli un nome qui sotto · ↶ Annulla riporta le aree',5000)}
 
 
 function stairNew(x,y){const k=last.stk||'straight',W=last.stW||1,g=last.stG||0.27,n=Math.max(STAIR_MIN[k],Math.round(((last.stH||300)/100)/0.175)),
@@ -6224,6 +6632,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.9','19/12',[['Arredi con modelli 3D dettagliati: 100 arredi a pezzi con i loro materiali (sanitari, cucina, camera, soggiorno, pranzo, studio, esterno, impianti), anche in pianta col loro disegno','🪑'],['📥 Importa nella libreria arredi: modelli 3D GLB, glTF e OBJ scaricati dal web (gratuiti, licenza CC0) o dei produttori; finiscono in ★ Miei e viaggiano nel file del progetto','📥'],['Arredi tuoi: disegna le parti come aree (per i volumi il Tipo Pilastro con la sua altezza), selezionale e premi Salva come arredo','✎'],['Apri file aggiunge accanto anche gli arredi del file','📂']]],
  ['1.8','19/12',[['Arredi: Inserisci › Arredi apre la libreria (cerca, categorie, ★ Miei). Tocca un arredo e poi il disegno: vicino a un muro si appoggia al filo interno e si gira da solo','🪑'],['Arredo selezionato: trascina = sposti, pallini agli angoli = misure, ⌨ = larghezza, profondità e altezza; Copia, Ruota ed Elimina come per gli altri oggetti','⌨'],['Gli arredi compaiono nel 3D come volumi semplici; i sanitari entrano nel computo come fornitura e posa','▦'],['Stampa: chiusi i Dati progetto si torna al pannello di stampa, e il pannello resta al punto in cui stai scrivendo','🖨']]],
  ['1.7.1','19/12',[['Finestre divise: il pulsante ⇅ sulla maniglia scambia di posto pianta e 3D; nel prospetto ⇄ scambia la piantina affiancata','⇅']]],
  ['1.7','19/12',[['Interfaccia più compatta: barre più basse, colonna più stretta, tastierino più piccolo: più spazio per il disegno','▭'],['Proprietà più corte: tipo e materiali su una riga, la tavolozza dei colori si apre solo con «Suo»','☰']]],
@@ -7346,7 +7755,7 @@ dRoof:{s:'tetto falde timpano copertura pendenza sporto',p:['Inserisci › 🏠 
 dDoor:{s:'porta battente scorrevole doppia apertura P',p:['Inserisci › 🚪 Porta (o Finestra). Nella riga scegli il tipo e con ⌨ le misure.','Tocca il muro: la porta apre dal lato dove tocchi. ⇄ Verso e ⟜ Cerniera nella riga la girano.','Toccala: trascina = sposti lungo il muro; i pallini sugli stipiti cambiano la larghezza.','Tocca un pallino = rosso, quello stipite resta fermo. ⌨ = larghezza, altezza, davanzale e distanze.']},
 dWin:{s:'finestra portafinestra davanzale vasistas F',p:['Inserisci › 🪟 Finestra (tasto F). Nella riga scegli il tipo e con ⌨ larghezza, altezza e davanzale.','Tocca il muro dal lato giusto; ⇄ Verso e ⟜ Cerniera nella riga la girano.','Toccala: trascina = sposti lungo il muro, pallini sugli stipiti = larghezza, pallino rosso = stipite fermo; ⌨ = misure e distanze.']},
 dVano:{s:'vano apertura passaggio varco senza serramento V',p:['Inserisci › ▭ Vano libero (tasto V).','Tocca il muro: è un\'apertura senza serramento. Se è larga almeno metà del muro unisce i due locali (Proprietà › Unisce i locali).']},
-dArr:{s:'arredi mobili divano letto cucina bagno sanitari wc lavabo doccia vasca tavolo sedia armadio scrivania libreria auto',p:['Inserisci › 🪑 Arredi: la libreria si apre nella colonna di lavoro. Cerca per nome o scegli la categoria (★ Miei = quelli salvati da te).','Tocca un arredo, poi tocca nel disegno: vicino a un muro si appoggia al filo interno e si gira da solo (con Aggancio spento resta dove lo metti).','Toccalo: trascina = sposti, pallini agli angoli = misure, ⌨ = larghezza, profondità e altezza; Modifica › Ruota lo gira di 90°. Tocca di nuovo = Proprietà (nome, quota da terra, rotazione, ★ Salva nei miei).','Nel 3D è un volume semplice; i sanitari vanno nel computo come fornitura e posa.']},
+dArr:{s:'arredi mobili divano letto cucina bagno sanitari wc lavabo doccia vasca tavolo sedia armadio scrivania libreria auto pensile base forno frigorifero importa glb gltf obj modello salva come arredo calorifero caldaia',p:['Inserisci › 🪑 Arredi: la libreria si apre nella colonna di lavoro. Cerca per nome o scegli la categoria (★ Miei = quelli salvati da te).','Tocca un arredo, poi tocca nel disegno: vicino a un muro si appoggia al filo interno e si gira da solo (con Aggancio spento resta dove lo metti).','Toccalo: trascina = sposti, pallini agli angoli = misure, ⌨ = larghezza, profondità e altezza; Modifica › Ruota lo gira di 90°. Tocca di nuovo = Proprietà (nome, quota da terra, rotazione, ★ Salva nei miei).','Nel 3D ogni arredo è un modello a pezzi con i suoi materiali; i sanitari e la rubinetteria vanno nel computo come fornitura e posa.','📥 Importa (accanto alla ricerca): scegli un modello 3D GLB, glTF o OBJ (con il suo .mtl) scaricato dal web con licenza libera (CC0: Poly Haven, Kenney, Quaternius) o dal sito di un produttore; controlli unità, fronte e larghezza, poi lo posi. Resta in ★ Miei e si salva nel file del progetto.','Arredo tuo: disegna le parti come aree (per i volumi il Tipo Pilastro, con quota e altezza; il fronte è il lato in basso), selezionale e premi Altro › Salva come arredo. Le aree diventano un arredo in ★ Miei; ↶ Annulla le riporta.']},
 dGal:{s:'galleria serramenti misure pronte modelli salvati porte finestre',p:['Inserisci › ★ Galleria serramenti.','Tocca una voce: imposta tipo e misure e parte l\'inserimento sul muro.','Per salvare un tuo serramento: apri il suo pannello e premi ★ Salva in galleria.']},
 bSkLib:{s:'skin finiture materiali piastrelle pittura texture libreria',p:['Inserisci › 🎨 Skin e finiture.','Scegli o crea una finitura (pittura, piastrella con misure e fuga, foto).','Assegnala a un\'area o a una parete dal loro pannello.']},
 /* ---------- Quote ---------- */
@@ -8230,7 +8639,7 @@ cv.addEventListener('wheel',ev=>{ev.preventDefault();const f=Math.exp(-ev.deltaY
 $('tLine').onclick=()=>setTool('line');$('tSel').onclick=()=>setTool('sel');
 $('bUndo').onclick=doUndo;$('bRedo').onclick=doRedo;
 $('elBk').onclick=elBack;$('elBx').onclick=()=>{ELB=null;showElB()};$('vPlan').onclick=()=>setView('plan');$('vSplit').onclick=()=>setView('split');$('v3d').onclick=()=>setView('3d');
-$('bFit').onclick=()=>{fit();fit3d()};$('b3fit').onclick=()=>{zoneOff();fit3d()};$('b3zone').onclick=()=>{zoneOff();fit3d()};$('b3X').onclick=()=>{if(ZONE3)zoneOff();setView('plan')};$('bOSim').onclick=()=>simOp($('bOSim'));$('bSim').onclick=()=>simSel($('bSim'));$('bASim').onclick=()=>simArea($('bASim'));$('bOZ3').onclick=$('bZ3').onclick=$('bAZ3').onclick=zone3d;
+$('bFit').onclick=()=>{fit();fit3d()};$('b3fit').onclick=()=>{zoneOff();fit3d()};$('b3zone').onclick=()=>{zoneOff();fit3d()};$('b3X').onclick=()=>{if(ZONE3)zoneOff();setView('plan')};$('bOSim').onclick=()=>simOp($('bOSim'));$('bSim').onclick=()=>simSel($('bSim'));$('bASim').onclick=()=>simArea($('bASim'));$('bASvAr').onclick=()=>arFromAreas();$('bOZ3').onclick=$('bZ3').onclick=$('bAZ3').onclick=zone3d;
 $('bOrtho').onclick=()=>pickOpt($('bOrtho'),ANGN,angM(),setAng);
 $('bRul').onclick=()=>{last.ruler=!rulOn();save();updBar();render();flash(rulOn()?'Guide accese: rosso parallela, verde a squadra, azzurro allineato, ◆ punto medio':'Guide spente')};
 /* menu a tendina: File, Disegna, Seleziona, Modifica, 3D */
@@ -8341,7 +8750,7 @@ const GRIDS=[1,5,10,25,50,0];for(const id of ['bGrid','eGrid'])$(id).onclick=()=
 /* v0.10.20.1 · comandi della selezione (Impostazioni, scelta di Silvio): c = barra corta + griglia Altro (base), p = barretta vicino alla selezione, f = barra completa */
 const BARN={u:'riga unica: fissi a sinistra, selezione a destra',f:'riga con tutti i comandi'};
 const BPRIM={gSel:['bWhat','bMod2','bDel','bDesel'],gArea:['bAProp','bMod3','bADel','bADesel'],gOp:['bOProp','bOFlip','bOHinge','bODel','bODesel']};
-const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bLen','bOMis','bSwap','bTrim','bDetach','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bMvW','bCpW','bACp','bOCp','bOCut','bCut','bACut','bAAdd','bAdd']]];
+const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bLen','bOMis','bSwap','bTrim','bDetach','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bMvW','bCpW','bACp','bOCp','bOCut','bCut','bACut','bASvAr','bAAdd','bAdd']]];
 for(const g in BPRIM){const G=$(g);G.classList.add('pill');G.querySelectorAll('.b.k').forEach(b=>{if(!BPRIM[g].includes(b.id)&&!b.classList.contains('more')&&!b.classList.contains('alt'))b.classList.add('sec')})}
 function barMode(){if(!last.barU32){last.barU32=1;last.bar='u';last.ui='c';last.top='mix';save()}last.bar='u';const v='u';const B=document.body;B.classList.toggle('bar-f',v==='f');B.classList.remove('bar-p','bar-m');B.classList.toggle('bar-u',true);palDock(false);return v}
 /* v0.10.28 · Silvio: comandi base fissi in basso, comandi del momento in una palette che sposti tu (non segue la selezione) */
@@ -8911,7 +9320,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.8',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.9',S,CI:calImgsFor(S),M3:m3Used()},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -9353,12 +9762,12 @@ function scReport(r){const sk=Object.entries(r.skip).map(([k,v])=>`${k} ${v}`).j
 function pjHas(){const has=o=>o&&((o.edges||[]).length||(o.areas||[]).length||(o.stairs||[]).length||(o.txts||[]).length||(o.dims||[]).length||(o.roofs||[]).length);return !!(has(S)||(S.floors||[]).some(F=>has(F.d)))}
 /* aggiunge il piano attivo del file I accanto al disegno (a destra), sul piano attivo, con id nuovi */
 function pjMerge(I,CI){const cl=x=>JSON.parse(JSON.stringify(x)),A=k=>Array.isArray(I[k])?cl(I[k]):[];
-  const nodes=A('nodes'),edges=A('edges'),ops=A('ops'),wa=A('wa'),areas=A('areas'),dims=A('dims'),txts=A('txts'),lights=A('lights'),stairs=A('stairs'),roofs=A('roofs'),cals=A('cals'),vims=A('vims');
+  const nodes=A('nodes'),edges=A('edges'),ops=A('ops'),wa=A('wa'),areas=A('areas'),dims=A('dims'),txts=A('txts'),lights=A('lights'),stairs=A('stairs'),roofs=A('roofs'),cals=A('cals'),vims=A('vims'),furn=A('furn');
   /* ingombri: disegno attuale e file */
   const bb=(N,Ar,St)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const p=q=>{if(q&&isFinite(q.x)&&isFinite(q.y)){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}};N.forEach(p);Ar.forEach(a=>(a.pts||[]).forEach(p));St.forEach(p);return x0<1e9?{x0,y0,x1,y1}:null};
   const bc=bb(S.nodes||[],S.areas||[],S.stairs||[]),bi=bb(nodes,areas,stairs)||{x0:0,y0:0,x1:0,y1:0};
   const dx=bc?r1(bc.x1+300-bi.x0):0,dy=bc?r1(bc.y0-bi.y0):0,mv=q=>{if(q&&isFinite(q.x))q.x=r1(q.x+dx);if(q&&isFinite(q.y))q.y=r1(q.y+dy)};
-  for(const k of ['nid','eid','oid','wid','aid','did','tid','lid','sid','rid','fid'])if(!(S[k]>0))S[k]=1;
+  for(const k of ['nid','eid','oid','wid','aid','did','tid','lid','sid','rid','fid','arid'])if(!(S[k]>0))S[k]=1;
   const nm=new Map(),em=new Map(),om=new Map(),fm=new Map();
   nodes.forEach(n=>{const o=n.id;n.id=S.nid++;nm.set(o,n.id);mv(n);delete n.sv});
   if(I.figs)for(const fg in I.figs){const n=S.fid++;fm.set(+fg,n);if(!S.figs)S.figs={};S.figs[n]=cl(I.figs[fg])}
@@ -9367,14 +9776,14 @@ function pjMerge(I,CI){const cl=x=>JSON.parse(JSON.stringify(x)),A=k=>Array.isAr
   const W=wa.filter(w=>em.has(w.eid));W.forEach(w=>{w.id=S.wid++;w.eid=em.get(w.eid)});
   areas.forEach(a=>{a.id=S.aid++;(a.pts||[]).forEach(mv);if(Array.isArray(a.link))a.link=a.link.map(x=>em.get(x)).filter(x=>x!=null);if(a.link&&!a.link.length)a.link=null});
   const D=dims.filter(dm=>{dm.id=S.did++;if(dm.eid!=null)dm.eid=em.get(dm.eid)??null;return (dm.r||[]).every(r=>{if(r.f!=null){r.f=em.get(r.f);if(r.f==null)return false}else if(r.o!=null){r.o=om.get(r.o);if(r.o==null)return false}else if(r.n!=null){r.n=nm.get(r.n);if(r.n==null)return false}else mv(r);if(r.cx!=null){r.cx=r1(r.cx+dx);r.cy=r1(r.cy+dy)}return true})});
-  txts.forEach(x=>{x.id=S.tid++;mv(x);if(x.tip)mv(x.tip)});lights.forEach(l=>{l.id=S.lid++;mv(l)});stairs.forEach(s=>{s.id=S.sid++;mv(s)});roofs.forEach(r=>{r.id=S.rid++;(r.pts||[]).forEach(mv)});
+  txts.forEach(x=>{x.id=S.tid++;mv(x);if(x.tip)mv(x.tip)});lights.forEach(l=>{l.id=S.lid++;mv(l)});stairs.forEach(s=>{s.id=S.sid++;mv(s)});furn.forEach(f=>{f.id=S.arid++;mv(f)});roofs.forEach(r=>{r.id=S.rid++;(r.pts||[]).forEach(mv)});
   cals.forEach(c=>mv(c));vims.forEach(v=>{if(Array.isArray(v.aux))for(let i=0;i+1<v.aux.length;i+=2){v.aux[i]=r1(v.aux[i]+dx);v.aux[i+1]=r1(v.aux[i+1]+dy)}});
   if(Array.isArray(I.lay)&&Array.isArray(S.lay))I.lay.forEach(l=>{if(l&&!S.lay.some(x=>x.id===l.id))S.lay.push(cl(l))});
   if(CI)for(const[k,v]of Object.entries(CI))calPut(k,v);
   const add=(k,L)=>{if(!L.length)return;if(!Array.isArray(S[k]))S[k]=[];S[k].push(...L)};
-  add('nodes',nodes.filter(n=>[...nm.values()].includes(n.id)));add('edges',E);add('ops',O);add('wa',W);add('areas',areas);add('dims',D);add('txts',txts);add('lights',lights);add('stairs',stairs);add('roofs',roofs);add('cals',cals);add('vims',vims);
+  add('nodes',nodes.filter(n=>[...nm.values()].includes(n.id)));add('edges',E);add('ops',O);add('wa',W);add('areas',areas);add('dims',D);add('txts',txts);add('lights',lights);add('stairs',stairs);add('roofs',roofs);add('cals',cals);add('vims',vims);add('furn',furn);
   return{n:E.filter(e=>e.kind==='wall').length,fl:Array.isArray(I.floors)?I.floors.length:1}}
-async function loadPj(f){try{let d=JSON.parse(await f.text());if(!d.S&&Array.isArray(d.walls)){const r=scImport(d);d={S:r.S};setTimeout(()=>scReport(r.rep),300)}if(!d.S||!Array.isArray(d.S.nodes))throw 0;
+async function loadPj(f){try{let d=JSON.parse(await f.text());if(!d.S&&Array.isArray(d.walls)){const r=scImport(d);d={S:r.S};setTimeout(()=>scReport(r.rep),300)}if(!d.S||!Array.isArray(d.S.nodes))throw 0;if(d.M3)try{m3In(d.M3)}catch(_){}
   if(pjHas()){bkPut('prima di Apri file');pushUndo();const r=pjMerge(d.S,d.CI);if(!S.areas)S.areas=[];sel.clear();selA.clear();dirty3d=true;changed();fit();fit3d();const nmF=String(f.name||'file').replace(/\.json$/i,'');
     flash(`«${nmF}» aggiunto accanto al disegno (${r.n} muri)${r.fl>1?' · solo il piano che era attivo nel file':''} · ↶ Annulla lo toglie · per aprirlo da solo premi prima Nuovo`,6000);return 'merge'}
   pushUndo();S=d.S;if(d.CI)for(const[k,v]of Object.entries(d.CI))calPut(k,v);if(!S.areas)S.areas=[];sel.clear();selA.clear();changed();fit();fit3d();return true}catch(e){flash('File non valido: non è un progetto Solution CAD o SimplyCAD');return false}}

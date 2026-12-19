@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.9 (19/12/2026): arredi con modelli 3D a pezzi e materiali (100 modelli, anche in pianta col loro disegno); 📥 Importa modelli GLB, glTF e OBJ dal web (licenza libera) o dei produttori, salvati nel file del progetto; Salva come arredo dalle aree disegnate; Apri file aggiunge anche gli arredi.
 - v1.8 (19/12/2026): arredi (Inserisci › Arredi: libreria di 42 arredi con ricerca e categorie, aggancio al filo interno del muro, misure con pallini e ⌨, 3D a volumi, sanitari nel computo); Stampa: si torna al pannello dopo Dati progetto e il pannello resta al punto in cui si scrive.
 - v1.7.1 (19/12/2026): pulsante ⇅/⇄ per scambiare di posto le finestre divise (pianta + 3D, prospetto + piantina).
 - v1.7 (19/12/2026): interfaccia compatta (barre 40/30/44 px, colonna 272 px, tastierino più piccolo, Proprietà più corte).
