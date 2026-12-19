@@ -414,6 +414,28 @@ body.bar-u.sb-top #cbox{bottom:60px}
 body.sb-top #panel,body.sb-top #lib{top:90px}
 body.sb-top #elB{top:90px}
 body.sb-top #panel{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}
+
+/* v1.4.10 righe nera e grigia in 4 posizioni (barsApply: variabili --bT --bB --bL --bR) */
+body.bars-c #main,body.bars-c #elev{top:var(--bT)!important;bottom:var(--bB)!important;left:var(--bL)!important;right:var(--bR)!important}
+body.bars-c.bar-u #bhint{bottom:calc(var(--bB) + 6px);left:calc(var(--bL) + 10px)}
+body.bars-c.bar-u #cbox{bottom:calc(var(--bB) + 10px)}
+body.bars-c #panel{top:calc(var(--bT) + 8px);right:calc(var(--bR) + 12px);max-height:calc(100vh - var(--bT) - var(--bB) - 20px);max-height:calc(100dvh - var(--bT) - var(--bB) - 20px)}
+body.bars-c #lib{top:calc(var(--bT) + 8px);left:calc(var(--bL) + 12px)}
+body.bars-c #elB{top:calc(var(--bT) + 8px)}
+body.bars-c.bar-u #bsh{left:var(--bL)!important;right:var(--bR)!important}
+body.bv #bot{flex-direction:column;justify-content:flex-start;align-items:center;overflow-x:hidden;overflow-y:auto;padding:6px 2px!important;gap:2px!important;border-top:0!important;box-shadow:none!important}
+body.bv #bot .grp{flex-direction:column;align-items:center}
+body.bv #bot #gFix{border-right:0!important;margin-right:0!important;padding-right:0!important;border-bottom:2px solid #56606d;padding-bottom:6px;margin-bottom:4px}
+body.bv #bot .sep{width:60%;height:1px!important;min-height:1px;margin:3px 0!important}
+body.bv #bot .ar{display:none!important}
+body.bv #bot .b.k{width:58px;min-width:58px!important;height:auto;min-height:44px}
+body.bv #bot .b.k span{white-space:normal!important;text-align:center;font-size:9px;line-height:1.05}
+body.sv #sb{flex-direction:column;justify-content:flex-start;align-items:center;overflow-x:hidden;overflow-y:auto;padding:6px 2px;gap:4px;border-top:0;white-space:normal}
+body.sv #sb>*{flex-shrink:0;max-width:60px}
+body.sv #sb #sbI,body.sv #sb #sbAid,body.sv #sb #zm,body.sv #sb #sbI>*{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0!important;padding:0!important;border:0!important}
+body.sv #sb .sp{display:none}
+body.sv #sb .b{max-width:58px;overflow:hidden;text-overflow:ellipsis;height:auto!important;min-height:30px}
+body.sv #sb #sbK{flex-direction:column;height:auto;padding:4px 2px}
 </style><style>
 body.hand-r:not(.cp-r) #bot{flex-direction:row-reverse}
 body.hand-r:not(.cp-r) #bot>.grp{flex-direction:row-reverse}
@@ -545,7 +567,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.9</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.10</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -713,6 +735,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   <button class="b" id="sUiM">🖥 Interfaccia <small id="sUiMT"></small></button>
   <button class="b" id="sCmdP">▭ Comandi <small id="sCmdPT"></small></button>
   <button class="b" id="sHand">✋ Mano <small id="sHandT"></small></button>
+  <button class="b" id="sBotPos">▭ Riga nera (comandi) <small id="sBotPosT"></small></button>
   <button class="b" id="sSbPos">▭ Riga grigia <small id="sSbPosT"></small></button>
   <button class="b" id="sLsm" style="display:none">⌨ Misura dopo il tratto <small id="sLsmT"></small></button>
   <button class="b" id="sTop" style="display:none">☰ Barra in alto <small id="sTopT"></small></button>
@@ -1654,8 +1677,8 @@ function kpIdleUpd(){try{sbIUpd()}catch(err){}const el=$('kpIdle');if(!el)return
   el.style.display='flex';if(kpPos){el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'}else{el.style.left='12px';el.style.top='auto';el.style.bottom=getComputedStyle($('kp')).bottom}}
 const num=v=>parseFloat(String(v).replace(',','.'));
 function kpClamp(){const el=$('kp');if(!el||el.style.display!=='block'||el.classList.contains('min')||innerWidth<600)return;if(last.hand==='dx'&&!kpPos&&!document.body.classList.contains('cp-r')){const w=el.offsetWidth||252;el.style.left=Math.max(0,innerWidth-Math.max(w,el.scrollWidth)-20)+'px'}const r=el.getBoundingClientRect();if(!r.height)return;
-  let lim=innerHeight-6;for(const id of ['sb','bot']){const x=$(id);if(x&&x.offsetHeight){const q=x.getBoundingClientRect();if(q.top>innerHeight*0.5)lim=Math.min(lim,q.top-6)}}
-  const T0=document.body.classList.contains('sb-top')?88:54;if(r.bottom>lim){el.style.top=Math.max(T0,lim-r.height)+'px';el.style.bottom='auto'}if(r.top<T0){el.style.top=T0+'px';el.style.bottom='auto'}
+  let lim=innerHeight-6;if(window.BARI)lim=innerHeight-BARI.B-6;else for(const id of ['sb','bot']){const x=$(id);if(x&&x.offsetHeight){const q=x.getBoundingClientRect();if(q.top>innerHeight*0.5)lim=Math.min(lim,q.top-6)}}
+  const T0=window.BARI?BARI.T+6:54;if(window.BARI){if(r.left<BARI.L)el.style.left=BARI.L+'px';if(r.right>innerWidth-BARI.R)el.style.left=Math.max(BARI.L,innerWidth-BARI.R-r.width-4)+'px'}if(r.bottom>lim){el.style.top=Math.max(T0,lim-r.height)+'px';el.style.bottom='auto'}if(r.top<T0){el.style.top=T0+'px';el.style.bottom='auto'}
   if(r.right>innerWidth-4)el.style.left=Math.max(0,innerWidth-4-r.width)+'px';if(r.left<0)el.style.left='0px'}
 function kpOpen(cfg){lsHide();KP=cfg;kpPosLoad();if(BUB.op)KP.auto=1;setTimeout(render,0);KP.act=0;KP.msg='';KP.fields.forEach(f=>f.fresh=!!f.val);renderKp();$('kp').style.display='block';kpPlace();kpClamp();kpIdleUpd()}
 
@@ -1684,7 +1707,7 @@ function kpKeepVisible(){
 }
 /* il tastierino si mette dal lato opposto al punto su cui si lavora, per non coprire l'anteprima */
 function kpPlace(){
-  if(kpPos||!KP)return;const el=$('kp'),pr=$('plan').getBoundingClientRect(),N=NM();if(document.body.classList.contains('sb-top')){el.style.left='12px';el.style.top='90px';el.style.bottom='auto';return}if(KP.auto){el.style.left='12px';el.style.top='auto';el.style.bottom='';return}
+  if(kpPos||!KP)return;const el=$('kp'),pr=$('plan').getBoundingClientRect(),N=NM();if(window.BARI){const I=BARI;el.style.left=(I.L+12)+'px';if(I.T>48){el.style.top=(I.T+8)+'px';el.style.bottom='auto'}else{el.style.top='auto';el.style.bottom=(I.B+12)+'px'}return}if(KP.auto){el.style.left='12px';el.style.top='auto';el.style.bottom='';return}
   let w=null;
   if(KP.mode==='draw'&&draw&&N[draw.cur])w=N[draw.cur];
   else if(KP.mode==='edit'){const e=edgeById(editId);if(e)w={x:(N[e.a].x+N[e.b].x)/2,y:(N[e.a].y+N[e.b].y)/2}}
@@ -1991,9 +2014,9 @@ function renderPanel(){
 function pCmpPlace(){const el=$('panel');if(!el||!el.classList.contains('cmp')||P.cmpMoved)return;const pr=$('plan').getBoundingClientRect(),w=el.offsetWidth||292,h=el.offsetHeight||140;
   const N=NM(),pts=[];S.edges.forEach(e=>{if(sel.has(e.id)){if(N[e.a])pts.push(toS(N[e.a].x,N[e.a].y));if(N[e.b])pts.push(toS(N[e.b].x,N[e.b].y))}});if(!pts.length)return;
   const lp=window.__lastPt?toS(window.__lastPt.x,window.__lastPt.y):pts[pts.length-1],cx=pts.reduce((a,q)=>a+q.x,0)/pts.length,cy=pts.reduce((a,q)=>a+q.y,0)/pts.length;
-  let lim=innerHeight-6;for(const id of ['sb','bot']){const x=$(id);if(x&&x.offsetHeight){const q=x.getBoundingClientRect();if(q.top>innerHeight*0.5)lim=Math.min(lim,q.top-6)}}
+  let lim=innerHeight-6;if(window.BARI)lim=innerHeight-BARI.B-6;else for(const id of ['sb','bot']){const x=$(id);if(x&&x.offsetHeight){const q=x.getBoundingClientRect();if(q.top>innerHeight*0.5)lim=Math.min(lim,q.top-6)}}
   let x=pr.left+lp.x+(lp.x>=cx?40:-40-w),y=pr.top+lp.y+(lp.y>=cy?30:-30-h);
-  x=Math.max(6,Math.min(innerWidth-w-6,x));y=Math.max(60,Math.min(lim-h,y));el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto'}
+  if(window.BARI){x=Math.max(pr.left+6,Math.min(pr.right-w-6,x));y=Math.max(pr.top+6,Math.min(lim-h,y))}else{x=Math.max(6,Math.min(innerWidth-w-6,x));y=Math.max(60,Math.min(lim-h,y))}el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto'}
 /* collega le linee selezionate al resto del disegno: nodi a meno di 2 cm uniti, estremi appoggiati su un'altra linea o muro = T */
 function connectSel(ids){ids=ids||sel;let n=0;
   for(let pass=0;pass<2;pass++){const mine=new Set();S.edges.forEach(e=>{if(ids.has(e.id)){mine.add(e.a);mine.add(e.b)}});
@@ -5915,6 +5938,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.4.10','19/12',[['Impostazioni › Riga nera e Riga grigia: ognuna in basso, in alto, a sinistra o a destra. Tastierino e pannelli si aprono accanto alle righe','▭']]],
  ['1.4.9','19/12',[['Impostazioni › Riga grigia: in basso oppure in alto sotto il menu. In alto il tastierino si apre lì vicino, sotto la riga','▭']]],
  ['1.4.8','19/12',[['Caselle dei pannelli: torna il tastierino piccolo del CAD al posto della tastiera del tablet','⌨']]],
  ['1.4.7','19/12',[['Taglia vale per tutto: muri, linee, aree, porte, finestre, scale, testi, luci. Selezioni, Taglia (in Altro o in Modifica), tocchi dove incollare: il punto verde va lì. Porte e finestre vanno sul muro toccato','✂']]],
@@ -8138,7 +8162,7 @@ function curOpen(){let C=$('curC');if(!C){C=document.createElement('div');C.id='
 $('sCur').onclick=e=>{e.stopPropagation();document.querySelectorAll('.dd.show,#menu.show').forEach(x=>x.classList.remove('show'));curOpen()};setTimeout(curTxt,0);
 /* v0.10.70 (Silvio): sul PC (schermo ≥1100 px) i comandi in basso possono stare al centro o in una colonna a destra */
 const CMDPN={lati:'in basso ai lati',centro:'in basso al centro',destra:'colonna a destra'};
-function cpApply(){const v=CMDPN[last.cmdPos]?last.cmdPos:'lati',wide=innerWidth>=1100,B=document.body,c0=B.classList.contains('cp-c'),r0=B.classList.contains('cp-r'),c=wide&&v==='centro',r=wide&&v==='destra';
+function cpApply(){const v=CMDPN[last.cmdPos]?last.cmdPos:'lati',wide=innerWidth>=1100&&!barsCu(),B=document.body,c0=B.classList.contains('cp-c'),r0=B.classList.contains('cp-r'),c=wide&&v==='centro',r=wide&&v==='destra';
   try{$('sCmdPT').textContent=CMDPN[v]+(wide||v==='lati'?'':' (solo schermi larghi)')}catch(e){}
   if(c===c0&&r===r0)return;B.classList.toggle('cp-c',c);B.classList.toggle('cp-r',r);const A=$('sbAid');
   if(A){if(r)$('bot').appendChild(A);else{const sp=$('sb').querySelector('.sp');if(sp&&A.parentNode!==$('sb'))sp.before(A)}}
@@ -8147,10 +8171,31 @@ const HANDN={sx:'sinistra',dx:'destra'};
 function handApply(){const r=last.hand==='dx';document.body.classList.toggle('hand-r',r);try{$('sHandT').textContent=HANDN[r?'dx':'sx']}catch(e){}requestAnimationFrame(()=>{try{barOvf()}catch(e){}})}
 $('sHand').onclick=e=>{e.stopPropagation();pickOpt($('sHand'),Object.entries(HANDN).map(([k,v])=>[k,v==='destra'?'Destra: comandi sul bordo destro':'Sinistra: comandi sul bordo sinistro']),last.hand==='dx'?'dx':'sx',v=>{last.hand=v;save();handApply();kpClamp()})};
 setTimeout(handApply,0);
-const SBPN={giu:'in basso',su:'in alto, sotto il menu'};
-function sbPosApply(){const t=last.sbTop==='su';document.body.classList.toggle('sb-top',t);try{$('sSbPosT').textContent=SBPN[t?'su':'giu']}catch(e){}requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));try{barOvf()}catch(e){}try{kpClamp()}catch(e){}})}
-$('sSbPos').onclick=e=>{e.stopPropagation();pickOpt($('sSbPos'),Object.entries(SBPN).map(([k,v])=>[k,k==='su'?'In alto, sotto il menu':'In basso, sopra i comandi']),last.sbTop==='su'?'su':'giu',v=>{last.sbTop=v;delete last.kpP;delete last.kpPR;kpPos=null;save();sbPosApply();if(KP){kpPlace();kpClamp()}})};
-setTimeout(sbPosApply,0);
+const BPN={giu:'in basso',su:'in alto',sx:'a sinistra',dx:'a destra'};
+if(last.sbTop==='su'&&!last.sbPos){last.sbPos='su'}
+function barsCu(){return (BPN[last.botPos]&&last.botPos!=='giu')||(BPN[last.sbPos]&&last.sbPos!=='giu')}
+function barsApply(){const B=document.body,bp=BPN[last.botPos]?last.botPos:'giu',sp=BPN[last.sbPos]?last.sbPos:'giu',cu=bp!=='giu'||sp!=='giu',PR=['top','bottom','left','right','width','height'];
+  for(const id of ['bot','sb']){const e=$(id);if(e&&e._bx){for(const p of PR)e.style.removeProperty(p);e._bx=0}}
+  B.classList.remove('sb-top');B.classList.toggle('bars-c',cu);B.classList.toggle('bv',cu&&(bp==='sx'||bp==='dx'));B.classList.toggle('sv',cu&&(sp==='sx'||sp==='dx'));
+  try{$('sBotPosT').textContent=BPN[bp];$('sSbPosT').textContent=BPN[sp]}catch(e){}
+  if(cu){B.classList.remove('cp-c','cp-r');const A=$('sbAid'),sb=$('sb');if(A&&A.parentNode!==sb){const x=sb.querySelector('.sp');if(x)x.before(A)}}
+  if(!cu){window.BARI=null;requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));try{barOvf()}catch(e){}try{kpClamp()}catch(e){}});return}
+  const H0=48,HB=50,HS=34,W=64,set=(id,o)=>{const e=$(id);if(!e)return;e._bx=1;for(const k in o)e.style.setProperty(k,o[k],'important')};
+  let T=H0,Bm=0,L=0,R=0;
+  for(const sd of ['sx','dx']){let o=0;const col=[];if(bp===sd)col.push('bot');if(sp===sd)col.push('sb');
+    for(const id of col){set(id,{top:H0+'px',bottom:'0px',[sd==='sx'?'left':'right']:o+'px',[sd==='sx'?'right':'left']:'auto',width:W+'px',height:'auto'});o+=W}
+    if(sd==='sx')L=o;else R=o}
+  if(bp==='giu'){set('bot',{bottom:'0px',top:'auto',left:L+'px',right:R+'px',height:HB+'px',width:'auto'});Bm=HB}
+  if(sp==='giu'){set('sb',{bottom:Bm+'px',top:'auto',left:L+'px',right:R+'px',height:HS+'px',width:'auto'});Bm+=HS}
+  if(sp==='su'){set('sb',{top:T+'px',bottom:'auto',left:L+'px',right:R+'px',height:HS+'px',width:'auto'});T+=HS}
+  if(bp==='su'){set('bot',{top:T+'px',bottom:'auto',left:L+'px',right:R+'px',height:HB+'px',width:'auto'});T+=HB}
+  const bsh=$('bsh');if(bsh){bsh._bx=1;if(bp==='su'){bsh.style.setProperty('top',T+'px','important');bsh.style.setProperty('bottom','auto','important')}else{bsh.style.removeProperty('top');bsh.style.setProperty('bottom',(bp==='giu'?HB:Bm)+'px','important')}}
+  window.BARI={T,B:Bm,L,R};const st=B.style;st.setProperty('--bT',T+'px');st.setProperty('--bB',Bm+'px');st.setProperty('--bL',L+'px');st.setProperty('--bR',R+'px');
+  requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));try{barOvf()}catch(e){}try{kpClamp()}catch(e){}})}
+function sbPosApply(){barsApply()}
+const barPick=(id,k)=>e=>{e.stopPropagation();pickOpt($(id),Object.entries(BPN).map(([v,t])=>[v,t[0].toUpperCase()+t.slice(1)]),BPN[last[k]]?last[k]:'giu',v=>{last[k]=v;delete last.kpP;delete last.kpPR;kpPos=null;save();barsApply();if(KP){kpPlace();kpClamp()}})};
+$('sBotPos').onclick=barPick('sBotPos','botPos');$('sSbPos').onclick=barPick('sSbPos','sbPos');
+setTimeout(barsApply,0);
 $('sCmdP').onclick=e=>{e.stopPropagation();pickOpt($('sCmdP'),Object.entries(CMDPN),CMDPN[last.cmdPos]?last.cmdPos:'lati',v=>{last.cmdPos=v;save();cpApply()})};
 addEventListener('resize',()=>cpApply());setTimeout(cpApply,0);
 $('bFing').onclick=e=>{e.stopPropagation();pickOpt($('bFing'),Object.entries(FINGN).map(([k,v])=>[k,'☝ Cursore '+v]),last.fing||'fix',v=>{last.fing=v;fingUpd();save();setUpd();flash('Cursore '+FINGN[last.fing])})};
@@ -8533,7 +8578,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.9',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.10',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
