@@ -536,7 +536,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1364,7 +1364,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     g.font='15px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';hText('🧲',s.x+18,s.y-18);if(on)label(s.x,s.y-40,'chiudi la figura','#0f9d58');g.restore()}
   drawVerOverlay();lyRst();drawABC();drawCalMarks();drawDims();drawQSel();drawDLbl();lyRst();drawLights();lyRst();drawTxts();lyRst();drawRoofs();drawSecs();if(PRT)return;drawSzSel();drawGLines();drawXS();drawNorthPlan();drawRuler();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();drawLPrev();drawTourS();rwDraw();drawBox();drawPrintFrame();
   // anteprima del tastierino
-  drawKpSide();drawLineFulc();drawFreeEnds();const pv=kpPreviewSeg();
+  drawKpSide();drawLineFulc();drawSelFulc();drawFreeEnds();const pv=kpPreviewSeg();
   if(pv){
     const A=toS(pv.A.x,pv.A.y),B=toS(pv.B.x,pv.B.y),col=KP.mode==='edit'?'#0f9d58':'#0b6bcb';
     if(pv.th){const L=Math.hypot(pv.B.x-pv.A.x,pv.B.y-pv.A.y)||1,nx=-(pv.B.y-pv.A.y)/L,ny=(pv.B.x-pv.A.x)/L;
@@ -1830,9 +1830,12 @@ function freeEnds(e){const N=NM(),out=[];for(const k of['a','b']){const nid=e[k]
     for(const x of S.edges){if(x===e||!N[x.a]||!N[x.b])continue;if(!lyV('e',x))continue;const pr=proj(p.x,p.y,N[x.a],N[x.b]);if(pr.d<=30){near=true;break}}if(near)out.push({k,p})}return out}
 function drawFreeEnds(){if(tool!=='sel'||sel.size!==1||selA.size)return;const e=edgeById([...sel][0]);if(!e)return;const L=freeEnds(e);if(!L.length)return;g.save();g.strokeStyle='#e8590c';g.lineWidth=2.5;g.setLineDash([3,4]);
   for(const f of L){const q=toS(f.p.x,f.p.y);g.beginPath();g.arc(q.x,q.y,19,0,7);g.stroke()}g.restore()}
+/* v1.4.3 (Silvio): pallino rosso anche a bolla chiusa: muro/linea selezionato, tocco sull'estremo; resta quando si apre la bolla */
+function fulcSel(nid){if(tool!=='sel'||CMD||KP||(P&&P.mId!=null)||sel.size!==1||selA.size)return false;const e=edgeById([...sel][0]);if(!e||(e.a!==nid&&e.b!==nid))return false;if(!FULC||FULC.e!==e.id)FULC={e:e.id,a:false,b:false};const k=e.a===nid?'a':'b',o=k==='a'?'b':'a';FULC[k]=!FULC[k];if(FULC[k])FULC[o]=false;fulcFix();render();return true}
+function drawSelFulc(){if(KP||(P&&P.mId!=null)||tool!=='sel'||sel.size!==1||!FULC||!sel.has(FULC.e)||!(FULC.a||FULC.b))return;const e=edgeById(FULC.e),N=NM();if(!e)return;const q0=N[FULC.a?e.a:e.b];if(!q0)return;const q=toS(q0.x,q0.y);g.save();g.fillStyle='#e03131';g.beginPath();g.arc(q.x,q.y,15,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,4,0,7);g.fill();g.restore()}
 let FULC=null;function fulcFix(){fixPt=!FULC?'c':FULC.a&&FULC.b?'ab':FULC.a?'a':FULC.b?'b':'c'}
 function fulcTap(nid){if(P&&P.mId!=null&&!(KP&&KP.mode==='edit')){const e=edgeById(P.mId);if(!e||(e.a!==nid&&e.b!==nid))return false;if(!FULC||FULC.e!==e.id)FULC={e:e.id,a:false,b:false};const k=e.a===nid?'a':'b',o=k==='a'?'b':'a';FULC[k]=!FULC[k];if(FULC[k])FULC[o]=false;fulcFix();P.mF=fixPt;flash(FULC[k]?'Fulcro: questo estremo resta fermo':'Fulcro tolto: resta fermo il centro');renderPanel();render();return true}
-  if(!KP||KP.mode!=='edit'||editId==null)return false;const e=edgeById(editId);if(!e||(e.a!==nid&&e.b!==nid))return false;if(!FULC||FULC.e!==e.id)FULC={e:e.id,a:false,b:false};const k=e.a===nid?'a':'b',o=k==='a'?'b':'a';FULC[k]=!FULC[k];if(FULC[k])FULC[o]=false;fulcFix();KP.msg='';
+  if(!KP||KP.mode!=='edit'||editId==null)return fulcSel(nid);const e=edgeById(editId);if(!e||(e.a!==nid&&e.b!==nid))return false;if(!FULC||FULC.e!==e.id)FULC={e:e.id,a:false,b:false};const k=e.a===nid?'a':'b',o=k==='a'?'b':'a';FULC[k]=!FULC[k];if(FULC[k])FULC[o]=false;fulcFix();KP.msg='';
   flash(FULC[k]?'Fulcro: questo estremo resta fermo':'Fulcro tolto'+(fixPt==='c'?': resta fermo il centro':''));renderKp();render();return true}
 function kpPreviewSeg(){
   if(!KP)return null;const N=NM();
@@ -2827,7 +2830,7 @@ function startCmd(k){
 }
 function firstStep(k){return k==='ruota'?'center':k==='specchia'?'p1':k==='serie'?'vals':'base'}
 const STEPTXT={sel:'Tocca gli elementi da modificare (anche dentro i locali), poi «Avanti ▶»',base:'Tocca il punto base',dest:'Tocca il punto di arrivo, oppure ⌨ scrivi distanza e angolo',center:'Tocca il centro di rotazione',ang:'Tocca la direzione, oppure ⌨ scrivi l\'angolo',p1:'Tocca il primo punto della linea di specchio',p2:'Tocca il secondo punto della linea di specchio',
-  vals:'Scrivi i valori nel tastierino',pickE:'Tocca una linea o un muro',pickE1:'Tocca la prima linea, dal lato da tenere',pickE2:'Tocca la seconda linea, dal lato da tenere',side:'Tocca da che parte fare la parallela',pickP:'Tocca il punto dove spezzare (aggancio sulla linea)'};
+  vals:'Scrivi i valori nel tastierino',pickE:'Tocca una linea o un muro',pickE1:'Tocca la prima linea, dal lato da tenere',pickE2:'Tocca la seconda linea, dal lato da tenere',side:'Trascina: la copia segue il dito · ⌨ = distanza esatta',pickP:'Tocca il punto dove spezzare (aggancio sulla linea)'};
 function cmdText(){const c=CMD;if(c.k==='guida')return gText(c);if(c.k==='quota'||c.k==='mis')return qText(c);if(c.k==='txt')return xText(c);if(c.k==='pil')return pilText();if(c.k==='luce')return lText();if(c.k==='tours')return c.p?'📍 Tocca verso dove guarda l\'omino':'📍 Tocca dove parte l\'omino del tour';let t=STEPTXT[c.step]||'';
   if(c.k==='taglia')t='Tocca il pezzo di linea o di muro da togliere';
   if(c.k==='estendi')t='Tocca una linea vicino all\'estremo da allungare';
@@ -2968,7 +2971,7 @@ function showCbox(){
   if(c.k==='paral')o+=`<button class="b ${c.perp?'':'on'}" id="cbPa">∥ Parallelo</button><button class="b ${c.perp?'on':''}" id="cbPe">⟂ Perpendicolare</button>`;
   if(c.k==='specchia')o+=`<button class="b ${c.keep?'on':''}" id="cbKeep">Tieni l'originale: ${c.keep?'sì':'no'}</button>`;
   if(c.k==='op'&&c.ty!=='vano')o+=`<button class="b" id="cbOFl">⇄ Verso</button><button class="b ${c.hg?'on':''}" id="cbOHg">⟜ Cerniera</button>`;
-  if(c.k==='offset')o+=`<button class="b ${c.chain?'on':''}" id="cbChain">Tutta la figura: ${c.chain?'sì':'no'}</button><button class="b" id="cbKp">⌨ ${fmt(lastOff)} cm</button>`;
+  if(c.k==='offset')o+=`<button class="b ${c.chain?'on':''}" id="cbChain">Tutta la figura: ${c.chain?'sì':'no'}</button><button class="b" id="cbKp">⌨ ${c.fixD!=null?fmt(c.fixD)+' cm':'Distanza'}</button>`;
   if(c.k==='smusso'&&c.step!=='vals')o+=`<button class="b" id="cbKp">⌨ ${fmt(lastSm[0])} / ${fmt(lastSm[1])} cm</button>`;
   if(['sposta','copia','ruota','specchia','scala','offset','angolo','smusso','estendi'].includes(c.k)&&c.step!=='sel'&&c.step!=='vals')o+=`<button class="b ${ortho?'on':''}" id="cbOrtho">⊾ 90°</button>`;
   el.innerHTML=`<div class="ct"><span>${c.ic} ${c.n}</span>${c.copies?`<small>${c.copies} ${c.k==='copia'?'copie':'fatte'}</small>`:''}</div><div class="cs ${c.msg?'warn':''}">${c.msg||cmdText()}</div>${o?`<div class="co">${o}</div>`:''}<div class="cb"><button class="b" id="cbNo">Annulla</button><button class="b on" id="cbOk">${c.step==='sel'?'Avanti ▶':'Fine'}</button></div>`;
@@ -3107,7 +3110,7 @@ function cmdPoint(cur,a){
       if(c.k==='offset'){c.eid=id;c.step='side';break}
       if(c.k==='angolo'||c.k==='smusso'){if(c.step==='pickE1'||c.step==='pickE'){c.e1=id;c.w1=wf;c.step='pickE2'}else{if(id===c.e1){flash('Tocca un\'altra linea');return}pushUndo();if(cornerEdges(c.e1,c.w1,id,wf,c.k==='smusso'?lastSm:null)){c.copies++;changed()}else{undo.pop();flash('Le due linee sono parallele')}c.step='pickE1'}break}
       break}
-    case 'side':pushUndo();if(offsetEdge(c.eid,lastOff,w,c.chain)){c.copies++;changed()}else undo.pop();c.step='pickE';break;
+    case 'side':{pushUndo();const sn=undo[undo.length-1];if(offPlace(c,w)){c.copies++;c.lastCp={snap:sn,w:{x:w.x,y:w.y},eid:c.eid};changed()}else undo.pop();c.fixD=null;c.step='pickE';break}
   }
   showCbox();render();
 }
@@ -3170,7 +3173,8 @@ function askVals(){
   else if(c.k==='serie')cfg={title:'Serie',okLabel:'Crea',fields:[{label:'Colonne',val:'3'},{label:'Righe',val:'1'},{label:'Passo X cm',val:'100'},{label:'Passo Y cm',val:'100'}],ok:()=>{const nc=Math.round(num(KP.fields[0].val)),nr=Math.round(num(KP.fields[1].val)),dx=num(KP.fields[2].val)||0,dy=num(KP.fields[3].val)||0;
     if(!(nc>=1&&nr>=1)||nc*nr<2||nc*nr>400){KP.msg='Da 2 a 400 elementi';renderKp();return}pushUndo();const src={e:new Set(sel),a:new Set(selA)};
     for(let i=0;i<nc;i++)for(let j=0;j<nr;j++){if(!i&&!j)continue;applyTf(p=>({x:p.x+i*dx,y:p.y+j*dy}),true,false,0,src)}kpClose();changed();endCmd(true)}};
-  else if(c.k==='offset')cfg={title:'Parallela · distanza',okLabel:'OK',fields:[{label:'Distanza cm',val:fmt(lastOff)}],ok:()=>{const d=num(KP.fields[0].val);if(!(d>0)){KP.msg='Distanza non valida';renderKp();return}lastOff=d;kpClose();showCbox()}};
+  else if(c.k==='offset'){const cor=c.step!=='side'&&c.lastCp;cfg={title:cor?'Parallela · distanza della copia appena messa':'Parallela · distanza',okLabel:'OK',fields:[{label:'Spazio libero cm',val:fmt(lastOff)}],ok:()=>{const d=num(KP.fields[0].val);if(!(d>=0)){KP.msg='Distanza non valida';renderKp();return}lastOff=d;kpClose();
+    if(cor){const L=c.lastCp,e0=c.eid;S=JSON.parse(L.snap);sel.clear();selA.clear();c.eid=L.eid;c.fixD=d;offPlace(c,L.w);c.fixD=null;c.eid=e0;changed()}else c.fixD=d;showCbox();render()}}}
   else if(c.k==='smusso')cfg={title:'Smusso · distanze dallo spigolo',okLabel:'OK',fields:[{label:'Prima linea cm',val:fmt(lastSm[0])},{label:'Seconda linea cm',val:fmt(lastSm[1])}],ok:()=>{const a=num(KP.fields[0].val),b=num(KP.fields[1].val);if(!(a>=0&&b>=0)){KP.msg='Valori non validi';renderKp();return}lastSm=[a,b];kpClose();c.step='pickE1';showCbox()}};
   else if(c.k==='op'){const LO=c.lastOp!=null?(S.ops||[]).find(o=>o.id===c.lastOp&&o.ty===c.ty):null,D=LO||OPDEF[c.ty],fin=OPT[c.ty].g==='fin'&&c.ty!=='pf';cfg={title:(LO?'Misure di quella appena messa (e delle prossime): ':'Misure: ')+OPT[c.ty].n,okLabel:'OK',fields:[{label:'Larghezza cm',val:fmt(D.w)},{label:'Altezza cm',val:fmt(D.h)},...(fin?[{label:'Davanzale cm',val:fmt(D.sill||0)}]:[])],ok:()=>{const w=num(KP.fields[0].val),h=num(KP.fields[1].val),sl=fin?num(KP.fields[2].val)||0:0;if(!(w>5&&h>5)){KP.msg='Misure non valide';renderKp();return}
     if(LO){const e=edgeById(LO.eid),N=NM(),L=e?Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y):0;if(e&&w>L-1){KP.msg='Il muro è lungo '+fmt(r1(L))+' cm: la larghezza non ci sta';renderKp();return}
@@ -3282,6 +3286,13 @@ function joinEdges(ids,tol){let amax=0;
     if(!done)break}
   JOINA=amax;return n;
 }
+/* v1.4.3 (Silvio): Parallela = copia completa a distanza trascinata. free = spazio libero filo-filo (linee: distanza), t = spostamento dei nodi */
+function offInfo(c,w){const e=edgeById(c.eid),N=NM();if(!e||!w||!N[e.a]||!N[e.b])return null;const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,u={x:(B.x-A.x)/L,y:(B.y-A.y)/L},n={x:-u.y,y:u.x};
+  const s=(w.x-A.x)*n.x+(w.y-A.y)*n.y,sg=s>=0?1:-1,wl=e.kind==='wall'&&+e.th>0,th=wl?+e.th:0,dS=wl?(e.al==='P'?th:e.al==='C'?th/2:0):0,dO=th-dS;
+  const free=c.fixD!=null?c.fixD:Math.max(0,Math.round(sg>0?s-dS:-s-dO));return{e,A,B,u,n,sg,th,dS,dO,free,t:sg*(free+th)}}
+function offPlace(c,w){const I=offInfo(c,w);if(!I)return false;if(Math.abs(I.t)<1){flash('Trascina più lontano dalla linea');return false}lastOff=I.free;
+  if(c.chain)return offsetEdge(c.eid,Math.abs(I.t),w,true);
+  const r=applyTf(p=>({x:p.x+I.n.x*I.t,y:p.y+I.n.y*I.t}),true,false,0,{e:new Set([c.eid]),a:new Set()});if(!r)return false;sel=r.e;return true}
 function offsetEdge(id,d,sidePt,chain){
   const N=NM();let pts,closed=false,src=[edgeById(id)];
   if(chain){const ids=chainOf(id);const c=comps(ids)[0];if(c){const w=walk(c,null);if(w.complete){pts=w.nodes.map(k=>N[k]);closed=c.closed;src=w.seq.map(s=>s[0])}}}
@@ -3336,7 +3347,10 @@ function drawCmdPreview(){
   if(c.k==='spezza'&&cursor&&cursor.type==='edge')drawMark(cursor.x,cursor.y,'⫶','#0f9d58',1);
   if(c.k==='op'&&cursor){const gh=opGhost(cursor);if(gh&&!gh.bad)drawOp(gh,true);else if(gh&&gh.bad){const p=pt(cursor);label(p.x,p.y-26,gh.bad,'#d03030')}}
   if((c.k==='paral'||c.k==='collega')&&c.ref!=null){const e=edgeById(c.ref);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}}
-  if(c.k==='offset'&&c.step==='side'){const e=edgeById(c.eid);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}}
+  if(c.k==='offset'&&c.step==='side'){const e=edgeById(c.eid);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
+    const I=cursor&&!c.chain?offInfo(c,cursor):null;if(I&&Math.abs(I.t)>=1){g.strokeStyle='#0f9d58';g.lineWidth=2;g.setLineDash([7,5]);const ln=o=>{const a=pt({x:I.A.x+I.n.x*o,y:I.A.y+I.n.y*o}),b=pt({x:I.B.x+I.n.x*o,y:I.B.y+I.n.y*o});g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()};
+      if(I.th){ln(I.t-I.dO);ln(I.t+I.dS)}else ln(I.t);g.setLineDash([]);const m=pt({x:(I.A.x+I.B.x)/2+I.n.x*I.t,y:(I.A.y+I.B.y)/2+I.n.y*I.t}),cs=pt(cursor);if(Math.hypot(cs.x-m.x,cs.y-m.y)<80){const us=I.u.x*(m.x-cs.x)+I.u.y*(m.y-cs.y)>=0?1:-1;m.x=cs.x+I.u.x*us*95;m.y=cs.y+I.u.y*us*95}const tx=fmt(I.free)+' cm';g.font='700 14px system-ui,sans-serif';const tw=g.measureText(tx).width+16;
+      g.fillStyle='#fff';g.strokeStyle='#0f9d58';g.lineWidth=1.5;g.beginPath();g.roundRect(m.x-tw/2,m.y-30,tw,24,12);g.fill();g.stroke();g.fillStyle='#0f9d58';g.textAlign='center';g.textBaseline='middle';g.fillText(tx,m.x,m.y-18)}}
   if((c.k==='angolo'||c.k==='smusso')&&c.e1){const e=edgeById(c.e1);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}}
   g.restore();
 }
@@ -4691,6 +4705,8 @@ function renderMini(){if(!EL)return;const r=mcv.getBoundingClientRect(),dpr=devi
 {let st=null;mcv.addEventListener('pointerdown',e=>{st={x:e.offsetX,y:e.offsetY}});
   mcv.addEventListener('pointerup',e=>{if(!st||!MV||Math.hypot(e.offsetX-st.x,e.offsetY-st.y)>8){st=null;return}st=null;
     const w={x:(e.offsetX-MV.ox)/MV.sc,y:(e.offsetY-MV.oy)/MV.sc},polys=geom(),N=NM(),tol=14/MV.sc;let best=null,bd=1e9;
+         {const os=EL.side==='P'?'M':'P',F=faceGeo(EL.eid,os),RM=rooms(),rm=RM.filter(r=>r.net&&pip(w.x,w.y,r.net)).sort((a,b)=>a.area-b.area)[0];/* v1.4.3 (Silvio): basta toccare il locale dall'altra parte */
+          if(F&&rm){const m={x:(F.A.x+F.B.x)/2,y:(F.A.y+F.B.y)/2};if([4,12,30].some(k=>pip(m.x+F.n.x*k,m.y+F.n.y*k,rm.net))){if(KP)kpClose();if(P&&P.mode==='wa')closePanel(true);EL.side=os;EL.sel=null;EL.dp=null;EL.tool='sel';elFit();renderElev();updBar();return}}}
     for(const ed of S.edges){if(ed.kind!=='wall'||!polys[ed.id])continue;const pr=proj(w.x,w.y,N[ed.a],N[ed.b]);const d=pip(w.x,w.y,polys[ed.id])?0:pr.d-ed.th/2;if(d<bd&&d<tol){bd=d;best=ed}}
     if(!best){flash('Tocca un muro nella pianta');return}const A=N[best.a],B=N[best.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,u={x:(B.x-A.x)/L,y:(B.y-A.y)/L};
     const side=((w.x-A.x)*(-u.y)+(w.y-A.y)*u.x)>=0?'P':'M';const sd=faceGeo(best.id,side)?side:(side==='P'?'M':'P');if(!faceGeo(best.id,sd))return;
@@ -4863,7 +4879,7 @@ function cvMove(ev){
     if(!act.started){pushUndo();act.started=true;act.o0={};for(const dm of qGroup())act.o0[dm.id]=+dm.off||0}
     const w=toW(sx,sy);for(const dm of qGroup()){const G2=dimGeo(dm);if(!G2)continue;dm.off=r1(act.o0[dm.id]+(w.x-act.w0.x)*G2.n.x+(w.y-act.w0.y)*G2.n.y)}render();if(KP&&KP.mode==='qb'&&KP.tab==='s'&&KP.refresh)KP.refresh()}
   else if(act.k==='node'){
-    if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;
+    if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<(act.touch?12:5))return; /* v1.4.3: il dito che trema non trascina il pallino */
     if(!act.started){pushUndo();act.started=true;
       if(last.lenFree&&sel.size===1){const e=edgeById([...sel][0]);if(e&&(e.a===act.id||e.b===act.id)){const end=e.a===act.id?'a':'b';if(detachEnd(e,end)){act.id=e[end];act.det=1}}}}
     setCursor(sx,sy,act.touch,act.id,true);const n=NM()[act.id];
@@ -5870,6 +5886,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.4.3','19/12',[['Prospetto: nella piantina basta toccare il locale dall\'altra parte del muro per girare sulla sua faccia','⌨'],['Pallino rosso (resta fermo): si mette toccando l\'estremo del muro selezionato anche a bolla chiusa e resta quando apri la bolla; il dito che trema non lo sposta più','⌨'],['Parallela: tocchi il muro, trascini e la copia segue il dito con la distanza scritta; ⌨ corregge la copia appena messa. Copia anche porte, finestre, rivestimenti, nicchie e fori','⌨']]],
  ['1.4.2','19/12',[['Prospetto: un\'area appoggiata al bordo di una parete storta non dà più «Non entra nella parete» quando le misure sono giuste','⌨']]],
  ['1.4.1','19/12',[['3D: nuovo pulsante ⛶ = 3D a tutto schermo, ritoccato torna a pianta + 3D (⤢ resta Inquadra, come nella riga in basso)','⛶'],['Pianta + 3D: la maniglia fra le due finestre si trascina per allargare l\'una o l\'altra (su e giù col tablet in verticale, destra e sinistra in orizzontale)','◫'],['Tirando il pallino di un muro vedi lunghezza e angolo accanto al pallino, e la bolla aperta si aggiorna mentre muovi. L\'angolo si misura dal muro attaccato all\'altro estremo (90° = a squadra, in blu); con Angolo 90°/45°/15° acceso scatta su quei valori rispetto a quel muro','⊾']]],
  ['1.4','19/12',[['Mentre disegni, in basso: Muro, Linea, Area con un tocco (spessore e tipo dell\'ultima volta); Altro apre la scheda completa (Traccia, Scavo, Muri e pavimento…). Le forme aperte, come una tettoia a 3 muri, restano possibili','✎'],['Cerchio più semplice: una sola misura, il diametro Ø. Pallino al centro = sposta, pallino sul bordo = allarga o stringe. Pilastro tondo con Ø e altezza nella stessa riga, cilindro liscio in 3D','cer']]],
@@ -7015,7 +7032,7 @@ sCso:{s:'controsoffitti 3d trasparenti pieni',p:['⚙ › ▧ Controsoffitti: co
 'cmd:specchia':{s:'specchiare simmetria ribaltare',p:['Modifica › ⇋ Specchia con gli elementi selezionati.','Tocca i due punti della linea di specchio. «Tieni l\'originale» sceglie se resta anche l\'originale.']},
 'cmd:scala':{s:'scalare ingrandire ridurre fattore',p:['Modifica › ⤡ Scala con gli elementi selezionati.','Tocca il punto fisso, poi scrivi il fattore o tocca le due misure.']},
 'cmd:serie':{s:'serie matrice righe colonne ripetere copie',p:['Seleziona, tocca ⌨ vicino alla maniglia e accendi ⧉.','Scrivi distanza, verso e quante copie, poi OK: ogni OK in più ripete la copia. ✕ per finire.','Per righe e colonne: fai una fila, selezionala tutta e copiala nell\'altro verso.']},
-'cmd:offset':{s:'parallela offset copia distanza',p:['Modifica › ⫽ Parallela.','Tocca la linea o il muro, scrivi la distanza, poi tocca da che parte.']},
+'cmd:offset':{s:'parallela offset copia distanza',p:['Modifica › ⫽ Parallela.','Tocca la linea o il muro, poi trascina il dito: la copia segue con lo spazio libero scritto e si mette quando alzi il dito. ⌨ corregge la distanza della copia appena messa. La copia ha porte, finestre, rivestimenti, nicchie e fori del muro.']},
 'cmd:taglia':{s:'rifila taglia tagliare togliere pezzo trim',p:['Modifica › ✂ Rifila (anche ✂ nella barra del muro selezionato).','Tocca il pezzo di linea o di muro da togliere: sparisce fino agli incroci, compreso il moncone oltre lo spigolo.']},
 'cmd:estendi':{s:'estendi allunga prolunga extend',p:['Modifica › ↦ Estendi.','Tocca una linea vicino all\'estremo da allungare: arriva alla linea più vicina.']},
 'cmd:chiudi':{s:'chiudi muri estremi aperti buchi collegare',p:['Modifica › 🧲 Chiudi muri.','Gli estremi aperti diventano pallini rossi: tocca un pallino per chiuderlo, o «🧲 Chiudi tutti».']},
@@ -8477,7 +8494,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.3',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
