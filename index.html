@@ -534,7 +534,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -633,9 +633,9 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
   <div class="mg">Rilievo</div>
   <button class="b" id="bSv">📱 Rilievo da misure <small>schizzo, misure, diagonali · telefono</small></button>
   <div class="mg">Pianta da ricalcare</div>
-  <button class="b" id="bCalIn">🖼 Importa pianta <small>immagine, foto, PDF</small></button>
+  <button class="b" id="bCalIn">🖼 Importa pianta <small>immagine, foto, PDF, DXF</small></button>
   <button class="b" id="bCalSet">🖼 Calco: scala e posizione</button>
-  <input type="file" id="calFile" accept="image/*" style="display:none"><input type="file" id="calPdf" accept="application/pdf,.pdf" style="display:none">
+  <input type="file" id="calFile" accept="image/*" style="display:none"><input type="file" id="calPdf" accept="application/pdf,.pdf" style="display:none"><input type="file" id="calDxf" style="display:none">
   <div class="mg">Stampa</div>
   <button class="b" id="bPrint">🖨 Tavole e stampa <small>set di tavole, cartiglio, PDF</small></button>
   <button class="b" id="bDcf">🏛 Planimetria catastale <small>DOCFA, DXF</small></button>
@@ -5120,6 +5120,7 @@ const RWOK=['por','fin','vano','off'],RWON={por:'porta',fin:'finestra',vano:'van
 function rwOpTy(o){if(o.k==='fin')return o.w<=90?'f1':'f2';if(o.k==='vano')return'vano';return o.w<=100?'bat':o.w<=180?'dop':'vano'}
 function rwStart(){let ids=new Set([...sel].filter(id=>{const e=edgeById(id);return e&&e.kind!=='wall'}));
   if(!ids.size)ids=new Set(S.edges.filter(e=>e.imp&&lyE('e',e)).map(e=>e.id));
+  {const w=[...ids].filter(i=>{const e=edgeById(i);return e&&e.dl!=null&&DXFWL(e.dl)});if(w.length)ids=new Set([...ids].filter(i=>{const e=edgeById(i);return !e||e.dl==null||DXFWL(e.dl)}))}
   if(!ids.size){flash((S.cals||[]).length?'Il PDF è sul calco come IMMAGINE: Riconosci muri lavora solo sulle linee vere. Rifai File › Importa pianta › PDF e alla seconda domanda scegli «📐 Linee vere»':'Nessuna linea: importa un PDF come «Linee vere» (File › Importa pianta › PDF) o seleziona le linee dei muri col riquadro');return}
   RW={ids,dmin:last.rwMin||8,dmax:last.rwMax||80,off:new Set()};rwCalc();sel.clear();selA.clear();if(P)closePanel(true);P={mode:'rw'};renderRwPanel();$('panel').style.display='flex';render()}
 function rwCalc(){const r=rwFind(RW.ids,RW.dmin,RW.dmax);RW.W=r.W;RW.left=r.left;RW.sg=r.sg;RW.O=rwOpen(r.W,rwAux(RW.ids));RW.O.push(...rwBridge(r.W,rwAux(RW.ids),RW.O))}
@@ -5837,6 +5838,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.3','19/12',[['File › Importa pianta › DXF: le linee del DXF sul livello Calco, scelta per layer, unità lette dal file (mm, cm, m), poi Riconosci muri','dxf']]],
  ['1.2','18/12',[['Calcoli › Preventivo: PDF A4 per il cliente con le voci del computo e i prezzi, sconto, sicurezza e IVA dal Quadro economico, condizioni, firme e pianta','preventivo'],['Le voci senza prezzo vengono elencate prima di creare il PDF: dai il prezzo o escludile','preventivo']]],
  ['1.1.5','18/12',[['❓ Aiuto › Visita guidata: una bolla spiega ogni pulsante delle due righe in basso; tocca dove vuoi per andare avanti','visita'],['Tocco lungo su un pulsante in basso: compare la sua bolla','visita']]],
  ['1.1.4','18/12',[['Mentre disegni, Rifai rimette il tratto tolto con Annulla','annulla']]],
@@ -6902,7 +6904,7 @@ bSaveAs:{s:'salvare cartella google drive nome',p:['File › 💾 Salva con nome
 bShare:{s:'condividere inviare mail whatsapp drive telefono',p:['File › 📤 Condividi.','Scegli l\'app (Drive, e-mail, WhatsApp…): parte il file del progetto.','Serve anche per passare un rilievo dal telefono al tablet.']},
 bEx:{s:'prova demo esempio',p:['❓ › 📄 Apri l\'esempio (sostituisce il disegno: ↶ Annulla lo riporta).','Si apre una piccola pianta di prova con tre locali, porte e finestre: utile per provare i comandi senza rovinare un lavoro vero.']},
 bSv:{s:'rilievo misure schizzo telefono diagonali stanze',p:['File › 📱 Rilievo da misure (sul telefono parte da solo). Disegna lo schizzo della stanza a mano libera, senza scala.','Tocca ogni lato e scrivi la misura col tastierino in basso; «?» = misura che manca.','Aggiungi le diagonali (＋ Diagonale) per fissare la forma.','«Fine» porta la stanza nel CAD in scala; «Nuovo rilievo» per la stanza dopo, poi Modifica › Collega stanze.']},
-bCalIn:{s:'importare pianta immagine foto pdf scansione calco ricalcare vettoriale linee',p:['File › 🖼 Importa pianta, poi Immagine o PDF (con il PDF scegli la pagina).','Se il PDF ha linee vere ti chiede «Linee vere» o «Immagine da ricalcare»: con le linee vere scegli quali spessori e colori tenere.','Metti in scala: tocca due punti di una misura nota e scrivi la misura vera. Poi Raddrizza e Allinea se serve.','Il calco sta sul livello 0 «Calco»: ricalca sopra con la Matita, oppure usa Modifica › ▥ Riconosci muri sulle linee del PDF.']},
+bCalIn:{s:'importare pianta immagine foto pdf scansione calco ricalcare vettoriale linee dxf dwg autocad layer',p:['File › 🖼 Importa pianta, poi Immagine o PDF (con il PDF scegli la pagina).','Se il PDF ha linee vere ti chiede «Linee vere» o «Immagine da ricalcare»: con le linee vere scegli quali spessori e colori tenere.','Metti in scala: tocca due punti di una misura nota e scrivi la misura vera. Poi Raddrizza e Allinea se serve.','Il calco sta sul livello 0 «Calco»: ricalca sopra con la Matita, oppure usa Modifica › ▥ Riconosci muri sulle linee del PDF.']},
 bCalSet:{s:'calco scala posizione raddrizza allinea trasparenza blocca',p:['File › 🖼 Calco: scala e posizione.','Metti in scala (2 punti + misura vera), Raddrizza (2 punti), Allinea a un nodo, ruota di 90°.','Regola la trasparenza e blocca il calco quando è a posto, così non si sposta col dito.']},
 bPrint:{s:'stampare pdf tavola tavole set elenco più pagine foglio cartiglio scala vista pianta sezione prospetto nord layout numero titolo',p:['File › 🖨 Tavole e stampa: si apre il foglio vero con il pannello a destra.','In cima c\'è l\'elenco delle tavole del progetto: ➕ Nuova, ⧉ Duplica, ▲▼ per l\'ordine, 🗑 per eliminarla. Tocca una tavola per aprirla; numero (vuoto = automatico) e titolo vanno nel cartiglio da soli.','Per ogni tavola scegli foglio (A4…A0) e verso. «➕ Aggiungi vista»: pianta di un piano, una sezione, oppure «Prospetto: tocca la parete in pianta».','Trascina col dito ogni vista dove vuoi; il quadratino blu la allarga; con «✋ Sposto il disegno» scegli cosa si vede dentro.','Ogni vista ha scala e titolo; il cartiglio (▸ Cartiglio) ha campi liberi, logo e modelli salvati. Un campo chiamato «Tavole» scrive «02 di 05».','⬇ PDF crea il file a linee vere: con più tavole scegli «Tutte» (una pagina per tavola) o solo quella aperta. 🖨 Stampa usa la stampa di Chrome.']},
 bVer:{s:'verifica locali requisiti igienico sanitari dm 1975 altezza 270 240 superficie minima camera soggiorno aeroilluminante 1/8 finestre salva casa abitabilità monostanza abitanti destinazione',p:['Calcoli › ✓ Verifica locali: i locali in pianta si colorano (verde conforme, rosso no, arancio da controllare, grigio senza destinazione).','Tocca un locale nell\'elenco e scegli la destinazione (soggiorno, camera singola o doppia, cucina, bagno, corridoio, balcone, cantina…) e, se vuoi, il nome e l\'altezza utile.','Controlla altezza (2,70 abitabili, 2,40 accessori; 2,55 nei comuni montani), superficie minima (camera 9 o 14 m², soggiorno 14) e finestre apribili verso l\'esterno ≥ 1/8 del pavimento; per l\'alloggio: soggiorno, bagno, abitanti ammessi, monostanza.','«Deroghe Salva Casa» porta altezza a 2,40 e monostanza a 20/28 m² (servono le condizioni dell\'art. 24 c. 5-ter DPR 380). Stato di fatto o di progetto cambia quali finestre contano.','⬇ CSV scarica la tabella per Excel.']},
@@ -8201,7 +8203,7 @@ function renderCalPanel(){if(!P||P.mode!=='cal')return;const c=calById(P.id);if(
   $('cLk').onclick=()=>{c.lock=!c.lock;upd();renderCalPanel()};$('cVis').onclick=()=>{if(ly){ly.vis=ly.vis?0:1;upd();renderCalPanel()}};
   $('cDel').onclick=()=>{pushUndo();S.cals=S.cals.filter(x=>x.id!==c.id);closePanel(true);changed();flash('Calco tolto (Annulla per riaverlo)')};
   $('pOk').onclick=()=>closePanel(true)}
-async function calFromFile(f){let isPdf=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name);try{const h=new Uint8Array(await f.slice(0,5).arrayBuffer());if(String.fromCharCode(...h)==='%PDF-')isPdf=true}catch(e){}let url,iw,ih;
+async function calFromFile(f){if(/\.dxf$/i.test(f.name))return dxfOpen(f);if(/\.dwg$/i.test(f.name)){flash('Il DWG è un formato chiuso: convertilo in DXF (ODA File Converter, gratuito) e importa il DXF');return}let isPdf=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name);try{const h=new Uint8Array(await f.slice(0,5).arrayBuffer());if(String.fromCharCode(...h)==='%PDF-')isPdf=true}catch(e){}let url,iw,ih;
   const toJpg=(src,w0,h0)=>{const k=Math.min(1,3000/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return{url:c.toDataURL('image/jpeg',0.85),iw:c.width,ih:c.height}};
   try{if(isPdf){flash('Apro il PDF…');let lib;try{lib=await pdfLib()}catch(e){flash('Non riesco a scaricare il lettore PDF: serve la connessione la prima volta');return}const pdf=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
       let pn=1;if(pdf.numPages>1)pn=await new Promise(ok=>slPick($('mnFile'),Array.from({length:pdf.numPages},(_,i)=>({v:i+1,t:'Pagina '+(i+1)+' di '+pdf.numPages})),it=>ok(it.v)));
@@ -8213,12 +8215,91 @@ async function calFromFile(f){let isPdf=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.n
   catch(e){flash(isPdf?'Non riesco ad aprire il PDF: '+((e&&(e.name==='PasswordException'?'è protetto da password':e.message))||'errore sconosciuto'):'Immagine non leggibile: se è un PDF scegli File › Importa pianta › PDF');return}
   pushUndo();if(!S.cals)S.cals=[];lyList();const id='c'+Date.now().toString(36),r=$('plan').getBoundingClientRect(),a=toW(0,0),b=toW(r.width,r.height),W0=Math.max(200,(b.x-a.x)*0.7),c={id,name:f.name.replace(/\.[^.]+$/,''),x:(a.x+b.x)/2-W0/2,y:(a.y+b.y)/2-W0*ih/iw/2,w:W0,iw,ih,rot:0,op:0.5,lock:false};
   S.cals.push(c);calPut(id,url);save();changed();openCal(id);calStart('scale')}
-$('bCalIn').onclick=()=>slPick($('mnFile'),[{v:'calFile',t:'🖼 Immagine o foto'},{v:'calPdf',t:'📄 PDF'}],it=>{document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));$(it.v).click()});
+$('bCalIn').onclick=()=>slPick($('mnFile'),[{v:'calFile',t:'🖼 Immagine o foto'},{v:'calPdf',t:'📄 PDF'},{v:'calDxf',t:'📐 DXF (da AutoCAD e altri CAD)'}],it=>{document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));$(it.v).click()});
+$('calDxf').onchange=async()=>{const f=$('calDxf').files[0];$('calDxf').value='';if(f)await calFromFile(f)};
 $('calPdf').onchange=async()=>{const f=$('calPdf').files[0];$('calPdf').value='';if(f)await calFromFile(f)};
 $('calFile').onchange=async()=>{const f=$('calFile').files[0];$('calFile').value='';if(f)await calFromFile(f)};
 $('bCalSet').onclick=()=>{document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));const L=[...(S.cals||[]).map(c=>({v:'c',id:c.id,t:'🖼 '+(c.name||'pianta')})),...(S.vims||[]).filter(v=>S.edges.some(e=>e.imp===v.id)).map(v=>({v:'v',id:v.id,t:'📐 '+(v.name||'PDF')}))];
   if(!L.length){flash('Nessun calco: prima File › Importa pianta');return}const go=it=>it.v==='c'?openCal(it.id):openVim(it.id);if(L.length===1)go(L[0]);else slPick($('mnFile'),L,go)};
 setTimeout(calLoadAll,300);
+/* ===== v1.3 · IMPORT DXF (Silvio 19/12/2026, dal confronto con Plan7Architect): File › Importa pianta › DXF.
+   Le linee del DXF entrano come quelle del PDF vettoriale (vecChooser/vecImport): livello 0 «Calco», bloccate e agganciabili, poi Riconosci muri.
+   Gruppi = LAYER del DXF (non spessore/colore). Unità dal file ($INSUNITS: mm, cm, m) o scelte; «Dopo, con 2 punti» come nel PDF.
+   Letti: LINE, LWPOLYLINE e POLYLINE (anche archi con bulge), ARC, CIRCLE, ELLIPSE, SPLINE (punti di controllo/adattamento), INSERT di blocchi
+   (anche annidati, con scala, rotazione e serie). Saltati: testi, quote, retini, layer spenti o congelati. DWG: va prima convertito in DXF. ===== */
+const DXFACI=[null,[255,0,0],[255,255,0],[0,255,0],[0,255,255],[0,0,255],[255,0,255],[0,0,0],[128,128,128],[192,192,192]];
+const DXFWL=l=>/mur|wall|tramez|parete|pilast/i.test(String(l||''));
+const DXFU={1:2.54,2:30.48,4:0.1,5:1,6:100,14:10};/* cm per unità */
+function dxfPairs(txt){const L=txt.split(/\r?\n/),P=[];for(let i=0;i+1<L.length;i+=2){const c=parseInt(L[i]);if(isNaN(c))continue;P.push([c,L[i+1].replace(/\s+$/,'')])}return P}
+function dxfParse(txt){const P=dxfPairs(txt),hdr={},layers={},blocks={},ents=[];let i=0;
+  const grab=()=>{const e={t:P[i][1],g:[]};i++;while(i<P.length&&P[i][0]!==0){e.g.push(P[i]);i++}return e};
+  const val=(e,c,d)=>{const x=e.g.find(p=>p[0]===c);return x?x[1]:d},num=(e,c,d)=>{const v=val(e,c,null);return v==null?d:parseFloat(v)};
+  while(i<P.length){if(P[i][0]===0&&P[i][1]==='SECTION'){const nm=(P[i+1]||[])[1];i+=2;
+      if(nm==='HEADER'){let k=null;while(i<P.length&&!(P[i][0]===0&&P[i][1]==='ENDSEC')){if(P[i][0]===9)k=P[i][1];else if(k&&hdr[k]==null)hdr[k]=P[i][1];i++}}
+      else if(nm==='TABLES'){while(i<P.length&&!(P[i][0]===0&&P[i][1]==='ENDSEC')){if(P[i][0]===0&&P[i][1]==='LAYER'){const e=grab();if(e.g.some(p=>p[0]===2)){const n=val(e,2),cc=parseInt(val(e,62,'7')),fl=parseInt(val(e,70,'0'));layers[n]={col:Math.abs(cc),off:cc<0,frz:!!(fl&1),tc:val(e,420,null)}}}else i++}}
+      else if(nm==='BLOCKS'){let b=null;while(i<P.length&&!(P[i][0]===0&&P[i][1]==='ENDSEC')){if(P[i][0]!==0){i++;continue}const e=grab();
+          if(e.t==='BLOCK'){b={name:val(e,2,''),bx:num(e,10,0),by:num(e,20,0),ents:[]};blocks[b.name]=b}else if(e.t==='ENDBLK')b=null;else if(b)b.ents.push(e)}}
+      else if(nm==='ENTITIES'){while(i<P.length&&!(P[i][0]===0&&P[i][1]==='ENDSEC')){if(P[i][0]!==0){i++;continue}ents.push(grab())}}
+      else while(i<P.length&&!(P[i][0]===0&&P[i][1]==='ENDSEC'))i++}
+    i++}
+  return{hdr,layers,blocks,ents,val,num}}
+/* POLYLINE/VERTEX/SEQEND: unisce i vertici nell'entità madre */
+function dxfFold(list){const out=[];for(let i=0;i<list.length;i++){const e=list[i];if(e.t!=='POLYLINE'){if(e.t!=='VERTEX'&&e.t!=='SEQEND')out.push(e);continue}
+    e.vx=[];i++;while(i<list.length&&list[i].t==='VERTEX'){e.vx.push(list[i]);i++}if(i<list.length&&list[i].t!=='SEQEND')i--;out.push(e)}return out}
+function dxfItems(D){const items=[],{val,num}=D,hide=new Set(Object.keys(D.layers).filter(n=>D.layers[n].off||D.layers[n].frz));
+  for(const b in D.blocks)D.blocks[b].ents=dxfFold(D.blocks[b].ents);const top=dxfFold(D.ents);
+  const colOf=(e,ly)=>{let c=parseInt(val(e,62,'256'));const tc=val(e,420,null);if(tc!=null&&c!==256){const n=+tc;return[n>>16&255,n>>8&255,n&255]}
+    if(c===256||c===0||isNaN(c)){const L=D.layers[ly];if(L&&L.tc!=null){const n=+L.tc;return[n>>16&255,n>>8&255,n&255]}c=L?L.col:7}return DXFACI[c]||[128,128,128]};
+  const arcPts=(cx,cy,r,a0,a1)=>{while(a1<=a0)a1+=360;const n=Math.max(4,Math.ceil((a1-a0)/10)),o=[];for(let k=0;k<=n;k++){const a=(a0+(a1-a0)*k/n)*Math.PI/180;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return o};
+  const bulge=(p,q,b)=>{if(!b)return[q];const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<1e-9)return[q];const ux=(q[0]-p[0])/d,uy=(q[1]-p[1])/d,f=(d/2)*(1-b*b)/(2*b),
+      cx=(p[0]+q[0])/2-uy*f,cy=(p[1]+q[1])/2+ux*f,R=Math.hypot(p[0]-cx,p[1]-cy),a0=Math.atan2(p[1]-cy,p[0]-cx),th=4*Math.atan(b),n=Math.max(2,Math.ceil(Math.abs(th)/(Math.PI/18))),o=[];
+    for(let k=1;k<n;k++){const a=a0+th*k/n;o.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}o.push(q);return o};
+  const walk=(list,M,lyIn,depth)=>{if(depth>12)return;
+    const T=p=>[M[0]*p[0]+M[2]*p[1]+M[4],M[1]*p[0]+M[3]*p[1]+M[5]];
+    for(const e of list){let ly=val(e,8,'0');if(ly==='0'&&lyIn)ly=lyIn;if(hide.has(ly))continue;const t=e.t;let pts=null,curve=false;
+      if(t==='LINE')pts=[[num(e,10,0),num(e,20,0)],[num(e,11,0),num(e,21,0)]];
+      else if(t==='LWPOLYLINE'){const V=[];let cur=null;for(const[c,v]of e.g){if(c===10){cur={x:+v,y:0,b:0};V.push(cur)}else if(c===20&&cur)cur.y=+v;else if(c===42&&cur)cur.b=+v}
+        const cl=(parseInt(val(e,70,'0'))&1)===1;if(V.length<2)continue;pts=[[V[0].x,V[0].y]];const nn=cl?V.length:V.length-1;
+        for(let k=0;k<nn;k++){const a=V[k],b2=V[(k+1)%V.length];if(a.b)curve=true;pts.push(...bulge([a.x,a.y],[b2.x,b2.y],a.b))}}
+      else if(t==='POLYLINE'){const fl=parseInt(val(e,70,'0'));if(fl&16||fl&64)continue;const V=(e.vx||[]).map(v=>({x:num(v,10,0),y:num(v,20,0),b:num(v,42,0)}));if(V.length<2)continue;const cl=(fl&1)===1;
+        pts=[[V[0].x,V[0].y]];const nn=cl?V.length:V.length-1;for(let k=0;k<nn;k++){const a=V[k],b2=V[(k+1)%V.length];if(a.b)curve=true;pts.push(...bulge([a.x,a.y],[b2.x,b2.y],a.b))}}
+      else if(t==='ARC'){pts=arcPts(num(e,10,0),num(e,20,0),num(e,40,0),num(e,50,0),num(e,51,360));curve=true}
+      else if(t==='CIRCLE'){pts=arcPts(num(e,10,0),num(e,20,0),num(e,40,0),0,360);curve=true}
+      else if(t==='ELLIPSE'){const cx=num(e,10,0),cy=num(e,20,0),mx=num(e,11,1),my=num(e,21,0),ra=num(e,40,1),s0=num(e,41,0),s1=num(e,42,Math.PI*2),L=Math.hypot(mx,my),ux=mx/L,uy=my/L;
+        let a1=s1;while(a1<=s0)a1+=Math.PI*2;const n=Math.max(8,Math.ceil((a1-s0)/(Math.PI/18)));pts=[];for(let k=0;k<=n;k++){const a=s0+(a1-s0)*k/n,x=L*Math.cos(a),y=L*ra*Math.sin(a);pts.push([cx+x*ux-y*uy,cy+x*uy+y*ux])}curve=true}
+      else if(t==='SPLINE'){const F=[],C=[];let cur=null,cf=null;for(const[c,v]of e.g){if(c===11){cf=[+v,0];F.push(cf)}else if(c===21&&cf)cf[1]=+v;else if(c===10){cur=[+v,0];C.push(cur)}else if(c===20&&cur)cur[1]=+v}pts=F.length>1?F:C;if(pts.length<2)continue;curve=true}
+      else if(t==='INSERT'){const b=D.blocks[val(e,2,'')];if(!b)continue;const sx=num(e,41,1),sy=num(e,42,sx),rot=num(e,50,0)*Math.PI/180,x=num(e,10,0),y=num(e,20,0),
+          nc=Math.max(1,parseInt(val(e,70,'1'))),nr=Math.max(1,parseInt(val(e,71,'1'))),dc=num(e,44,0),dr=num(e,45,0),co=Math.cos(rot),si=Math.sin(rot);
+        if(/^\*[DUX]/i.test(b.name)&&/^\*D/i.test(b.name))continue;
+        for(let r=0;r<nr;r++)for(let c=0;c<nc;c++){const ox=c*dc,oy=r*dr,L=[co*sx,si*sx,-si*sy,co*sy,x+co*ox-si*oy,y+si*ox+co*oy],
+            L2=[L[0],L[1],L[2],L[3],L[4]-(L[0]*b.bx+L[2]*b.by),L[5]-(L[1]*b.bx+L[3]*b.by)],
+            MM=[M[0]*L2[0]+M[2]*L2[1],M[1]*L2[0]+M[3]*L2[1],M[0]*L2[2]+M[2]*L2[3],M[1]*L2[2]+M[3]*L2[3],M[0]*L2[4]+M[2]*L2[5]+M[4],M[1]*L2[4]+M[3]*L2[5]+M[5]];
+          walk(b.ents,MM,ly,depth+1)}continue}
+      else continue;
+      if(!pts||pts.length<2||pts.some(p=>!isFinite(p[0])||!isFinite(p[1])))continue;
+      items.push({pts:pts.map(T),curve,fill:false,w:0,col:colOf(e,ly),lay:ly})}};
+  walk(top,[1,0,0,1,0,0],null,0);return items}
+function dxfGroups(items){const G=new Map();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,tot=0,nseg=0;
+  for(const it of items){let L=0;for(let i=1;i<it.pts.length;i++)L+=Math.hypot(it.pts[i][0]-it.pts[i-1][0],it.pts[i][1]-it.pts[i-1][1]);it.len=L;nseg+=it.pts.length-1;tot+=L;
+    for(const p of it.pts){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}
+    it.key='L|'+it.lay;let g=G.get(it.key);if(!g){g={key:it.key,lay:it.lay,fill:false,w:0,col:it.col,n:0,len:0,on:true};G.set(it.key,g)}g.n++;g.len+=L}
+  const list=[...G.values()];for(const g of list)if(/quot|dim|test|text|scritt|arred|mobil|retin|hatch|campit|tratteg|cartig|squadr|defpoints|sanitar/i.test(g.lay))g.on=false;
+  if(!list.some(g=>g.on))list.forEach(g=>g.on=true);list.sort((a,b)=>(b.on-a.on)||(b.len-a.len));return{items,groups:list,box:{x0,y0,x1,y1},nseg,dxf:1}}
+async function dxfOpen(f){flash('Apro il DXF…');let txt='';try{const buf=new Uint8Array(await f.arrayBuffer());if(String.fromCharCode(...buf.slice(0,18))==='AutoCAD Binary DXF'){flash('DXF binario: salvalo come DXF di testo (ASCII) e riprova');return}
+    txt=new TextDecoder('utf-8').decode(buf);if(txt.includes('\uFFFD'))txt=new TextDecoder('windows-1252').decode(buf)}catch(e){flash('Non riesco a leggere il file');return}
+  let D,items;try{D=dxfParse(txt);items=dxfItems(D)}catch(e){console.warn('DXF',e);flash('DXF non leggibile: '+(e&&e.message||e));return}
+  if(!items.length){flash('Nel DXF non ci sono linee da importare (solo testi o layer spenti?)');return}
+  const PV=dxfGroups(items),u=parseInt(D.hdr.$INSUNITS||'0');PV.u=DXFU[u]?u:0;
+  /* unità non scritte: si indovina dalla misura del disegno (un appartamento è 5-40 m) */
+  if(!PV.u){const W=Math.max(PV.box.x1-PV.box.x0,PV.box.y1-PV.box.y0);PV.u=W>2000?4:W>200?5:6;PV.guess=1}
+  vecChooser(PV,f.name)}
+/* nel chooser del PDF: al posto della scala 1:N le unità del DXF */
+function dxfChooser(PV){const gh=document.querySelector('#vecW .gh span');if(gh)gh.textContent='DXF · '+VEC.name;const hn=document.querySelector('#vecW .vs .hint');if(hn)hn.textContent='Tocca nel disegno una linea: prende o toglie tutto il suo layer. In nero i layer che entrano. Porte e finestre servono a Riconosci muri per trovare le aperture.';const lbl=[...document.querySelectorAll('#vecW .lbl')].find(x=>/Scala/i.test(x.textContent));if(lbl)lbl.textContent=PV.guess?'Unità del disegno (non scritte nel file: controlla)':'Unità del disegno';
+  const sg=$('vecSN').parentElement;sg.innerHTML=[[4,'mm'],[5,'cm'],[6,'m']].map(([u,t])=>`<button class="b ${PV.u===u&&!VEC.two?'on':''}" data-du="${u}">${t}</button>`).join('')+`<button class="b ${VEC.two?'on':''}" id="vecS2">📏 Dopo, con 2 punti</button>`;
+  sg.querySelectorAll('[data-du]').forEach(b=>b.onclick=()=>{PV.u=+b.dataset.du;PV.guess=0;VEC.two=false;dxfChooser(PV)});$('vecS2').onclick=()=>{VEC.two=true;dxfChooser(PV)};
+  $('vecOk').onclick=()=>{const ks=PV.groups.filter(g=>g.on).map(g=>g.key);if(!ks.length){flash('Nessun layer scelto');return}const two=VEC.two,name=VEC.name,N=(DXFU[PV.u]||1)*72/2.54;
+    $('vecW').classList.remove('show');VEC=null;vecImport(PV,new Set(ks),N,name,two)}}
+
 /* ===== v0.10.9.28 · PDF vettoriale: linee vere sul livello 0 «Calco» (lettura portata da SimplyCAD v11.27, con scelta pagina e moduli XObject).
    Ogni linea del PDF porta spessore e colore: si scelgono i gruppi (tocco su una linea campione o elenco), poi diventano linee bloccate e agganciabili;
    con Tipo › Muri (o altro Tipo) passano al loro livello. Scala da 1:N o da 2 punti. ===== */
@@ -8268,7 +8349,7 @@ function vecGroups(items){const groups=new Map();let x0=1e9,y0=1e9,x1=-1e9,y1=-1
   return{items,groups:list,box:{x0,y0,x1,y1},nseg}}
 function vecColName(c){const[r,g,b]=c,mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<25)return mx<60?'nero':mx<200?'grigio':'bianco';
   if(r===mx&&g<r*0.6&&b<r*0.6)return'rosso';if(g===mx&&r<g*0.8)return'verde';if(b===mx&&r<b*0.7)return'blu';if(r===mx&&g>=r*0.6&&b<r*0.5)return g>r*0.85?'giallo':'arancio';return'colore'}
-const vecGName=g=>g.fill?`Campitura ${vecColName(g.col)}`:`Linea ${vecColName(g.col)} · ${fmt(Math.round(g.w*25.4/72*100)/10/10)} mm`;
+const vecGName=g=>g.lay!=null?`Layer ${g.lay}`:g.fill?`Campitura ${vecColName(g.col)}`:`Linea ${vecColName(g.col)} · ${fmt(Math.round(g.w*25.4/72*100)/10/10)} mm`;
 let VEC=null;
 function vecChooser(PV,name){VEC={P:PV,name,N:last.vsc||100,two:false};PV.byKey=new Map(PV.groups.map(g=>[g.key,g]));
   let W=$('vecW');if(!W){W=document.createElement('div');W.id='vecW';document.body.appendChild(W)}
@@ -8287,7 +8368,7 @@ function vecChooser(PV,name){VEC={P:PV,name,N:last.vsc||100,two:false};PV.byKey=
   const cv=$('vecCv');cv.onpointerdown=ev=>{const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,T=VEC.T;if(!T)return;let best=null,bd=14;
     for(const it of PV.items){for(let i=1;i<it.pts.length;i++){const A=T(it.pts[i-1]),B=T(it.pts[i]),pr=proj(x,y,{x:A[0],y:A[1]},{x:B[0],y:B[1]});if(pr.d<bd){bd=pr.d;best=it}}}
     if(!best)return;const g=PV.byKey.get(best.key);g.on=!g.on;vecDraw();flash(`${vecGName(g)}: ${g.on?'presa':'tolta'} (${g.n} tratti)`)};
-  setTimeout(vecDraw,0)}
+  setTimeout(vecDraw,0);if(PV.dxf)dxfChooser(PV)}
 function vecDraw(){if(!VEC)return;const PV=VEC.P,cv=$('vecCv'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
   const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#fff';x.fillRect(0,0,r.width,r.height);const b=PV.box,k=Math.min((r.width-16)/Math.max(1,b.x1-b.x0),(r.height-16)/Math.max(1,b.y1-b.y0));
   const ox=(r.width-(b.x1-b.x0)*k)/2,oy=(r.height-(b.y1-b.y0)*k)/2,T=p=>[ox+(p[0]-b.x0)*k,oy+(b.y1-p[1])*k];VEC.T=T;
@@ -8304,13 +8385,13 @@ function vecImport(PV,keys,N,name,two){const k=2.54/72*N,its=PV.items.filter(it=
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=grid.get((gx+i)+','+(gy+j));if(L)for(const n of L)if(Math.hypot(n.x-X,n.y-Y)<=TOL)return n.id}
     const nid=addNode(X,Y),n=S.nodes[S.nodes.length-1],gk=gx+','+gy;if(!grid.has(gk))grid.set(gk,[]);grid.get(gk).push(n);return nid};
   for(const it of its){let pa=null;for(const p of it.pts){const nb=node(p[0],p[1]);if(pa!=null&&pa!==nb){const kk=Math.min(pa,nb)+'-'+Math.max(pa,nb);
-      if(!ek.has(kk)){ek.add(kk);S.edges.push({id:S.eid++,a:pa,b:nb,kind:'line',th:last.th,h:last.h,al:'C',ch:null,ly:'cal',imp:id});ne++}}pa=nb}}
+      if(!ek.has(kk)){ek.add(kk);S.edges.push({id:S.eid++,a:pa,b:nb,kind:'line',th:last.th,h:last.h,al:'C',ch:null,ly:'cal',imp:id,...(it.lay!=null?{dl:it.lay}:{})});ne++}}pa=nb}}
   if(!ne){undo.pop();flash('Nessuna linea importata');return}
   const wMin=Math.min(...PV.groups.filter(g=>keys.has(g.key)&&!g.fill).map(g=>g.w),1e9),aux=[];
-  for(const it of PV.items){if(keys.has(it.key)||it.fill||it.w>wMin)continue;for(let i=1;i<it.pts.length;i++){const p=it.pts[i-1],q=it.pts[i],L=Math.hypot(q[0]-p[0],q[1]-p[1])*k;if(L<20||L>400)continue;
+  const hasW=PV.dxf&&PV.items.some(it=>keys.has(it.key)&&DXFWL(it.lay));for(const it of PV.items){if((keys.has(it.key)&&!(hasW&&!DXFWL(it.lay)))||it.fill||it.w>wMin)continue;for(let i=1;i<it.pts.length;i++){const p=it.pts[i-1],q=it.pts[i],L=Math.hypot(q[0]-p[0],q[1]-p[1])*k;if(L<20||L>400)continue;
     aux.push(r1(cx+(p[0]-x0)*k),r1(cy+(y1-p[1])*k),r1(cx+(q[0]-x0)*k),r1(cy+(y1-q[1])*k))}}
   S.vims.push({id,name:String(name).replace(/\.[^.]+$/,''),n:ne,aux});save();changed();vecFit(id);openVim(id);
-  if(two)vecStart('scale');else flash(`Importate ${ne} linee in scala 1:${fmt(N)} sul livello 0 «Calco». Seleziona quelle dei muri e Tipo › Muri`)}
+  if(two)vecStart('scale');else flash(PV.dxf?`Importate ${ne} linee del DXF (unità ${({4:'mm',5:'cm',6:'m'})[PV.u]||'?'}) sul livello 0 «Calco». Poi Riconosci muri, o seleziona e Tipo › Muri`:`Importate ${ne} linee in scala 1:${fmt(N)} sul livello 0 «Calco». Seleziona quelle dei muri e Tipo › Muri`)}
 const vimById=id=>(S.vims||[]).find(v=>v.id===id);
 function vimAux(v,f){const A=v&&v.aux;if(!A)return;for(let i=0;i<A.length;i+=2){const q=f(A[i],A[i+1]);A[i]=r1(q[0]);A[i+1]=r1(q[1])}}
 function vecNodes(id){const s=new Set();for(const e of S.edges)if(e.imp===id){s.add(e.a);s.add(e.b)}return S.nodes.filter(n=>s.has(n.id))}
@@ -8351,7 +8432,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.2',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.3',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}

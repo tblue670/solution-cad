@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.3 (19/12/2026): File › Importa pianta › DXF, linee sul Calco scelte per layer, unità lette dal file, poi Riconosci muri (porte e finestre dai loro layer).
 - v1.2 (18/12/2026): Calcoli › Preventivo, PDF A4 per il cliente dalle voci del computo con i prezzi (sconto, sicurezza e IVA dal Quadro economico, condizioni, firme, pianta); le voci senza prezzo vengono elencate prima.
 - v1.1.5 (18/12/2026): ❓ Aiuto › Visita guidata, una bolla per ogni pulsante delle due righe in basso; tocco lungo su un pulsante = la sua bolla.
 - v1.1.4 (18/12/2026): mentre disegni, Rifai rimette il tratto tolto con Annulla.
