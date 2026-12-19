@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.11 (20/12/2026): Foglio ortogonale con tre disegni veri (di fronte, di fianco, dall'alto): tocchi un riquadro e ci disegni con tutti i comandi, anche linee e cerchi; l'area di fronte si estende in profondità, di fianco in larghezza. Area libera con Spessore e Materiale (al posto di Pilastro / solido e di Inserisci › Pilastro), nuovi materiali (acciaio, alluminio, pietra e granito, marmo, vetro, laminato e MDF, imbottito, plastica). − Sottrai toglie solo il volume del pezzo (tasche non passanti).
 - v1.10.1 (20/12/2026): File › Apri apre i progetti di SimplyCAD completi: tutti i piani, nomi dei locali, arredi e cucine, arredi personalizzati e modelli 3D, immagini sul calco, testi, quote attaccate ai muri, punti luce e dati del progetto; prese, punti acqua, scarichi e altre voci degli impianti restano conservati nel file; riepilogo finale.
 - v1.10 (19/12/2026): Vista › Foglio ortogonale per costruire gli arredi in quattro viste (di fronte, di fianco, dall'alto, 3D), con selezione, spostamento e misure anche di fronte e di fianco; Salva come arredo lascia i pezzi sul foglio; Proprietà dell'arredo › Modifica nel foglio apre smontato qualunque arredo.
 - v1.9.2 (19/12/2026): selezione nel 3D (tocco = seleziona anche in pianta, ritocco = Proprietà; pulsante ☝ per spegnerla).
