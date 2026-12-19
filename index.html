@@ -35,10 +35,12 @@ html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-a
 #main{position:fixed;top:54px;bottom:60px;left:0;right:0;display:flex}
 #plan{position:relative;flex:1;min-width:0;background:var(--plan);touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#spl{display:none;flex:0 0 14px;position:relative;z-index:6;background:var(--bd);touch-action:none;cursor:col-resize}#spl::before{content:'';position:absolute;inset:0 -12px}#spl i{position:absolute;left:50%;top:50%;width:6px;height:44px;margin:-22px 0 0 -3px;border-radius:3px;background:#868e96}#spl.on i,#spl:hover i{background:#2b6fd6}
+@media (orientation:portrait){#spl{cursor:row-resize}#spl::before{inset:-12px 0}#spl i{width:44px;height:6px;margin:-3px 0 0 -22px}}
 @media (orientation:portrait){#main{flex-direction:column}#plan,#v3{min-height:0}#v3{border-left:0!important;border-top:2px solid var(--bd)}}
 #v3{position:relative;flex:1;min-width:0;border-left:1px solid var(--bd);background:var(--v3);touch-action:none}
 #v3 canvas{display:block}
-#v3 .tools{position:absolute;right:8px;top:8px;display:flex;gap:6px}#v3 .lum3{display:flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--bd);border-radius:10px;padding:0 10px;font-size:17px;color:#d99a00}#v3 .lum3 input{width:110px;accent-color:#e0a800}
+#v3 .tools{position:absolute;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px)}#v3 .lum3{display:flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--bd);border-radius:10px;padding:0 10px;font-size:17px;color:#d99a00}#v3 .lum3 input{width:110px;accent-color:#e0a800}
 .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;padding:20px;text-align:center}
 #hlpW{position:fixed;inset:0;top:48px;z-index:60;background:rgba(15,20,28,.35);display:none;align-items:flex-start;justify-content:center;padding-top:10px}
 #hlpW .hlpBx{background:var(--surf);border:1px solid var(--bd);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3);width:min(620px,96vw);max-height:calc(100dvh - 80px);display:flex;flex-direction:column;gap:8px;padding:10px}
@@ -534,7 +536,7 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.4.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -560,7 +562,8 @@ body.bar-u #bot .b.k{font-size:9.5px;font-weight:400;padding:2px 2px 1px;line-he
 <div id="lt"></div>
 <div id="main">
   <div id="plan"><canvas id="cv"></canvas><div id="pfab"><button id="pfKp" title="Misura dello spostamento">⌨</button></div><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div><div id="lstrip"></div></div>
-  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
+  <div id="spl" title="Trascina per cambiare le dimensioni di pianta e 3D"><i></i></div>
+  <div id="v3"><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3max" title="3D a tutto schermo · ritocca per tornare a pianta + 3D">⛶</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
@@ -1330,6 +1333,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   if(false){const e=S.edges.find(x=>sel.has(x.id));if(e){for(const[k,id]of[['A',e.a],['B',e.b]]){const n=N[id],o=N[k==='A'?e.b:e.a];const L=Math.hypot(n.x-o.x,n.y-o.y)||1;const p=toS(n.x,n.y);const ux=(n.x-o.x)/L,uy=(n.y-o.y)/L;
     const q={x:p.x+ux*18,y:p.y+uy*18};g.fillStyle='#c2410c';g.beginPath();g.arc(q.x,q.y,9,0,7);g.fill();g.fillStyle='#fff';g.font='700 11px system-ui';g.textAlign='center';g.textBaseline='middle';hText(k,q.x,q.y+0.5)}}}
   if(WMV)label(WMV.sx,WMV.sy-46,WMV.t,'#0f766e');
+  if(act&&act.k==='node'&&act.started&&act.nl){const n=NM()[act.id];if(n){const p=toS(n.x,n.y),dx=last.hand==='sx'?78:-78,W=cv.width/(devicePixelRatio||1);let x=p.x+dx,y=p.y-56;x=Math.max(70,Math.min(W-70,x));if(y<24)y=p.y+56;label(x,y,act.nl.t,act.nl.on?'#1c7ed6':'#c2410c')}}
   if(!PMV&&!PRT&&!(P&&P.snap)){const C=circSel();if(C&&C.O.r*V.sc>=24){const H=toS(C.H.x,C.H.y),Os=toS(C.O.x,C.O.y),dl=Math.hypot(H.x-Os.x,H.y-Os.y)||1,ux=(H.x-Os.x)/dl,uy=(H.y-Os.y)/dl;
     g.save();g.strokeStyle='#c2410c';g.setLineDash([5,4]);g.lineWidth=1.2;g.beginPath();g.moveTo(Os.x,Os.y);g.lineTo(H.x,H.y);g.stroke();g.setLineDash([]);
     g.fillStyle='#fff';g.strokeStyle='#c2410c';g.lineWidth=2.5;g.beginPath();g.arc(H.x,H.y,8,0,7);g.fill();g.stroke();g.restore();
@@ -1803,6 +1807,15 @@ function drawKpSide(){KSLB=[];if(!KP||KP.mode!=='edit'||!KP.side||editId==null)r
   {const ax=KSLB.find(b=>b.k==='ax'),ov=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;if(ax)for(const t of[.12,.05,.88,.78]){if(!KSLB.some(b=>b!==ax&&ov(ax,b)))break;const m={x:EA.x+tx*EL*t,y:EA.y+ty*EL*t};ax.x=m.x-ax.w/2;ax.y=m.y-ax.h/2;ax.cx=m.x;ax.cy=m.y}}
   if(last.lenFree)for(const[k,q]of[['a',EA],['b',EB]]){if(FULC&&FULC.e===e.id&&FULC[k])continue;const nid=e[k];if(!S.edges.some(x=>x!==e&&(x.a===nid||x.b===nid)))continue;g.save();g.strokeStyle='#e8590c';g.lineWidth=2.5;g.setLineDash([4,4]);g.beginPath();g.arc(q.x,q.y,15,0,7);g.stroke();g.restore()}
   if(FULC&&FULC.e===e.id)for(const[k,q]of[['a',EA],['b',EB]])if(FULC[k]){g.fillStyle='#e03131';g.strokeStyle='#e03131';g.lineWidth=3;g.beginPath();g.arc(q.x,q.y,15,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,4,0,7);g.fill()}g.restore()}
+/* v1.4.1: pallino trascinato → riferimento: muro/linea che si muove (quello selezionato), estremo fermo O, muro attaccato a O */
+function ndRef(nid){const es=S.edges.filter(e=>e.a===nid||e.b===nid);if(!es.length)return null;const e=es.find(x=>sel.has(x.id))||(es.length===1?es[0]:null);if(!e)return null;
+  const N=NM(),o=e.a===nid?e.b:e.a,O=N[o];if(!O)return null;const oth=S.edges.filter(x=>x!==e&&(x.a===o||x.b===o)),r=oth.find(x=>x.kind==='wall')||oth[0];let ref=null;
+  if(r){const q=N[r.a===o?r.b:r.a];if(q&&(q.x!==O.x||q.y!==O.y))ref=Math.atan2(q.y-O.y,q.x-O.x)}return{e,o,O,ref}}
+function ndAng(R,P){const a=Math.atan2(P.y-R.O.y,P.x-R.O.x);if(R.ref==null){let d=-a*180/Math.PI;if(d<0)d+=360;return{v:d,rel:false}}let d=(a-R.ref)%TAU;if(d<0)d+=TAU;d=d*180/Math.PI;if(d>180)d=360-d;return{v:d,rel:true}}
+function ndSnap(R,P){const am=angM();if(!am||last.nosnap||R.ref==null)return P;const L=Math.hypot(P.x-R.O.x,P.y-R.O.y);if(!(L>0))return P;const a=Math.atan2(P.y-R.O.y,P.x-R.O.x),st=am*Math.PI/180;let d=a-R.ref;const k=Math.round(d/st)*st;if(am===15&&Math.abs(k-d)>0.07)return P;const b=R.ref+k;return{...P,x:R.O.x+Math.cos(b)*L,y:R.O.y+Math.sin(b)*L}}
+function ndLive(act){const n=NM()[act.id],R=ndRef(act.id);act.nl=null;if(!n||!R)return;const A=ndAng(R,n),av=Math.round(A.v*10)/10;let L=Math.hypot(n.x-R.O.x,n.y-R.O.y);try{L=edgeMeas(R.e)[0].L}catch(err){}
+  const sq=A.rel&&(Math.abs(av-90)<0.05||Math.abs(av-180)<0.05);act.nl={t:fmt(r1(L))+' cm · '+fmt(av)+'°',on:sq};
+  if(KP&&KP.mode==='edit'&&editId===R.e.id&&KP.fields&&KP.fields[1]){const e=R.e,N=NM(),P1=N[e.a],P2=N[e.b];let ab=-Math.atan2(P2.y-P1.y,P2.x-P1.x)*180/Math.PI;if(ab<0)ab+=360;KP.fields[0].val=fmt(r1(L));KP.fields[1].val=fmt(Math.round(ab*10)/10);KP.fields[1].label='Angolo °'+(A.rel?' · '+fmt(av)+'° dal muro':'');try{renderKp()}catch(err){}}}
 function compFor(nid){if(!FULC||!(FULC.a||FULC.b)||editId==null||FULC.e!==editId||!KP||KP.mode!=='edit')return null;const e=edgeById(editId);if(!e)return null;
   const f=FULC.a?e.a:e.b,o=FULC.a?e.b:e.a;return nid===o?{f,o}:null}
 /* dopo aver tirato un pallino la bolla del muro rilegge misura e angolo (prima restavano quelli vecchi) */
@@ -4766,7 +4779,7 @@ function updBar(){try{$('xLine').classList.toggle('on',EL?(EL.tool==='poly'||EL.
 function setView(m){if(T)T.need=1;if(SZ.open&&$('sz')){SZ.open=false;SZ.id=null;SZ.prev=null;$('sz').style.display='none';document.body.classList.remove('sz-col')}
   if(EL)elStash('view');
   if(m==='plan'&&TOUR)endTour();
-  viewMode=m;$('plan').style.display=m==='3d'?'none':'block';$('v3').style.display=m==='plan'?'none':'block';
+  viewMode=m;$('plan').style.display=m==='3d'?'none':'block';$('v3').style.display=m==='plan'?'none':'block';splApply();
   updBar();save();requestAnimationFrame(()=>{render();resize3d()});
 }
 
@@ -4856,8 +4869,9 @@ function cvMove(ev){
     setCursor(sx,sy,act.touch,act.id,true);const n=NM()[act.id];
     {const F=compFor(act.id);if(F){if(!act.comp){const N0=NM();act.comp={f:F.f,L:Math.hypot(N0[act.id].x-N0[F.f].x,N0[act.id].y-N0[F.f].y),a0:Math.atan2(N0[act.id].y-N0[F.f].y,N0[act.id].x-N0[F.f].x)*180/Math.PI}}
       const N0=NM(),q=N0[act.comp.f];let an=Math.atan2(cursor.y-q.y,cursor.x-q.x)*180/Math.PI;an=compSnap(an);act.comp.an=an;
-      n.x=r1(q.x+Math.cos(an*Math.PI/180)*act.comp.L);n.y=r1(q.y+Math.sin(an*Math.PI/180)*act.comp.L);cursor=null;dirty3d=true;render();return}}
-    n.x=cursor.x;n.y=cursor.y;dirty3d=true;render();
+      n.x=r1(q.x+Math.cos(an*Math.PI/180)*act.comp.L);n.y=r1(q.y+Math.sin(an*Math.PI/180)*act.comp.L);cursor=null;ndLive(act);dirty3d=true;render();return}}
+    {const R=cursor.type==='node'?null:ndRef(act.id);if(R){const q=ndSnap(R,cursor);cursor.x=r1(q.x);cursor.y=r1(q.y)}}
+    n.x=cursor.x;n.y=cursor.y;ndLive(act);dirty3d=true;render();
   }
   else if(act.k==='crad'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;if(!act.started){pushUndo();act.started=true}
     const w=toW(sx,sy),O=act.O;let r=Math.max(1,Math.round(Math.hypot(w.x-O.x,w.y-O.y)*2)/2);act.r=r;const k=r/O.r,N=NM(),A=act.c.k==='a'?S.areas.find(x=>x.id===act.c.id):null;
@@ -5856,6 +5870,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.4.1','19/12',[['3D: nuovo pulsante ⛶ = 3D a tutto schermo, ritoccato torna a pianta + 3D (⤢ resta Inquadra, come nella riga in basso)','⛶'],['Pianta + 3D: la maniglia fra le due finestre si trascina per allargare l\'una o l\'altra (su e giù col tablet in verticale, destra e sinistra in orizzontale)','◫'],['Tirando il pallino di un muro vedi lunghezza e angolo accanto al pallino, e la bolla aperta si aggiorna mentre muovi. L\'angolo si misura dal muro attaccato all\'altro estremo (90° = a squadra, in blu); con Angolo 90°/45°/15° acceso scatta su quei valori rispetto a quel muro','⊾']]],
  ['1.4','19/12',[['Mentre disegni, in basso: Muro, Linea, Area con un tocco (spessore e tipo dell\'ultima volta); Altro apre la scheda completa (Traccia, Scavo, Muri e pavimento…). Le forme aperte, come una tettoia a 3 muri, restano possibili','✎'],['Cerchio più semplice: una sola misura, il diametro Ø. Pallino al centro = sposta, pallino sul bordo = allarga o stringe. Pilastro tondo con Ø e altezza nella stessa riga, cilindro liscio in 3D','cer']]],
  ['1.3','19/12',[['File › Importa pianta › DXF: le linee del DXF sul livello Calco, scelta per layer, unità lette dal file (mm, cm, m), poi Riconosci muri','dxf']]],
  ['1.2','18/12',[['Calcoli › Preventivo: PDF A4 per il cliente con le voci del computo e i prezzi, sconto, sicurezza e IVA dal Quadro economico, condizioni, firme e pianta','preventivo'],['Le voci senza prezzo vengono elencate prima di creare il PDF: dai il prezzo o escludile','preventivo']]],
@@ -8461,7 +8476,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4',S,CI:calImgsFor(S)},null,1);
+const pjTxt=()=>JSON.stringify({app:'Solution CAD',ver:'1.4.1',S,CI:calImgsFor(S)},null,1);
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -9067,6 +9082,18 @@ async function init3d(){
       const up=e=>{if(lk&&e.pointerId===lk.id)lk=null};ren.domElement.addEventListener('pointerup',up);ren.domElement.addEventListener('pointercancel',up)}
   }catch(err){$('msg3').textContent='3D non disponibile: serve la connessione internet al primo avvio.'}
 }
+/* v1.4.1: maniglia pianta/3D. last.splV / last.splH = parte della pianta (0,15-0,85) in verticale / orizzontale */
+const splPort=()=>matchMedia('(orientation:portrait)').matches;
+function b3maxUpd(){const b=$('b3max');if(b){b.classList.toggle('on',viewMode==='3d');b.title=viewMode==='3d'?'Torna a pianta + 3D':'3D a tutto schermo'}}
+setTimeout(()=>{const b=$('b3max');if(b)b.onclick=()=>{setView(viewMode==='3d'?'split':'3d')};b3maxUpd()},0);
+function splApply(){b3maxUpd();const sp=$('spl');if(!sp)return;const on=viewMode==='split'&&$('plan').style.display!=='none'&&$('v3').style.display!=='none';sp.style.display=on?'block':'none';
+  const f=splPort()?last.splV:last.splH;$('plan').style.flex=on&&f?`0 0 calc(${(f*100).toFixed(2)}% - 7px)`:'';$('v3').style.borderTop=on?'0':'';$('v3').style.borderLeft=on?'0':''}
+(()=>{const sp=$('spl');if(!sp)return;let drg=null,raf=0;
+  sp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();sp.setPointerCapture(e.pointerId);drg={id:e.pointerId};sp.classList.add('on')});
+  sp.addEventListener('pointermove',e=>{if(!drg)return;const r=$('main').getBoundingClientRect(),pt=splPort();let f=pt?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;f=Math.max(.15,Math.min(.85,f));if(pt)last.splV=f;else last.splH=f;splApply();if(!raf)raf=requestAnimationFrame(()=>{raf=0;render();resize3d()})});
+  const end=()=>{if(!drg)return;drg=null;sp.classList.remove('on');save();render();resize3d()};sp.addEventListener('pointerup',end);sp.addEventListener('pointercancel',end);
+  sp.addEventListener('dblclick',()=>{if(splPort())delete last.splV;else delete last.splH;save();splApply();render();resize3d()});
+  addEventListener('resize',()=>{splApply()});setTimeout(splApply,0)})();
 function resize3d(){if(!T)return;T.need=1;const r=$('v3').getBoundingClientRect();if(r.width<2)return;T.ren.setSize(r.width,r.height);T.cam.aspect=r.width/r.height;T.cam.updateProjectionMatrix();try{T.ren.render(T.scene,T.cam);T.need=0}catch(_){}}
 function build3dFloor(){
   if(!T||!dirty3d)return;dirty3d=false;lum3d();

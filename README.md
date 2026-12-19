@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.4.1 (19/12/2026): lunghezza e angolo accanto al pallino del muro mentre lo tiri (angolo dal muro attaccato, scatto 90°/45°/15° con Angolo acceso), bolla aggiornata in tempo reale; maniglia tra pianta e 3D; ⛶ 3D a tutto schermo.
 - v1.4 (19/12/2026): cerchio con una sola misura (Ø), pallino al centro per spostarlo e sul bordo per allargarlo, pilastro tondo con Ø e altezza insieme; mentre disegni Muro, Linea, Area e Altro nella riga in basso.
 - v1.3 (19/12/2026): File › Importa pianta › DXF, linee sul Calco scelte per layer, unità lette dal file, poi Riconosci muri (porte e finestre dai loro layer).
 - v1.2 (18/12/2026): Calcoli › Preventivo, PDF A4 per il cliente dalle voci del computo con i prezzi (sconto, sicurezza e IVA dal Quadro economico, condizioni, firme, pianta); le voci senza prezzo vengono elencate prima.
