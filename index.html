@@ -705,7 +705,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 #panel .arMtR{display:flex;align-items:center;gap:10px;width:100%;justify-content:flex-start;min-height:40px;text-align:left}
 #panel .arMtR i{width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.25);flex:none}
 #panel .arMtR span{flex:1}#panel .arMtR b{font-weight:400;opacity:.6}
-#panel .arMtE{display:flex;flex-direction:column;gap:8px;padding:4px 0 6px}
+#panel .arMtE{display:flex;flex-direction:column;gap:6px;padding:2px 0 6px}#panel .arMtE .lbl{margin:2px 0 0}
 #panel .arPal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 #panel .arPal .b{height:34px;min-width:0;padding:0;border-radius:6px;border:1px solid rgba(0,0,0,.2)}
 #panel .arPal .b.on{outline:3px solid #2b6fd6;outline-offset:1px}
@@ -719,7 +719,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.6</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.7</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -4344,13 +4344,10 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
    <div class="row" style="gap:8px">${nf('arW','Larghezza cm',fmt(f.W))}${nf('arD','Profondità cm',fmt(f.D))}</div>
    <div class="row" style="gap:8px">${nf('arH','Altezza cm',fmt(f.H))}${nf('arZ','Da terra cm',fmt(+f.z||0))}</div>
    <span class="lbl">Rotazione</span><div class="row" style="gap:6px;align-items:center"><button class="b" id="arRl" title="Ruota di 90° in senso antiorario">⟲ 90°</button><input class="num" id="arA" inputmode="decimal" value="${fmt(arDegOf(f))}" style="width:80px;flex:none"><span>°</span><button class="b" id="arRr" title="Ruota di 90° in senso orario">⟳ 90°</button></div>
-   ${(()=>{const GR=arGroups(f);if(!GR.length)return'';const cnt={};let h='<span class="lbl">Materiali</span><div class="arMt">';
-     for(const g of GR){const o=(f.mt||{})[g.k]||{},c=o.c||g.c,m=o.m!=null?o.m:g.m,n=amNm(m);cnt[n]=(cnt[n]||0)+1;const lab=n+(GR.filter(x=>amNm(((f.mt||{})[x.k]||{}).m!=null?f.mt[x.k].m:x.m)===n).length>1?' '+cnt[n]:'');
-       h+=`<button class="b arMtR ${P.arg===g.k?'on':''}" data-amg="${esc(g.k)}"><i style="background:${c}"></i><span>${lab}</span><b>${P.arg===g.k?'▴':'▾'}</b></button>`;
-       if(P.arg===g.k){h+=`<div class="arMtE"><div class="seg wrap">${AMK.map(([k,v])=>`<button class="b ${m===k?'on':''}" data-amm="${k}">${v}</button>`).join('')}</div><div class="arPal">${AMCOL.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" style="background:${x}" title="${x}"></button>`).join('')}<label class="b" title="Altro colore">＋<input type="color" id="amCol" value="${c}"></label></div></div>`}}
-     const KS=new Set(GR.map(g=>g.k)),MY=arMy().map((m,i)=>({m,i})).filter(x=>x.m.mt&&Object.keys(x.m.mt).some(k=>KS.has(k)));
-     if(MY.length)h+=`<span class="lbl" style="margin-top:4px">Come ★ Miei</span>`+MY.slice(0,6).map(x=>`<button class="b arMtR" data-amy="${x.i}"><span class="arsw">${arMtCols({t:x.m.t,W:x.m.W,D:x.m.D,H:x.m.H,mt:x.m.mt}).slice(0,3).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${esc(x.m.nm)}</span></button>`).join('');
-     const n=arSim(f).length;return h+'</div>'+(n?`<button class="b" id="arMtAll" style="width:100%">⧉ Uguale per gli arredi simili (${n})</button>`:'')+(f.mt&&Object.keys(f.mt).length?'<button class="b" id="arMt0" style="width:100%">↺ Materiali e colori di base</button>':'')})()}
+   ${(()=>{const GR=arGroups(f);if(!GR.length)return'';
+     const ed=g=>{const o=(f.mt||{})[g.k]||{},c=o.c||g.c,m=o.m!=null?o.m:g.m,K=esc(g.k);return`<div class="arMtE"><span class="lbl">Materiale</span><div class="seg wrap">${AMK.map(([k,v])=>`<button class="b ${m===k?'on':''}" data-amm="${k}" data-k="${K}">${v}</button>`).join('')}</div><span class="lbl">Colore</span><div class="arPal">${AMCOL.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" data-k="${K}" style="background:${x}" title="${x}"></button>`).join('')}<label class="b" title="Altro colore">＋<input type="color" class="amCol" data-k="${K}" value="${c}"></label></div></div>`};
+     let h=ed(GR[0]);
+     const n=arSim(f).length;return '<div class="arMt">'+h+'</div>'+(n?`<button class="b" id="arMtAll" style="width:100%">⧉ Uguale anche per gli altri ${n} arredi simili</button>`:'')+(f.mt&&Object.keys(f.mt).length?'<button class="b" id="arMt0" style="width:100%">↺ Materiale e colore di base</button>':'')})()}
    ${L.san?'<div class="hint" style="font-size:12px">Sanitario: va nel computo come fornitura e posa.</div>':''}
    <button class="b" id="arMy" style="width:100%">★ Salva nei miei</button>
    <button class="b" id="arFo" style="width:100%">⊞ ${FO?'Smonta in pezzi':'Modifica nel foglio'}</button>
@@ -4360,13 +4357,13 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
   const nv=(id,fn,min)=>{const i=$(id);i.onchange=()=>{const v=num(i.value);if(isNaN(v)||v<min){renderAr();return}pushUndo();fn(v);re()}};
   nv('arW',v=>arResize(f,v,f.D),1);nv('arD',v=>arResize(f,f.W,v),1);nv('arH',v=>f.H=v,0);nv('arZ',v=>{if(v)f.z=v;else delete f.z},0);nv('arA',v=>{f.a=-v*Math.PI/180;arRot(f,0)},-1e9);
   $('arNm').onchange=()=>{const v=$('arNm').value.trim();pushUndo();if(!v||v===L.n)delete f.nm;else f.nm=v;re()};
-  document.querySelectorAll('#panel [data-amg]').forEach(b=>b.onclick=()=>{P.arg=P.arg===b.dataset.amg?null:b.dataset.amg;renderAr()});
-  const amSet=(k,o)=>{pushUndo();const g=arGroups(f).find(x=>x.k===k);if(!g)return;if(!f.mt)f.mt={};const cur=Object.assign({},f.mt[k]||{},o);if((cur.c==null||cur.c===g.c)&&(cur.m==null||cur.m===g.m))delete f.mt[k];else f.mt[k]=cur;if(!Object.keys(f.mt).length)delete f.mt;re()};
-  document.querySelectorAll('#panel [data-amm]').forEach(b=>b.onclick=()=>amSet(P.arg,{m:b.dataset.amm}));
-  document.querySelectorAll('#panel [data-amc]').forEach(b=>b.onclick=()=>amSet(P.arg,{c:b.dataset.amc}));
-  if($('amCol'))$('amCol').onchange=()=>amSet(P.arg,{c:$('amCol').value});
+  const amSet=(k,o)=>{pushUndo();const GA=arGroups(f),g0=GA.find(x=>x.k===k);if(!g0)return;if(!f.mt)f.mt={};
+    for(const g of GA){if(g!==g0&&g.m!==g0.m)continue;const cur=Object.assign({},f.mt[g.k]||{},o);if((cur.c==null||cur.c===g.c)&&(cur.m==null||cur.m===g.m))delete f.mt[g.k];else f.mt[g.k]=cur}
+    if(!Object.keys(f.mt).length)delete f.mt;re()};
+  document.querySelectorAll('#panel [data-amm]').forEach(b=>b.onclick=()=>amSet(b.dataset.k,{m:b.dataset.amm}));
+  document.querySelectorAll('#panel [data-amc]').forEach(b=>b.onclick=()=>amSet(b.dataset.k,{c:b.dataset.amc}));
+  document.querySelectorAll('#panel .amCol').forEach(x=>x.onchange=()=>amSet(x.dataset.k,{c:x.value}));
   if($('arMt0'))$('arMt0').onclick=()=>{pushUndo();delete f.mt;P.arg=null;re()};
-  document.querySelectorAll('#panel [data-amy]').forEach(b=>b.onclick=()=>{const m=arMy()[+b.dataset.amy];if(!m||!m.mt)return;pushUndo();for(const g of arGroups(f)){const o=m.mt[g.k];if(o){if(!f.mt)f.mt={};f.mt[g.k]=JSON.parse(JSON.stringify(o))}else if(f.mt)delete f.mt[g.k]}if(f.mt&&!Object.keys(f.mt).length)delete f.mt;P.arg=null;re();flash('Materiali di «'+m.nm+'»')});
   if($('arMtAll'))$('arMtAll').onclick=()=>{pushUndo();const L2=arSim(f),G0=arGroups(f).map(g=>g.k),mt=f.mt||{};if(!S.arMtD)S.arMtD={};
     for(const k of G0){if(mt[k])S.arMtD[k]=JSON.parse(JSON.stringify(mt[k]));else delete S.arMtD[k]}if(!Object.keys(S.arMtD).length)delete S.arMtD;
     for(const o of L2){const ks=new Set(arGroups(o).map(g=>g.k));for(const k of G0){if(!ks.has(k))continue;if(mt[k]){if(!o.mt)o.mt={};o.mt[k]=JSON.parse(JSON.stringify(mt[k]))}else if(o.mt)delete o.mt[k]}if(o.mt&&!Object.keys(o.mt).length)delete o.mt}
@@ -4418,7 +4415,7 @@ function arMerged(THREE,P,key){let r=ARMG.get(key);if(r)return r;const B2=new Ma
     b.list.forEach(gg=>{Pp.set(gg.attributes.position.array,o*3);if(gg.attributes.normal)N.set(gg.attributes.normal.array,o*3);o+=gg.attributes.position.count;gg.dispose()});
     r.push({pos:Pp,nor:N,mat:b.mat,cast:b.cast,ro:b.ro})});ARMG.set(key,r);if(ARMG.size>300)ARMG.delete(ARMG.keys().next().value);return r}
 function ar3d(THREE,group,EDG3,mEdge){const P_=P;const selM=new THREE.MeshStandardMaterial({color:0xf4a261,roughness:.6});selM.userData.tmp=1;
-  for(const f of S.furn||[]){if(!lyV('f',f))continue;const P=arParts(f),on=selAr===f.id&&!(P_&&P_.mode==='ar'&&P_.arg),gr=new THREE.Group();gr.position.set(f.x/100,(+f.z||0)/100,f.y/100);gr.rotation.y=-(f.a||0);
+  for(const f of S.furn||[]){if(!lyV('f',f))continue;const P=arParts(f),on=selAr===f.id&&!(P_&&P_.mode==='ar'),gr=new THREE.Group();gr.position.set(f.x/100,(+f.z||0)/100,f.y/100);gr.rotation.y=-(f.a||0);
     const inner=new THREE.Group();inner.scale.set(f.W/(P.w*100),f.H/(P.h*100),f.D/(P.d*100));gr.add(inner);
     for(const q of arMerged(THREE,P,f.t+'|'+(P.key||''))){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(q.pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(q.nor,3));
       const m=new THREE.Mesh(geo,on&&q.mat.opacity===1?selM:q.mat);m.castShadow=q.cast;m.receiveShadow=q.cast;if(q.ro)m.renderOrder=q.ro;inner.add(m)}
@@ -7282,6 +7279,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.7','20/12',[['Proprietà dell\'arredo: Materiale e Colore sono subito lì, basta toccare. Il colore vale per tutto il mobile, ante comprese','Colore']]],
  ['1.13.6','20/12',[['Proprietà dell\'arredo › Materiali › «Come ★ Miei»: un tocco e l\'arredo prende materiali e colori di uno salvato nei miei. In ★ Miei l\'icona mostra i colori e il nome dice il colore principale','Miei']]],
  ['1.13.5','20/12',[['Proprietà dell\'arredo › Materiali › «Uguale per tutti gli arredi simili»: materiali e colori passano a tutti gli arredi del disegno con le stesse parti (per esempio pensili e basi della cucina) e a quelli che inserirai dopo','simili']]],
  ['1.13.4','20/12',[['Copia: dopo Modifica › Copia, trascinando il pallino verde si crea la copia e l\'originale resta al suo posto (arredi, scale, testi, punti luce, aree)','Copia']]],
@@ -9997,7 +9995,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.6',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.7',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}

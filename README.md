@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.13.7** · Proprietà dell'arredo più semplici: Materiale e Colore subito visibili, il colore vale per tutto il mobile.
 - v1.13.6: materiali degli arredi uguali per tutti gli arredi simili (anche i prossimi), «Come ★ Miei», colori nelle icone dei Miei.
 - v1.13.4: Copia, l'originale resta disegnato al suo posto mentre trascini la copia.
 - v1.13.3: Proprietà dell'arredo › Materiali: materiale e colore di ogni parte, per singolo arredo.
