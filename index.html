@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js","three-bvh-csg":"https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.17/build/index.module.js"}}
 </script>
 <style>
 :root{--ink:#1d232b;--acc:#0b6bcb;--bd:#d5d9e0;--mut:#5d6773;--surf:#fff;--bg:#eef1f4;--plan:#f8f9fb;--v3:#dfe6ee;--soft:#eef5fd}
@@ -683,7 +683,7 @@ body.fo #v3 .foL3{top:auto;bottom:6px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.9</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1003,7 +1003,7 @@ function relinkAreas(){if(draw||(P&&P.mode==='new'))return;if(!S.aid)S.aid=1;
 function lySep(){if(!S||!S.edges||!S.lay)return 0;const inc={};for(const e of S.edges){(inc[e.a]=inc[e.a]||[]).push(e);if(e.b!==e.a)(inc[e.b]=inc[e.b]||[]).push(e)}
   const N=NM();let n=0;for(const id in inc){const es=inc[id];let lk=0,ok=0;for(const e of es){if(lyE('e',e))ok++;else if(e.imp)lk++}if(!lk||!ok||!N[id])continue;
     const k=addNode(N[id].x,N[id].y);for(const e of es)if(!e.imp||lyE('e',e)){if(String(e.a)===id)e.a=k;if(String(e.b)===id)e.b=k}n++}return n}
-function changed(){if(FO&&FO.fxIds)try{fxSync(1)}catch(e){console.error(e)}try{holePass(S,!!FO)}catch(e){console.error(e)}try{lySep()}catch(err){}flInit();try{relinkAreas()}catch(e){}flBtn();if(SZ.open)setTimeout(szRender,0);if(PRM&&P&&P.mode==='print'&&!SHV.drag)setTimeout(()=>{if(PRM){shRender();renderPrint()}},0);if(!S.areas)S.areas=[];if(selSt!=null&&!(S.stairs||[]).some(x=>x.id===selSt))selSt=null;fixOps();fixWA();if(!S.aid)S.aid=1;for(const id of [...sel])if(!edgeById(id))sel.delete(id);for(const id of [...selA])if(!S.areas.find(a=>a.id===id))selA.delete(id);dirty3d=true;save();render();updBar();if(EL)renderElev()}
+function changed(){if(FO&&FO.fxIds)try{fxSync(1)}catch(e){console.error(e)}try{holePass(S,!!FO)}catch(e){console.error(e)}if(FO)try{foHxPass()}catch(e){console.error(e)}try{lySep()}catch(err){}flInit();try{relinkAreas()}catch(e){}flBtn();if(SZ.open)setTimeout(szRender,0);if(PRM&&P&&P.mode==='print'&&!SHV.drag)setTimeout(()=>{if(PRM){shRender();renderPrint()}},0);if(!S.areas)S.areas=[];if(selSt!=null&&!(S.stairs||[]).some(x=>x.id===selSt))selSt=null;fixOps();fixWA();if(!S.aid)S.aid=1;for(const id of [...sel])if(!edgeById(id))sel.delete(id);for(const id of [...selA])if(!S.areas.find(a=>a.id===id))selA.delete(id);dirty3d=true;save();render();updBar();if(EL)renderElev()}
 
 /* v0.10.9.3 · stacca un estremo dagli altri muri: nodo nuovo nello stesso punto (keep = muri che restano insieme) */
 function detachEnd(e,end,keep){const nid=e[end],oth=S.edges.filter(x=>x!==e&&!(keep&&keep.has(x.id))&&(x.a===nid||x.b===nid));if(!oth.length)return false;const n=NM()[nid],nn=addNode(n.x,n.y);
@@ -5990,6 +5990,38 @@ function sel3dOn(){return !FO&&last.sel3d!==false}
 function sel3dBtn(){const b=$('b3sel');if(b)b.classList.toggle('on',sel3dOn())}
 function sel3dKey(){return[...sel].join(',')+'|'+[...selA].join(',')+'|'+selOp+'|'+(T&&T.flY||0)+'|'+(dirty3d?1:0)+'|'+S.edges.length+'|'+(S.areas||[]).length+'|'+(FO?FO.act:'')}
 const FOMX={F:[1,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,1],S:[0,-1,0,0,0,0,-1,0,1,0,0,0,0,0,0,1]};
+/* ===== v1.13 · SOTTRAZIONE VERA DEI SOLIDI (Silvio 20/12): un foro disegnato in un'altra vista, il Cavo di traverso e i fori nel pezzo ruotato
+   si tolgono dal pezzo con la sottrazione dei solidi (three-bvh-csg): lati lisci in qualunque direzione. Senza la libreria (fuori linea) resta il taglio a fette. ===== */
+let SCCSG=null,FOCSGM=null,FOCSGK='T';
+function csgLoad(){if(SCCSG||csgLoad.p)return;csgLoad.p=import('three-bvh-csg').then(m=>{SCCSG=m;dirty3d=true;try{if(FO)render()}catch(_){}}).catch(e=>{console.warn('CSG non disponibile',e);setTimeout(()=>{csgLoad.p=null},60000)})}
+const foOv=(a,b,t)=>a.x0<b.x1-t&&a.x1>b.x0+t&&a.y0<b.y1-t&&a.y1>b.y0+t&&a.z0<b.z1-t&&a.z1>b.z0+t;
+/* pezzo → fori da sottrarre con i solidi: chiave «foglio:id» */
+function foCsgPlan(){const M=new Map();if(!FO)return M;const HI=foHoleItems().filter(h=>h.cv!==2),PI=foAll().filter(it=>it.k==='a'&&it.o.type==='sol');
+  for(const it of PI){const L=HI.filter(h=>h.cv===1?h.o===it.o:foOv(h,it,0.05));if(!L.some(h=>h.cv===1||h.K!==it.K||it.rv))continue;M.set(it.K+':'+it.o.id,{it,L})}return M}
+function foMx(TH,K){const m=new TH.Matrix4();if(K!=='T')m.set(...FOMX[K]);return m}
+/* geometria del pezzo a (foglio K, coordinate three del foglio) meno i suoi fori */
+function foCsgGeo(TH,K,a,RM,PL){if(!SCCSG)throw new Error('csg');const{Brush,Evaluator,SUBTRACTION}=SCCSG,ev=new Evaluator();ev.attributes=['position','normal'];ev.useGroups=false;
+  const prep=g=>{if(g.attributes.uv)g.deleteAttribute('uv');g.clearGroups();if(!g.attributes.normal)g.computeVertexNormals();return g};
+  let bases=[];if(a.rv){bases=[rvGeo(TH,a)]}else{const r=aRange(a),dep=Math.max(r[1]-r[0],0.5)/100;
+    for(const pl of areaMP(a,RM)){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new TH.Vector2(x/100,-y/100));const sh=new TH.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new TH.Path(rg(R0)));
+      const g=new TH.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,r[0]/100,0);bases.push(g)}}
+  const inv=foMx(TH,K).invert(),it=PL.it,HB=[];
+  for(const h of PL.L){if((h.pts||[]).length<3)continue;const pb=foBoxV(h.K,it);let e0=h.e0,e1=h.e1;if(e1>=pb.e1-0.05)e1=Math.max(e1,pb.e1)+1;if(e0<=pb.e0+0.05)e0=Math.min(e0,pb.e0)-1;if(!(e1-e0>0.05))continue;
+    const g=new TH.ExtrudeGeometry(new TH.Shape(h.pts.map(v=>new TH.Vector2(v.x/100,-v.y/100))),{depth:(e1-e0)/100,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,e0/100,0);
+    g.applyMatrix4(inv.clone().multiply(foMx(TH,h.K)));HB.push(new Brush(prep(g)))}
+  for(const b of HB)b.updateMatrixWorld();
+  const out=[];for(const g of bases){let r=new Brush(prep(g));r.updateMatrixWorld();for(const b of HB){r=ev.evaluate(r,b,SUBTRACTION)}const G=r.geometry;G.computeVertexNormals();out.push(G)}
+  for(const b of HB)b.geometry.dispose();return out}
+/* il foro disegnato in un'altra vista resta attaccato al pezzo che buca: se il pezzo si sposta, il foro lo segue (h.hx = {k pezzo, b suo ingombro}) */
+function foHBox(K,h){let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of h.pts){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}let e0=+h.z||0,e1=e0+(+h.h||0);if(h.type!=='sol'){try{[e0,e1]=holeRange(h)}catch(_){}}return foBoxW(K,{p0,p1,q0,q1,e0,e1})}
+function foHxPass(){if(!FO||FO.hxb)return;FO.hxb=1;let ch=0;try{const PI=foAll().filter(it=>it.k==='a'&&it.o.type==='sol'),BK=new Map(PI.map(it=>[it.K+':'+it.o.id,it])),bx=it=>[it.x0,it.y0,it.z0,it.x1,it.y1,it.z1];
+  for(const K of FOK){const sh=foSh(K);for(const h of sh.areas||[]){if(!isHole(h)||h.fx||(h.pts||[]).length<3)continue;if(h.hs){delete h.hx;continue}
+    if(h.hx){const it=BK.get(h.hx.k);if(!it){delete h.hx}else{const B=bx(it),O=h.hx.b||B,same=[0,1,2].every(i=>Math.abs((B[i+3]-B[i])-(O[i+3]-O[i]))<0.05),d=[B[0]-O[0],B[1]-O[1],B[2]-O[2]];
+        if(same&&Math.hypot(...d)>0.01){const v=foV(K,d[0],d[1],d[2]);h.pts=h.pts.map(q=>({x:r1(q.x+v.p),y:r1(q.y+v.q)}));h.z=r1((+h.z||0)+v.e);ch=1}
+        h.hx.b=B;if(!foOv(foHBox(K,h),it,0.05))delete h.hx}}
+    if(!h.hx){const hb=foHBox(K,h);let best=null,bv=1e30;for(const it of PI){if(it.K===K||!foOv(hb,it,0.05))continue;const v=(it.x1-it.x0)*(it.y1-it.y0)*(it.z1-it.z0);if(v<bv){bv=v;best=it}}
+      if(best)h.hx={k:best.K+':'+best.o.id,b:bx(best)}}}}
+  if(ch){dirty3d=true;if(FO.fxIds)fxRefresh()}}finally{FO.hxb=0}}
 function foSel3d(){const {THREE}=T;for(const a of S.areas||[]){if(!selA.has(a.id))continue;let K=FO.act,o=a;if(a.fx){K=a.fx.K;o=(foSh(K).areas||[]).find(x=>x.id===a.fx.id);if(!o)continue}
   let geo;if(o.rv&&o.type==='sol'){try{geo=rvGeo(THREE,o)}catch(_){continue}}else{const P=o.pts||[];if(P.length<3)continue;const r=aRange(o),z1=Math.max(r[1],r[0]+2);
     geo=new THREE.ExtrudeGeometry(new THREE.Shape(P.map(q=>new THREE.Vector2(q.x/100,-q.y/100))),{depth:(z1-r[0])/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);geo.translate(0,r[0]/100,0)}
@@ -6200,12 +6232,13 @@ const foArm=a=>a.arm||({vet:'g',acc:'m',all:'m',mar:'c',pla:'st',imb:'f'})[a.mat
 function foSave(quiet){try{fxSync(1)}catch(e){console.error(e)}const L=foAll();if(!L.length){if(!quiet)flash('Il foglio è vuoto: disegna i pezzi dell\'arredo');return}
   if(!(T&&T.THREE)){if(!quiet)flash('Aspetta che il 3D sia pronto, poi salva di nuovo');return}
   const b=foBox(L),x0=b.x0,x1=b.x1,y0=b.y0,y1=b.y1,z0=b.z0,z1=b.z1,cx=(x0+x1)/2,cy=(y0+y1)/2,G=new Map(),hp=[],grp=(c,m)=>{const k=c+'|'+(m||'w');let a=G.get(k);if(!a)G.set(k,a={c,m:m||'w',a:[]});return a.a};
-  const TH3=T.THREE,MK=new Map();ARMC.forEach((v,k)=>MK.set(v,k.split('|')));
+  const TH3=T.THREE,MK=new Map(),CP=SCCSG?foCsgPlan():null;ARMC.forEach((v,k)=>MK.set(v,k.split('|')));
   for(const K of FOK){const sh=foSh(K),A=(sh.areas||[]).filter(a=>!isHole(a)&&!a.fx&&(a.pts||[]).length>2),F=sh.furn||[];
     /* coordinate three del foglio (p, e, q in metri) → mondo, con l'arredo centrato e appoggiato a quota 0 */
     const put=(arr,X,Y,Z)=>{let wx=X,wy=Y,wz=Z;if(K==='F'){wy=-Z;wz=Y}else if(K==='S'){wx=-Y;wy=-Z;wz=X}arr.push(wx-cx/100,wy-z0/100,wz-cy/100)};
     const cur=S;S=sh;try{const RM=rooms();
-      for(const a of A){if(a.rv&&a.type==='sol'&&K!=='T'){const arr=grp(a.color||'#c8b89a',foArm(a));let geo=rvGeo(TH3,a);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1],p[i+2]);geo.dispose();continue}const r=aRange(a),arr=grp(a.color||'#c8b89a',foArm(a));let SL;if(a.type==='lib')SL=[{zb:+a.z||0,zt:(+a.z||0)+0.2,M:areaMP(a,RM)}];else SL=areaSlabs(a,RM,r[0],r[1])||[{zb:r[0],zt:r[1],M:areaMP(a,RM)}];
+      for(const a of A){{const PL=CP&&CP.get(K+':'+a.id);if(PL){try{const arr=grp(a.color||'#c8b89a',foArm(a));for(let geo of foCsgGeo(TH3,K,a,RM,PL)){if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1],p[i+2]);geo.dispose()}continue}catch(e){console.error(e)}}}
+      if(a.rv&&a.type==='sol'&&K!=='T'){const arr=grp(a.color||'#c8b89a',foArm(a));let geo=rvGeo(TH3,a);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1],p[i+2]);geo.dispose();continue}const r=aRange(a),arr=grp(a.color||'#c8b89a',foArm(a));let SL;if(a.type==='lib')SL=[{zb:+a.z||0,zt:(+a.z||0)+0.2,M:areaMP(a,RM)}];else SL=areaSlabs(a,RM,r[0],r[1])||[{zb:r[0],zt:r[1],M:areaMP(a,RM)}];
         for(const sl of SL)for(const shp of mpShapes(TH3,sl.M)){let geo=new TH3.ExtrudeGeometry(shp,{depth:Math.max(0.001,(sl.zt-sl.zb)/100),bevelEnabled:false});geo.rotateX(-Math.PI/2);if(geo.index)geo=geo.toNonIndexed();
           const p=geo.attributes.position.array,dy=sl.zb/100;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1]+dy,p[i+2]);geo.dispose()}}}finally{S=cur}
     for(const f of F){const P=arParts(f),su=f.W/(P.w*100),sv=f.H/(P.h*100),sw=f.D/(P.d*100),th=-(f.a||0),c=Math.cos(th),s=Math.sin(th),fz=(+f.z||0);
@@ -6237,8 +6270,9 @@ function foBuild3d(){if(!T)return;const root=T.root||(T.root=T.group);dirty3d=fa
   {const old=[];root.traverse(o=>{if(o!==root)old.push(o)});for(const o of [...root.children])root.remove(o);const md=new Set();for(const o of old){o.geometry&&o.geometry.dispose();if(o.material&&o.material.userData&&o.material.userData.tmp&&!md.has(o.material)){md.add(o.material);if(o.material._v)o.material._v.dispose();o.material.dispose()}}}
   const cur=S,sA=selA,sE=sel,sR=selAr;
   const SH={T:foSh('T'),F:foSh('F'),S:foSh('S')},XH={T:foXHoles('T'),F:foXHoles('F'),S:foXHoles('S')};
-  try{let id=8e8;for(const h of foCvItems()){if(h.cv!==1)continue;const hK=foBoxV(h.K,h),hw=foBoxW(h.K,Object.assign({},hK,{e0:hK.e0-1,e1:hK.e1+1}));for(const K of FOK){const r=foBoxV(K,hw);XH[K].push({id:id++,type:'sol',op:'-',layers:[],link:null,vpp:true,pts:[{x:r.p0,y:r.q0},{x:r.p1,y:r.q0},{x:r.p1,y:r.q1},{x:r.p0,y:r.q1}],z:r.e0,h:r.e1-r.e0,xh:1})}}}catch(e){console.error(e)}
-  try{for(const K of FOK){const sh=SH[K];if(!(sh.areas||[]).length&&!(sh.furn||[]).length&&!(sh.edges||[]).length)continue;const sub=new T.THREE.Group();root.add(sub);T.group=sub;S=sh;{const xh=XH[K];if(xh.length)S=Object.assign({},sh,{areas:[...(sh.areas||[]),...xh]})}
+  csgLoad();FOCSGM=null;if(SCCSG){try{FOCSGM=foCsgPlan()}catch(e){console.error(e)}}if(FOCSGM){XH.T=[];XH.F=[];XH.S=[]}
+  if(!FOCSGM)try{let id=8e8;for(const h of foCvItems()){if(h.cv!==1)continue;const hK=foBoxV(h.K,h),hw=foBoxW(h.K,Object.assign({},hK,{e0:hK.e0-1,e1:hK.e1+1}));for(const K of FOK){const r=foBoxV(K,hw);XH[K].push({id:id++,type:'sol',op:'-',layers:[],link:null,vpp:true,pts:[{x:r.p0,y:r.q0},{x:r.p1,y:r.q0},{x:r.p1,y:r.q1},{x:r.p0,y:r.q1}],z:r.e0,h:r.e1-r.e0,xh:1})}}}catch(e){console.error(e)}
+  try{for(const K of FOK){const sh=SH[K];if(!(sh.areas||[]).length&&!(sh.furn||[]).length&&!(sh.edges||[]).length)continue;const sub=new T.THREE.Group();root.add(sub);T.group=sub;FOCSGK=K;S=sh;{const xh=XH[K];if(xh.length)S=Object.assign({},sh,{areas:[...(sh.areas||[]),...xh]})}
       if(K!==FO.act){selA=new Set();sel=new Set();selAr=null}else{selA=sA;sel=sE;selAr=sR}dirty3d=true;try{build3dFloor()}catch(e){console.error(e)}
       if(K!=='T'){sub.matrixAutoUpdate=false;sub.matrix.set(...(K==='F'?[1,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,1]:[0,-1,0,0,0,0,-1,0,1,0,0,0,0,0,0,1]));sub.matrixWorldNeedsUpdate=true;sub.updateMatrixWorld(true)}}}
   finally{S=cur;selA=sA;sel=sE;selAr=sR;T.group=root;dirty3d=false}
@@ -7167,6 +7201,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13','20/12',[['Foglio ortogonale: un pezzo disegnato in una vista e sottratto da un pezzo di un\'altra vista ora fa un foro liscio e preciso, anche con i lati obliqui o tondi. Lo stesso vale per il Cavo dato da un\'altra vista e per i fori nel pezzo ruotato','foro'],['Il foro disegnato in un\'altra vista resta attaccato al pezzo che buca: se sposti il pezzo, il foro lo segue','segue']]],
  ['1.12.9','20/12',[['Foglio ortogonale: il pezzo selezionato è arancione in tutte e tre le viste','arancione'],['Foglio ortogonale: Cavo, parete si può dare al pezzo da qualunque vista. Il foro passa da parte a parte nella direzione della vista in cui lo scrivi e lascia tutto intorno la parete indicata. Il cavo si vede anche nelle altre viste, tratteggiato quando è nascosto','Cavo']]],
  ['1.12.8','20/12',[['Foglio ortogonale, vista dall\'alto: nelle Proprietà del pezzo ci sono Larghezza, Profondità e Altezza','Altezza']]],
  ['1.12.7','20/12',[['Trascinando da dentro un\'area o un pezzo lo sposti sempre; i pallini per deformarlo si prendono sul bordo o appena fuori. Vale in pianta, nel prospetto e nel Foglio ortogonale','−']]],
@@ -9868,7 +9903,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.9',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -10619,6 +10654,7 @@ function build3dFloor(){
     else if(a.type==='lib'&&+a.z)y0=(+a.z)/100+0.005;
     if(a.type==='sol'&&a.mat==='vet'){mat.transparent=true;mat.opacity=0.35;mat.depthWrite=false}
     const RND=(a.fig&&['cer','semi'].includes(a.fig.t))||!!roundInfo(P2);
+    if(FO&&FOCSGM&&a.type==='sol'){const PL=FOCSGM.get(FOCSGK+':'+a.id);if(PL){let ok=0;try{for(const geo of foCsgGeo(THREE,FOCSGK,a,RM,PL)){const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;group.add(m);if(EDG3)group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge));ok=1}}catch(e){console.error(e)}if(ok)continue}}
     if(a.rv&&a.type==='sol'&&FO){const geo=rvGeo(THREE,a),m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;group.add(m);if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);group.add(ed)}continue}
     const SLB=dep>0?areaSlabs(a,RM,y0*100,(y0+dep)*100):null,RUNS=SLB?SLB.map(q=>({shs:mpShapesG(THREE,q.M),dep:(q.zt-q.zb)/100,y:q.zb/100})):[{shs,dep,y:y0}];
     for(const RU of RUNS)for(const sh of RU.shs){const dep=RU.dep;let geo;if(dep>0){geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);if(RND)smoothRound(geo)}else{geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2)}

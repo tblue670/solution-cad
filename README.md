@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.13: Foglio ortogonale, sottrazione vera dei solidi (fori lisci da qualunque vista, anche nel pezzo ruotato e negli arredi salvati); il foro disegnato in un'altra vista segue il pezzo.
 - v1.12.9: Foglio ortogonale, pezzo selezionato arancione in tutte le viste; Cavo da qualunque vista (foro passante nella direzione della vista).
 - v1.12.8: Foglio ortogonale, vista dall'alto: Larghezza, Profondità e Altezza del pezzo.
 - v1.12.7 (20/12/2026): trascinando da dentro un'area o un pezzo lo sposti sempre; i pallini per deformarlo si prendono sul bordo (pianta, prospetto, Foglio ortogonale).
