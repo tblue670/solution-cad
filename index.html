@@ -678,13 +678,35 @@ body.fo .foL{display:block;position:absolute;left:8px;top:6px;font:600 10.5px sy
 body.fo #v3 .foL3{top:auto;bottom:6px}
 </style>
 <style>#foNew.arm{color:#c2410c;border-color:#c2410c}</style>
+<style>/* v1.13.2 · vista grande nel Foglio: una vista (o il 3D) grande, le altre piccole in fila in alto */
+body.fo.fobig #main{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:40px minmax(0,21fr) minmax(0,79fr)}
+body.fo.fobig #foHd{grid-column:1/4}
+body.fo.fobig #plan,body.fo.fobig .foQ,body.fo.fobig #v3{border:0!important;border-bottom:1px solid var(--bd)!important}
+body.fobig-v #plan{grid-column:1/4!important;grid-row:3!important}
+body.fobig-v #v3{grid-column:3;grid-row:2}
+body.fobig-v.foa-T #foQF,body.fobig-v.foa-S #foQF,body.fobig-v.foa-F #foQS{grid-column:1;grid-row:2;border-right:1px solid var(--bd)!important}
+body.fobig-v.foa-T #foQS,body.fobig-v.foa-S #foQT,body.fobig-v.foa-F #foQT{grid-column:2;grid-row:2;border-right:1px solid var(--bd)!important}
+body.fobig-v #v3 .tools,body.fobig-v #v3 #tourUI{display:none!important}
+body.fobig-v #v3{cursor:pointer}
+body.fobig-3 #v3{grid-column:1/4;grid-row:3}
+body.fobig-3 #foQF,body.fobig-3.foa-F #plan{grid-column:1!important;grid-row:2!important;border-right:1px solid var(--bd)!important}
+body.fobig-3 #foQS,body.fobig-3.foa-S #plan{grid-column:2!important;grid-row:2!important;border-right:1px solid var(--bd)!important}
+body.fobig-3 #foQT,body.fobig-3.foa-T #plan{grid-column:3!important;grid-row:2!important}
+body.fobig-3 #plan #fab,body.fobig-3 #plan #pfab,body.fobig-3 #plan #lstrip,body.fobig-3 #plan .foBg{display:none!important}
+body.fobig-3 #plan{cursor:pointer}
+body:not(.fo) .foBg{display:none!important}
+.foBg{position:absolute;top:4px;right:6px;z-index:3;width:30px;height:28px;padding:0;border:1px solid var(--bd);border-radius:6px;background:var(--surf);color:var(--ink);font-size:15px;line-height:1;opacity:.92;display:flex;align-items:center;justify-content:center}
+body.fobig-v #plan .foBg{color:#2b6fd6;border-color:#2b6fd6}
+body.fobig .foQ .foBg{width:26px;height:24px;font-size:13px;top:3px;right:4px}
+body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
+</style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </head>
 <body>
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -710,8 +732,8 @@ body.fo #v3 .foL3{top:auto;bottom:6px}
 <div id="lt"></div>
 <div id="main">
   <div id="foHd"><span class="foTi">Foglio ortogonale</span><input id="foNm" type="text" placeholder="Nome dell'arredo" autocomplete="off"><button class="b" id="foNew" title="Svuota il foglio per un arredo nuovo">Nuovo</button><button class="b on" id="foSv">Salva come arredo</button><button class="b" id="foX" title="Chiudi il foglio e torna al progetto">✕</button></div>
-  <div id="foQF" class="foQ"><canvas id="foCF"></canvas><span class="foL">DI FRONTE</span></div><div id="foQS" class="foQ"><canvas id="foCS"></canvas><span class="foL">DI FIANCO · DA SINISTRA</span></div><div id="foQT" class="foQ"><canvas id="foCT"></canvas><span class="foL">DALL'ALTO</span></div>
-  <div id="plan"><canvas id="cv"></canvas><span class="foL foLp" id="foLp">● DALL'ALTO</span><div id="pfab"><button id="pfKp" title="Misura dello spostamento">⌨</button></div><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div><div id="lstrip"></div></div>
+  <div id="foQF" class="foQ"><canvas id="foCF"></canvas><span class="foL">DI FRONTE</span><button class="foBg" data-fobg="F" title="Vista grande">⛶</button></div><div id="foQS" class="foQ"><canvas id="foCS"></canvas><span class="foL">DI FIANCO · DA SINISTRA</span><button class="foBg" data-fobg="S" title="Vista grande">⛶</button></div><div id="foQT" class="foQ"><canvas id="foCT"></canvas><span class="foL">DALL'ALTO</span><button class="foBg" data-fobg="T" title="Vista grande">⛶</button></div>
+  <div id="plan"><canvas id="cv"></canvas><span class="foL foLp" id="foLp">● DALL'ALTO</span><button class="foBg" id="foBgP" title="Vista grande">⛶</button><div id="pfab"><button id="pfKp" title="Misura dello spostamento">⌨</button></div><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div><div id="lstrip"></div></div>
   <div id="spl" title="Trascina per cambiare le dimensioni di pianta e 3D"><i></i><button id="splSw" title="Scambia di posto le due finestre">⇅</button></div>
   <div id="v3"><span class="foL foL3">3D</span><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3sel" title="Selezione nel 3D: tocca un oggetto per selezionarlo, anche in pianta">☝</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3max" title="3D a tutto schermo · ritocca per tornare a pianta + 3D">⛶</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
 </div>
@@ -6071,7 +6093,10 @@ const foPcs=()=>JSON.stringify(FOK.map(K=>{const s=foSh(K);return{a:(s.areas||[]
 const foHas=()=>FOK.some(K=>{const s=foSh(K);return(s.areas||[]).some(a=>!isHole(a)&&!a.fx)||(s.furn||[]).length>0||(s.edges||[]).length>0});
 const foDirty=()=>foHas()&&foPcs()!==foT().foSv;
 function foUndoPush(K){if(K===FO.act){pushUndo();return}const u=FO.un[K];u.undo.push(JSON.stringify(FO.sh[K]));if(u.undo.length>150)u.undo.shift();u.redo=[]}
-function foBody(){const b=document.body.classList;for(const K of FOK)b.toggle('foa-'+K,!!FO&&FO.act===K);const l=$('foLp');if(l&&FO)l.textContent='● '+FON[FO.act]}
+/* v1.13.2 · vista grande: FO.big = 'v' (la vista attiva) | '3d' | null (quattro riquadri), ricordata in last.foBig */
+function foBigSet(m){if(!FO)return;if(FO.big!=='3d')foSync();FO.big=m||null;last.foBig=FO.big;foBody();save();
+  requestAnimationFrame(()=>{if(!FO)return;dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{if(!FO)return;foVApply();render();try{resize3d();fo3dFit()}catch(_){}})})}
+function foBody(){const b=document.body.classList;if(FO&&FO.big===undefined)FO.big=last.foBig||null;b.toggle('fobig',!!FO&&!!FO.big);b.toggle('fobig-v',!!FO&&FO.big==='v');b.toggle('fobig-3',!!FO&&FO.big==='3d');{const p=$('foBgP');if(p){p.textContent=FO&&FO.big==='v'?'▦':'⛶';p.title=FO&&FO.big==='v'?'Torna ai quattro riquadri':'Vista grande'}}for(const K of FOK)b.toggle('foa-'+K,!!FO&&FO.act===K);const l=$('foLp');if(l&&FO)l.textContent='● '+FON[FO.act]}
 function foEnter(src){
   closeDD();if(EL)closeElev();if(CMD)endCmd(true);if(draw)finishChain(false);if(KP)kpClose();if(P)closePanel(true);if(ARLIB)closeLib();deselAll();
   if(!FO){const H=S,T0=foFix(H.foS),F0=foFix(T0.foF),S0=foFix(T0.foSd);delete T0.foF;delete T0.foSd;delete H.foS;
@@ -6089,7 +6114,7 @@ function foEnter(src){
   requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{foFit();render();resize3d();fo3dFit()})})}
 function foExit(){if(!FO)return;if(EL)closeElev();if(CMD)endCmd(true);if(draw)finishChain(false);if(KP)kpClose();if(P)closePanel(true);if(ARLIB)closeLib();deselAll();fxLeave();
   foT().foNm=($('foNm').value||'').trim();const keep=foHas()||foT().foSv,pk=foPack(),H=FO.home;if(keep)H.foS=pk;S=H;undo=FO.undo;redo=FO.redo;Object.assign(V,FO.V);viewMode=FO.vm;
-  const cam=FO.cam;FO=null;document.body.classList.remove('fo','foa-T','foa-F','foa-S');dirty3d=true;flBtn();setView(viewMode);
+  const cam=FO.cam;FO=null;document.body.classList.remove('fo','foa-T','foa-F','foa-S','fobig','fobig-v','fobig-3');dirty3d=true;flBtn();setView(viewMode);
   if(cam&&T){T.cam.position.copy(cam.p);T.ctl.target.copy(cam.t);T.ctl.update()}changed();requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));render();resize3d()})}
 /* ---- un tocco su un riquadro: diventa il foglio su cui lavori (il comando di disegno in corso continua lì) ---- */
 function foAct(K,quiet){if(!FO||FO.act===K)return;
@@ -6102,9 +6127,9 @@ function foAct(K,quiet){if(!FO||FO.act===K)return;
   if(!quiet&&ft)startFig(ft);else if(!quiet&&ln)setTool('line');
   requestAnimationFrame(()=>{if(!FO)return;foVApply();render()})}
 /* ---- inquadratura comune: stessa scala, centro (x, y, z) condiviso. Di fronte sta sopra dall'alto (stesse x), di fianco accanto (stesse quote) ---- */
-function foSync(){if(!FO||FO.lock)return;const r=$('plan').getBoundingClientRect();if(r.width<2||!V.sc)return;const c=FO.c,sc=V.sc,K=FO.act,p=(r.width/2-V.ox)/sc,q=(r.height/2-V.oy)/sc;c.sc=sc;
+function foSync(){if(!FO||FO.lock||FO.big==='3d')return;const r=$('plan').getBoundingClientRect();if(r.width<2||!V.sc)return;const c=FO.c,sc=V.sc,K=FO.act,p=(r.width/2-V.ox)/sc,q=(r.height/2-V.oy)/sc;c.sc=sc;
   if(K==='T'){c.x=p;c.y=q}else if(K==='F'){c.x=p;c.z=-q}else{c.y=p;c.z=-q}}
-function foVOf(K,w,h){const c=FO.c,sc=c.sc,P=K==='S'?c.y:c.x,Q=K==='T'?c.y:-c.z;return{sc,ox:w/2-P*sc,oy:h/2-Q*sc}}
+function foVOf(K,w,h){if(FO.big&&(K!==FO.act||FO.big==='3d')){const b=foBox();if(b){const r=foBoxV(K,b),pw=Math.max(r.p1-r.p0,20),ph=Math.max(r.q1-r.q0,20),s2=Math.min(FO.c.sc,0.8*w/pw,0.8*h/ph);return{sc:s2,ox:w/2-(r.p0+r.p1)/2*s2,oy:h/2-(r.q0+r.q1)/2*s2}}}const c=FO.c,sc=c.sc,P=K==='S'?c.y:c.x,Q=K==='T'?c.y:-c.z;return{sc,ox:w/2-P*sc,oy:h/2-Q*sc}}
 function foVApply(){const r=$('plan').getBoundingClientRect();if(r.width<2)return;Object.assign(V,foVOf(FO.act,r.width,r.height))}
 /* ---- pezzi di un foglio: forma nel suo foglio (p, q), quote e, ingombro nel mondo ---- */
 function foBoxW(K,o){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(const p of[o.p0,o.p1])for(const q of[o.q0,o.q1])for(const e of[o.e0,o.e1]){const w=foW(K,p,q,e);
@@ -6284,7 +6309,14 @@ function foFit(){if(!FO)return;const b=foBox()||{x0:-50,x1:50,y0:-30,y1:30,z0:0,
   FO.c={sc,x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2,z:(b.z0+b.z1)/2};FO.pw=r.width;FO.ph=r.height;foVApply();render()}
 function fo3dFit(){if(!FO||!T)return;const b=foBox()||{x0:-50,x1:50,y0:-30,y1:30,z0:0,z1:90},cx=(b.x0+b.x1)/200,cy=(b.y0+b.y1)/200,cz=(b.z0+b.z1)/200,R=Math.max(0.5,(b.x1-b.x0)/100,(b.y1-b.y0)/100,(b.z1-b.z0)/100)*1.25;
   T.auto=false;T.ctl.target.set(cx,cz,cy);T.cam.position.set(cx+R*0.95,cz+R*0.8,cy+R*1.45);T.ctl.update();T.need=1}
-function foInit(){for(const K of FOK){const c=$('foC'+K);if(!c)continue;c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('pointerdown',e=>{e.preventDefault();foAct(K)})}
+function foInit(){for(const K of FOK){const c=$('foC'+K);if(!c)continue;c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('pointerdown',e=>{e.preventDefault();foAct(K);if(FO&&FO.big==='3d')foBigSet('v')})}
+  document.querySelectorAll('.foBg[data-fobg]').forEach(bt=>{bt.addEventListener('pointerdown',e=>{e.stopPropagation()});bt.onclick=e=>{e.stopPropagation();if(!FO)return;foAct(bt.dataset.fobg);foBigSet('v')}});
+  {const bp=$('foBgP');bp.addEventListener('pointerdown',e=>e.stopPropagation(),true);bp.onclick=e=>{e.stopPropagation();if(FO)foBigSet(FO.big==='v'?null:'v')}}
+  /* tocco sulla vista piccola: diventa grande (il 3D piccolo e la vista attiva piccola non si usano finché sono piccoli) */
+  const swallow=(el,ok,go)=>{let d=null;el.addEventListener('pointerdown',e=>{if(!ok())return;e.stopPropagation();e.preventDefault();d={x:e.clientX,y:e.clientY}},true);
+    for(const t of['pointermove','touchstart','touchmove','wheel'])el.addEventListener(t,e=>{if(ok()){e.stopPropagation()}},{capture:true,passive:true});
+    el.addEventListener('pointerup',e=>{if(!ok()||!d)return;e.stopPropagation();d=null;go()},true)};
+  swallow($('v3'),()=>FO&&FO.big==='v',()=>foBigSet('3d'));swallow($('plan'),()=>FO&&FO.big==='3d',()=>foBigSet('v'));
   $('vFo').onclick=()=>{closeDD();if(FO)return;foEnter()};$('foX').onclick=()=>foExit();$('foSv').onclick=()=>foSave();
   $('foNm').onchange=()=>{foT().foNm=$('foNm').value.trim();save()};
   $('foNew').onclick=()=>{if(!foHas()){flash('Il foglio è già vuoto');return}const B=$('foNew');if(Date.now()-(FO.newArm||0)>4000){FO.newArm=Date.now();B.textContent='Tocca ancora: svuoto';B.classList.add('arm');setTimeout(()=>{B.textContent='Nuovo';B.classList.remove('arm')},4000);return}FO.newArm=0;B.textContent='Nuovo';B.classList.remove('arm');bkPut('prima di svuotare il foglio');let bz=0;if(foDirty()){try{foSave(true);bz=1}catch(e){console.error(e)}}
@@ -7202,6 +7234,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.2','20/12',[['Foglio ortogonale, vista grande: il tasto ⛶ in alto a destra di ogni riquadro ingrandisce quella vista e mette le altre piccole in fila in alto. Tocca una vista piccola per farla diventare grande; ▦ torna ai quattro riquadri. Il ⛶ del 3D ingrandisce il 3D','⛶']]],
  ['1.13.1','20/12',[['Nuovo nel Foglio ortogonale chiede un secondo tocco prima di svuotare le tre viste, e prima fa una copia automatica','Nuovo'],['Le copie automatiche e la conferma di File › Nuovo valgono anche quando nel progetto c\'è solo il Foglio ortogonale','copie']]],
  ['1.13','20/12',[['Foglio ortogonale: un pezzo disegnato in una vista e sottratto da un pezzo di un\'altra vista ora fa un foro liscio e preciso, anche con i lati obliqui o tondi. Lo stesso vale per il Cavo dato da un\'altra vista e per i fori nel pezzo ruotato','foro'],['Il foro disegnato in un\'altra vista resta attaccato al pezzo che buca: se sposti il pezzo, il foro lo segue','segue']]],
  ['1.12.9','20/12',[['Foglio ortogonale: il pezzo selezionato è arancione in tutte e tre le viste','arancione'],['Foglio ortogonale: Cavo, parete si può dare al pezzo da qualunque vista. Il foro passa da parte a parte nella direzione della vista in cui lo scrivi e lascia tutto intorno la parete indicata. Il cavo si vede anche nelle altre viste, tratteggiato quando è nascosto','Cavo']]],
@@ -9905,7 +9938,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.1',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.2',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -10609,7 +10642,7 @@ async function init3d(){
 /* v1.4.1: maniglia pianta/3D. last.splV / last.splH = parte della pianta (0,15-0,85) in verticale / orizzontale */
 const splPort=()=>matchMedia('(orientation:portrait)').matches;
 function b3maxUpd(){const b=$('b3max');if(b){b.classList.toggle('on',viewMode==='3d');b.title=viewMode==='3d'?'Torna a pianta + 3D':'3D a tutto schermo'}}
-setTimeout(()=>{const b=$('b3max');if(b)b.onclick=()=>{setView(viewMode==='3d'?'split':'3d')};b3maxUpd()},0);
+setTimeout(()=>{const b=$('b3max');if(b)b.onclick=()=>{if(FO){foBigSet(FO.big==='3d'?null:'3d');return}setView(viewMode==='3d'?'split':'3d')};b3maxUpd()},0);
 function splApply(){b3maxUpd();const sp=$('spl');if(!sp)return;const on=viewMode==='split'&&$('plan').style.display!=='none'&&$('v3').style.display!=='none';sp.style.display=on?'block':'none';document.body.classList.toggle('spl-sw',on&&!!last.splSw);{const b=$('splSw');if(b)b.textContent=splPort()?'⇅':'⇄'}
   const f=splPort()?last.splV:last.splH;$('plan').style.flex=on&&f?`0 0 calc(${(f*100).toFixed(2)}% - 7px)`:'';$('v3').style.borderTop=on?'0':'';$('v3').style.borderLeft=on?'0':''}
 (()=>{const sp=$('spl');if(!sp)return;let drg=null,raf=0;
