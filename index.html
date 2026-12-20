@@ -683,7 +683,7 @@ body.fo #v3 .foL3{top:auto;bottom:6px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.8</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.9</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1411,7 +1411,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
       if(!a.fig&&!rnd&&selA.size===1)p.forEach((q,i)=>{const q2=p[(i+1)%p.length];g.fillStyle='rgba(232,89,12,.6)';g.beginPath();g.arc((q.x+q2.x)/2,(q.y+q2.y)/2,4.5,0,7);g.fill()});
       if(!a.fig&&!rnd)for(const q of p){g.fillStyle=TH.nodeF;g.strokeStyle='#e8590c';g.lineWidth=1.5;g.beginPath();g.arc(q.x,q.y,5,0,7);g.fill();g.stroke()}}
   }
-  drawStairs();lyRst();drawFurn();lyRst();
+  drawStairs();lyRst();drawFurn();lyRst();if(FO)foCvAct(g);
   /* v0.10.6.4: contropareti in pianta (tratteggio fitto; tratteggiate se non partono da terra) */
   if((S.wa||[]).some(x=>x.type==='cp'))for(const c of cpFoot()){if(!lyV('wa',c.w))continue;lyAl('wa',c.w);const Q=c.pts.map(q=>toS(q.x,q.y));g.save();g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();
     g.fillStyle=dark?'rgba(216,211,196,.35)':'rgba(216,211,196,.85)';g.fill();g.clip();g.strokeStyle=dark?'rgba(255,255,255,.45)':'rgba(60,60,60,.55)';g.lineWidth=0.8;
@@ -2624,7 +2624,7 @@ function renderArea(){
     if(a.rv&&SO){const I=rvInfo(a);h+=`<span class="lbl">Asse</span><div class="seg"><button class="b ${I.H?'':'on'}" data-rvo="v">Verticale</button><button class="b ${I.H?'on':''}" data-rvo="h">Orizzontale</button></div><div class="seg"><button class="b ${RVPK===a.id?'on':''}" id="aRvPk" style="width:100%">Tocca l'asse nel disegno</button></div><div class="row"><div><span class="lbl">Giri</span><input class="num" id="aRvN" inputmode="decimal" value="${fmt(+a.rv.n||1)}"></div><div><span class="lbl">Salita/giro (cm)</span><input class="num" id="aRvS" inputmode="decimal" value="${fmt(+a.rv.s||0)}"></div></div><div class="row"><div><span class="lbl">Diametro (cm)</span><input class="num" id="aFD" inputmode="decimal" value="${fmt(r1(2*I.R))}"></div><div><span class="lbl">Altezza (cm)</span><input class="num" id="aFA" inputmode="decimal" value="${fmt(r1(I.q1-I.q0))}"></div></div><div class="row"><div><span class="lbl">Dall'asse (cm)</span><input class="num" id="aRvD" inputmode="decimal" value="${fmt(+a.rv.d||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${I.r0>0.5?'foro Ø '+fmt(r1(2*I.r0))+' cm':'0 = pieno'}${I.s>0?' · alta '+fmt(r1(I.q1-I.q0+I.n*I.s))+' cm':''}</div></div>`}
     else if(FO){const B=foWH(a);h+=`<div class="row"><div><span class="lbl">Larghezza (cm)</span><input class="num" id="aFW" inputmode="decimal" value="${fmt(r1(B.w))}"></div><div><span class="lbl">${FO.act==='T'?'Profondità':'Altezza'} (cm)</span><input class="num" id="aFH" inputmode="decimal" value="${fmt(r1(B.h))}"></div></div>${FO.act==='T'?`<div class="row"><div><span class="lbl">Altezza (cm)</span><input class="num" id="aFZ" inputmode="decimal" value="${fmt(r1(+a.h||0))}"></div><div></div></div>`:''}`}
     else h+=`<div class="row"><div><span class="lbl">${FS?'Da (cm)':'Quota (cm)'}</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z||0)}"></div><div><span class="lbl">Spessore (cm)</span><input class="num" id="aTh" inputmode="decimal" value="${fmt(SO?+a.h||0:0)}"></div></div>`;
-    if(SO&&!a.rv)h+=`<div class="row"><div><span class="lbl">Cavo, parete (cm)</span><input class="num" id="aSp" inputmode="decimal" value="${fmt(+a.sp||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${+a.sp>0?'anello o tubo':'0 = pieno'}</div></div>`;
+    if(SO&&!a.rv)h+=`<div class="row"><div><span class="lbl">Cavo, parete (cm)</span><input class="num" id="aSp" inputmode="decimal" value="${fmt(a.fx?foCvOf(a):+a.sp||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${+a.sp>0?'anello o tubo':'0 = pieno'}</div></div>`;
     else if(!SO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">Spessore 0 = superficie</div>`;
     h+=`<span class="lbl">Materiale</span><div class="seg wrap">${Object.entries(SMAT).map(([k,v])=>`<button class="b ${(a.mat||'ca')===k?'on':''}" data-smat="${k}">${v}</button>`).join('')}</div>`;
     h+=SO?`<div><span class="lbl">${a.rv?'Profilo':'Base'}${ng>1?' (questa)':''}</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m · volume ${fq(a.rv?rvVol(a,q.A):q.A*(+a.h||0)/100,'m³')} m³</span></div>`:`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`}
@@ -2664,7 +2664,8 @@ function renderArea(){
   if($('aZB'))$('aZB').onchange=()=>{const v=parseFloat($('aZB').value.replace(',','.'));if(!isNaN(v)){a.zB=v;upd();renderArea()}};
   if($('aZ'))$('aZ').oninput=()=>{const v=parseFloat($('aZ').value.replace(',','.'));if(v>=0){a.z=v;upd();refreshQty()}};
   if($('aFr'))$('aFr').onchange=()=>{const v=parseFloat($('aFr').value.replace(',','.'))/2,O=figCircle(a.pts);if(v>0&&O&&Math.abs(v-O.r)>0.05){const k=v/O.r;a.pts=a.pts.map(q=>({x:r1(O.x+(q.x-O.x)*k),y:r1(O.y+(q.y-O.y)*k)}));upd();renderArea()}};
-  if($('aSp'))$('aSp').onchange=()=>{const v=parseFloat($('aSp').value.replace(',','.'))||0;if(v>0)a.sp=v;else delete a.sp;if(v>0&&!offPoly(areaPoly(a),v))flash('Spessore troppo grande: resta pieno');upd();renderArea()};
+  if($('aSp')&&a.fx)$('aSp').onchange=()=>{const v=parseFloat($('aSp').value.replace(',','.'))||0;foCvSet(a,v);delete a.sp;dirty3d=true;upd();renderArea()};
+  else if($('aSp'))$('aSp').onchange=()=>{const v=parseFloat($('aSp').value.replace(',','.'))||0;if(v>0)a.sp=v;else delete a.sp;if(FO)delete a.cv;if(v>0&&!offPoly(areaPoly(a),v))flash('Spessore troppo grande: resta pieno');upd();renderArea()};
   if($('aDia'))$('aDia').onchange=()=>{const v=parseFloat($('aDia').value.replace(',','.'));if(areaSetDia(a,v)){for(const x of AG)areaSetDia(x,v);upd();renderArea()}};
   if($('aRL'))$('aRL').onchange=$('aRW').onchange=()=>{const L2=parseFloat($('aRL').value.replace(',','.')),W2=parseFloat($('aRW').value.replace(',','.'));const R0=rectInfo(areaPoly(a));if(areaSetLW(a,L2,W2)){for(const x of AG){const Rx=rectInfo(areaPoly(x));if(!Rx)continue;Math.abs(Rx.L-R0.L)<0.6?areaSetLW(x,L2,W2):areaSetLW(x,W2,L2)}upd();renderArea()}};
   el.querySelectorAll('[data-arv]').forEach(b=>b.onclick=()=>{const on=b.dataset.arv==='1';if(on===!!a.rv)return;if(on){a.rv={n:1,s:0};rvFix(a);if(isHole(a)){delete a.op;delete a.dm}}else delete a.rv;dirty3d=true;upd();renderArea()});
@@ -6093,7 +6094,9 @@ function foBox(L){L=L||foAll();if(!L.length)return null;const b={x0:1e9,x1:-1e9,
 function foDep(K){const b=foBox();let r=null;if(b){r=K==='T'?[b.z0,b.z1]:K==='F'?[b.y0,b.y1]:[-b.x1,-b.x0]}if(!r||!(r[1]-r[0]>=1))return K==='T'?[0,20]:[-10,10];return[r[1]-20,r[1]]}
 function foNewArea(a){if(!FO||FO.noNA||a.link||isHole(a))return;const d=foDep(FO.act);a.type='sol';a.layers=[];a.color=last.foC||'#c8a77e';a.mat=last.smat&&SMAT[last.smat]?last.smat:'leg';a.z=r1(d[0]);a.h=r1(Math.max(1,d[1]-d[0]))}
 /* ---- disegno di una vista: i pezzi del suo foglio con la loro forma, quelli degli altri fogli col loro ingombro (un pezzo estruso visto di lato è un rettangolo) ---- */
-function foPaint(x,K,vw,L,ghost){const R=[],ink=dark?'#d4d9df':'#2b2f36';
+/* v1.12.9 · il pezzo selezionato è arancione in tutte le viste (anche quando lo selezioni dal suo sostituto) */
+function foSelKeys(){const Z=new Set();if(!FO)return Z;for(const a of S.areas||[]){if(!selA.has(a.id))continue;Z.add(a.fx?a.fx.K+':'+a.fx.id:FO.act+':'+a.id)}return Z}
+function foPaint(x,K,vw,L,ghost){const R=[],ink=dark?'#d4d9df':'#2b2f36',SK=ghost?null:foSelKeys();
   const RVG=[];for(const o of L){if(ghost&&(o.K===K||o.k==='a')){if(o.K===K&&o.rv)RVG.push(o);continue}const own=o.K===K;let p0,p1,q0,q1,e0,e1;
     if(own){p0=o.p0;p1=o.p1;q0=o.q0;q1=o.q1;e0=o.e0;e1=o.e1}else{const a=foV(K,o.x0,o.y0,o.z0),b=foV(K,o.x1,o.y1,o.z1);p0=Math.min(a.p,b.p);p1=Math.max(a.p,b.p);q0=Math.min(a.q,b.q);q1=Math.max(a.q,b.q);e0=Math.min(a.e,b.e);e1=Math.max(a.e,b.e)}
     R.push({o,own,p0,p1,q0,q1,e0,e1})}
@@ -6106,11 +6109,27 @@ function foPaint(x,K,vw,L,ghost){const R=[],ink=dark?'#d4d9df':'#2b2f36';
     else if(r.o.rd&&r.o.rd.includes(K))x.ellipse((X(r.p0)+X(r.p1))/2,(Y(r.q0)+Y(r.q1))/2,Math.max(0.5,(X(r.p1)-X(r.p0))/2),Math.max(0.5,(Y(r.q1)-Y(r.q0))/2),0,0,7);
     else x.rect(X(r.p0),Y(r.q0),Math.max(1,X(r.p1)-X(r.p0)),Math.max(1,Y(r.q1)-Y(r.q0)));
     if(ghost){x.globalAlpha=r.o.g?0.25:0.38;x.fillStyle=r.o.c;x.fill();x.globalAlpha=1;x.strokeStyle=dark?'#8b95a3':'#7b8594';x.lineWidth=0.8;x.setLineDash([4,3]);x.stroke();x.setLineDash([])}
-    else{x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;x.globalAlpha=r.o.g?1:0.96;x.fill();x.globalAlpha=1;x.strokeStyle=ink;x.lineWidth=0.9;x.stroke()}}
+    else{x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;x.globalAlpha=r.o.g?1:0.96;x.fill();x.globalAlpha=1;x.strokeStyle=ink;x.lineWidth=0.9;x.stroke();
+      if(SK&&r.o.k==='a'&&SK.has(r.o.K+':'+r.o.o.id)){x.fillStyle='rgba(232,89,12,.16)';x.fill();x.strokeStyle='#e8590c';x.lineWidth=2.2;x.stroke()}}}
   for(const o of RVG){const I=o.rv,MP=o.pts.map(v=>rvMir(I,v));if(!(I.s>0)){x.beginPath();MP.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();x.fillStyle=hexA(o.c,.9);x.fill();x.save();x.clip();let b0=1e9,b1=-1e9,c0=1e9,c1=-1e9;for(const v of MP){const px=X(v.x),py=Y(v.y);b0=Math.min(b0,px);b1=Math.max(b1,px);c0=Math.min(c0,py);c1=Math.max(c1,py)}x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=1;x.beginPath();for(let k=b0-(c1-c0);k<b1;k+=7){x.moveTo(k,c1);x.lineTo(k+(c1-c0),c0)}x.stroke();x.restore();x.beginPath();MP.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();x.strokeStyle=TH.wallE;x.lineWidth=1.6;x.setLineDash([]);x.stroke()}
     x.beginPath();const h0=I.q0-(I.s>0?I.n*I.s:0);if(I.H){x.moveTo(X(h0)-14,Y(I.ax));x.lineTo(X(I.q1)+14,Y(I.ax))}else{x.moveTo(X(I.ax),Y(h0)-14);x.lineTo(X(I.ax),Y(I.q1)+14)}x.strokeStyle='#2b6fd6';x.lineWidth=1;x.setLineDash([10,3,2,3]);x.stroke();x.setLineDash([])}}
 /* v1.12.3 · fori nei riquadri non attivi: nel loro foglio pieni di bianco, visti da un altro foglio come linee nascoste tratteggiate */
-function foHoleItems(){const out=[];for(const K of FOK){const s=foSh(K);for(const a of s.areas||[]){if(!isHole(a)||a.fx||(a.pts||[]).length<3)continue;let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of a.pts){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
+/* v1.12.9 · CAVO IN OGNI VISTA (Silvio 20/12): il Cavo dato a un pezzo visto da un'altra vista è un foro passante in quella direzione
+   (a.cv={K,w} sul pezzo vero; nella vista del pezzo resta a.sp, il cavo che segue la forma). Qui i fori del cavo come scatole, per le viste e il 3D. */
+function foCvReal(a){return a&&a.fx?(FO.sh[a.fx.K]&&(FO.sh[a.fx.K].areas||[]).find(x=>x.id===a.fx.id)):a}
+function foCvOf(a){const o=foCvReal(a);return o&&o.cv&&o.cv.K===FO.act?+o.cv.w||0:0}
+function foCvSet(a,v){const o=foCvReal(a);if(!o)return;const f=x=>{if(v>0){x.cv={K:FO.act,w:v};delete x.sp}else if(x.cv&&x.cv.K===FO.act)delete x.cv};f(o);
+  try{const j=JSON.parse(a.fx.o);f(j);a.fx.o=JSON.stringify(j)}catch(_){}
+  const H=foCvItems().find(h=>h.o===o);if(v>0&&!H)flash('Parete troppo grossa: il pezzo resta pieno')}
+function foCvItems(){const out=[];for(const it of foAll()){if(it.k!=='a'||it.rv)continue;const a=it.o;
+    if(a.cv&&+a.cv.w>0&&FOK.includes(a.cv.K)){const K=a.cv.K,w=+a.cv.w,r=foBoxV(K,it);if(r.p1-r.p0<=2*w+0.2||r.q1-r.q0<=2*w+0.2)continue;
+      const p0=r.p0+w,p1=r.p1-w,q0=r.q0+w,q1=r.q1-w,e0=r.e0,e1=r.e1;
+      out.push(foBoxW(K,{K,o:a,cv:1,pts:[{x:p0,y:q0},{x:p1,y:q0},{x:p1,y:q1},{x:p0,y:q1}],p0,p1,q0,q1,e0,e1}))}
+    else if(+a.sp>0&&a.type==='sol'){let Q=null;try{Q=offPoly(areaPoly(a),+a.sp)}catch(_){}if(!Q||Q.length<3)continue;let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of Q){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
+      const e0=foBoxV(it.K,it).e0,e1=foBoxV(it.K,it).e1;out.push(foBoxW(it.K,{K:it.K,o:a,cv:2,pts:Q,p0,p1,q0,q1,e0,e1}))}}
+  return out}
+function foCvAct(g){if(!FO||PRT)return;try{const H=foCvItems().filter(h=>!(h.cv===2&&h.K===FO.act));if(H.length)foPaintHoles(g,FO.act,{sc:V.sc,ox:V.ox,oy:V.oy},H,foAll())}catch(e){console.error(e)}}
+function foHoleItems(){const out=foCvItems();for(const K of FOK){const s=foSh(K);for(const a of s.areas||[]){if(!isHole(a)||a.fx||(a.pts||[]).length<3)continue;let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of a.pts){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
   let e0=+a.z||0,e1=e0+(+a.h||0);if(a.type!=='sol'){try{[e0,e1]=holeRange(a)}catch(_){}}out.push(foBoxW(K,{K,o:a,pts:a.pts,p0,p1,q0,q1,e0,e1}))}}return out}
 /* v1.12.4 · un foro si vede (vuoto, linea piena) se nessun pezzo sovrapposto sta più avanti di lui in questa vista; altrimenti è nascosto (tratteggio) */
 function foBoxV(K,o){const a=foV(K,o.x0,o.y0,o.z0),b=foV(K,o.x1,o.y1,o.z1);return{p0:Math.min(a.p,b.p),p1:Math.max(a.p,b.p),q0:Math.min(a.q,b.q),q1:Math.max(a.q,b.q),e0:Math.min(a.e,b.e),e1:Math.max(a.e,b.e)}}
@@ -6218,6 +6237,7 @@ function foBuild3d(){if(!T)return;const root=T.root||(T.root=T.group);dirty3d=fa
   {const old=[];root.traverse(o=>{if(o!==root)old.push(o)});for(const o of [...root.children])root.remove(o);const md=new Set();for(const o of old){o.geometry&&o.geometry.dispose();if(o.material&&o.material.userData&&o.material.userData.tmp&&!md.has(o.material)){md.add(o.material);if(o.material._v)o.material._v.dispose();o.material.dispose()}}}
   const cur=S,sA=selA,sE=sel,sR=selAr;
   const SH={T:foSh('T'),F:foSh('F'),S:foSh('S')},XH={T:foXHoles('T'),F:foXHoles('F'),S:foXHoles('S')};
+  try{let id=8e8;for(const h of foCvItems()){if(h.cv!==1)continue;const hK=foBoxV(h.K,h),hw=foBoxW(h.K,Object.assign({},hK,{e0:hK.e0-1,e1:hK.e1+1}));for(const K of FOK){const r=foBoxV(K,hw);XH[K].push({id:id++,type:'sol',op:'-',layers:[],link:null,vpp:true,pts:[{x:r.p0,y:r.q0},{x:r.p1,y:r.q0},{x:r.p1,y:r.q1},{x:r.p0,y:r.q1}],z:r.e0,h:r.e1-r.e0,xh:1})}}}catch(e){console.error(e)}
   try{for(const K of FOK){const sh=SH[K];if(!(sh.areas||[]).length&&!(sh.furn||[]).length&&!(sh.edges||[]).length)continue;const sub=new T.THREE.Group();root.add(sub);T.group=sub;S=sh;{const xh=XH[K];if(xh.length)S=Object.assign({},sh,{areas:[...(sh.areas||[]),...xh]})}
       if(K!==FO.act){selA=new Set();sel=new Set();selAr=null}else{selA=sA;sel=sE;selAr=sR}dirty3d=true;try{build3dFloor()}catch(e){console.error(e)}
       if(K!=='T'){sub.matrixAutoUpdate=false;sub.matrix.set(...(K==='F'?[1,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,1]:[0,-1,0,0,0,0,-1,0,1,0,0,0,0,0,0,1]));sub.matrixWorldNeedsUpdate=true;sub.updateMatrixWorld(true)}}}
@@ -7147,6 +7167,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.12.9','20/12',[['Foglio ortogonale: il pezzo selezionato è arancione in tutte e tre le viste','arancione'],['Foglio ortogonale: Cavo, parete si può dare al pezzo da qualunque vista. Il foro passa da parte a parte nella direzione della vista in cui lo scrivi e lascia tutto intorno la parete indicata. Il cavo si vede anche nelle altre viste, tratteggiato quando è nascosto','Cavo']]],
  ['1.12.8','20/12',[['Foglio ortogonale, vista dall\'alto: nelle Proprietà del pezzo ci sono Larghezza, Profondità e Altezza','Altezza']]],
  ['1.12.7','20/12',[['Trascinando da dentro un\'area o un pezzo lo sposti sempre; i pallini per deformarlo si prendono sul bordo o appena fuori. Vale in pianta, nel prospetto e nel Foglio ortogonale','−']]],
  ['1.12.6','20/12',[['Foglio ortogonale: nelle Proprietà del pezzo ci sono le due misure che vedi nel riquadro, Larghezza e Altezza (dall\'alto Larghezza e Profondità). La terza misura e la posizione si danno trascinando il pezzo negli altri riquadri. Per il pezzo ruotato: Diametro e Altezza','−'],['Foglio ortogonale: un pezzo nuovo nasce profondo 20 cm, a filo del davanti dei pezzi già disegnati','−']]],
@@ -9847,7 +9868,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.8',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.9',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
