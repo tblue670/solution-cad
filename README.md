@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.13.19**: materiale «Niente» anche sui pezzi (solo colore, fuori dal computo); nel Foglio Somma/Sottrai e Materiale si cambiano da qualunque vista; di fronte e di fianco c'è anche la Profondità.
 - **v1.13.18** · Area che sottrae: in Materiale anche Niente; con un materiale il buco si riempie (anta con vetro incassato).
 - **v1.13.15** · Arredi salvati dal Foglio: dopo la riapertura tornano coi loro colori.
 - **v1.13.14** · Colore preciso degli arredi: codice #RRGGBB / R G B, Miei colori, Colori del progetto.

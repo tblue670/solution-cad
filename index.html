@@ -720,7 +720,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.18</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.19</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2554,13 +2554,14 @@ function fillTh(a){const o=a.layers.filter(l=>!l.fill).reduce((s,l)=>s+(+l.th||0
 function areaQty(a,RM){
   const P=areaPoly(a,RM);let A=Math.abs(shoe(P))/10000,per=0;for(let k=0;k<P.length;k++){const p=P[k],q=P[(k+1)%P.length];per+=Math.hypot(q.x-p.x,q.y-p.y)}per/=100;
   const rows=[];
+  if(a.fx&&a.fx.h){const RX=aRealX(a);rows.push({d:`Parte sottratta${RX.fill&&RX.mat&&RX.mat!=='-'?' · riempita di '+(SMATN[RX.mat]||SMAT[RX.mat]||RX.mat):''}`,q:A,u:'m²'});return{A,per,rows}}
   if(isHole(a)){const[h0,h1]=holeRange(a),hit=(S.areas||[]).filter(o=>o!==a&&!isHole(o)&&areaCuts(o,RM).some(c=>c.h===a)).map(o=>aName(o));
     rows.push({d:`Parte sottratta (quota ${fmt(h0)}…${fmt(h1)} cm)${hit.length?' da: '+hit.join(', '):' · non tocca nulla'}`,q:A,u:'m²'});
     rows.push({d:'  bordo',q:per,u:'ml'});return{A,per,rows}}
   {const cs=areaCuts(a,RM);if(cs.length){const M=pcDiff([pRing(P)],cs.map(c=>pRing(c.Q)));A=mpArea(M)/10000;per=mpPer(M)/100;
     if(a.type==='cso'){const Hc=ceilH();for(const c of cs){if(c.k==='copre')continue;const pl=c.Q.reduce((s2,q,i)=>s2+Math.hypot(c.Q[(i+1)%c.Q.length].x-q.x,c.Q[(i+1)%c.Q.length].y-q.y),0)/100;
       const hv=c.k==='isola'?Math.abs((+c.h.z||0)-(+a.z||0)):Math.max(0,Hc-(+a.z||0));if(hv>0.5)rows.push({d:`Veletta ${c.k==='isola'?'dell\'isola '+aName(c.h):'sul bordo del foro '+aName(c.h)} · h ${fmt(r1(hv))} cm`,q:pl*hv/100,u:'m²'})}}}}
-  if(a.type==='sol'){const h=+a.h||0,V=a.rv?rvVol(a,A):A*h/100,mt=a.mat||'ca';
+  if(a.type==='sol'&&a.mat!=='-'){const h=+a.h||0,V=a.rv?rvVol(a,A):A*h/100,mt=a.mat||'ca';
     rows.push({d:`${SMATN[mt]||SMAT[mt]||mt} · ${a.rv?'pezzo ruotato':'spessore '+fmt(h)+' cm'}`,q:V,u:'m³'});
     if(mt==='ca')rows.push({d:'Casseforme (facce laterali, da ridurre se contro muro)',q:per*h/100,u:'m²'});}
   for(const l of a.layers){if(l.opt&&!(+l.th>0))continue;
@@ -2656,7 +2657,7 @@ function renderArea(){
   const AF=ng===1&&a.fig&&['pol','cer','semi'].includes(a.fig.t)&&!a.link?figCircle(a.pts):null;
   if(ng===1)h+=`<span class="lbl">Nome</span><input class="txt" id="aNm" value="${(a.name||'').replace(/"/g,'&quot;')}" placeholder="${a._room||'Area '+a.id}">`;
   h+=`<span class="lbl">Tipo</span><select id="aTy">${ATYK.map(t=>`<option value="${t}" ${(a.type==='sol'?'lib':a.type)===t?'selected':''}>${AIC[t]} ${ATY[t]}</option>`).join('')}</select>`;
-  if(!a.rv&&!a.fx)h+=`<span class="lbl">Su ciò che c'è sotto</span><div class="seg"><button class="b ${!isHole(a)?'on':''}" data-aop="+">＋ Somma</button><button class="b ${isHole(a)?'on':''}" data-aop="-">− Sottrai</button></div>`;
+  if(!a.rv)h+=`<span class="lbl">Su ciò che c'è sotto</span><div class="seg"><button class="b ${!aHoleX(a)?'on':''}" data-aop="+">＋ Somma</button><button class="b ${aHoleX(a)?'on':''}" data-aop="-">− Sottrai</button></div>`;
   if(isHole(a)&&(a.dm==='all'||a.dm==='q')){h+=`<span class="lbl">Profondità del foro</span><div class="seg wrap">${Object.entries(HDM).map(([k,v])=>`<button class="b ${(a.dm||'self')===k?'on':''}" data-adm="${k}">${v}</button>`).join('')}</div>`;
     if(a.dm==='q')h+=`<div class="row"><div><span class="lbl">Da quota (cm)</span><input class="num" id="aZA" inputmode="decimal" value="${fmt(+a.zA||0)}"></div><div><span class="lbl">A quota (cm)</span><input class="num" id="aZB" inputmode="decimal" value="${fmt(a.zB==null?ceilH():+a.zB)}"></div></div>`;
     h+=`<span class="hint" style="font-size:12px">${a.dm==='all'?'Il foro passa tutto: pavimenti, rialzi, soppalchi, controsoffitti e il pavimento del locale.':a.dm==='q'?'Il foro toglie tutto quello che sta fra le due quote.':'Il foro toglie solo dalle aree alla stessa quota di questo tipo ('+ATY[a.type]+'). Per esempio, in un controsoffitto fa un foro con la veletta.'}</span>`}
@@ -2665,11 +2666,11 @@ function renderArea(){
   if(a.type==='sol'||a.type==='lib'){const SO=a.type==='sol',FS=FO&&FO.act!=='T';
     if(FS&&SO&&!isHole(a)&&!a.fx)h+=`<span class="lbl">Forma</span><div class="seg"><button class="b ${a.rv?'':'on'}" data-arv="0">Estrusa</button><button class="b ${a.rv?'on':''}" data-arv="1">Ruotata</button></div>`;
     if(a.rv&&SO){const I=rvInfo(a);h+=`<span class="lbl">Asse</span><div class="seg"><button class="b ${I.H?'':'on'}" data-rvo="v">Verticale</button><button class="b ${I.H?'on':''}" data-rvo="h">Orizzontale</button></div><div class="seg"><button class="b ${RVPK===a.id?'on':''}" id="aRvPk" style="width:100%">Tocca l'asse nel disegno</button></div><div class="row"><div><span class="lbl">Giri</span><input class="num" id="aRvN" inputmode="decimal" value="${fmt(+a.rv.n||1)}"></div><div><span class="lbl">Salita/giro (cm)</span><input class="num" id="aRvS" inputmode="decimal" value="${fmt(+a.rv.s||0)}"></div></div><div class="row"><div><span class="lbl">Diametro (cm)</span><input class="num" id="aFD" inputmode="decimal" value="${fmt(r1(2*I.R))}"></div><div><span class="lbl">Altezza (cm)</span><input class="num" id="aFA" inputmode="decimal" value="${fmt(r1(I.q1-I.q0))}"></div></div><div class="row"><div><span class="lbl">Dall'asse (cm)</span><input class="num" id="aRvD" inputmode="decimal" value="${fmt(+a.rv.d||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${I.r0>0.5?'foro Ø '+fmt(r1(2*I.r0))+' cm':'0 = pieno'}${I.s>0?' · alta '+fmt(r1(I.q1-I.q0+I.n*I.s))+' cm':''}</div></div>`}
-    else if(FO){const B=foWH(a);h+=`<div class="row"><div><span class="lbl">Larghezza (cm)</span><input class="num" id="aFW" inputmode="decimal" value="${fmt(r1(B.w))}"></div><div><span class="lbl">${FO.act==='T'?'Profondità':'Altezza'} (cm)</span><input class="num" id="aFH" inputmode="decimal" value="${fmt(r1(B.h))}"></div></div>${FO.act==='T'?`<div class="row"><div><span class="lbl">Altezza (cm)</span><input class="num" id="aFZ" inputmode="decimal" value="${fmt(r1(+a.h||0))}"></div><div></div></div>`:''}`}
+    else if(FO){const B=foWH(a);h+=`<div class="row"><div><span class="lbl">Larghezza (cm)</span><input class="num" id="aFW" inputmode="decimal" value="${fmt(r1(B.w))}"></div><div><span class="lbl">${FO.act==='T'?'Profondità':'Altezza'} (cm)</span><input class="num" id="aFH" inputmode="decimal" value="${fmt(r1(B.h))}"></div></div><div class="row"><div><span class="lbl">${FO.act==='T'?'Altezza':'Profondità'} (cm)</span><input class="num" id="aFZ" inputmode="decimal" value="${fmt(r1(+a.h||0))}"></div><div></div></div>`}
     else h+=`<div class="row"><div><span class="lbl">${FS?'Da (cm)':'Quota (cm)'}</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z||0)}"></div><div><span class="lbl">Spessore (cm)</span><input class="num" id="aTh" inputmode="decimal" value="${fmt(SO?+a.h||0:0)}"></div></div>`;
     if(SO&&!a.rv)h+=`<div class="row"><div><span class="lbl">Cavo, parete (cm)</span><input class="num" id="aSp" inputmode="decimal" value="${fmt(a.fx?foCvOf(a):+a.sp||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${+a.sp>0?'anello o tubo':'0 = pieno'}</div></div>`;
     else if(!SO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">Spessore 0 = superficie</div>`;
-    {const HO=isHole(a)&&SO,FL=HO&&a.fill;h+=`<span class="lbl">Materiale</span><div class="seg wrap">${HO?`<button class="b ${FL?'':'on'}" data-smat="-">Niente</button>`:''}${Object.entries(SMAT).map(([k,v])=>`<button class="b ${(!HO||FL)&&(a.mat||'ca')===k?'on':''}" data-smat="${k}">${v}</button>`).join('')}</div>`;if(HO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">${FL?'Il vuoto lasciato dalla sottrazione è riempito con questo materiale':'Niente = la sottrazione lascia il buco'}</div>`}
+    {const RX=aRealX(a),HO=isHole(RX)&&SO,FL=HO&&RX.fill;h+=`<span class="lbl">Materiale</span><div class="seg wrap"><button class="b ${HO?(FL?'':'on'):a.mat==='-'?'on':''}" data-smat="-">Niente</button>${Object.entries(SMAT).map(([k,v])=>`<button class="b ${(!HO||FL)&&(a.mat||'ca')===k?'on':''}" data-smat="${k}">${v}</button>`).join('')}</div>`;if(HO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">${FL?'Il vuoto lasciato dalla sottrazione è riempito con questo materiale':'Niente = la sottrazione lascia il buco'}</div>`}
     h+=SO?`<div><span class="lbl">${a.rv?'Profilo':'Base'}${ng>1?' (questa)':''}</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m · volume ${fq(a.rv?rvVol(a,q.A):q.A*(+a.h||0)/100,'m³')} m³</span></div>`:`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`}
   else if(zl)h+=`<div class="row"><div><span class="lbl">${zl}</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z)}"></div><div><span class="lbl">Superficie</span><b style="font-size:18px">${fm2(q.A)} m²</b></div></div>`;
   else h+=`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`;
@@ -2701,7 +2702,7 @@ function renderArea(){
     const fin=finOf(a);a.type=t;a.layers=defLayers(t);a.z=DEFZ[t];a.color=DEFC[t];if(t==='sol'){a.h=a.h||last.sh||270;a.mat=a.mat||last.smat||'ca'}
     const fl=a.layers.find(l=>l.fin);if(fl&&(MATL[fl.n]||[]).includes(fin))fl.m=fin;upd();renderArea()};
   if($('aNm'))$('aNm').oninput=()=>{a.name=$('aNm').value.trim();upd()};
-  el.querySelectorAll('[data-aop]').forEach(b=>b.onclick=()=>{a.op=b.dataset.aop;if(a.op!=='-'||a.dm==='self')delete a.dm;upd();renderArea()});
+  el.querySelectorAll('[data-aop]').forEach(b=>b.onclick=()=>{if(a.fx){fxEditReal(a,o=>{if(b.dataset.aop==='-')o.op='-';else{delete o.op;delete o.fill}});upd();renderArea();return}a.op=b.dataset.aop;if(a.op!=='-'||a.dm==='self')delete a.dm;upd();renderArea()});
   el.querySelectorAll('[data-adm]').forEach(b=>b.onclick=()=>{a.dm=b.dataset.adm;if(a.dm==='q'){if(a.zA==null)a.zA=0;if(a.zB==null)a.zB=ceilH()}upd();renderArea()});
   if($('aZA'))$('aZA').onchange=()=>{const v=parseFloat($('aZA').value.replace(',','.'));if(!isNaN(v)){a.zA=v;upd();renderArea()}};
   if($('aZB'))$('aZB').onchange=()=>{const v=parseFloat($('aZB').value.replace(',','.'));if(!isNaN(v)){a.zB=v;upd();renderArea()}};
@@ -2719,7 +2720,8 @@ function renderArea(){
   foWHBind(a,()=>{upd();renderArea()});
   if($('aTh'))$('aTh').onchange=()=>{const v=parseFloat($('aTh').value.replace(',','.'))||0;if(v>0){if(a.type!=='sol'){const c0=a.color;a.type='sol';a.layers=[];a.mat=a.mat||last.smat||'ca';if(!c0||c0===DEFC.lib)a.color=SMATC[a.mat]||DEFC.sol}a.h=v;last.sh=v}else if(a.type==='sol'){a.type='lib';a.layers=defLayers('lib');delete a.h;delete a.sp}upd();renderArea()};
   if($('aSH'))$('aSH').oninput=()=>{const v=parseFloat($('aSH').value.replace(',','.'));if(v>0){a.h=v;last.sh=v;upd();refreshQty()}};
-  el.querySelectorAll('[data-smat]').forEach(b=>b.onclick=()=>{if(b.dataset.smat==='-'){delete a.fill;upd();renderArea();return}if(isHole(a))a.fill=1;const m0=a.mat||'ca';a.mat=b.dataset.smat;last.smat=a.mat;if(!a.color||a.color===SMATC[m0]||a.color===DEFC.sol||a.color===DEFC.lib)a.color=SMATC[a.mat];upd();renderArea()});
+  el.querySelectorAll('[data-smat]').forEach(b=>b.onclick=()=>{if(a.fx&&a.fx.h){const m=b.dataset.smat;fxEditReal(a,o=>{if(m==='-')delete o.fill;else{o.fill=1;o.mat=m;if(!o.color||o.color===FXH)o.color=SMATC[m]}});upd();renderArea();return}
+    if(b.dataset.smat==='-'){if(isHole(a))delete a.fill;else a.mat='-';upd();renderArea();return}if(isHole(a))a.fill=1;const m0=a.mat||'ca';a.mat=b.dataset.smat;last.smat=a.mat;if(!a.color||a.color===SMATC[m0]||a.color===DEFC.sol||a.color===DEFC.lib)a.color=SMATC[a.mat];upd();renderArea()});
   el.querySelectorAll('[data-lm]').forEach(sl=>sl.onchange=()=>{a.layers[+sl.dataset.lm].m=sl.value;upd();renderArea()});
   el.querySelectorAll('[data-lt]').forEach(i=>i.oninput=()=>{const v=parseFloat(i.value.replace(',','.'));if(v>=0){a.layers[+i.dataset.lt].th=v;upd();refreshQty()}});
   el.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{a.color=b.dataset.col;upd();renderArea()});
@@ -6104,6 +6106,10 @@ function foCsgPlan(){const M=new Map();if(!FO)return M;const HI=foHoleItems().fi
   for(const it of PI){const L=HI.filter(h=>h.cv===1?h.o===it.o:foOv(h,it,0.05));if(!L.some(h=>h.cv===1||h.K!==it.K||it.rv))continue;M.set(it.K+':'+it.o.id,{it,L})}return M}
 function foMx(TH,K){const m=new TH.Matrix4();if(K!=='T')m.set(...FOMX[K]);return m}
 /* geometria del pezzo a (foglio K, coordinate three del foglio) meno i suoi fori */
+function aRealX(a){if(a&&a.fx&&a.fx.o){try{return JSON.parse(a.fx.o)}catch(_){}}return a}
+function aHoleX(a){return a&&a.fx?!!a.fx.h:isHole(a)}
+function fxEditReal(p,fn){if(!FO||!p.fx)return;const sh=FO.sh[p.fx.K],R=sh&&(sh.areas||[]).find(x=>x.id===p.fx.id);let o=null;try{o=JSON.parse(p.fx.o)}catch(_){}if(!o)return;pushUndo();fn(o);if(R)fn(R);
+  p.fx.o=JSON.stringify(o);p.fx.h=isHole(o)?1:0;p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';FO.fxSig=null;dirty3d=true;try{fxRefresh()}catch(_){}}
 function holeFill3d(THREE,group,a,P2){const sh=new THREE.Shape(P2.map(q=>new THREE.Vector2(q.x/100,-q.y/100)));const dep=Math.max(+a.h||0,0.1)/100;const geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);
   const gl=a.mat==='vet',mat=new THREE.MeshStandardMaterial({color:new THREE.Color(selA.has(a.id)?'#f4a261':(a.color||SMATC[a.mat]||'#c8b89a')),roughness:gl?.1:.8,metalness:a.mat==='acc'||a.mat==='all'?.6:0,transparent:gl,opacity:gl?.35:1,depthWrite:!gl,side:THREE.DoubleSide});mat.userData.tmp=1;
   const m=new THREE.Mesh(geo,mat);m.position.y=(+a.z||0)/100;m.castShadow=!gl;m.receiveShadow=true;group.add(m);if(typeof EDG3!=='undefined'&&EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.copy(m.position);group.add(ed)}}
@@ -7323,6 +7329,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.19','20/12',[['Materiale «Niente» anche sui pezzi (solo colore, fuori dal computo). Nel Foglio: Somma/Sottrai e Materiale si cambiano da qualunque vista, e di fronte e di fianco c\'è anche la Profondità','Materiale']]],
  ['1.13.18','20/12',[['Area che sottrae: in Materiale c\'è anche Niente (di base). Con un materiale il vuoto lasciato si riempie: per esempio un\'anta con il vetro incassato','Sottrai']]],
  ['1.13.15','20/12',[['Arredi salvati dal Foglio: dopo un aggiornamento o una riapertura tornano coi loro colori e materiali (restavano bianchi)','Arredi']]],
  ['1.13.14','20/12',[['Colore degli arredi preciso: codice esatto (#RRGGBB o R G B) da leggere e scrivere, ★ per salvarlo nei Miei colori (validi in tutti i progetti) e la riga dei Colori del progetto già usati','Colore']]],
@@ -10049,7 +10056,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.18',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.19',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
