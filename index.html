@@ -683,7 +683,7 @@ body.fo #v3 .foL3{top:auto;bottom:6px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1628,10 +1628,10 @@ const OFFM=72,OXR=44/72,GAINF=0.6;let FG={run:0,lx:0,ly:0,id:null};
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;FG={run:0,lx:e.clientX,ly:e.clientY,id:e.pointerId,st:null}},true);
 document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId!==FG.id)return;FG.run+=Math.hypot(e.clientX-FG.lx,e.clientY-FG.ly);FG.lx=e.clientX;FG.ly=e.clientY},true);
 function fpos(sx,sy,touch){const m0=last.fing||'fix';if(!touch||m0==='off')return{x:sx,y:sy};if(m0==='fix')return{x:sx,y:sy-fOff()};
-  const m=fOff(),side=m0==='dx'?1:-1;if(!FG.st)FG.st={x:sx,y:sy};const st=FG.st;let x=st.x+side*m*OXR+(sx-st.x)*0.5,y=st.y-m+(sy-st.y)*0.5;if(st.y-m<6)y=st.y+m+(sy-st.y)*0.5;return{x,y}}
+  const m=Math.min(fOff(),FG.run*GAINF),side=m0==='dx'?1:-1;let x=sx+side*m*OXR,y=sy-m;if(y<6)y=sy+m;return{x,y}}
 /* v0.10.70: distanza del cursore dal dito, da Impostazioni › Cursore (40-120 px, di base 70) */
 function fOff(){const v=+last.fOff;return v>=40&&v<=120?v:70}
-const FINGN={fix:'fisso sopra il dito',sx:'a sinistra, più lento del dito',dx:'a destra, più lento del dito',off:'sotto il dito (spento)'};
+const FINGN={fix:'fisso sopra il dito',sx:'dinamico a sinistra',dx:'dinamico a destra',off:'sotto il dito (spento)'};
 /* v0.10.66 · forma del cursore: pal = pallino con croce (di base), cro = croce, lin = linee lunghe a tutto schermo (come AutoCAD) */
 const CURFN={pal:'pallino con croce',cro:'croce',lin:'linee lunghe'};
 function crossDraw(g,p,touch){const f=last.curF||'pal',col=touch?'#f59e0b':(dark?'#cfe3ff':'#0b3f7a');g.save();g.setLineDash([]);g.strokeStyle=col;
@@ -7052,7 +7052,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
- ['1.12.1','20/12',[['Foglio ortogonale: ogni pezzo si tocca, si sposta, si copia e si misura da tutti i riquadri, non solo da quello dove l\'hai disegnato','⊞'],['Il foro resta attaccato al pezzo che buca: se sposti, ruoti, copi o elimini il pezzo, il foro lo segue','−'],['Cursore a sinistra o a destra: parte sopra il dito e fa metà della sua strada, così metti i punti con più precisione','⊙']]],
+ ['1.12.2','20/12',[['Cursore a sinistra o a destra: parte sotto il dito e si stacca man mano che lo muovi, senza salti quando tocchi un punto','⊙']]],
+ ['1.12.1','20/12',[['Foglio ortogonale: ogni pezzo si tocca, si sposta, si copia e si misura da tutti i riquadri, non solo da quello dove l\'hai disegnato','⊞'],['Il foro resta attaccato al pezzo che buca: se sposti, ruoti, copi o elimini il pezzo, il foro lo segue','−']]],
  ['1.12','20/12',[['Foglio ortogonale: nelle Proprietà di un pezzo disegnato di fronte o di fianco, Forma › Ruotata fa girare il profilo attorno al suo lato verticale. Un semicerchio diventa una sfera, un trapezio un vaso o una gamba tornita. Distanza dall\'asse fa anelli e tubi, Giri e Salita per giro spirali, viti e molle','⟳'],['Smusso dritto o tondo: nel tastierino scegli Dritto (due distanze) o Tondo (raggio). Vale per linee, muri, spigoli delle aree e dei pezzi, e nel prospetto per le aree della parete','◺'],['Nel Foglio ortogonale il punto si aggancia agli spigoli dei pezzi, anche di quelli disegnati negli altri riquadri','⊙']]],
  ['1.11','20/12',[['Foglio ortogonale: di fronte, di fianco e dall\'alto sono tre disegni veri. Tocchi un riquadro e ci disegni con tutti i comandi: linee, rettangoli, cerchi, figure. Un\'area disegnata di fronte si estende in profondità, di fianco in larghezza','⊞'],['Area libera con Spessore e Materiale: 0 = superficie, più di 0 = pezzo pieno. Rettangolo con spessore 270 = pilastro, cerchio = colonna o cilindro','▨'],['Nuovi materiali: acciaio, alluminio, pietra e granito, marmo, vetro, laminato e MDF, imbottito, plastica','■'],['− Sottrai toglie esattamente il volume del pezzo: se è più basso lascia una tasca, se attraversa fa il buco da parte a parte','−']]],
  ['1.10.1','20/12',[['Apri un progetto di SimplyCAD (File › Apri, file .json): arrivano tutti i piani, i nomi dei locali, gli arredi, le cucine, le immagini sul calco, i testi, le quote, i punti luce e i dati del progetto. Prese, punti acqua, scarichi e le altre voci degli impianti restano conservati nel file. Alla fine un riepilogo dice cosa è stato aperto','📂']]],
@@ -9279,7 +9280,7 @@ const fingUpd=()=>{$('bFingT').textContent=FINGN[last.fing||'fix']};fingUpd();
 const curFUpd=()=>{$('bCurFT').textContent=CURFN[last.curF||'pal']};curFUpd();
 $('bCurF').onclick=e=>{e.stopPropagation();pickOpt($('bCurF'),Object.entries(CURFN).map(([k,v])=>[k,'✛ '+v[0].toUpperCase()+v.slice(1)]),last.curF||'pal',v=>{last.curF=v;curFUpd();save();setUpd();render();if(EL)renderElev();flash('Cursore: '+CURFN[last.curF])})};
 /* v0.10.70 (Silvio): Impostazioni › Cursore = una scheda con disegni: dove sta rispetto al dito, distanza, forma */
-const CURPOS=[['fix','Sopra il dito','fisso'],['sx','A sinistra','più lento del dito, per la precisione'],['dx','A destra','più lento del dito, per la precisione'],['off','Sotto il dito','per mouse e penna']];
+const CURPOS=[['fix','Sopra il dito','fisso'],['sx','A sinistra','si stacca mentre muovi'],['dx','A destra','si stacca mentre muovi'],['off','Sotto il dito','per mouse e penna']];
 const CURFRM=[['pal','Pallino con croce',''],['cro','Croce',''],['lin','Linee lunghe','come AutoCAD']];
 function curIcoP(k){const F=(x)=>`<path d="M${x-10} 70V50a10 10 0 0 1 20 0v20" fill="#e6c9a8" stroke="#a7855f"/>`,C=(x,y)=>`<g stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="${x}" cy="${y}" r="6"/><path d="M${x-8} ${y}h16M${x} ${y-8}v16"/></g>`;
   const v={fix:C(46,18)+'<path d="M46 28v12" stroke="currentColor" stroke-dasharray="2 2"/>'+F(46),sx:C(24,22)+'<path d="M30 28l10 14" stroke="currentColor" stroke-dasharray="2 2"/>'+F(50),dx:C(68,22)+'<path d="M62 28l-10 14" stroke="currentColor" stroke-dasharray="2 2"/>'+F(42),off:F(46).replace('V50','V44').replace('a10 10 0 0 1 20 0v20','a10 10 0 0 1 20 0v26')+C(46,40)}[k];
@@ -9744,7 +9745,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.1',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.2',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
