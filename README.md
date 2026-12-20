@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.13.9** · Il tastierino scrive subito nella casella; pensili trasparenti in pianta, mensole e piani sotto si vedono e si selezionano.
 - **v1.13.8** · Arredi › Altre parti con il nome di ogni parte (Maniglie, Piano, Zoccolo, Piedini, Ante…).
 - **v1.13.7** · Proprietà dell'arredo più semplici: Materiale e Colore subito visibili, il colore vale per tutto il mobile.
 - v1.13.6: materiali degli arredi uguali per tutti gli arredi simili (anche i prossimi), «Come ★ Miei», colori nelle icone dei Miei.

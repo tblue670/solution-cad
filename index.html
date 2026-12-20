@@ -719,7 +719,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.8</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.9</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1879,12 +1879,14 @@ function kpPlace(){
   el.style.left=left+'px';el.style.top='auto';el.style.bottom='72px';
   kpKeepVisible();
 }
-function kpClose(){document.querySelectorAll('input.kpOn').forEach(x=>x.classList.remove('kpOn'));KP=null;editId=null;$('kp').style.display='none';$('kp').classList.remove('min');render();updBar();if(EL)renderElev();kpIdleUpd()}
+function kpFldApply(){const k=KP;if(!k||k.mode!=='fld'||!k.inp||k.done)return;k.done=1;const i=k.inp,v=String(k.fields[0].val);if(!i.isConnected||(i.closest('#panel')&&!P)||v===''||v===k.v0){if(i.isConnected)i.value=k.v0;return}
+  i.value=v;try{i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){console.warn(e)}}
+function kpClose(){kpFldApply();document.querySelectorAll('input.kpOn').forEach(x=>x.classList.remove('kpOn'));KP=null;editId=null;$('kp').style.display='none';$('kp').classList.remove('min');render();updBar();if(EL)renderElev();kpIdleUpd()}
 function kpDragOn(hd,el,tap){hd.onpointerdown=ev=>{if(ev.target.closest('#kpX,#kpPr,#kpMin,[data-tab]'))return;if(kpPhone()&&el.id==='kp'&&!el.classList.contains('min'))return;const r=el.getBoundingClientRect(),ox=ev.clientX-r.left,oy=ev.clientY-r.top,x0=ev.clientX,y0=ev.clientY;let mv=false;hd.setPointerCapture(ev.pointerId);
     hd.onpointermove=e2=>{if(!mv&&Math.hypot(e2.clientX-x0,e2.clientY-y0)<6)return;mv=true;kpPos={x:Math.max(0,Math.min(innerWidth-80,e2.clientX-ox)),y:Math.max(54,Math.min(innerHeight-80,e2.clientY-oy))};el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto';if(el.id==='kp')kpIdleUpd()};
     hd.onpointerup=()=>{hd.onpointermove=null;hd.onpointerup=null;if(mv&&kpPos){const K=kpPK();last[K]=last[K]||{};last[K][kpOr()]={...kpPos};save()}else if(!mv&&tap)tap(ev)}}}
 function renderKp(){
-  if(!KP)return;const el=$('kp');kpIdleUpd();
+  if(!KP)return;if(KP.mode==='fld'&&KP.inp&&!KP.done&&KP.inp.isConnected)KP.inp.value=KP.fields[0].val;const el=$('kp');kpIdleUpd();
   if(last.kpMin){const f=KP.fields[KP.act]||KP.fields[0],t=KP.tab==='s'||KP.pmv?'Sposta':KP.tab==='m'?'Misura':KP.title;el.classList.add('min');el.innerHTML=`<div class="pill" id="kpHd">⌨ <span>${t}${f&&f.val?' · '+f.val+(/°/.test(f.label)?'°':/cm/.test(f.label)?' cm':''):''}</span><b>▴</b></div>`;
     if(kpPos){el.style.left=kpPos.x+'px';el.style.top=kpPos.y+'px';el.style.bottom='auto'}kpDragOn($('kpHd'),el,()=>{last.kpMin=0;save();renderKp()});render();if(EL)renderElev();return}
   el.classList.remove('min');
@@ -2210,7 +2212,7 @@ function preview(){
   pRefApply();changed();
 }
 function closePanel(ok){
-  if(!P)return;$('panel').classList.remove('wide');
+  if(!P)return;kpFldApply();$('panel').classList.remove('wide');
   if(P.mode==='dp'&&P.back){P=null;$('panel').style.display='none';openPrint();return}
   if(P.mode==='ver'||P.mode==='scm'||P.mode==='amet'||P.mode==='cmp'||P.mode==='qe'||P.mode==='prv'||P.mode==='dp'){P=null;$('panel').style.display='none';render();return}
   if(P.mode==='wa'&&selCp!=null){selCp=null;setTimeout(render,0)}
@@ -4295,7 +4297,8 @@ function arPaint(f,col,fill,dash,gg){gg=gg||g;const P=arParts(f),lw=Math.max(0.6
   for(const l of P.l2||[]){const a=arM(f,P,l[0],l[1]),b=arM(f,P,l[2],l[3]),A=toS(a.x,a.y),B2=toS(b.x,b.y);gg.beginPath();gg.moveTo(A.x,A.y);gg.lineTo(B2.x,B2.y);gg.setLineDash(dash||l[4]?[6,4]:[]);gg.strokeStyle=col;gg.lineWidth=lw;gg.stroke()}
   gg.restore()}
 function drawFurn(){for(const f of S.furn||[]){if(!lyV('f',f))continue;lyAl('f',f);const on=selAr===f.id||(xsOn()&&XS.ar&&XS.ar.has(f.id));
-  arPaint(f,on?'#e8590c':(dark&&!PRT?'#d4d9df':'#2b2f36'),on?'#fde9dc':(dark&&!PRT?'#2a3038':'#fff'))}}
+  const up=arUp(f);arPaint(f,on?'#e8590c':(dark&&!PRT?'#d4d9df':'#2b2f36'),on?(up?'rgba(253,233,220,.45)':'#fde9dc'):up?'rgba(0,0,0,0)':(dark&&!PRT?'#2a3038':'#fff'))}}
+function arUp(f){if((+f.z||0)>=60)return true;try{const P=arParts(f).parts.filter(p=>p.p!==0);return P.length>0&&P.every(p=>p.dash)}catch(_){return false}}
 function drawArSel(){if(PRT||selAr==null||tool!=='sel'||CMD)return;const f=(S.furn||[]).find(x=>x.id===selAr);if(!f)return;g.save();
   for(const q of arCorners(f)){const p=toS(q.x,q.y);g.fillStyle=TH.nodeF||'#fff';g.strokeStyle='#e8590c';g.lineWidth=1.5;g.beginPath();g.arc(p.x,p.y,5,0,7);g.fill();g.stroke()}g.restore()}
 function arSegs(){const G=geom(),out=[];for(const e of S.edges){if(e.kind!=='wall'||!lyV('e',e)||!G[e.id])continue;const P2=G[e.id];for(let i=0;i<P2.length;i++){const A=P2[i],B=P2[(i+1)%P2.length],L=Math.hypot(B.x-A.x,B.y-A.y);if(L<15)continue;out.push({A,B,L,t:{x:(B.x-A.x)/L,y:(B.y-A.y)/L},P:P2})}}return out}
@@ -7295,6 +7298,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.9','20/12',[['Caselle delle Proprietà: il numero scritto col tastierino compare subito nella casella e resta anche se chiudi il tastierino senza OK','Tastierino'],['Pianta: i pensili sono trasparenti, si vede e si tocca quello che c\'è sotto (mensole, piani). Tocca ancora nello stesso punto per passare al pezzo sotto','Pianta']]],
  ['1.13.8','20/12',[['Arredi › Altre parti: ogni parte ha il suo nome (Maniglie, Piano, Zoccolo, Piedini, Ante…), il Colore principale vale per il mobile e le ante','Colore']]],
  ['1.13.7','20/12',[['Proprietà dell\'arredo: Materiale e Colore sono subito lì, basta toccare. Il colore vale per tutto il mobile, ante comprese','Colore']]],
  ['1.13.6','20/12',[['Proprietà dell\'arredo › Materiali › «Come ★ Miei»: un tocco e l\'arredo prende materiali e colori di uno salvato nei miei. In ★ Miei l\'icona mostra i colori e il nome dice il colore principale','Miei']]],
@@ -9289,10 +9293,11 @@ function tapStack(sx,sy,touch){const w=toW(sx,sy),L=[],add=(k,id)=>{if(id!=null&
     E.sort((a,b)=>a[0]-b[0]).forEach(x=>add('e',x[1]))}
   {const K=S.stairs;if(K)try{for(const st of [...K].reverse()){S.stairs=[st];if(stairAt(w))add('s',st.id)}}finally{S.stairs=K}}
   {const tl=(touch?14:8)/V.sc;for(const gq of S.guides||[]){const d=Math.abs((w.x-gq.a.x)*-gq.t.y+(w.y-gq.a.y)*gq.t.x);if(d<tl)add('g',gq.id)}}
-  for(const a of areasAt(w))add('a',a.id);
+  {const AA=areasAt(w);if(AA.some(a=>a.type==='sol'||a.type==='lib'))for(const f of [...(S.furn||[])].reverse()){if(!lyE('f',f))continue;const c=Math.cos(-(f.a||0)),s=Math.sin(-(f.a||0)),dx=w.x-f.x,dy=w.y-f.y,u=dx*c-dy*s,v=dx*s+dy*c;if(Math.abs(u)<=f.W/2&&Math.abs(v)<=f.D/2)add('ar',f.id)}
+    for(const a of AA)add('a',a.id)}
   {const rm=rooms().filter(r=>pip(w.x,w.y,r.poly)&&r.edges.every(id=>{const e=edgeById(id);return !e||lyE('e',e)})).sort((a,b)=>a.area-b.area)[0];if(rm&&rm.edges.length>1)L.push({k:'r',id:rm.key||rm.edges.join(','),edges:rm.edges})}
   return L}
-function tsIs(c){switch(c.k){case'o':return selOp===c.id;case'l':return selL===c.id;case't':return selTxt===c.id;case'd':return selDim===c.id;case'z':return SZSEL===c.id;case'cp':return selCp===c.id;case's':return selSt===c.id;
+function tsIs(c){switch(c.k){case'o':return selOp===c.id;case'l':return selL===c.id;case't':return selTxt===c.id;case'd':return selDim===c.id;case'z':return SZSEL===c.id;case'cp':return selCp===c.id;case's':return selSt===c.id;case'ar':return selAr===c.id;
   case'g':return !!(XS&&XS.gd&&XS.gd.size===1&&XS.gd.has(c.id));case'a':return selA.size===1&&selA.has(c.id)&&!sel.size;
   case'e':{if(selA.size||!sel.has(c.id))return false;if(sel.size===1)return true;const fe=edgeById(c.id);return !!(fe&&fe.fg)&&[...sel].every(id=>{const x=edgeById(id);return x&&x.fg===fe.fg})}
   case'r':return selA.size===0&&sel.size===c.edges.length&&c.edges.every(id=>sel.has(id))}return false}
@@ -10012,7 +10017,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.8',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.9',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -10645,10 +10650,11 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='s'||e.key==='S')setTool('sel');
 });
 addEventListener('resize',()=>{kpPosLoad();if(KP)renderKp();kpIdleUpd();render();resize3d();barOvf();if(EL)layoutElev(false);if(SZ.open){document.body.classList.toggle('sz-col',innerHeight>innerWidth);requestAnimationFrame(()=>{render();SZ.view=null;szRender()})}});
-document.addEventListener('pointerdown',e=>{const i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return;
+document.addEventListener('click',e=>{if(KP&&KP.mode==='fld'&&e.target.closest&&e.target.closest('#panel button,#lib button'))kpFldApply()},true);
+document.addEventListener('pointerdown',e=>{let i=e.target.closest&&e.target.closest('#panel input.num,#lib input.num');if(!i||e.pointerType==='mouse'||i.style.textAlign==='left'||i.inputMode==='text')return;
   /* v1.4.8: tolta la tastiera di Android della v1.4.6, torna il tastierino */ /* v0.10.20.1: i campi di testo (nome del piano, cartiglio) usano la tastiera normale */
-  e.preventDefault();i.blur();document.querySelectorAll('input.kpOn').forEach(x=>x.classList.remove('kpOn'));i.classList.add('kpOn');const lbl=(i.previousElementSibling&&i.previousElementSibling.textContent)||'Valore';
-  kpOpen({mode:'fld',pnl:1,title:lbl,okLabel:'OK',fields:[{label:lbl,val:i.value}],ok:()=>{i.value=KP.fields[0].val;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));kpClose()}})},true);
+  e.preventDefault();i.blur();if(KP&&KP.mode==='fld'&&KP.inp!==i){const id=i.id;kpFldApply();if(id&&$(id))i=$(id)}document.querySelectorAll('input.kpOn').forEach(x=>x.classList.remove('kpOn'));i.classList.add('kpOn');const lbl=(i.previousElementSibling&&i.previousElementSibling.textContent)||'Valore';
+  kpOpen({mode:'fld',pnl:1,inp:i,v0:i.value,title:lbl,okLabel:'OK',fields:[{label:lbl,val:i.value}],ok:()=>{KP.done=1;i.value=KP.fields[0].val;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));kpClose()}})},true);
 
 
 /* v0.10.20.1 · regola di Silvio: un secondo tocco sullo stesso pulsante richiude ciò che ha aperto (menu, elenchi, finestre, tastierino, griglia Altro) */
