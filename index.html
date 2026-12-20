@@ -683,7 +683,7 @@ body.fo #v3 .foL3{top:auto;bottom:6px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.6</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.7</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -5618,10 +5618,11 @@ ecv.addEventListener('pointerdown',ev=>{
   if(ev.button===1||ev.button===2){eact={k:'pan',b:ev.button,sx,sy,ox:EV.ox,oy:EV.oy};return}
   if(EL.tool!=='sel'){eact={k:'pt',touch};ecur=elSnap(sx,sy,touch);renderElev();return}
   const lb=EL.sel!=null||EL.op!=null?elHits.find(b=>sx>=b.x-6&&sx<=b.x+b.w+6&&sy>=b.y-6&&sy<=b.y+b.h+6):null;if(lb){eact={k:'lbl',which:lb.k,sx,sy};const w0=EL.sel!=null&&(S.wa||[]).find(x=>x.id===EL.sel),q0=eW(sx,sy);if(w0&&pipUV(q0,w0.pts))eact.mv={k:'move',id:w0.id,touch,sx,sy,started:false,q0,p0:w0.pts.map(p=>({...p}))};
-    if(w0){if(isNic(w0)&&nicRectQ(w0))w0.pts=rectPts(waBox(w0));let bi=-1,bd=touch?26:11,mi=-1,bm=touch?24:10;w0.pts.forEach((q,i)=>{const p=eS(q.u,q.v),d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;bi=i}const q2=w0.pts[(i+1)%w0.pts.length],m=eS((q.u+q2.u)/2,(q.v+q2.v)/2),dm=Math.hypot(m.x-sx,m.y-sy);if(dm<bm){bm=dm;mi=i}});
+    if(w0&&!scDeep(sx,sy,w0.pts.map(q=>eS(q.u,q.v)),touch)){if(isNic(w0)&&nicRectQ(w0))w0.pts=rectPts(waBox(w0));let bi=-1,bd=touch?26:11,mi=-1,bm=touch?24:10;w0.pts.forEach((q,i)=>{const p=eS(q.u,q.v),d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;bi=i}const q2=w0.pts[(i+1)%w0.pts.length],m=eS((q.u+q2.u)/2,(q.v+q2.v)/2),dm=Math.hypot(m.x-sx,m.y-sy);if(dm<bm){bm=dm;mi=i}});
       if(bi>=0)eact.mv={k:'vtx',id:w0.id,i:bi,touch,sx,sy,started:false};else if(mi>=0)eact.mv={k:'mid',id:w0.id,i:mi,touch,sx,sy,started:false}}return} /* v0.10.9.14: la quota sopra il pallino non blocca il trascinamento */ /* v0.10.9.11: la scritta delle misure in mezzo all'area non blocca il trascinamento */
   if(EL.op!=null){const op=(S.ops||[]).find(o=>o.id===EL.op),f=elFace(),B=op&&f&&opFaceBox(op,f),q=eW(sx,sy);if(B&&q.u>=B.u0&&q.u<=B.u1&&q.v>=B.v0&&q.v<=B.v1){eact={k:'omove',id:op.id,touch,sx,sy,started:false,q0:q,B0:B};return}}
   const w=(S.wa||[]).find(x=>x.id===EL.sel);if(isNic(w)&&nicRectQ(w))w.pts=rectPts(waBox(w));
+  if(w&&scDeep(sx,sy,w.pts.map(q=>eS(q.u,q.v)),touch)){const q=eW(sx,sy);eact={k:'move',id:w.id,touch,sx,sy,started:false,q0:q,p0:w.pts.map(p=>({...p}))};return}
   if(w){let bi=-1,bd=touch?26:11,mi=-1;w.pts.forEach((q,i)=>{const p=eS(q.u,q.v),d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;bi=i}});
     if(bi<0){let bm=touch?20:9;w.pts.forEach((q,i)=>{const q2=w.pts[(i+1)%w.pts.length],p=eS((q.u+q2.u)/2,(q.v+q2.v)/2),d=Math.hypot(p.x-sx,p.y-sy);if(d<bm){bm=d;mi=i}})}
     if(bi>=0){eact={k:'vtx',id:w.id,i:bi,touch,sx,sy,started:false};return}
@@ -5835,7 +5836,7 @@ cv.addEventListener('pointerdown',ev=>{
   if(nd){act={k:'node',id:nd,touch,started:false,sx,sy};return}
   if(selSt!=null){const s0=(S.stairs||[]).find(x=>x.id===selSt),w0=toW(sx,sy);if(s0&&stairAt(w0)===s0){act={k:'smove',id:s0.id,touch,started:false,sx,sy,w0,x0:s0.x,y0:s0.y};return}}
   if(selA.size===1){const a=S.areas.find(x=>selA.has(x.id));if(a){const P2=areaPoly(a);let bi=-1,bd=touch?28:12;
-    {const w0=toW(sx,sy);if(pip(w0.x,w0.y,P2)){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of P2){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}bd=Math.min(bd,Math.min(x1-x0,y1-y0)*V.sc*0.2)}}P2.forEach((q,i)=>{const t=toS(q.x,q.y),d=Math.hypot(t.x-sx,t.y-sy);if(d<bd){bd=d;bi=i}});
+    if(scDeep(sx,sy,P2.map(q=>toS(q.x,q.y)),touch)){act={k:'amove',id:a.id,touch,started:false,sx,sy,w0:toW(sx,sy)};return}P2.forEach((q,i)=>{const t=toS(q.x,q.y),d=Math.hypot(t.x-sx,t.y-sy);if(d<bd){bd=d;bi=i}});
     const rnd=!a.fig&&!a.link&&roundInfo(a.pts);if(bi>=0&&!a.fig&&!rnd){act={k:'apt',id:a.id,i:bi,touch,started:false,sx,sy};return}
     if(!a.fig&&!rnd){let mi=-1,bm=touch?22:9;P2.forEach((q,i)=>{const q2=P2[(i+1)%P2.length],t=toS((q.x+q2.x)/2,(q.y+q2.y)/2),d=Math.hypot(t.x-sx,t.y-sy);if(d<bm){bm=d;mi=i}});
       if(mi>=0){act={k:'aside',id:a.id,i:mi,touch,started:false,sx,sy,w0:toW(sx,sy)};return}}
@@ -5844,6 +5845,9 @@ cv.addEventListener('pointerdown',ev=>{
    if(!CMD&&tool!=='line'&&(dbl||(!touch&&ev.button===0))){act={k:'box',sx,sy,ex:sx,ey:sy,touch,shift:ev.shiftKey,moved:false};BOX=act;return}}
   act={k:'tap',sx,sy,ox:V.ox,oy:V.oy,moved:false,shift:ev.shiftKey,touch};
 });
+/* v1.12.7 · il tocco è «dentro» un pezzo se cade nel poligono a più di 10 px (dito) dal bordo: lì si sposta, i pallini valgono solo sul bordo o appena fuori */
+function scDeep(sx,sy,Sp,touch){const n=Sp.length;if(n<3)return false;let ins=false;for(let i=0,j=n-1;i<n;j=i++){const a=Sp[i],b=Sp[j];if((a.y>sy)!==(b.y>sy)&&sx<(b.x-a.x)*(sy-a.y)/(b.y-a.y)+a.x)ins=!ins}if(!ins)return false;
+  const lim=touch?10:5;for(let i=0;i<n;i++){const a=Sp[i],b=Sp[(i+1)%n],dx=b.x-a.x,dy=b.y-a.y,L2=dx*dx+dy*dy;const t=L2?Math.max(0,Math.min(1,((sx-a.x)*dx+(sy-a.y)*dy)/L2)):0;if(Math.hypot(a.x+dx*t-sx,a.y+dy*t-sy)<lim)return false}return true}
 const MVQ=new Map();let MVR=0;
 function mvFlush(){if(MVR){cancelAnimationFrame(MVR);MVR=0}if(!MVQ.size)return;const L=[...MVQ.values()];MVQ.clear();for(const q of L)try{cvMove(q)}catch(err){console.error(err)}}
 cv.addEventListener('pointermove',ev=>{MVQ.set(ev.pointerId,{pointerId:ev.pointerId,pointerType:ev.pointerType,offsetX:ev.offsetX,offsetY:ev.offsetY,clientX:ev.clientX,clientY:ev.clientY,buttons:ev.buttons,button:ev.button,shiftKey:ev.shiftKey,ctrlKey:ev.ctrlKey,altKey:ev.altKey,metaKey:ev.metaKey,pressure:ev.pressure,target:ev.target,preventDefault:()=>{},stopPropagation:()=>{}});if(!MVR)MVR=requestAnimationFrame(()=>{MVR=0;mvFlush()})});
@@ -7141,6 +7145,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.12.7','20/12',[['Trascinando da dentro un\'area o un pezzo lo sposti sempre; i pallini per deformarlo si prendono sul bordo o appena fuori. Vale in pianta, nel prospetto e nel Foglio ortogonale','−']]],
  ['1.12.6','20/12',[['Foglio ortogonale: nelle Proprietà del pezzo ci sono le due misure che vedi nel riquadro, Larghezza e Altezza (dall\'alto Larghezza e Profondità). La terza misura e la posizione si danno trascinando il pezzo negli altri riquadri. Per il pezzo ruotato: Diametro e Altezza','−'],['Foglio ortogonale: un pezzo nuovo nasce profondo 20 cm, a filo del davanti dei pezzi già disegnati','−']]],
  ['1.12.5','20/12',[['Foglio ortogonale, forma Ruotata: scegli tu l\'asse. Proprietà › Asse Verticale o Orizzontale, oppure Tocca l\'asse e tocca un lato, un vertice o un punto del disegno. Con l\'asse orizzontale il pezzo gira coricato','−']]],
  ['1.12.4','20/12',[['Foglio ortogonale: una tasca o un foro disegnato in una vista scava il pezzo nel 3D anche se il pezzo è disegnato in un\'altra vista','−'],['Foglio ortogonale: un foro si vede vuoto nelle viste da cui è aperto e tratteggiato in quelle da cui è nascosto, anche nel riquadro attivo','−'],['Le Proprietà di un\'area appena creata con il tasto Area si aprono nella colonna di lavoro','−'],['Foglio ortogonale: il pezzo ruotato si vede intero e uguale in tutti i riquadri; nel 3D si evidenzia il pezzo selezionato, anche se lo scegli da un\'altra vista','−']]],
@@ -9839,7 +9844,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.6',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.7',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
