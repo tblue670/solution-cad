@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.13.21**: aree e superfici del prospetto con colore a codice (HEX o R G B), ☆ Miei colori e Colori del progetto.
 - **v1.13.20**: spostare un oggetto parte sotto il dito e si stacca gradualmente mentre trascini (pianta, prospetto, Foglio); arredo modificato nel Foglio ortogonale aggiornato nel progetto alla chiusura con ✕, anche dopo il riavvio.
 - **v1.13.19**: materiale «Niente» anche sui pezzi (solo colore, fuori dal computo); nel Foglio Somma/Sottrai e Materiale si cambiano da qualunque vista; di fronte e di fianco c'è anche la Profondità.
 - **v1.13.18** · Area che sottrae: in Materiale anche Niente; con un materiale il buco si riempie (anta con vetro incassato).

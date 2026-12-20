@@ -720,7 +720,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.20</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.21</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2692,7 +2692,7 @@ function renderArea(){
       <div class="seg wrap"><button class="b ${pick&&pick.k==='start'?'on':''}" id="aStart">📍 Punto di partenza</button><button class="b ${pick&&pick.k==='wall'?'on':''}" id="aWall">📐 Allinea a un muro</button><button class="b" id="aRst">↺ Reimposta</button></div>
       <span class="hint" style="font-size:12px">${so.wall&&so.ox==null?'File allineate al muro scelto, partenza dal suo spigolo':so.ox!=null?'Partenza dal punto scelto'+(so.wall?' · file allineate al muro':''):'Partenza: angolo in alto a sinistra'}</span>`;
   }
-  if(!sk)h+=`<div class="sw">${COLS.map(c=>`<button style="background:${c}" class="${a.color===c?'on':''}" data-col="${c}"></button>`).join('')}<input type="color" id="aCol" value="${a.color}" title="Altro colore"></div>`;
+  if(!sk)h+=`<div class="sw">${COLS.map(c=>`<button style="background:${c}" class="${a.color===c?'on':''}" data-col="${c}"></button>`).join('')}<input type="color" id="aCol" value="${a.color}" title="Altro colore"></div>`+amExtra(a.color,'A');
   h+=`<details class="sec" data-sec="comp" ${SECOPEN.comp?'open':''}><summary>Computo${ng>1?' (di questa area)':''}</summary><div><table>${q.rows.map(r=>`<tr><td>${r.d}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}</table></div></details>`;
   if(a.link)h+=`<span class="hint" style="font-size:12px">Segue i muri del locale: se li sposti, l'area si aggiorna.</span>`;
   h+=`</div><div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
@@ -2727,7 +2727,8 @@ function renderArea(){
   el.querySelectorAll('[data-lm]').forEach(sl=>sl.onchange=()=>{a.layers[+sl.dataset.lm].m=sl.value;upd();renderArea()});
   el.querySelectorAll('[data-lt]').forEach(i=>i.oninput=()=>{const v=parseFloat(i.value.replace(',','.'));if(v>=0){a.layers[+i.dataset.lt].th=v;upd();refreshQty()}});
   el.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{a.color=b.dataset.col;upd();renderArea()});
-  if($('aCol'))$('aCol').oninput=()=>{a.color=$('aCol').value;upd()};
+  if($('aCol')){$('aCol').oninput=()=>{a.color=$('aCol').value;upd()};$('aCol').onchange=()=>renderArea()}
+  colXBind(el,c=>{a.color=c;upd();renderArea()},renderArea);
   $('aSk').onclick=()=>openLib({label:`${ATY[a.type]} · ${aName(a)}`,cur:a.skin,apply:sk2=>{a.skin=sk2;upd();renderArea()}});
   if($('aSkX'))$('aSkX').onclick=()=>{a.skin=null;upd();renderArea()};
   el.querySelectorAll('[data-apo]').forEach(b=>b.onclick=()=>{a.skin.posa=b.dataset.apo;upd();renderArea()});
@@ -4270,6 +4271,10 @@ function arGroups(f){const G=new Map();for(const p of arParts0(f).parts){const k
 function amRGB(c){const m=/^#?([0-9a-f]{6})$/i.exec(String(c||'').trim());if(!m)return null;const n=parseInt(m[1],16);return[n>>16&255,n>>8&255,n&255]}
 function amHex(r,g,b){return'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
 function amParse(t){t=String(t||'').trim();if(/^#?[0-9a-f]{6}$/i.test(t))return('#'+t.replace('#','')).toLowerCase();const n=t.split(/[^0-9]+/).filter(x=>x!=='').map(Number);if(n.length===3&&n.every(v=>v>=0&&v<=255))return amHex(...n);return null}
+/* righe Codice / Miei colori / Colori del progetto fuori dagli arredi: set(colore), rer() ridisegna il pannello */
+function colXBind(el,set,rer){el.querySelectorAll('.amTx').forEach(x=>x.onchange=()=>{const c=amParse(x.value);if(!c){flash('Scrivi il codice come #C96F3B oppure 201 111 59');rer();return}set(c)});
+  el.querySelectorAll('[data-amc]').forEach(b=>b.onclick=()=>set(b.dataset.amc));
+  el.querySelectorAll('[data-amy]').forEach(b=>b.onclick=()=>{const c=String(b.dataset.c).toLowerCase(),L=amMine().slice(),i=L.indexOf(c);if(i>=0)L.splice(i,1);else L.unshift(c);last.myCol=L.slice(0,21);save();rer()})}
 function amMine(){return Array.isArray(last.myCol)?last.myCol:[]}
 function amProj(){const o=[];const add=c=>{c=String(c||'').toLowerCase();if(/^#[0-9a-f]{6}$/.test(c)&&!o.includes(c)&&!AMCOL.includes(c))o.push(c)};for(const f of S.furn||[])for(const k in f.mt||{})add(f.mt[k].c);for(const k in S.arMtD||{})add(S.arMtD[k].c);for(const a of S.areas||[])if(a.type==='sol'||a.type==='lib')add(a.color);return o.slice(0,14)}
 function amExtra(c,K){const rgb=amRGB(c)||[0,0,0],sw=(L,t)=>L.length?`<span class="lbl">${t}</span><div class="arPal">${L.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" data-k="${K}" style="background:${x}" title="${x}"></button>`).join('')}</div>`:'';
@@ -5595,7 +5600,7 @@ function renderWA(){
     h+=`<span class="lbl">Variazione colore · <b id="v_wvc">${+sk.vc||0} %</b></span><div style="display:flex;gap:8px;align-items:center"><input type="range" min="0" max="100" step="5" id="wVc" value="${+sk.vc||0}" style="flex:1"><button class="b" id="wVcR" title="Altra distribuzione delle tonalità">🎲 Rimescola</button></div>`;
     h+=`<span class="lbl">File</span><div class="seg"><button class="b ${w.dir!=='v'?'on':''}" data-wdir="h">⇔ Orizzontali</button><button class="b ${w.dir==='v'?'on':''}" data-wdir="v">⇕ Verticali</button></div>`;
     h+=`<span class="lbl">Partenza dall'angolo · ${STN2[w.st||'bl']}</span><div class="seg">${['tl','tr','bl','br'].map(k=>`<button class="b ${(w.st||'bl')===k?'on':''}" data-wst="${k}" title="${STN2[k]}">${STC[k]}</button>`).join('')}</div>`}
-  if(!sk)h+=`<div class="sw">${COLS.map(c=>`<button style="background:${c}" class="${w.color===c?'on':''}" data-wcol="${c}"></button>`).join('')}<input type="color" id="wCol" value="${w.color||'#cccccc'}" title="Altro colore"></div>`;
+  if(!sk)h+=`<div class="sw">${COLS.map(c=>`<button style="background:${c}" class="${w.color===c?'on':''}" data-wcol="${c}"></button>`).join('')}<input type="color" id="wCol" value="${w.color||'#cccccc'}" title="Altro colore"></div>`+amExtra(w.color||'#cccccc','W');
   if(w.type==='riv'||w.type==='zoc'){const B=waBox(w);h+=`<div class="row">${w.type==='zoc'?`<div><span class="lbl">Altezza (cm)</span><input class="num" id="wZh" inputmode="decimal" value="${fmt(B.v1-B.v0)}"></div>`:''}<div><span class="lbl">Spessore (cm, si vede nel 3D)</span><input class="num" id="wTh" inputmode="decimal" value="${fmt(+w.th||0)}"></div></div>`}
   h+=`<button class="b ${w.vpp?'on':''}" id="wVpp">Vuoto per pieno: ${w.vpp?'sì (porte e finestre non si tolgono)':'no (porte e finestre si tolgono)'}</button>`;
   if(w.type==='dec'||w.type==='alt')h+=`<button class="b ${w.cov!==false?'on':''}" id="wCov">Copre ciò che sta sotto: ${w.cov!==false?'sì (pittura e rivestimento sotto non si contano)':'no (sotto si conta tutto)'}</button>`;
@@ -5625,7 +5630,8 @@ function renderWA(){
   el.querySelectorAll('[data-wdir]').forEach(b=>b.onclick=()=>{w.dir=b.dataset.wdir;upd();renderWA()});
   el.querySelectorAll('[data-wst]').forEach(b=>b.onclick=()=>{w.st=b.dataset.wst;upd();renderWA()});
   el.querySelectorAll('[data-wcol]').forEach(b=>b.onclick=()=>{w.color=b.dataset.wcol;upd();renderWA()});
-  if($('wCol'))$('wCol').oninput=()=>{w.color=$('wCol').value;upd()};
+  if($('wCol')){$('wCol').oninput=()=>{w.color=$('wCol').value;upd()};$('wCol').onchange=()=>renderWA()}
+  colXBind(el,c=>{w.color=c;upd();renderWA()},renderWA);
   if($('wZh'))$('wZh').oninput=()=>{const v=parseFloat($('wZh').value.replace(',','.'));const B=waBox(w);if(v>=1&&f&&B.v0+v<=f.H+0.01){waFit(w,{...B,v1:B.v0+v});for(const x of WG){const fx=faceGeo(x.eid,x.side),Bx=waBox(x);if(x.type==='zoc'&&fx&&Bx.v0+v<=fx.H+0.01)waFit(x,{...Bx,v1:Bx.v0+v})}last.zh=v;upd();const t=el.querySelector('details[data-sec=comp] table');if(t)t.innerHTML=waQty(w,f).rows.map(r=>`<tr><td>${esc(r.d)}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}};
   if($('wTh'))$('wTh').oninput=()=>{const v=parseFloat($('wTh').value.replace(',','.'));if(v>=0){w.th=v;upd()}};
   $('wVpp').onclick=()=>{w.vpp=!w.vpp;upd();renderWA()};
@@ -7333,6 +7339,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.21','20/12',[['Aree e superfici del prospetto: colore con codice (HEX o R G B), ☆ per salvarlo nei Miei colori e riga dei Colori del progetto, come negli arredi','🎨']]],
  ['1.13.20','20/12',[['Spostare un oggetto: parte sotto il dito e si stacca un po\' alla volta mentre trascini, così il dito non lo copre (pianta, prospetto e Foglio ortogonale)','Sposta'],['Arredo modificato nel Foglio ortogonale: chiudendo con ✕ si aggiorna nel progetto, anche dopo aver riaperto l\'app','Foglio']]],
  ['1.13.19','20/12',[['Materiale «Niente» anche sui pezzi (solo colore, fuori dal computo). Nel Foglio: Somma/Sottrai e Materiale si cambiano da qualunque vista, e di fronte e di fianco c\'è anche la Profondità','Materiale']]],
  ['1.13.18','20/12',[['Area che sottrae: in Materiale c\'è anche Niente (di base). Con un materiale il vuoto lasciato si riempie: per esempio un\'anta con il vetro incassato','Sottrai']]],
@@ -10061,7 +10068,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.20',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.21',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
