@@ -719,7 +719,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.11</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.12</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -7307,6 +7307,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.12','20/12',[['Aggiungi con pezzi sovrapposti (mensole una sopra l\'altra): ogni tocco aggiunge il pezzo successivo non ancora scelto','Aggiungi']]],
  ['1.13.11','20/12',[['Spostare un oggetto: parte dal punto che tocchi e segue il dito, senza salti in avanti','Sposta']]],
  ['1.13.10','20/12',[['Pianta: mensole e piani disegnati con un\'area sopra i mobili ora si vedono e si toccano (il disegno segue l\'altezza: quello che sta più in alto copre quello sotto). Toccandole, in pianta e nel 3D, si prende il pezzo più alto','Pianta']]],
  ['1.13.9','20/12',[['Caselle delle Proprietà: il numero scritto col tastierino compare subito nella casella e resta anche se chiudi il tastierino senza OK','Tastierino'],['Pianta: i pensili sono trasparenti, si vede e si tocca quello che c\'è sotto (mensole, piani). Tocca ancora nello stesso punto per passare al pezzo sotto','Pianta']]],
@@ -9275,7 +9276,7 @@ function tapSelect0(sx,sy,touch,shift){ARHAD=selAr;selAr=null;SELTAP=toW(sx,sy);
       else if(cur===as.length-1&&rm){selA.clear();sel=new Set(rm.edges)}
       else{sel.clear();selA=new Set([as[0].id])}
       dirty3d=true;render();updBar();return}
-    if(as.length&&shift&&addMode&&selA.size){const a=as[0];selA.has(a.id)?selA.delete(a.id):selA.add(a.id);dirty3d=true;render();updBar();return}
+    if(as.length&&shift&&addMode&&selA.size){const L2=aUpTop(as[0])>=0?as.filter(x=>aUpTop(x)>=0):as,nw=L2.find(x=>!selA.has(x.id));if(nw)selA.add(nw.id);else selA.delete(L2[0].id);dirty3d=true;render();updBar();return}
     selA.clear();
     if(rm){const all=rm.edges.every(e=>sel.has(e));
       if(shift){rm.edges.forEach(e=>all?sel.delete(e):sel.add(e))}else sel=new Set(rm.edges);}
@@ -10028,7 +10029,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.11',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.12',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}

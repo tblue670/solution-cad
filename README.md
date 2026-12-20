@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.13.12** · Aggiungi con pezzi sovrapposti: ogni tocco aggiunge il successivo non ancora scelto.
 - **v1.13.11** · Spostare un oggetto: segue il dito dal punto toccato, senza salti.
 - **v1.13.10** · Mensole e piani sopra i mobili visibili e selezionabili in pianta e nel 3D.
 - **v1.13.9** · Il tastierino scrive subito nella casella; pensili trasparenti in pianta, mensole e piani sotto si vedono e si selezionano.
