@@ -720,7 +720,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.19</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.20</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1664,10 +1664,12 @@ const OFF=70; // cursore fisso (vecchio modo)
 /* v0.10.6.2 · cursore dinamico come SimplyCAD: al tocco sta sotto il dito, trascinando si stacca
    in proporzione alla strada fatta, fino a 72 px sopra e un po' di lato (mano: last.fing sx|dx|fix|off) */
 const OFFM=72,OXR=44/72,GAINF=0.6;let FG={run:0,lx:0,ly:0,id:null};
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;FG={run:0,lx:e.clientX,ly:e.clientY,id:e.pointerId,st:null}},true);
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){FG={run:0,mouse:1};return}FG={run:0,lx:e.clientX,ly:e.clientY,id:e.pointerId,st:null}},true);
 document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId!==FG.id)return;FG.run+=Math.hypot(e.clientX-FG.lx,e.clientY-FG.ly);FG.lx=e.clientX;FG.ly=e.clientY},true);
 function fpos(sx,sy,touch){const m0=last.fing||'fix';if(!touch||m0==='off')return{x:sx,y:sy};if(m0==='fix')return{x:sx,y:sy-fOff()};
   const m=Math.min(fOff(),FG.run*GAINF),side=m0==='dx'?1:-1;let x=sx+side*m*OXR,y=sy-m;if(y<6)y=sy+m;return{x,y}}
+/* spostare un oggetto: parte sotto il dito e si stacca un po' alla volta mentre trascini, fino alla distanza del cursore */
+function fposD(sx,sy){const m0=last.fing||'fix';if(FG.mouse||m0==='off')return{x:sx,y:sy};const m=Math.min(fOff(),FG.run*GAINF),side=m0==='dx'?1:m0==='sx'?-1:0;let x=sx+side*m*OXR,y=sy-m;if(y<6)y=sy+m;return{x,y}}
 /* v0.10.70: distanza del cursore dal dito, da Impostazioni › Cursore (40-120 px, di base 70) */
 function fOff(){const v=+last.fOff;return v>=40&&v<=120?v:70}
 const FINGN={fix:'fisso sopra il dito',sx:'dinamico a sinistra',dx:'dinamico a destra',off:'sotto il dito (spento)'};
@@ -5470,7 +5472,7 @@ function emvEnd(quiet){const M=EMV;if(!M)return;EMV=null;const nz=emvNz(M);
     if(l1&&EL){EL.sel=l1.id;EL.ms=null}}
   if(quiet){dirty3d=true;save();return}changed();flash(M.copy?(M.n>1?M.n+' copie fatte':'Copia fatta'):'Spostato di '+fmt(r1(Math.hypot(M.D.u,M.D.v)))+' cm')}
 function emvGrab(a){if(!EMV||!EMV.ids.includes(a.id)){if(EMV)emvEnd(true);if(!emvStart(a.id))return}a.D0={...EMV.D};a.q0=eW(a.sx,a.sy)}
-function emvDrag(a,sx,sy){const M=EMV,f=elFace();if(!M||!f||!a.D0)return;const q=eW(sx,sy);let D={u:Math.round(a.D0.u+q.u-a.q0.u),v:Math.round(a.D0.v+q.v-a.q0.v)};
+function emvDrag(a,sx,sy){const M=EMV,f=elFace();if(!M||!f||!a.D0)return;const q=(c=>eW(c.x,c.y))(fposD(sx,sy));let D={u:Math.round(a.D0.u+q.u-a.q0.u),v:Math.round(a.D0.v+q.v-a.q0.v)};
   if(M.lock){let g=Math.atan2(D.v,D.u)*180/Math.PI;const n90=Math.round(g/90)*90,n45=Math.round(g/45)*45;g=Math.abs(g-n90)<8?n90:Math.abs(g-n45)<4?n45:Math.round(g);D={u:r1(Math.cos(g*Math.PI/180)*M.lock),v:r1(Math.sin(g*Math.PI/180)*M.lock)}}
   else{if(ortho){if(Math.abs(D.u)>=Math.abs(D.v))D.v=0;else D.u=0}const U=emvBox(M);if(!M.copy){D.u=Math.max(-U.u0,Math.min(f.L-U.u1,D.u));D.v=Math.max(-U.v0,Math.min(f.H-U.v1,D.v))}}
   M.D=D;M.drag=1;try{emvApply();if(KP&&KP.mode==='wab'&&KP.tab==='s'){const L=Math.hypot(D.u,D.v);if(L>0.04){if(!M.lock)KP.fields[0].val=fmt(r1(L));KP.fields[1].val=fmt(emvDeg(D));KP.fields.forEach(x=>x.fresh=true)}renderKp()}else kpIdleUpd()}finally{M.drag=0}}
@@ -5748,7 +5750,7 @@ ecv.addEventListener('pointermove',ev=>{
   if(a.k==='pt'){ecur=elSnap(sx,sy,a.touch);renderElev();return}
   if(a.k==='tap'){if(!a.moved&&Math.hypot(sx-a.sx,sy-a.sy)>7)a.moved=true;if(a.moved){EV.ox=a.ox+sx-a.sx;EV.oy=a.oy+sy-a.sy;renderElev()}return}
   if(a.k==='omove'){if(!a.started&&Math.hypot(sx-a.sx,sy-a.sy)<5)return;const op=(S.ops||[]).find(o=>o.id===a.id),f=elFace();if(!op||!f)return;if(!a.started){pushUndo();a.started=true}
-    const q=eW(sx,sy),gs=gsz(),B=a.B0,w=B.u1-B.u0,h=B.v1-B.v0;let u0=Math.round((B.u0+q.u-a.q0.u)/gs)*gs;u0=Math.max(0,Math.min(f.L-w,u0));
+    const q=(c=>eW(c.x,c.y))(fposD(sx,sy)),gs=gsz(),B=a.B0,w=B.u1-B.u0,h=B.v1-B.v0;let u0=Math.round((B.u0+q.u-a.q0.u)/gs)*gs;u0=Math.max(0,Math.min(f.L-w,u0));
     for(const x of [0,f.L-w,...opRects(f,true).filter(h2=>h2.op.id!==op.id).flatMap(h2=>[h2.b,h2.a-w])])if(Math.abs(x-u0)<8/EV.sc){u0=x;break}
     opSetU0(op,f,r1(u0));if(opMovesV(op)){let s=Math.round((B.v0+q.v-a.q0.v)/gs)*gs;op.sill=r1(Math.max(0,Math.min(f.H-h,s)))}dirty3d=true;renderElev();return}
   if(a.k==='vtx'||a.k==='mid'||a.k==='mside'||a.k==='move'||a.k==='side'){if(!a.started&&Math.hypot(sx-a.sx,sy-a.sy)<5)return;const w=S.wa.find(x=>x.id===a.id),f=elFace();if(!w||!f)return;
@@ -5759,7 +5761,7 @@ ecv.addEventListener('pointermove',ev=>{
     else if(a.k==='side'){ecur=elSnap(sx,sy,a.touch,w.id);const R={...a.R0};if(a.i===0)R.v0=Math.min(ecur.v,R.v1-1);if(a.i===1)R.u1=Math.max(ecur.u,R.u0+1);if(a.i===2)R.v1=Math.max(ecur.v,R.v0+1);if(a.i===3)R.u0=Math.min(ecur.u,R.u1-1);w.pts=rectPts(R)}
     else if(a.k==='vtx'){ecur=elSnap(sx,sy,a.touch,w.id);w.pts[a.i]={u:ecur.u,v:ecur.v}}
     else if(a.k==='move'){emvDrag(a,sx,sy);return}
-    else{const q=eW(sx,sy),B=waBox(a.p0);let du=Math.round(q.u-a.q0.u),dv=Math.round(q.v-a.q0.v);du=Math.max(-B.u0,Math.min(f.L-B.u1,du));dv=Math.max(-B.v0,Math.min(f.H-B.v1,dv));w.pts=a.p0.map(p=>({u:r1(p.u+du),v:r1(p.v+dv)}))}
+    else{const q=(c=>eW(c.x,c.y))(fposD(sx,sy)),B=waBox(a.p0);let du=Math.round(q.u-a.q0.u),dv=Math.round(q.v-a.q0.v);du=Math.max(-B.u0,Math.min(f.L-B.u1,du));dv=Math.max(-B.v0,Math.min(f.H-B.v1,dv));w.pts=a.p0.map(p=>({u:r1(p.u+du),v:r1(p.v+dv)}))}
     dirty3d=true;renderElev()}});
 function eSecondary(sx,sy){if(KP){kpKey('OK');return}if(P){closePanel(true);return}
   if(EL.tool==='poly'&&EL.dp&&EL.dp.pts&&EL.dp.pts.length){elFinishPoly();return}
@@ -6018,21 +6020,21 @@ function cvMove(ev){
   else if(act.k==='kside'){if(Math.hypot(sx-act.sx,sy-act.sy)>=12)act={k:'pmv',touch:act.touch,sx:act.sx,sy:act.sy,started:false}}
   else if(act.k==='pmv'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;
     if(!act.started){act.started=true;const lz=KP&&KP.lazy;if(KP&&!KP.pmv)kpClose();if(!PMV)pmStart(toW(act.sx,act.sy));act.cw0=toW(act.sx,act.sy);act.D0={...PMV.D};if(!KP&&BUB.want===bubSig()){BUB.op=1;try{pmKp()}finally{BUB.op=0}if(KP){KP.auto=1;KP.selSig=bubSig();KP.supK=KP.selSig}}pfabUpd()}
-    const c=({x:sx,y:sy}),w=toW(c.x,c.y),T={x:PMV.H0.x+act.D0.x+(w.x-act.cw0.x),y:PMV.H0.y+act.D0.y+(w.y-act.cw0.y)},q=PMV.lock?pmLock(T):pmSnap(T);PMV.D={x:q.x-PMV.H0.x,y:q.y-PMV.H0.y};PMV.fg=1;pmApply();PMV.fg=0;bubLive();
+    const c=fposD(sx,sy),w=toW(c.x,c.y),T={x:PMV.H0.x+act.D0.x+(w.x-act.cw0.x),y:PMV.H0.y+act.D0.y+(w.y-act.cw0.y)},q=PMV.lock?pmLock(T):pmSnap(T);PMV.D={x:q.x-PMV.H0.x,y:q.y-PMV.H0.y};PMV.fg=1;pmApply();PMV.fg=0;bubLive();
     cursor={x:q.x,y:q.y,type:q.type,touch:act.touch,fx:sx,fy:sy,drag:true};dirty3d=true;render()}
   else if(act.k==='arsz'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<6)return;arSzMove(act,sx,sy)}
   else if(act.k==='wmove'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;if(!act.started){pushUndo();act.started=true;act.M=wmPlan()}
     const w=toW(sx,sy);wmApply(act.M,w.x-act.w0.x,w.y-act.w0.y,sx,sy);dirty3d=true;render()}
   else if(act.k==='smove'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;const s0=(S.stairs||[]).find(x=>x.id===act.id);if(!s0)return;if(!act.started){pushUndo();act.started=true;delete s0.anc}
-    const c=({x:sx,y:sy}),w=toW(c.x,c.y),gs=last.nosnap?0.1:V.sc>1.5?1:5;cursor={x:w.x,y:w.y,type:'free',touch:act.touch,fx:sx,fy:sy,drag:true};s0.x=act.x0+Math.round((w.x-act.w0.x)/gs)*gs;s0.y=act.y0+Math.round((w.y-act.w0.y)/gs)*gs;dirty3d=true;render()}
+    const c=fposD(sx,sy),w=toW(c.x,c.y),gs=last.nosnap?0.1:V.sc>1.5?1:5;cursor={x:w.x,y:w.y,type:'free',touch:act.touch,fx:sx,fy:sy,drag:true};s0.x=act.x0+Math.round((w.x-act.w0.x)/gs)*gs;s0.y=act.y0+Math.round((w.y-act.w0.y)/gs)*gs;dirty3d=true;render()}
   else if(act.k==='cpmove'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;const w=(S.wa||[]).find(x=>x.id===act.id),f=w&&faceGeo(w.eid,w.side);if(!f)return;
-    if(!act.started){pushUndo();act.started=true}const c=({x:sx,y:sy}),q=toW(c.x,c.y);let du=Math.round(((q.x-act.w0.x)*f.t.x+(q.y-act.w0.y)*f.t.y)/(gsz()<1?1:gsz()))*(gsz()<1?1:gsz());
+    if(!act.started){pushUndo();act.started=true}const c=fposD(sx,sy),q=toW(c.x,c.y);let du=Math.round(((q.x-act.w0.x)*f.t.x+(q.y-act.w0.y)*f.t.y)/(gsz()<1?1:gsz()))*(gsz()<1?1:gsz());
     let u0=Math.min(...act.p0.map(p=>p.u)),u1=Math.max(...act.p0.map(p=>p.u));du=Math.max(-u0,Math.min(f.L-u1,du));w.pts=act.p0.map(p=>({u:r1(p.u+du),v:p.v}));act.du=du;dirty3d=true;render()}
   else if(act.k==='amove'){
     if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;
     const a=S.areas.find(x=>x.id===act.id);if(!a)return;
     if(!act.started){pushUndo();act.started=true;act.p0=areaPoly(a).map(q=>({x:q.x,y:q.y}));if(a.link){a.link=null;flash('Area staccata dal locale: ora si sposta libera')}}
-    const c=({x:sx,y:sy}),w=toW(c.x,c.y),g=last.nosnap?0.1:V.sc>1.5?1:5;cursor={x:w.x,y:w.y,type:'free',touch:act.touch,fx:sx,fy:sy,drag:true};const dx=Math.round((w.x-act.w0.x)/g)*g,dy=Math.round((w.y-act.w0.y)/g)*g;
+    const c=fposD(sx,sy),w=toW(c.x,c.y),g=last.nosnap?0.1:V.sc>1.5?1:5;cursor={x:w.x,y:w.y,type:'free',touch:act.touch,fx:sx,fy:sy,drag:true};const dx=Math.round((w.x-act.w0.x)/g)*g,dy=Math.round((w.y-act.w0.y)/g)*g;
     a.pts=act.p0.map(q=>({x:Math.round((q.x+dx)*10)/10,y:Math.round((q.y+dy)*10)/10}));if(a.so&&a.so.ox!=null){act.so0=act.so0||{ox:a.so.ox,oy:a.so.oy};a.so.ox=act.so0.ox+dx;a.so.oy=act.so0.oy+dy}
     act.d={dx,dy};dirty3d=true;render();
   }
@@ -6201,12 +6203,14 @@ function foEnter(src){
   else if(FO.act!=='T')foAct('T',1);
   if(src&&src.ar){if(foDirty()){try{foSave(true)}catch(e){console.error(e)}}
     for(const K of FOK){foUndoPush(K);const s=foSh(K);s.areas=[];s.furn=[];s.nodes=[];s.edges=[]}
-    const t=foT();t.foLib={};t.foKey=null;t.foSv=null;FO.fid=src.fid!=null?src.fid:null;FO.f0=src.fid!=null?{x:src.ar.x,y:src.ar.y,a:src.ar.a||0,z:+src.ar.z||0}:null;
+    const t=foT();t.foLib={};t.foKey=null;t.foSv=null;FO.fid=src.fid!=null?src.fid:null;FO.f0=src.fid!=null?{x:src.ar.x,y:src.ar.y,a:src.ar.a||0,z:+src.ar.z||0}:null;t.foFid=FO.fid;t.foF0=FO.f0;
     const my=arMy().find(m=>m.t===src.ar.t&&m.src);if(my)t.foKey=src.ar.t;t.foNm=arNm(src.ar);
-    foPlace(src.ar,{x:0,y:0,a:0,z:0},{fs:1});t.foSv=my?foPcs():null}
+    foPlace(src.ar,{x:0,y:0,a:0,z:0},{fs:1});t.foSv=foPcs()}
+  {const t=foT();if(FO.fid==null&&t.foFid!=null&&t.foF0&&(FO.home.furn||[]).some(x=>x.id===t.foFid)){FO.fid=t.foFid;FO.f0=t.foF0}}
   fxInit();$('foNm').value=foT().foNm||'';dirty3d=true;flBtn();updBar();save();
   requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{foFit();render();resize3d();fo3dFit()})})}
-function foExit(){if(!FO)return;if(EL)closeElev();if(CMD)endCmd(true);if(draw)finishChain(false);if(KP)kpClose();if(P)closePanel(true);if(ARLIB)closeLib();deselAll();fxLeave();
+function foExit(){if(!FO)return;if(EL)closeElev();if(CMD)endCmd(true);if(draw)finishChain(false);if(KP)kpClose();if(P)closePanel(true);if(ARLIB)closeLib();deselAll();
+  if(FO.fid!=null&&FO.f0&&(FO.home.furn||[]).some(x=>x.id===FO.fid)&&foDirty()){try{foSave()}catch(e){console.error(e)}}fxLeave();
   foT().foNm=($('foNm').value||'').trim();const keep=foHas()||foT().foSv,pk=foPack(),H=FO.home;if(keep)H.foS=pk;S=H;undo=FO.undo;redo=FO.redo;Object.assign(V,FO.V);viewMode=FO.vm;
   const cam=FO.cam;FO=null;document.body.classList.remove('fo','foa-T','foa-F','foa-S','fobig','fobig-v','fobig-3');dirty3d=true;flBtn();setView(viewMode);
   if(cam&&T){T.cam.position.copy(cam.p);T.ctl.target.copy(cam.t);T.ctl.update()}changed();requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));render();resize3d()})}
@@ -6415,7 +6419,7 @@ function foInit(){for(const K of FOK){const c=$('foC'+K);if(!c)continue;c.addEve
   $('vFo').onclick=()=>{closeDD();if(FO)return;foEnter()};$('foX').onclick=()=>foExit();$('foSv').onclick=()=>foSave();
   $('foNm').onchange=()=>{foT().foNm=$('foNm').value.trim();save()};
   $('foNew').onclick=()=>{if(!foHas()){flash('Il foglio è già vuoto');return}const B=$('foNew');if(Date.now()-(FO.newArm||0)>4000){FO.newArm=Date.now();B.textContent='Tocca ancora: svuoto';B.classList.add('arm');setTimeout(()=>{B.textContent='Nuovo';B.classList.remove('arm')},4000);return}FO.newArm=0;B.textContent='Nuovo';B.classList.remove('arm');bkPut('prima di svuotare il foglio');let bz=0;if(foDirty()){try{foSave(true);bz=1}catch(e){console.error(e)}}
-    for(const K of FOK){foUndoPush(K);const s=foSh(K);s.areas=[];s.furn=[];s.nodes=[];s.edges=[]}const t=foT();t.foLib={};t.foKey=null;t.foSv=null;t.foNm='';$('foNm').value='';FO.fid=null;FO.f0=null;fxInit();
+    for(const K of FOK){foUndoPush(K);const s=foSh(K);s.areas=[];s.furn=[];s.nodes=[];s.edges=[]}const t=foT();t.foLib={};t.foKey=null;t.foSv=null;t.foNm='';$('foNm').value='';FO.fid=null;FO.f0=null;t.foFid=null;t.foF0=null;fxInit();
     deselAll();dirty3d=true;changed();foFit();fo3dFit();flash('Foglio vuoto'+(bz?' · la bozza è in ★ Miei':''))};
   /* i comandi che lavorano sul progetto chiudono prima il foglio */
   document.addEventListener('click',e=>{if(FO&&e.target&&e.target.closest&&e.target.closest('#bNew,#bOpen,#bBk,#bDp,#bSv,#bCalIn,#bCalSet,#bPrint,#bDcf,#bVer,#bScm,#bAmet,#bComp,#bQe,#bPrv,#bAbc,#dElev,#vSecL'))foExit()},true);
@@ -7329,6 +7333,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.20','20/12',[['Spostare un oggetto: parte sotto il dito e si stacca un po\' alla volta mentre trascini, così il dito non lo copre (pianta, prospetto e Foglio ortogonale)','Sposta'],['Arredo modificato nel Foglio ortogonale: chiudendo con ✕ si aggiorna nel progetto, anche dopo aver riaperto l\'app','Foglio']]],
  ['1.13.19','20/12',[['Materiale «Niente» anche sui pezzi (solo colore, fuori dal computo). Nel Foglio: Somma/Sottrai e Materiale si cambiano da qualunque vista, e di fronte e di fianco c\'è anche la Profondità','Materiale']]],
  ['1.13.18','20/12',[['Area che sottrae: in Materiale c\'è anche Niente (di base). Con un materiale il vuoto lasciato si riempie: per esempio un\'anta con il vetro incassato','Sottrai']]],
  ['1.13.15','20/12',[['Arredi salvati dal Foglio: dopo un aggiornamento o una riapertura tornano coi loro colori e materiali (restavano bianchi)','Arredi']]],
@@ -10056,7 +10061,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.19',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.20',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
