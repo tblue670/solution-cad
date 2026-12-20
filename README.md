@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.12.3 (20/12/2026): Foglio ortogonale, i fori si vedono in tutti i riquadri: vuoti dove li hai disegnati, tratteggiati (linee nascoste) negli altri.
 - v1.12.2 (20/12/2026): cursore a sinistra/destra di nuovo come prima: parte sotto il dito e si stacca mentre muovi, senza salti.
 - v1.12.1 (20/12/2026): Foglio ortogonale, ogni pezzo si tocca, sposta, copia, misura e cambia da tutti i riquadri; il foro (− Sottrai) resta attaccato al pezzo che buca e lo segue quando lo sposti, ruoti, copi o elimini.
 - v1.12 (20/12/2026): Foglio ortogonale, Forma Ruotata: il profilo disegnato di fronte o di fianco gira attorno al suo lato verticale (sfere, vasi, gambe tornite), con Distanza dall'asse per anelli e tubi e con Giri e Salita per giro per spirali, viti e molle; dall'alto si vede come cerchio o anello. Smusso dritto o tondo (raggio) su linee, muri, spigoli di aree e pezzi, e sulle aree del prospetto. Nel foglio il punto si aggancia agli spigoli dei pezzi, anche degli altri riquadri.

@@ -683,7 +683,7 @@ body.fo #v3 .foL3{top:auto;bottom:6px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1394,9 +1394,10 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     const p=rm.net.map(q=>toS(q.x,q.y));g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fillStyle=on?TH.roomSel:TH.room;g.fill()}
   // aree
   const AR=(S.areas||[]);
-  for(const a of [...AR].filter(a=>lyV('a',a)).sort((x,y)=>(isHole(x)-isHole(y))||(AORD.indexOf(x.type)-AORD.indexOf(y.type)))){lyAl('a',a);
+  const isHx=a=>isHole(a)||!!(a.fx&&a.fx.h);for(const a of [...AR].filter(a=>lyV('a',a)).sort((x,y)=>(isHx(x)-isHx(y))||(AORD.indexOf(x.type)-AORD.indexOf(y.type)))){lyAl('a',a);
     const p=areaPoly(a,RM).map(q=>toS(q.x,q.y));if(p.length<3)continue;
     g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();
+    if(a.fx&&a.fx.h){g.setLineDash([5,3]);g.strokeStyle=TH.wallE;g.lineWidth=1.2;g.stroke();g.setLineDash([]);continue}
     const al=a.type==='cso'?.16:a.type==='sop'?.3:a.type==='sol'?.9:a.type==='sla'?.05:.45;
     if(skMode()!=='off'&&a.skin){const MC=areaCuts(a,RM).length?areaMPTop(a,RM):null;if(MC){g.save();g.beginPath();for(const pl of MC)for(const R0 of pl)R0.forEach(([x,y],i)=>{const t=toS(x,y);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.clip('evenodd')}drawSkinPoly(areaPoly(a,RM),a.skin,a,a.type==='cso'?.35:a.type==='sop'?.7:1);if(MC)g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}
     else if(isHole(a)){}
@@ -2332,7 +2333,7 @@ function fxR(p){let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of p.pts){p0=Math.
 function fxFill(p,K2,o){const r=fxBoxOf(K2,o);
   if(r.I&&FO.act==='T'){const cx=(r.p0+r.p1)/2,cy=(r.q0+r.q1)/2,R=(r.p1-r.p0)/2,pts=[];for(let i=0;i<32;i++){const t=Math.PI*2*i/32;pts.push({x:r1(cx+R*Math.cos(t)),y:r1(cy+R*Math.sin(t))})}p.pts=pts}
   else p.pts=[{x:r1(r.p0),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q1)},{x:r1(r.p0),y:r1(r.q1)}];
-  p.z=r1(r.e0);p.h=r1(Math.max(0.1,r.e1-r.e0));p.name=o.name||'';p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';p.fx={K:K2,id:o.id,o:JSON.stringify(o),r:fxR(p)};return p}
+  p.z=r1(r.e0);p.h=r1(Math.max(0.1,r.e1-r.e0));p.name=o.name||'';p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';p.fx={K:K2,id:o.id,o:JSON.stringify(o),r:fxR(p),h:isHole(o)?1:0};return p}
 function fxNew(K2,o,sh){if(!sh.aid)sh.aid=1;return fxFill({id:sh.aid++,type:'sol',layers:[],link:null,vpp:true},K2,o)}
 /* il pezzo vero dopo la modifica del sostituto: ogni asse della vista attiva si allunga/sposta, e con lui l'asse del pezzo che gli corrisponde */
 function fxApply(o,r0,r1_,K2){const A=FO.act,U=K=>({p:foW(K,1,0,0),q:foW(K,0,1,0),e:foW(K,0,0,1)}),uA=U(A),uK=U(K2),d=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z,T={};
@@ -6043,6 +6044,16 @@ function foPaint(x,K,vw,L,ghost){const R=[],ink=dark?'#d4d9df':'#2b2f36';
     else{x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;x.globalAlpha=r.o.g?1:0.96;x.fill();x.globalAlpha=1;x.strokeStyle=ink;x.lineWidth=0.9;x.stroke()}}
   for(const o of RVG){const I=o.rv;if(!(I.s>0)){x.beginPath();o.pts.forEach((v,i)=>i?x.lineTo(X(2*I.ax-v.x),Y(v.y)):x.moveTo(X(2*I.ax-v.x),Y(v.y)));x.closePath();x.globalAlpha=.3;x.fillStyle=o.c;x.fill();x.globalAlpha=1;x.strokeStyle=dark?'#8b95a3':'#7b8594';x.lineWidth=0.8;x.setLineDash([4,3]);x.stroke();x.setLineDash([])}
     x.beginPath();x.moveTo(X(I.ax),Y(I.q0-(I.s>0?I.n*I.s:0))-14);x.lineTo(X(I.ax),Y(I.q1)+14);x.strokeStyle='#2b6fd6';x.lineWidth=1;x.setLineDash([10,3,2,3]);x.stroke();x.setLineDash([])}}
+/* v1.12.3 · fori nei riquadri non attivi: nel loro foglio pieni di bianco, visti da un altro foglio come linee nascoste tratteggiate */
+function foHoleItems(){const out=[];for(const K of FOK){const s=foSh(K);for(const a of s.areas||[]){if(!isHole(a)||a.fx||(a.pts||[]).length<3)continue;let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of a.pts){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
+  let e0=+a.z||0,e1=e0+(+a.h||0);if(a.type!=='sol'){try{[e0,e1]=holeRange(a)}catch(_){}}out.push(foBoxW(K,{K,o:a,pts:a.pts,p0,p1,q0,q1,e0,e1}))}}return out}
+function foPaintHoles(x,K,vw,L){const X=p=>p*vw.sc+vw.ox,Y=q=>q*vw.sc+vw.oy,ink=dark?'#d4d9df':'#2b2f36';x.save();
+  for(const o of L){x.beginPath();if(o.K===K){o.pts.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();x.fillStyle=dark?'#1b2027':'#ffffff';x.fill();x.setLineDash([]);x.lineWidth=0.9}
+    else{const a=foV(K,o.x0,o.y0,o.z0),b=foV(K,o.x1,o.y1,o.z1);x.rect(X(Math.min(a.p,b.p)),Y(Math.min(a.q,b.q)),Math.abs(X(b.p)-X(a.p)),Math.abs(Y(b.q)-Y(a.q)));x.setLineDash([5,3]);x.lineWidth=1}
+    x.strokeStyle=ink;x.stroke()}x.restore()}
+/* dopo i fori, i pezzi che stanno più avanti (es. una tavola infilata nel foro, vista dall'alto) si ridisegnano sopra */
+function foHoleOver(x,K,vw,L,H){const own=H.filter(o=>o.K===K);if(!own.length)return;const top=Math.max(...own.map(o=>o.e1)),et=o=>{if(o.K===K)return o.e1;const a=foV(K,o.x0,o.y0,o.z0),b=foV(K,o.x1,o.y1,o.z1);return Math.max(a.e,b.e)};
+  const U=L.filter(o=>et(o)>top+0.5);if(U.length)foPaint(x,K,vw,U,false)}
 function foGround(x,K,vw,w){if(K==='T')return;const y=vw.oy;x.save();x.strokeStyle=dark?'#5b6573':'#9aa5b1';x.setLineDash([5,4]);x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke();x.restore()}
 /* nel foglio attivo (dentro il disegno, sotto i suoi pezzi): gli altri fogli in trasparenza e la linea di terra */
 function foGhost(g){if(!FO||PRT)return;try{const r=$('plan').getBoundingClientRect(),vw={sc:V.sc,ox:V.ox,oy:V.oy};foGround(g,FO.act,vw,r.width);foPaint(g,FO.act,vw,foAll(),true)}catch(e){console.error(e)}}
@@ -6051,10 +6062,10 @@ function foDraw(){if(!FO)return;const r=$('plan').getBoundingClientRect();
   if(Math.abs((FO.pw||0)-r.width)>0.5||Math.abs((FO.ph||0)-r.height)>0.5){FO.pw=r.width;FO.ph=r.height;if(r.width>2){foVApply();requestAnimationFrame(render)}}else foSync();
   const L=foAll();for(const K of FOK){if(K===FO.act)continue;const cv2=$('foC'+K);if(!cv2)continue;const q=cv2.parentNode.getBoundingClientRect(),dpr=devicePixelRatio||1;if(q.width<2||q.height<2)continue;
     const W=Math.round(q.width*dpr),H=Math.round(q.height*dpr);if(cv2.width!==W||cv2.height!==H){cv2.width=W;cv2.height=H}const x=cv2.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,q.width,q.height);
-    const vw=foVOf(K,q.width,q.height);foGround(x,K,vw,q.width);foPaint(x,K,vw,L,false);
+    const vw=foVOf(K,q.width,q.height);foGround(x,K,vw,q.width);foPaint(x,K,vw,L,false);try{const H=foHoleItems();foPaintHoles(x,K,vw,H);foHoleOver(x,K,vw,L,H)}catch(e){console.error(e)}
     const s=foSh(K),NN={};for(const n of s.nodes||[])NN[n.id]=n;x.save();x.strokeStyle=dark?'#d4d9df':'#2b2f36';x.lineWidth=1.2;x.beginPath();
     for(const e of s.edges||[]){const a=NN[e.a],b=NN[e.b];if(!a||!b)continue;x.moveTo(a.x*vw.sc+vw.ox,a.y*vw.sc+vw.oy);x.lineTo(b.x*vw.sc+vw.ox,b.y*vw.sc+vw.oy)}x.stroke();x.restore()}}
-function foSort(){const A=S.areas||[];for(let i=1;i<A.length;i++)if(aRange(A[i-1])[1]>aRange(A[i])[1]){A.sort((a,b)=>aRange(a)[1]-aRange(b)[1]);return}}
+function foSort(){const A=S.areas||[],k=a=>(a.fx&&a.fx.h?1e6:0)+aRange(a)[1];for(let i=1;i<A.length;i++)if(k(A[i-1])>k(A[i])){A.sort((a,b)=>k(a)-k(b));return}}
 /* ---- l'arredo f (catalogo, importato o disegnato) messo nel foglio con la posizione X: i pezzi dritti diventano aree con spessore,
    i cilindri sdraiati del catalogo diventano cerchi di fronte o di fianco (op.fs), il resto un blocco ---- */
 function foPlace(f,X,op){const c=Math.cos(X.a||0),s=Math.sin(X.a||0),W2=(u,v)=>({x:r1(X.x+u*c-v*s),y:r1(X.y+u*s+v*c)}),t=foT();
@@ -7052,6 +7063,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.12.3','20/12',[['Foglio ortogonale: i fori si vedono in tutti i riquadri. Nel riquadro dove li hai disegnati sono vuoti, negli altri appaiono come linee tratteggiate','−']]],
  ['1.12.2','20/12',[['Cursore a sinistra o a destra: parte sotto il dito e si stacca man mano che lo muovi, senza salti quando tocchi un punto','⊙']]],
  ['1.12.1','20/12',[['Foglio ortogonale: ogni pezzo si tocca, si sposta, si copia e si misura da tutti i riquadri, non solo da quello dove l\'hai disegnato','⊞'],['Il foro resta attaccato al pezzo che buca: se sposti, ruoti, copi o elimini il pezzo, il foro lo segue','−']]],
  ['1.12','20/12',[['Foglio ortogonale: nelle Proprietà di un pezzo disegnato di fronte o di fianco, Forma › Ruotata fa girare il profilo attorno al suo lato verticale. Un semicerchio diventa una sfera, un trapezio un vaso o una gamba tornita. Distanza dall\'asse fa anelli e tubi, Giri e Salita per giro spirali, viti e molle','⟳'],['Smusso dritto o tondo: nel tastierino scegli Dritto (due distanze) o Tondo (raggio). Vale per linee, muri, spigoli delle aree e dei pezzi, e nel prospetto per le aree della parete','◺'],['Nel Foglio ortogonale il punto si aggancia agli spigoli dei pezzi, anche di quelli disegnati negli altri riquadri','⊙']]],
@@ -9745,7 +9757,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.2',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.3',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
