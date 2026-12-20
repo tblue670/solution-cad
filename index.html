@@ -704,7 +704,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 #panel .arMt{display:flex;flex-direction:column;gap:6px}
 #panel .arMtR{display:flex;align-items:center;gap:10px;width:100%;justify-content:flex-start;min-height:40px;text-align:left}
 #panel .arMtR i{width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.25);flex:none}
-#panel .arMtR span{flex:1}#panel .arMtR b{font-weight:400;opacity:.6}
+#panel .arMtR span{flex:1}#panel .arMtR small{opacity:.6;font-size:12px}#panel .arMtR b{font-weight:400;opacity:.6}
 #panel .arMtE{display:flex;flex-direction:column;gap:6px;padding:2px 0 6px}#panel .arMtE .lbl{margin:2px 0 0}
 #panel .arPal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 #panel .arPal .b{height:34px;min-width:0;padding:0;border-radius:6px;border:1px solid rgba(0,0,0,.2)}
@@ -719,7 +719,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.7</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.8</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -4253,8 +4253,19 @@ const amNm=m=>{const k=AMK.find(x=>x[0]===m);return k?k[1]:m==='g2'?'Specchio':m
 function arParts(f){const G=arParts0(f);if(!f.mt||!Object.keys(f.mt).length)return G;const key=(G.key||f.t)+'|'+JSON.stringify(f.mt);let r=ARMT.get(key);
   if(!r){r=Object.assign({},G,{key,parts:G.parts.map(p=>{const o=f.mt[p.c+'|'+(p.m||'')];return o?Object.assign({},p,{c:o.c||p.c,m:o.m!=null?o.m:p.m}):p})});ARMT.set(key,r);if(ARMT.size>200)ARMT.delete(ARMT.keys().next().value)}return r}
 /* gruppi di materiale dell'arredo, dal più grande */
-function arGroups(f){const G=new Map();for(const p of arParts0(f).parts){const k=p.c+'|'+(p.m||'');let g=G.get(k);if(!g)G.set(k,g={k,c:p.c,m:p.m||'',v:0});g.v+=p.k==='b'?(p.w*p.d*p.h):p.r?(p.r*p.r*(p.h||p.l||p.r*2)):0.001}
-  return[...G.values()].filter(g=>g.m!=='e').sort((a,b)=>b.v-a.v)}
+function arGroups(f){const G=new Map();for(const p of arParts0(f).parts){const k=p.c+'|'+(p.m||'');let g=G.get(k);if(!g)G.set(k,g={k,c:p.c,m:p.m||'',v:0,P:[]});g.P.push(p);if(p.main)g.main=1;g.v+=p.k==='b'?(p.w*p.d*p.h):p.r?(p.r*p.r*(p.h||p.l||p.r*2)):0.001}
+  return[...G.values()].filter(g=>g.m!=='e').sort((a,b)=>(b.main||0)-(a.main||0)||b.v-a.v)}
+/* nome della parte ricavato dalla forma: anta, maniglia, piano, zoccolo… */
+function arGrNm(f,g){const A=arParts0(f),D=A.d||f.D/100,H=A.h||f.H/100,P=g.P||[];
+  const top=p=>(p.z||0)+(p.k==='b'?p.h:(p.r||0)*2),dd=p=>p.k==='b'?p.d:(p.r||0)*2,sz=p=>p.k==='b'?Math.max(p.w,p.d,p.h):Math.max(p.l||0,p.h||0,(p.r||0)*2);
+  const all=t=>P.length&&P.every(t);
+  if(g.m==='g'||g.m==='g2')return'Vetri';if(g.m==='c')return'Ceramica';if(g.m==='f')return'Imbottitura';
+  if(all(p=>sz(p)<=0.45&&(p.y||0)<=-D/2+0.04))return'Maniglie';
+  if(all(p=>top(p)<=Math.max(0.16,H*0.2)))return g.m==='m'?'Piedini':'Zoccolo';
+  if(all(p=>top(p)>=H-0.02&&p.k==='b'&&p.h<=0.08))return'Piano';
+  if(all(p=>dd(p)<=0.03&&(p.y||0)<=-D/2+0.03))return'Ante e frontali';
+  if(all(p=>p.k!=='b'&&(p.r||0)<=0.03))return g.m==='m'?'Tubi e telaio':'Bacchette';
+  return'Parti in '+amNm(g.m).toLowerCase()}
 /* arredi del disegno con almeno una parte uguale (stesso colore e materiale di catalogo) */
 function arSim(f){const ks=new Set(arGroups(f).map(g=>g.k));return(S.furn||[]).filter(o=>o!==f&&o.id!==f.id&&arGroups(o).some(g=>ks.has(g.k)))}
 function arParts0(f){const L=arSpec(f);if(!L.gen)return{parts:L.parts,w:L.w,d:L.d,h:L.h,l2:L.l2};const r3=v=>Math.round(v*1000)/1000,w=r3(f.W/100),d=r3(f.D/100),h=r3(f.H/100),k=f.t+'|'+w+'x'+d+'x'+h;let G=ARGC.get(k);
@@ -4346,7 +4357,10 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
    <span class="lbl">Rotazione</span><div class="row" style="gap:6px;align-items:center"><button class="b" id="arRl" title="Ruota di 90° in senso antiorario">⟲ 90°</button><input class="num" id="arA" inputmode="decimal" value="${fmt(arDegOf(f))}" style="width:80px;flex:none"><span>°</span><button class="b" id="arRr" title="Ruota di 90° in senso orario">⟳ 90°</button></div>
    ${(()=>{const GR=arGroups(f);if(!GR.length)return'';
      const ed=g=>{const o=(f.mt||{})[g.k]||{},c=o.c||g.c,m=o.m!=null?o.m:g.m,K=esc(g.k);return`<div class="arMtE"><span class="lbl">Materiale</span><div class="seg wrap">${AMK.map(([k,v])=>`<button class="b ${m===k?'on':''}" data-amm="${k}" data-k="${K}">${v}</button>`).join('')}</div><span class="lbl">Colore</span><div class="arPal">${AMCOL.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" data-k="${K}" style="background:${x}" title="${x}"></button>`).join('')}<label class="b" title="Altro colore">＋<input type="color" class="amCol" data-k="${K}" value="${c}"></label></div></div>`};
-     let h=ed(GR[0]);
+     let h=ed(GR[0]);const RE=GR.slice(1).filter(g=>!GR[0].main||!g.main);
+     const RN=[],SN=new Set();for(const g of RE){const n=arGrNm(f,g);if(!SN.has(n)){SN.add(n);RN.push([n,g])}}
+     if(RN.length){h+=`<button class="b arMtR" id="arMtX"><span>Altre parti</span><b>${P.arx?'▴':'▾'}</b></button>`;
+       if(P.arx)for(const[n,g]of RN){const o=(f.mt||{})[g.k]||{},c=o.c||g.c,m=o.m!=null?o.m:g.m;h+=`<button class="b arMtR ${P.arg===g.k?'on':''}" data-amg="${esc(g.k)}"><i style="background:${c}"></i><span>${esc(n)}</span><small>${amNm(m)}</small><b>${P.arg===g.k?'▴':'▾'}</b></button>`;if(P.arg===g.k)h+=ed(g)}}
      const n=arSim(f).length;return '<div class="arMt">'+h+'</div>'+(n?`<button class="b" id="arMtAll" style="width:100%">⧉ Uguale anche per gli altri ${n} arredi simili</button>`:'')+(f.mt&&Object.keys(f.mt).length?'<button class="b" id="arMt0" style="width:100%">↺ Materiale e colore di base</button>':'')})()}
    ${L.san?'<div class="hint" style="font-size:12px">Sanitario: va nel computo come fornitura e posa.</div>':''}
    <button class="b" id="arMy" style="width:100%">★ Salva nei miei</button>
@@ -4358,11 +4372,13 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
   nv('arW',v=>arResize(f,v,f.D),1);nv('arD',v=>arResize(f,f.W,v),1);nv('arH',v=>f.H=v,0);nv('arZ',v=>{if(v)f.z=v;else delete f.z},0);nv('arA',v=>{f.a=-v*Math.PI/180;arRot(f,0)},-1e9);
   $('arNm').onchange=()=>{const v=$('arNm').value.trim();pushUndo();if(!v||v===L.n)delete f.nm;else f.nm=v;re()};
   const amSet=(k,o)=>{pushUndo();const GA=arGroups(f),g0=GA.find(x=>x.k===k);if(!g0)return;if(!f.mt)f.mt={};
-    for(const g of GA){if(g!==g0&&g.m!==g0.m)continue;const cur=Object.assign({},f.mt[g.k]||{},o);if((cur.c==null||cur.c===g.c)&&(cur.m==null||cur.m===g.m))delete f.mt[g.k];else f.mt[g.k]=cur}
+    const n0=g0.main?null:arGrNm(f,g0);for(const g of GA){if(g!==g0&&!(g0.main?g.main:(!g.main&&arGrNm(f,g)===n0)))continue;const cur=Object.assign({},f.mt[g.k]||{},o);if((cur.c==null||cur.c===g.c)&&(cur.m==null||cur.m===g.m))delete f.mt[g.k];else f.mt[g.k]=cur}
     if(!Object.keys(f.mt).length)delete f.mt;re()};
   document.querySelectorAll('#panel [data-amm]').forEach(b=>b.onclick=()=>amSet(b.dataset.k,{m:b.dataset.amm}));
   document.querySelectorAll('#panel [data-amc]').forEach(b=>b.onclick=()=>amSet(b.dataset.k,{c:b.dataset.amc}));
   document.querySelectorAll('#panel .amCol').forEach(x=>x.onchange=()=>amSet(x.dataset.k,{c:x.value}));
+  document.querySelectorAll('#panel [data-amg]').forEach(b=>b.onclick=()=>{P.arg=P.arg===b.dataset.amg?null:b.dataset.amg;renderAr()});
+  if($('arMtX'))$('arMtX').onclick=()=>{P.arx=!P.arx;renderAr()};
   if($('arMt0'))$('arMt0').onclick=()=>{pushUndo();delete f.mt;P.arg=null;re()};
   if($('arMtAll'))$('arMtAll').onclick=()=>{pushUndo();const L2=arSim(f),G0=arGroups(f).map(g=>g.k),mt=f.mt||{};if(!S.arMtD)S.arMtD={};
     for(const k of G0){if(mt[k])S.arMtD[k]=JSON.parse(JSON.stringify(mt[k]));else delete S.arMtD[k]}if(!Object.keys(S.arMtD).length)delete S.arMtD;
@@ -7279,6 +7295,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.8','20/12',[['Arredi › Altre parti: ogni parte ha il suo nome (Maniglie, Piano, Zoccolo, Piedini, Ante…), il Colore principale vale per il mobile e le ante','Colore']]],
  ['1.13.7','20/12',[['Proprietà dell\'arredo: Materiale e Colore sono subito lì, basta toccare. Il colore vale per tutto il mobile, ante comprese','Colore']]],
  ['1.13.6','20/12',[['Proprietà dell\'arredo › Materiali › «Come ★ Miei»: un tocco e l\'arredo prende materiali e colori di uno salvato nei miei. In ★ Miei l\'icona mostra i colori e il nome dice il colore principale','Miei']]],
  ['1.13.5','20/12',[['Proprietà dell\'arredo › Materiali › «Uguale per tutti gli arredi simili»: materiali e colori passano a tutti gli arredi del disegno con le stesse parti (per esempio pensili e basi della cucina) e a quelli che inserirai dopo','simili']]],
@@ -9995,7 +10012,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.7',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.8',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
