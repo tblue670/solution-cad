@@ -718,7 +718,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1446,7 +1446,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
       if(!a.fig&&!rnd&&selA.size===1)p.forEach((q,i)=>{const q2=p[(i+1)%p.length];g.fillStyle='rgba(232,89,12,.6)';g.beginPath();g.arc((q.x+q2.x)/2,(q.y+q2.y)/2,4.5,0,7);g.fill()});
       if(!a.fig&&!rnd)for(const q of p){g.fillStyle=TH.nodeF;g.strokeStyle='#e8590c';g.lineWidth=1.5;g.beginPath();g.arc(q.x,q.y,5,0,7);g.fill();g.stroke()}}
   }
-  drawStairs();lyRst();drawFurn();lyRst();if(FO)foCvAct(g);
+  drawStairs();lyRst();drawFurn();lyRst();if(FO)foCvAct(g);pmCopyGhost();
   /* v0.10.6.4: contropareti in pianta (tratteggio fitto; tratteggiate se non partono da terra) */
   if((S.wa||[]).some(x=>x.type==='cp'))for(const c of cpFoot()){if(!lyV('wa',c.w))continue;lyAl('wa',c.w);const Q=c.pts.map(q=>toS(q.x,q.y));g.save();g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();
     g.fillStyle=dark?'rgba(216,211,196,.35)':'rgba(216,211,196,.85)';g.fill();g.clip();g.strokeStyle=dark?'rgba(255,255,255,.45)':'rgba(60,60,60,.55)';g.lineWidth=0.8;
@@ -7268,6 +7268,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.4','20/12',[['Copia: dopo Modifica › Copia, trascinando il pallino verde si crea la copia e l\'originale resta al suo posto (arredi, scale, testi, punti luce, aree)','Copia']]],
  ['1.13.3','20/12',[['Proprietà dell\'arredo › Materiali: ogni parte dell\'arredo ha il suo materiale (legno, laminato, stoffa, plastica, metallo, pietra / marmo, ceramica, vetro) e il suo colore, da cambiare solo per quell\'arredo. ★ Salva nei miei lo tiene con i materiali scelti','Materiali']]],
  ['1.13.2','20/12',[['Foglio ortogonale, vista grande: il tasto ⛶ in alto a destra di ogni riquadro ingrandisce quella vista e mette le altre piccole in fila in alto. Tocca una vista piccola per farla diventare grande; ▦ torna ai quattro riquadri. Il ⛶ del 3D ingrandisce il 3D','⛶']]],
  ['1.13.1','20/12',[['Nuovo nel Foglio ortogonale chiede un secondo tocco prima di svuotare le tre viste, e prima fa una copia automatica','Nuovo'],['Le copie automatiche e la conferma di File › Nuovo valgono anche quando nel progetto c\'è solo il Foglio ortogonale','copie']]],
@@ -7998,6 +7999,13 @@ function pmOnSel(sx,sy,touch){const w=toW(sx,sy),N=NM();if(xsN()){if(PMV){const 
     if(selA.size===1&&!a.fig){for(let i=0;i<P2.length;i++){const q=toS(P2[i].x,P2[i].y),q2=P2[(i+1)%P2.length],m=toS((P2[i].x+q2.x)/2,(P2[i].y+q2.y)/2);if(Math.hypot(q.x-sx,q.y-sy)<(touch?28:12)||Math.hypot(m.x-sx,m.y-sy)<(touch?22:9))return false}}
     if(pip(w.x,w.y,P2))return true}
   return false}
+/* v1.13.4 · con Copia acceso l'originale resta disegnato al suo posto mentre trascini la copia */
+function pmCopyGhost(){const P=PMV;if(!P||!P.copy||(Math.abs(P.De.x)<0.05&&Math.abs(P.De.y)<0.05))return;g.save();const st='#4b5563',fl='rgba(110,118,130,.22)';
+  const arG=it=>{const f=(S.furn||[]).find(x=>x.id===it.id);if(f)arPaint(Object.assign({},f,{x:it.x0,y:it.y0}),st,fl,false)};
+  if(P.O&&P.O.k==='ar')P.O.items.forEach(arG);if(P.XP&&P.XP.ar)P.XP.ar.forEach(arG);
+  for(const id in P.AP0){const Q=P.AP0[id];if(!Q||Q.length<3)continue;g.beginPath();Q.forEach((q,i)=>{const s2=toS(q.x,q.y);i?g.lineTo(s2.x,s2.y):g.moveTo(s2.x,s2.y)});g.closePath();g.fillStyle=fl;g.fill();g.strokeStyle=st;g.lineWidth=1.2;g.stroke()}
+  for(const id of P.E){const e=edgeById(id);if(!e)continue;const a=P.NP0[e.a],b=P.NP0[e.b];if(!a||!b)continue;const A=toS(a.x,a.y),B=toS(b.x,b.y);g.strokeStyle='rgba(75,85,99,.45)';g.lineCap='butt';g.lineWidth=Math.max(2,(e.th||1)*V.sc);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
+  g.restore()}
 function pmStart(w0){pmStart0(w0);const P=PMV;if(P&&last.lenFree&&!P.copy&&!P.det&&P.E.size&&pmAtt(P))pmDet(true)}
 function pmStart0(w0){pushUndo();const E=new Set(sel),A=new Set(selA),N=NM(),ns=pmNodes(E),NP0={},AP0={},SO0={};let H0=null,bd=1e18;
   const cand=p=>{const d=(p.x-w0.x)**2+(p.y-w0.y)**2;if(d<bd){bd=d;H0={x:p.x,y:p.y}}};
@@ -8009,7 +8017,7 @@ function pmStart0(w0){pushUndo();const E=new Set(sel),A=new Set(selA),N=NM(),ns=
     for(const dm of S.dims||[])if(X.dm.has(dm.id)){XP.dm.push({id:dm.id,r:dm.r.map(r=>r.f==null&&r.o==null&&r.n==null?{x:r.x,y:r.y}:null)});const G=dimGeo(dm);if(G)G.P.forEach(cand)}
     for(const gq of S.guides||[])if(X.gd.has(gq.id)){XP.gd.push({id:gq.id,a:{...gq.a},m:gq.m?{...gq.m}:null});{const s2=(w0.x-gq.a.x)*gq.t.x+(w0.y-gq.a.y)*gq.t.y;cand(gq.m||{x:gq.a.x+gq.t.x*s2,y:gq.a.y+gq.t.y*s2})}}}
   const M=E.size===1&&!A.size&&!XP?wmPlan():null;let O=null;if(!E.size&&!A.size&&!XP){const o=poCur(),ob=poObj(o);if(ob){O={k:o.k,id:o.id,items:poItems(o)};H0={x:ob.x,y:ob.y}}}
-  PMV={E,A,ns,NP0,AP0,SO0,O,XP,M:M&&M.one?M:null,H0:H0||{x:w0.x,y:w0.y},D:{x:0,y:0},De:{x:0,y:0},copy:false};pmGeo(PMV)}
+  PMV={E,A,ns,NP0,AP0,SO0,O,XP,M:M&&M.one?M:null,H0:H0||{x:w0.x,y:w0.y},D:{x:0,y:0},De:{x:0,y:0},copy:!!(KP&&KP.lazy&&KP.cp)};pmGeo(PMV)}
 function pmGeo(P){const N=NM(),pts=[];for(const id of P.ns)if(N[id])pts.push(N[id]);if(P.XP)xsPts().forEach(q=>pts.push(q));for(const a of S.areas||[])if(P.A.has(a.id))(areaPoly(a)||[]).forEach(q=>pts.push(q));
   if(P.E.size===1&&!P.A.size&&!P.XP){const e=edgeById([...P.E][0]),A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,t={x:(B.x-A.x)/L,y:(B.y-A.y)/L},n={x:-t.y,y:t.x},m={x:A.x+(B.x-A.x)*.75,y:A.y+(B.y-A.y)*.75},th=e.kind==='wall'?(+e.th||0):0;
     P.geo={one:1,list:[{w:m,d:n,k:th||L,o:th/2},{w:m,d:{x:-n.x,y:-n.y},k:th||L,o:th/2},{w:{x:B.x,y:B.y},d:t,k:L,o:0},{w:{x:A.x,y:A.y},d:{x:-t.x,y:-t.y},k:L,o:0}]};return}
@@ -9973,7 +9981,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.3',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.4',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}

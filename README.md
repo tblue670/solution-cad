@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- v1.13.4: Copia, l'originale resta disegnato al suo posto mentre trascini la copia.
 - v1.13.3: Proprietà dell'arredo › Materiali: materiale e colore di ogni parte, per singolo arredo.
 - v1.13.2: Foglio ortogonale, vista grande (⛶) con le altre viste piccole in alto.
 - v1.13.1: Nuovo del Foglio ortogonale con doppio tocco e copia automatica; copie automatiche e conferma di File › Nuovo anche con solo il Foglio.
