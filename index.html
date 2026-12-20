@@ -700,13 +700,25 @@ body.fobig-v #plan .foBg{color:#2b6fd6;border-color:#2b6fd6}
 body.fobig .foQ .foBg{width:26px;height:24px;font-size:13px;top:3px;right:4px}
 body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 </style>
+<style>/* v1.13.3 materiali dell'arredo */
+#panel .arMt{display:flex;flex-direction:column;gap:6px}
+#panel .arMtR{display:flex;align-items:center;gap:10px;width:100%;justify-content:flex-start;min-height:40px;text-align:left}
+#panel .arMtR i{width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.25);flex:none}
+#panel .arMtR span{flex:1}#panel .arMtR b{font-weight:400;opacity:.6}
+#panel .arMtE{display:flex;flex-direction:column;gap:8px;padding:4px 0 6px}
+#panel .arPal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#panel .arPal .b{height:34px;min-width:0;padding:0;border-radius:6px;border:1px solid rgba(0,0,0,.2)}
+#panel .arPal .b.on{outline:3px solid #2b6fd6;outline-offset:1px}
+#panel .arPal label.b{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--surf)}
+#panel .arPal label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0;padding:0}
+</style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </head>
 <body>
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -4229,7 +4241,16 @@ function arNm(f){return f?(f.nm||arSpec(f).name):'Arredo'}
 function arMy(){if(!Array.isArray(last.arMy))last.arMy=[];return last.arMy}
 /* pezzi alle misure vere (armadi, librerie, cucine: si ricalcolano ante e ripiani) */
 const ARGC=new Map();
-function arParts(f){const L=arSpec(f);if(!L.gen)return{parts:L.parts,w:L.w,d:L.d,h:L.h,l2:L.l2};const r3=v=>Math.round(v*1000)/1000,w=r3(f.W/100),d=r3(f.D/100),h=r3(f.H/100),k=f.t+'|'+w+'x'+d+'x'+h;let G=ARGC.get(k);
+/* v1.13.3 · MATERIALI E COLORI DELL'ARREDO (Silvio 20/12): f.mt = {«colore|materiale» del catalogo: {c,m}} vale solo per quell'arredo */
+const ARMT=new Map(),AMK=[['w','Legno'],['l','Laminato'],['f','Stoffa'],['p','Plastica'],['m','Metallo'],['st','Pietra / marmo'],['c','Ceramica'],['g','Vetro']],
+  AMCOL=['#f4f1ea','#e3d5bd','#c8a77e','#a67c52','#7a5230','#4a3426','#e6e7e9','#b7bcc4','#7b8390','#454b54','#1d2127','#9c3b34','#c96f3b','#d6b24c','#6f8d5a','#3f6f8f','#2f3f6b','#7c5a8c'];
+const amNm=m=>{const k=AMK.find(x=>x[0]===m);return k?k[1]:m==='g2'?'Specchio':m==='e'?'Luce':'Plastica'};
+function arParts(f){const G=arParts0(f);if(!f.mt||!Object.keys(f.mt).length)return G;const key=(G.key||f.t)+'|'+JSON.stringify(f.mt);let r=ARMT.get(key);
+  if(!r){r=Object.assign({},G,{key,parts:G.parts.map(p=>{const o=f.mt[p.c+'|'+(p.m||'')];return o?Object.assign({},p,{c:o.c||p.c,m:o.m!=null?o.m:p.m}):p})});ARMT.set(key,r);if(ARMT.size>200)ARMT.delete(ARMT.keys().next().value)}return r}
+/* gruppi di materiale dell'arredo, dal più grande */
+function arGroups(f){const G=new Map();for(const p of arParts0(f).parts){const k=p.c+'|'+(p.m||'');let g=G.get(k);if(!g)G.set(k,g={k,c:p.c,m:p.m||'',v:0});g.v+=p.k==='b'?(p.w*p.d*p.h):p.r?(p.r*p.r*(p.h||p.l||p.r*2)):0.001}
+  return[...G.values()].filter(g=>g.m!=='e').sort((a,b)=>b.v-a.v)}
+function arParts0(f){const L=arSpec(f);if(!L.gen)return{parts:L.parts,w:L.w,d:L.d,h:L.h,l2:L.l2};const r3=v=>Math.round(v*1000)/1000,w=r3(f.W/100),d=r3(f.D/100),h=r3(f.H/100),k=f.t+'|'+w+'x'+d+'x'+h;let G=ARGC.get(k);
   if(!G){let P=L.parts,l2=L.l2;try{P=L.gen(w,d,h);if(L.l2gen)l2=L.l2gen(w,d)}catch(_){}G={parts:P,w,d,h,l2,key:k};ARGC.set(k,G);if(ARGC.size>200)ARGC.delete(ARGC.keys().next().value)}return G}
 /* punto locale in metri del catalogo (x, y con y+ = retro) → mondo in cm */
 function arM(f,P,x,y){const su=f.W/(P.w*100),sv=f.D/(P.d*100),u=x*100*su,v=-y*100*sv,c=Math.cos(f.a||0),s=Math.sin(f.a||0);return{x:f.x+u*c-v*s,y:f.y+u*s+v*c}}
@@ -4275,7 +4296,7 @@ function startAr(t){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(d
   CMD={k:'ar',t:my?my.t:t,my,ic:'🪑',n:'Inserisci: '+(my?my.nm:L.name),step:'ap',snap:JSON.stringify(S),undoLen:undo.length,copies:0,a:0};showCbox();render();updBar();if(ARLIB)renderArLib()}
 function arGhost(c,cur){if(!cur)return null;const my=c.my,L=SCLIB[c.t];if(!L)return null;const f={t:c.t,x:cur.x,y:cur.y,a:c.a||0,W:my?my.W:Math.round(L.w*100),D:my?my.D:Math.round(L.d*100),H:my?my.H:Math.round(L.h*100)};f.sn=!!arSnap(f,cur);return f}
 function drawArPrev(){if(!CMD||CMD.k!=='ar'||!cursor)return;const f=arGhost(CMD,cursor);if(!f)return;arPaint(f,'#0f9d58','rgba(15,157,88,.10)',true)}
-function arPlace(cur){const c=CMD,gh=arGhost(c,cur);if(!gh)return;pushUndo();const f=arNew(c.t,gh.x,gh.y,gh.a);if(c.my){f.W=c.my.W;f.D=c.my.D;f.H=c.my.H;if(c.my.z)f.z=c.my.z;if(c.my.nm!==SCLIB[c.t].name)f.nm=c.my.nm}
+function arPlace(cur){const c=CMD,gh=arGhost(c,cur);if(!gh)return;pushUndo();const f=arNew(c.t,gh.x,gh.y,gh.a);if(c.my){f.W=c.my.W;f.D=c.my.D;f.H=c.my.H;if(c.my.z)f.z=c.my.z;if(c.my.mt)f.mt=JSON.parse(JSON.stringify(c.my.mt));if(c.my.nm!==SCLIB[c.t].name)f.nm=c.my.nm}
   if(!gh.sn)c.a=gh.a;CMD=null;cursor=null;$('cbox').style.display='none';sel.clear();selA.clear();poSel('ar',f.id);dirty3d=true;changed();updBar();if(ARLIB)renderArLib();flash(arNm(f)+' inserito')}
 function arText(){const c=CMD;return 'Tocca nel disegno dove metterlo'}
 /* ---- libreria nella colonna di lavoro ---- */
@@ -4316,6 +4337,11 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
    <div class="row" style="gap:8px">${nf('arW','Larghezza cm',fmt(f.W))}${nf('arD','Profondità cm',fmt(f.D))}</div>
    <div class="row" style="gap:8px">${nf('arH','Altezza cm',fmt(f.H))}${nf('arZ','Da terra cm',fmt(+f.z||0))}</div>
    <span class="lbl">Rotazione</span><div class="row" style="gap:6px;align-items:center"><button class="b" id="arRl" title="Ruota di 90° in senso antiorario">⟲ 90°</button><input class="num" id="arA" inputmode="decimal" value="${fmt(arDegOf(f))}" style="width:80px;flex:none"><span>°</span><button class="b" id="arRr" title="Ruota di 90° in senso orario">⟳ 90°</button></div>
+   ${(()=>{const GR=arGroups(f);if(!GR.length)return'';const cnt={};let h='<span class="lbl">Materiali</span><div class="arMt">';
+     for(const g of GR){const o=(f.mt||{})[g.k]||{},c=o.c||g.c,m=o.m!=null?o.m:g.m,n=amNm(m);cnt[n]=(cnt[n]||0)+1;const lab=n+(GR.filter(x=>amNm(((f.mt||{})[x.k]||{}).m!=null?f.mt[x.k].m:x.m)===n).length>1?' '+cnt[n]:'');
+       h+=`<button class="b arMtR ${P.arg===g.k?'on':''}" data-amg="${esc(g.k)}"><i style="background:${c}"></i><span>${lab}</span><b>${P.arg===g.k?'▴':'▾'}</b></button>`;
+       if(P.arg===g.k){h+=`<div class="arMtE"><div class="seg wrap">${AMK.map(([k,v])=>`<button class="b ${m===k?'on':''}" data-amm="${k}">${v}</button>`).join('')}</div><div class="arPal">${AMCOL.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" style="background:${x}" title="${x}"></button>`).join('')}<label class="b" title="Altro colore">＋<input type="color" id="amCol" value="${c}"></label></div></div>`}}
+     return h+'</div>'+(f.mt&&Object.keys(f.mt).length?'<button class="b" id="arMt0" style="width:100%">↺ Materiali e colori di base</button>':'')})()}
    ${L.san?'<div class="hint" style="font-size:12px">Sanitario: va nel computo come fornitura e posa.</div>':''}
    <button class="b" id="arMy" style="width:100%">★ Salva nei miei</button>
    <button class="b" id="arFo" style="width:100%">⊞ ${FO?'Smonta in pezzi':'Modifica nel foglio'}</button>
@@ -4325,9 +4351,15 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
   const nv=(id,fn,min)=>{const i=$(id);i.onchange=()=>{const v=num(i.value);if(isNaN(v)||v<min){renderAr();return}pushUndo();fn(v);re()}};
   nv('arW',v=>arResize(f,v,f.D),1);nv('arD',v=>arResize(f,f.W,v),1);nv('arH',v=>f.H=v,0);nv('arZ',v=>{if(v)f.z=v;else delete f.z},0);nv('arA',v=>{f.a=-v*Math.PI/180;arRot(f,0)},-1e9);
   $('arNm').onchange=()=>{const v=$('arNm').value.trim();pushUndo();if(!v||v===L.n)delete f.nm;else f.nm=v;re()};
+  document.querySelectorAll('#panel [data-amg]').forEach(b=>b.onclick=()=>{P.arg=P.arg===b.dataset.amg?null:b.dataset.amg;renderAr()});
+  const amSet=(k,o)=>{pushUndo();const g=arGroups(f).find(x=>x.k===k);if(!g)return;if(!f.mt)f.mt={};const cur=Object.assign({},f.mt[k]||{},o);if((cur.c==null||cur.c===g.c)&&(cur.m==null||cur.m===g.m))delete f.mt[k];else f.mt[k]=cur;if(!Object.keys(f.mt).length)delete f.mt;re()};
+  document.querySelectorAll('#panel [data-amm]').forEach(b=>b.onclick=()=>amSet(P.arg,{m:b.dataset.amm}));
+  document.querySelectorAll('#panel [data-amc]').forEach(b=>b.onclick=()=>amSet(P.arg,{c:b.dataset.amc}));
+  if($('amCol'))$('amCol').onchange=()=>amSet(P.arg,{c:$('amCol').value});
+  if($('arMt0'))$('arMt0').onclick=()=>{pushUndo();delete f.mt;P.arg=null;re()};
   $('arRl').onclick=()=>{pushUndo();arRot(f,-90);re()};$('arRr').onclick=()=>{pushUndo();arRot(f,90);re()};
   if($('arRs'))$('arRs').onclick=()=>{pushUndo();arResize(f,L.W,L.D);f.H=L.H;re()};
-  $('arMy').onclick=()=>{arMy().unshift({t:f.t,nm:arNm(f),W:f.W,D:f.D,H:f.H,z:+f.z||0});save();flash('«'+arNm(f)+'» salvato in ★ Miei')};
+  $('arMy').onclick=()=>{arMy().unshift(Object.assign({t:f.t,nm:arNm(f),W:f.W,D:f.D,H:f.H,z:+f.z||0},f.mt?{mt:JSON.parse(JSON.stringify(f.mt))}:{}));save();flash('«'+arNm(f)+'» salvato in ★ Miei')};
   $('arFo').onclick=()=>{if(FO)foSmonta(f);else foEnter({ar:JSON.parse(JSON.stringify(f)),fid:f.id})};$('arDel').onclick=()=>{selAr=f.id;P=null;$('panel').style.display='none';arDel()};
   $('pOk').onclick=()=>{P=null;$('panel').style.display='none';render();updBar()}}
 function arDel(){if(selAr==null)return;pushUndo();const f=(S.furn||[]).find(x=>x.id===selAr);S.furn=(S.furn||[]).filter(x=>x.id!==selAr);selAr=null;if(P&&P.mode==='ar'){P=null;$('panel').style.display='none'}if(KP)kpClose();dirty3d=true;changed();updBar();flash((f?arNm(f):'Arredo')+' eliminato')}
@@ -4342,6 +4374,8 @@ function arMat(THREE,c,m,ds){const key=c+'|'+m+(ds?'|2':'');let r=ARMC.get(key);
   else if(m==='f')r=new THREE.MeshStandardMaterial({color:col,roughness:0.95});
   else if(m==='w')r=new THREE.MeshStandardMaterial({color:col,roughness:0.62});
   else if(m==='st')r=new THREE.MeshStandardMaterial({color:col,roughness:0.35,metalness:0.05});
+  else if(m==='l')r=new THREE.MeshStandardMaterial({color:col,roughness:0.42});
+  else if(m==='p')r=new THREE.MeshStandardMaterial({color:col,roughness:0.38});
   else r=new THREE.MeshStandardMaterial({color:col,roughness:0.5});
   if(ds)r.side=THREE.DoubleSide;r.userData={libShared:1};ARMC.set(key,r);return r}
 function arGeo(THREE,p){const key=p.k+'|'+[p.w,p.d,p.h,p.r,p.r2,p.l,p.half,p.rr].join(',')+(p.k==='l'?JSON.stringify(p.pts):'')+(p.k==='mesh'?'|'+p.ref+':'+p.gi:'');let g=ARGEO.get(key);if(g)return g;
@@ -4369,8 +4403,8 @@ function arMerged(THREE,P,key){let r=ARMG.get(key);if(r)return r;const B2=new Ma
   r=[];B2.forEach(b=>{let n=0;b.list.forEach(gg=>n+=gg.attributes.position.count);const Pp=new Float32Array(n*3),N=new Float32Array(n*3);let o=0;
     b.list.forEach(gg=>{Pp.set(gg.attributes.position.array,o*3);if(gg.attributes.normal)N.set(gg.attributes.normal.array,o*3);o+=gg.attributes.position.count;gg.dispose()});
     r.push({pos:Pp,nor:N,mat:b.mat,cast:b.cast,ro:b.ro})});ARMG.set(key,r);if(ARMG.size>300)ARMG.delete(ARMG.keys().next().value);return r}
-function ar3d(THREE,group,EDG3,mEdge){const selM=new THREE.MeshStandardMaterial({color:0xf4a261,roughness:.6});selM.userData.tmp=1;
-  for(const f of S.furn||[]){if(!lyV('f',f))continue;const P=arParts(f),on=selAr===f.id,gr=new THREE.Group();gr.position.set(f.x/100,(+f.z||0)/100,f.y/100);gr.rotation.y=-(f.a||0);
+function ar3d(THREE,group,EDG3,mEdge){const P_=P;const selM=new THREE.MeshStandardMaterial({color:0xf4a261,roughness:.6});selM.userData.tmp=1;
+  for(const f of S.furn||[]){if(!lyV('f',f))continue;const P=arParts(f),on=selAr===f.id&&!(P_&&P_.mode==='ar'&&P_.arg),gr=new THREE.Group();gr.position.set(f.x/100,(+f.z||0)/100,f.y/100);gr.rotation.y=-(f.a||0);
     const inner=new THREE.Group();inner.scale.set(f.W/(P.w*100),f.H/(P.h*100),f.D/(P.d*100));gr.add(inner);
     for(const q of arMerged(THREE,P,f.t+'|'+(P.key||''))){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(q.pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(q.nor,3));
       const m=new THREE.Mesh(geo,on&&q.mat.opacity===1?selM:q.mat);m.castShadow=q.cast;m.receiveShadow=q.cast;if(q.ro)m.renderOrder=q.ro;inner.add(m)}
@@ -7234,6 +7268,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.3','20/12',[['Proprietà dell\'arredo › Materiali: ogni parte dell\'arredo ha il suo materiale (legno, laminato, stoffa, plastica, metallo, pietra / marmo, ceramica, vetro) e il suo colore, da cambiare solo per quell\'arredo. ★ Salva nei miei lo tiene con i materiali scelti','Materiali']]],
  ['1.13.2','20/12',[['Foglio ortogonale, vista grande: il tasto ⛶ in alto a destra di ogni riquadro ingrandisce quella vista e mette le altre piccole in fila in alto. Tocca una vista piccola per farla diventare grande; ▦ torna ai quattro riquadri. Il ⛶ del 3D ingrandisce il 3D','⛶']]],
  ['1.13.1','20/12',[['Nuovo nel Foglio ortogonale chiede un secondo tocco prima di svuotare le tre viste, e prima fa una copia automatica','Nuovo'],['Le copie automatiche e la conferma di File › Nuovo valgono anche quando nel progetto c\'è solo il Foglio ortogonale','copie']]],
  ['1.13','20/12',[['Foglio ortogonale: un pezzo disegnato in una vista e sottratto da un pezzo di un\'altra vista ora fa un foro liscio e preciso, anche con i lati obliqui o tondi. Lo stesso vale per il Cavo dato da un\'altra vista e per i fori nel pezzo ruotato','foro'],['Il foro disegnato in un\'altra vista resta attaccato al pezzo che buca: se sposti il pezzo, il foro lo segue','segue']]],
@@ -9938,7 +9973,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.2',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.3',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
