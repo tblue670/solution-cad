@@ -82,7 +82,7 @@ html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-a
 #panel .row>div.cvc{flex:0 0 40px}#panel .cvc .b{height:34px;min-width:40px;width:40px;padding:0}#panel .cvc .b.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 #panel .colR{display:flex;gap:6px;align-items:center}#panel .colR>button:not(.b){width:30px;height:30px;border-radius:7px;border:2px solid var(--bd);padding:0;cursor:pointer;flex:none}#panel .colR>button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);margin-right:4px}#panel .colR .colM{margin-left:auto;height:34px}#panel .colR .colM.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 #panel .colP{border:1px solid var(--bd);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-#panel .skrow img,#panel .skrow .noimg{width:32px;height:32px}#panel .skrow .b{height:34px}
+#panel .skrow img,#panel .skrow .noimg{width:32px;height:32px}#panel .skrow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#panel .skrow small{overflow:hidden;text-overflow:ellipsis}#panel .skrow .b{height:34px}
 #panel .quick{background:var(--soft);border-color:var(--acc);justify-content:flex-start;height:auto;min-height:44px;padding:8px 11px;white-space:normal;text-align:left}
 #file{display:none}
 #mmenu{position:fixed;background:var(--surf);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:41;display:none;flex-direction:column;gap:3px;padding:8px;width:270px;max-height:calc(100dvh - 130px);overflow-y:auto;overscroll-behavior:contain}
@@ -725,7 +725,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.24</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.25</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2703,7 +2703,7 @@ function renderArea(){
   if(a.layers.length)h+=`</div></details>`;
   h+=`<span class="lbl">Skin</span><div class="skrow">${sk?`<img src="${thumb(sk,44,44)}">`:`<span class="noimg" style="background:${a.color}"></span>`}<span>${sk?esc(sk.name)+`<small>${esc(skDesc(sk))}</small>`:'Nessuna skin<small>colore semplice</small>'}</span><button class="b" id="aSk">Cambia…</button>${sk?'<button class="b" id="aSkX">Togli</button>':''}</div>`;
   if(sk&&sk.kind==='tile'){
-    h+=`<span class="lbl">Posa</span><div class="seg wrap">${Object.entries(POSE).map(([k,v])=>`<button class="b ${sk.posa===k?'on':''}" data-apo="${k}">${v}</button>`).join('')}</div>`;
+    h+=`<span class="lbl">Posa</span><select id="aPo">${Object.entries(POSE).map(([k,v])=>`<option value="${k}" ${sk.posa===k?'selected':''}>${v}</option>`).join('')}</select>`;
     if(sk.posa==='correre')h+=`<span class="lbl">Disordine · <b id="v_adis">${sk.dis||0}</b></span><input type="range" min="0" max="100" id="aDis" value="${sk.dis||0}"><button class="b" id="aVar">🎲 Altra variante</button>`;
     h+=`<span class="lbl">Variazione colore · <b id="v_avc">${+sk.vc||0} %</b></span><div style="display:flex;gap:8px;align-items:center"><input type="range" min="0" max="100" step="5" id="aVc" value="${+sk.vc||0}" style="flex:1"><button class="b" id="aVcR" title="Altra distribuzione delle tonalità">🎲 Rimescola</button></div>`;
     h+=`<div class="row"><div><span class="lbl">Angolo delle file (°)</span><input class="num" id="aAng" inputmode="decimal" value="${fmt(+so.ang||0)}"></div></div>
@@ -2754,7 +2754,7 @@ function renderArea(){
   colXBind(el,c=>{a.color=c;upd();renderArea()},renderArea);
   $('aSk').onclick=()=>openLib({label:`${ATY[a.type]} · ${aName(a)}`,cur:a.skin,apply:sk2=>{a.skin=sk2;upd();renderArea()}});
   if($('aSkX'))$('aSkX').onclick=()=>{a.skin=null;upd();renderArea()};
-  el.querySelectorAll('[data-apo]').forEach(b=>b.onclick=()=>{a.skin.posa=b.dataset.apo;upd();renderArea()});
+  el.querySelectorAll('[data-apo]').forEach(b=>b.onclick=()=>{a.skin.posa=b.dataset.apo;upd();renderArea()});if($('aPo'))$('aPo').onchange=()=>{a.skin.posa=$('aPo').value;upd();renderArea()};
   if($('aDis'))$('aDis').oninput=()=>{a.skin.dis=+$('aDis').value;$('v_adis').textContent=$('aDis').value;upd()};
   if($('aVar'))$('aVar').onclick=()=>{a.skin.seed=(+a.skin.seed||1)+1;upd()};
   if($('aVc')){$('aVc').oninput=()=>{a.skin.vc=+$('aVc').value;$('v_avc').textContent=a.skin.vc+' %';upd()};$('aVcR').onclick=()=>{a.skin.vs=(+a.skin.vs||1)+1;upd()}}
@@ -4409,7 +4409,7 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
    <div class="row" style="gap:8px">${nf('arH','Altezza cm',fmt(f.H))}${nf('arZ','Da terra cm',fmt(+f.z||0))}</div>
    <span class="lbl">Rotazione</span><div class="row" style="gap:6px;align-items:center"><button class="b" id="arRl" title="Ruota di 90° in senso antiorario">⟲ 90°</button><input class="num" id="arA" inputmode="decimal" value="${fmt(arDegOf(f))}" style="width:80px;flex:none"><span>°</span><button class="b" id="arRr" title="Ruota di 90° in senso orario">⟳ 90°</button></div>
    ${(()=>{const GR=arGroups(f);if(!GR.length)return'';
-     const ed=g=>{const o=(f.mt||{})[g.k]||{},c=o.c||g.c,m=o.m!=null?o.m:g.m,K=esc(g.k);return`<div class="arMtE"><span class="lbl">Materiale</span><div class="seg wrap">${AMK.map(([k,v])=>`<button class="b ${m===k?'on':''}" data-amm="${k}" data-k="${K}">${v}</button>`).join('')}</div><span class="lbl">Colore</span><div class="arPal">${AMCOL.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" data-k="${K}" style="background:${x}" title="${x}"></button>`).join('')}<label class="b" title="Altro colore">＋<input type="color" class="amCol" data-k="${K}" value="${c}"></label></div>${amExtra(c,K)}</div>`};
+     const ed=g=>{const o=(f.mt||{})[g.k]||{},c=o.c||g.c,m=o.m!=null?o.m:g.m,K=esc(g.k);const lc=String(c).toLowerCase(),pj=amProj().filter(x=>x!==lc).slice(0,4),op=P.arc===g.k;return`<div class="arMtE"><span class="lbl">Materiale</span><select class="amSel" data-k="${K}">${AMK.map(([k,v])=>`<option value="${k}" ${m===k?'selected':''}>${v}</option>`).join('')}</select><span class="lbl">Colore</span><div class="colR"><button class="on" style="background:${c}" data-amc="${c}" data-k="${K}" title="${String(c).toUpperCase()}"></button>${pj.map(x=>`<button style="background:${x}" data-amc="${x}" data-k="${K}" title="${x.toUpperCase()}"></button>`).join('')}<button class="b colM ${op?'on':''}" data-arc="${K}">Altri…</button></div>${op?`<div class="colP"><div class="arPal">${AMCOL.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" data-k="${K}" style="background:${x}" title="${x}"></button>`).join('')}<label class="b" title="Altro colore">＋<input type="color" class="amCol" data-k="${K}" value="${c}"></label></div>${amExtra(c,K,1)}</div>`:''}</div>`};
      let h=ed(GR[0]);const RE=GR.slice(1).filter(g=>!GR[0].main||!g.main);
      const RN=[],SN=new Set();for(const g of RE){const n=arGrNm(f,g);if(!SN.has(n)){SN.add(n);RN.push([n,g])}}
      if(RN.length){h+=`<button class="b arMtR" id="arMtX"><span>Altre parti</span><b>${P.arx?'▴':'▾'}</b></button>`;
@@ -4428,9 +4428,11 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
     const n0=g0.main?null:arGrNm(f,g0);for(const g of GA){if(g!==g0&&!(g0.main?g.main:(!g.main&&arGrNm(f,g)===n0)))continue;const cur=Object.assign({},f.mt[g.k]||{},o);if((cur.c==null||cur.c===g.c)&&(cur.m==null||cur.m===g.m))delete f.mt[g.k];else f.mt[g.k]=cur}
     if(!Object.keys(f.mt).length)delete f.mt;re()};
   document.querySelectorAll('#panel [data-amm]').forEach(b=>b.onclick=()=>amSet(b.dataset.k,{m:b.dataset.amm}));
-  document.querySelectorAll('#panel [data-amc]').forEach(b=>b.onclick=()=>amSet(b.dataset.k,{c:b.dataset.amc}));
-  document.querySelectorAll('#panel .amCol').forEach(x=>x.onchange=()=>amSet(x.dataset.k,{c:x.value}));
-  document.querySelectorAll('#panel .amTx').forEach(x=>x.onchange=()=>{const c=amParse(x.value);if(!c){flash('Scrivi il codice come #C96F3B oppure 201 111 59');renderAr();return}amSet(x.dataset.k,{c})});
+  document.querySelectorAll('#panel .amSel').forEach(x=>x.onchange=()=>amSet(x.dataset.k,{m:x.value}));
+  document.querySelectorAll('#panel [data-arc]').forEach(b=>b.onclick=()=>{P.arc=P.arc===b.dataset.arc?null:b.dataset.arc;renderAr()});
+  document.querySelectorAll('#panel [data-amc]').forEach(b=>b.onclick=()=>{P.arc=null;amSet(b.dataset.k,{c:b.dataset.amc})});
+  document.querySelectorAll('#panel .amCol').forEach(x=>x.onchange=()=>{P.arc=null;amSet(x.dataset.k,{c:x.value})});
+  document.querySelectorAll('#panel .amTx').forEach(x=>x.onchange=()=>{const c=amParse(x.value);if(!c){flash('Scrivi il codice come #C96F3B oppure 201 111 59');renderAr();return}P.arc=null;amSet(x.dataset.k,{c})});
   document.querySelectorAll('#panel [data-amy]').forEach(b=>b.onclick=()=>{const c=String(b.dataset.c).toLowerCase(),L=amMine().slice(),i=L.indexOf(c);if(i>=0)L.splice(i,1);else L.unshift(c);last.myCol=L.slice(0,21);save();renderAr()});
   document.querySelectorAll('#panel [data-amg]').forEach(b=>b.onclick=()=>{P.arg=P.arg===b.dataset.amg?null:b.dataset.amg;renderAr()});
   if($('arMtX'))$('arMtX').onclick=()=>{P.arx=!P.arx;renderAr()};
@@ -7365,6 +7367,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.25','20/12',[['Proprietà dell\'arredo più compatte: Materiale a tendina e colore su una riga con «Altri…». Pavimento con skin: Posa a tendina','arredo materiale colore posa tendina']]],
  ['1.13.24','20/12',[['Proprietà più compatte: Materiale a tendina, colore su una riga con «Altri…» (tavolozza, codice, Miei colori), Cavo come icona accanto a Spessore e Quota, Computo chiuso','materiale tendina colore altri cavo proprietà'],['La finestra Tipo, dopo aver chiuso una figura, si apre sempre sul lato','tipo finestra lato'],['Foglio ortogonale: lo Smusso funziona anche sullo spigolo di un pezzo disegnato in un\'altra vista: taglia lo spigolo per tutta la profondità del pezzo','smusso spigolo foglio']]],
  ['1.13.23','20/12',[['Foglio ortogonale: le Proprietà del pezzo hanno le stesse caselle in tutte le viste (Larghezza, Profondità, Spessore, Quota da terra), anche su più pezzi selezionati insieme. In pianta l\'area ha gli stessi nomi: Larghezza, Profondità, Spessore e Quota','Foglio']]],
  ['1.13.22','20/12',[['Foglio ortogonale: nelle Proprietà del pezzo c\'è anche la Quota (dall\'alto) e il Da (di fronte e di fianco)','Foglio']]],
@@ -10097,7 +10100,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.24',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.25',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
