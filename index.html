@@ -720,7 +720,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.15</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.16</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2669,7 +2669,7 @@ function renderArea(){
     else h+=`<div class="row"><div><span class="lbl">${FS?'Da (cm)':'Quota (cm)'}</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z||0)}"></div><div><span class="lbl">Spessore (cm)</span><input class="num" id="aTh" inputmode="decimal" value="${fmt(SO?+a.h||0:0)}"></div></div>`;
     if(SO&&!a.rv)h+=`<div class="row"><div><span class="lbl">Cavo, parete (cm)</span><input class="num" id="aSp" inputmode="decimal" value="${fmt(a.fx?foCvOf(a):+a.sp||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${+a.sp>0?'anello o tubo':'0 = pieno'}</div></div>`;
     else if(!SO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">Spessore 0 = superficie</div>`;
-    h+=`<span class="lbl">Materiale</span><div class="seg wrap">${Object.entries(SMAT).map(([k,v])=>`<button class="b ${(a.mat||'ca')===k?'on':''}" data-smat="${k}">${v}</button>`).join('')}</div>`;
+    {const HO=isHole(a)&&SO,FL=HO&&a.fill;h+=`<span class="lbl">${HO?'Riempi con':'Materiale'}</span><div class="seg wrap">${HO?`<button class="b ${FL?'':'on'}" data-smat="-">Vuoto</button>`:''}${Object.entries(SMAT).map(([k,v])=>`<button class="b ${(!HO||FL)&&(a.mat||'ca')===k?'on':''}" data-smat="${k}">${v}</button>`).join('')}</div>`;if(HO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">${FL?'Il vuoto lasciato dalla sottrazione è riempito con questo materiale':'Vuoto = la sottrazione lascia il buco'}</div>`}
     h+=SO?`<div><span class="lbl">${a.rv?'Profilo':'Base'}${ng>1?' (questa)':''}</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m · volume ${fq(a.rv?rvVol(a,q.A):q.A*(+a.h||0)/100,'m³')} m³</span></div>`:`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`}
   else if(zl)h+=`<div class="row"><div><span class="lbl">${zl}</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z)}"></div><div><span class="lbl">Superficie</span><b style="font-size:18px">${fm2(q.A)} m²</b></div></div>`;
   else h+=`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`;
@@ -2719,7 +2719,7 @@ function renderArea(){
   foWHBind(a,()=>{upd();renderArea()});
   if($('aTh'))$('aTh').onchange=()=>{const v=parseFloat($('aTh').value.replace(',','.'))||0;if(v>0){if(a.type!=='sol'){const c0=a.color;a.type='sol';a.layers=[];a.mat=a.mat||last.smat||'ca';if(!c0||c0===DEFC.lib)a.color=SMATC[a.mat]||DEFC.sol}a.h=v;last.sh=v}else if(a.type==='sol'){a.type='lib';a.layers=defLayers('lib');delete a.h;delete a.sp}upd();renderArea()};
   if($('aSH'))$('aSH').oninput=()=>{const v=parseFloat($('aSH').value.replace(',','.'));if(v>0){a.h=v;last.sh=v;upd();refreshQty()}};
-  el.querySelectorAll('[data-smat]').forEach(b=>b.onclick=()=>{const m0=a.mat||'ca';a.mat=b.dataset.smat;last.smat=a.mat;if(!a.color||a.color===SMATC[m0]||a.color===DEFC.sol||a.color===DEFC.lib)a.color=SMATC[a.mat];upd();renderArea()});
+  el.querySelectorAll('[data-smat]').forEach(b=>b.onclick=()=>{if(b.dataset.smat==='-'){delete a.fill;upd();renderArea();return}if(isHole(a))a.fill=1;const m0=a.mat||'ca';a.mat=b.dataset.smat;last.smat=a.mat;if(!a.color||a.color===SMATC[m0]||a.color===DEFC.sol||a.color===DEFC.lib)a.color=SMATC[a.mat];upd();renderArea()});
   el.querySelectorAll('[data-lm]').forEach(sl=>sl.onchange=()=>{a.layers[+sl.dataset.lm].m=sl.value;upd();renderArea()});
   el.querySelectorAll('[data-lt]').forEach(i=>i.oninput=()=>{const v=parseFloat(i.value.replace(',','.'));if(v>=0){a.layers[+i.dataset.lt].th=v;upd();refreshQty()}});
   el.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{a.color=b.dataset.col;upd();renderArea()});
@@ -6104,6 +6104,9 @@ function foCsgPlan(){const M=new Map();if(!FO)return M;const HI=foHoleItems().fi
   for(const it of PI){const L=HI.filter(h=>h.cv===1?h.o===it.o:foOv(h,it,0.05));if(!L.some(h=>h.cv===1||h.K!==it.K||it.rv))continue;M.set(it.K+':'+it.o.id,{it,L})}return M}
 function foMx(TH,K){const m=new TH.Matrix4();if(K!=='T')m.set(...FOMX[K]);return m}
 /* geometria del pezzo a (foglio K, coordinate three del foglio) meno i suoi fori */
+function holeFill3d(THREE,group,a,P2){const sh=new THREE.Shape(P2.map(q=>new THREE.Vector2(q.x/100,-q.y/100)));const dep=Math.max(+a.h||0,0.1)/100;const geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);
+  const gl=a.mat==='vet',mat=new THREE.MeshStandardMaterial({color:new THREE.Color(selA.has(a.id)?'#f4a261':(a.color||SMATC[a.mat]||'#c8b89a')),roughness:gl?.1:.8,metalness:a.mat==='acc'||a.mat==='all'?.6:0,transparent:gl,opacity:gl?.35:1,depthWrite:!gl,side:THREE.DoubleSide});mat.userData.tmp=1;
+  const m=new THREE.Mesh(geo,mat);m.position.y=(+a.z||0)/100;m.castShadow=!gl;m.receiveShadow=true;group.add(m);if(typeof EDG3!=='undefined'&&EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.copy(m.position);group.add(ed)}}
 function foCsgGeo(TH,K,a,RM,PL){if(!SCCSG)throw new Error('csg');const{Brush,Evaluator,SUBTRACTION}=SCCSG,ev=new Evaluator();ev.attributes=['position','normal'];ev.useGroups=false;
   const prep=g=>{if(g.attributes.uv)g.deleteAttribute('uv');g.clearGroups();if(!g.attributes.normal)g.computeVertexNormals();return g};
   let bases=[];if(a.rv){bases=[rvGeo(TH,a)]}else{const r=aRange(a),dep=Math.max(r[1]-r[0],0.5)/100;
@@ -6344,11 +6347,12 @@ function foSave(quiet){try{fxSync(1)}catch(e){console.error(e)}const L=foAll();i
   if(!(T&&T.THREE)){if(!quiet)flash('Aspetta che il 3D sia pronto, poi salva di nuovo');return}
   const b=foBox(L),x0=b.x0,x1=b.x1,y0=b.y0,y1=b.y1,z0=b.z0,z1=b.z1,cx=(x0+x1)/2,cy=(y0+y1)/2,G=new Map(),hp=[],grp=(c,m)=>{const k=c+'|'+(m||'w');let a=G.get(k);if(!a)G.set(k,a={c,m:m||'w',a:[]});return a.a};
   const TH3=T.THREE,MK=new Map(),CP=SCCSG?foCsgPlan():null;ARMC.forEach((v,k)=>MK.set(v,k.split('|')));
-  for(const K of FOK){const sh=foSh(K),A=(sh.areas||[]).filter(a=>!isHole(a)&&!a.fx&&(a.pts||[]).length>2),F=sh.furn||[];
+  for(const K of FOK){const sh=foSh(K),A=(sh.areas||[]).filter(a=>(!isHole(a)||(a.fill&&a.type==='sol'))&&!a.fx&&(a.pts||[]).length>2),F=sh.furn||[];
     /* coordinate three del foglio (p, e, q in metri) → mondo, con l'arredo centrato e appoggiato a quota 0 */
     const put=(arr,X,Y,Z)=>{let wx=X,wy=Y,wz=Z;if(K==='F'){wy=-Z;wz=Y}else if(K==='S'){wx=-Y;wy=-Z;wz=X}arr.push(wx-cx/100,wy-z0/100,wz-cy/100)};
     const cur=S;S=sh;try{const RM=rooms();
-      for(const a of A){{const PL=CP&&CP.get(K+':'+a.id);if(PL){try{const arr=grp(a.color||'#c8b89a',foArm(a));for(let geo of foCsgGeo(TH3,K,a,RM,PL)){if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1],p[i+2]);geo.dispose()}continue}catch(e){console.error(e)}}}
+      for(const a of A){if(isHole(a)){const arr=grp(a.color||SMATC[a.mat]||'#c8b89a',foArm(a)),P2=areaPoly(a,RM);let geo=new TH3.ExtrudeGeometry(new TH3.Shape(P2.map(q=>new TH3.Vector2(q.x/100,-q.y/100))),{depth:Math.max(+a.h||0,0.1)/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array,dy=(+a.z||0)/100;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1]+dy,p[i+2]);geo.dispose();continue}
+        {const PL=CP&&CP.get(K+':'+a.id);if(PL){try{const arr=grp(a.color||'#c8b89a',foArm(a));for(let geo of foCsgGeo(TH3,K,a,RM,PL)){if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1],p[i+2]);geo.dispose()}continue}catch(e){console.error(e)}}}
       if(a.rv&&a.type==='sol'&&K!=='T'){const arr=grp(a.color||'#c8b89a',foArm(a));let geo=rvGeo(TH3,a);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1],p[i+2]);geo.dispose();continue}const r=aRange(a),arr=grp(a.color||'#c8b89a',foArm(a));let SL;if(a.type==='lib')SL=[{zb:+a.z||0,zt:(+a.z||0)+0.2,M:areaMP(a,RM)}];else SL=areaSlabs(a,RM,r[0],r[1])||[{zb:r[0],zt:r[1],M:areaMP(a,RM)}];
         for(const sl of SL)for(const shp of mpShapes(TH3,sl.M)){let geo=new TH3.ExtrudeGeometry(shp,{depth:Math.max(0.001,(sl.zt-sl.zb)/100),bevelEnabled:false});geo.rotateX(-Math.PI/2);if(geo.index)geo=geo.toNonIndexed();
           const p=geo.attributes.position.array,dy=sl.zb/100;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1]+dy,p[i+2]);geo.dispose()}}}finally{S=cur}
@@ -7319,6 +7323,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.16','20/12',[['Area che sottrae: «Riempi con» Vuoto (di base) o un materiale. Con un materiale il vuoto lasciato si riempie: per esempio un\'anta con il vetro incassato','Sottrai']]],
  ['1.13.15','20/12',[['Arredi salvati dal Foglio: dopo un aggiornamento o una riapertura tornano coi loro colori e materiali (restavano bianchi)','Arredi']]],
  ['1.13.14','20/12',[['Colore degli arredi preciso: codice esatto (#RRGGBB o R G B) da leggere e scrivere, ★ per salvarlo nei Miei colori (validi in tutti i progetti) e la riga dei Colori del progetto già usati','Colore']]],
  ['1.13.13','20/12',[['Con l\'aggancio spento gli oggetti si spostano in modo continuo, senza scatti','Sposta']]],
@@ -10044,7 +10049,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.15',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.16',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -10780,7 +10785,7 @@ function build3dFloor(){
     {const Hc=roomH(rm),HC=(S.areas||[]).filter(h=>isHole(h)&&holeRange(h)[0]<Hc&&holeRange(h)[1]>=Hc-0.5).map(h=>pRing(areaPoly(h)));const MC=HC.length?pcDiff([pRing(rm.net)],HC):[pRing(rm.net)];
       for(const pl of MC){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));const geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);
         const m=new THREE.Mesh(geo,T.mCeil);m.position.y=Hc/100;m.receiveShadow=true;group.add(m)}}} /* v0.10.9.10: pavimento a quota 0 (prima 2-3 cm coprivano zoccolini e fasce in basso) */
-  {const RM=rooms();for(const a of S.areas||[]){if(!lyV('a',a)||a.fx)continue;const P2=areaPoly(a,RM);if(P2.length<3||isHole(a))continue;
+  {const RM=rooms();for(const a of S.areas||[]){if(!lyV('a',a)||a.fx)continue;const P2=areaPoly(a,RM);if(P2.length>2&&isHole(a)&&a.fill&&a.type==='sol'){try{holeFill3d(THREE,group,a,P2)}catch(e){console.warn(e)}continue}if(P2.length<3||isHole(a))continue;
     const shs=areaMP(a,RM).map(pl=>{const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));return sh});
     const col=selA.has(a.id)?0xf4a261:new THREE.Color(a.color);
     const csoM=last.cso||'sotto',tr=a.type==='cso'&&csoM==='trasp';
