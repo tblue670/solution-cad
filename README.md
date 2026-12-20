@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.13.23**: Proprietà dell'area con le stesse caselle ovunque (Larghezza, Profondità, Spessore, Quota) in pianta e nelle tre viste del Foglio; le misure valgono per tutti i pezzi selezionati insieme.
 - **v1.13.22**: Foglio ortogonale, Proprietà del pezzo con Quota (dall'alto) e Da (di fronte e di fianco).
 - **v1.13.21**: aree e superfici del prospetto con colore a codice (HEX o R G B), ☆ Miei colori e Colori del progetto.
 - **v1.13.20**: spostare un oggetto parte sotto il dito e si stacca gradualmente mentre trascini (pianta, prospetto, Foglio); arredo modificato nel Foglio ortogonale aggiornato nel progetto alla chiusura con ✕, anche dopo il riavvio.
