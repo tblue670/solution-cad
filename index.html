@@ -677,13 +677,14 @@ body.fo #spl{display:none!important}
 body.fo .foL{display:block;position:absolute;left:8px;top:6px;font:600 10.5px system-ui,sans-serif;letter-spacing:.04em;color:#7b8594;pointer-events:none;z-index:2}
 body.fo #v3 .foL3{top:auto;bottom:6px}
 </style>
+<style>#foNew.arm{color:#c2410c;border-color:#c2410c}</style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </head>
 <body>
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -6286,7 +6287,7 @@ function fo3dFit(){if(!FO||!T)return;const b=foBox()||{x0:-50,x1:50,y0:-30,y1:30
 function foInit(){for(const K of FOK){const c=$('foC'+K);if(!c)continue;c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('pointerdown',e=>{e.preventDefault();foAct(K)})}
   $('vFo').onclick=()=>{closeDD();if(FO)return;foEnter()};$('foX').onclick=()=>foExit();$('foSv').onclick=()=>foSave();
   $('foNm').onchange=()=>{foT().foNm=$('foNm').value.trim();save()};
-  $('foNew').onclick=()=>{if(!foHas()){flash('Il foglio è già vuoto');return}let bz=0;if(foDirty()){try{foSave(true);bz=1}catch(e){console.error(e)}}
+  $('foNew').onclick=()=>{if(!foHas()){flash('Il foglio è già vuoto');return}const B=$('foNew');if(Date.now()-(FO.newArm||0)>4000){FO.newArm=Date.now();B.textContent='Tocca ancora: svuoto';B.classList.add('arm');setTimeout(()=>{B.textContent='Nuovo';B.classList.remove('arm')},4000);return}FO.newArm=0;B.textContent='Nuovo';B.classList.remove('arm');bkPut('prima di svuotare il foglio');let bz=0;if(foDirty()){try{foSave(true);bz=1}catch(e){console.error(e)}}
     for(const K of FOK){foUndoPush(K);const s=foSh(K);s.areas=[];s.furn=[];s.nodes=[];s.edges=[]}const t=foT();t.foLib={};t.foKey=null;t.foSv=null;t.foNm='';$('foNm').value='';FO.fid=null;FO.f0=null;fxInit();
     deselAll();dirty3d=true;changed();foFit();fo3dFit();flash('Foglio vuoto'+(bz?' · la bozza è in ★ Miei':''))};
   /* i comandi che lavorano sul progetto chiudono prima il foglio */
@@ -7201,6 +7202,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.1','20/12',[['Nuovo nel Foglio ortogonale chiede un secondo tocco prima di svuotare le tre viste, e prima fa una copia automatica','Nuovo'],['Le copie automatiche e la conferma di File › Nuovo valgono anche quando nel progetto c\'è solo il Foglio ortogonale','copie']]],
  ['1.13','20/12',[['Foglio ortogonale: un pezzo disegnato in una vista e sottratto da un pezzo di un\'altra vista ora fa un foro liscio e preciso, anche con i lati obliqui o tondi. Lo stesso vale per il Cavo dato da un\'altra vista e per i fori nel pezzo ruotato','foro'],['Il foro disegnato in un\'altra vista resta attaccato al pezzo che buca: se sposti il pezzo, il foro lo segue','segue']]],
  ['1.12.9','20/12',[['Foglio ortogonale: il pezzo selezionato è arancione in tutte e tre le viste','arancione'],['Foglio ortogonale: Cavo, parete si può dare al pezzo da qualunque vista. Il foro passa da parte a parte nella direzione della vista in cui lo scrivi e lascia tutto intorno la parete indicata. Il cavo si vede anche nelle altre viste, tratteggiato quando è nascosto','Cavo']]],
  ['1.12.8','20/12',[['Foglio ortogonale, vista dall\'alto: nelle Proprietà del pezzo ci sono Larghezza, Profondità e Altezza','Altezza']]],
@@ -9610,7 +9612,7 @@ $('bSDel').onclick=()=>delStair();$('bSDesel').onclick=()=>{if(P&&P.mode==='stai
 $('bADesel').onclick=()=>{if(P&&P.mode==='area')closePanel(true);selA.clear();addMode=false;dirty3d=true;render();updBar()};
 $('bDesel').onclick=()=>{if(KP)kpClose();sel.clear();addMode=false;dirty3d=true;render();updBar()};
 let newArm=0;$('bDp').onclick=()=>{closeDD();openDp()};
-$('bNew').onclick=()=>{if(S.edges.length&&Date.now()-newArm>4000){newArm=Date.now();$('bNew').textContent='Tocca di nuovo per cancellare';setTimeout(()=>$('bNew').textContent='Nuovo',4000);return}newArm=0;$('bNew').textContent='Nuovo';bkPut('prima di Nuovo');FH=null;last.fname=null;saveLbl();pushUndo();S={nodes:[],edges:[],nid:1,eid:1,areas:[],aid:1,ops:[],oid:1,wa:[],wid:1};sel.clear();selA.clear();draw=null;changed();fit();fit3d();$('menu').classList.remove('show')};
+$('bNew').onclick=()=>{if((S.edges.length||pjHas())&&Date.now()-newArm>4000){newArm=Date.now();$('bNew').textContent='Tocca di nuovo per cancellare';setTimeout(()=>$('bNew').textContent='Nuovo',4000);return}newArm=0;$('bNew').textContent='Nuovo';bkPut('prima di Nuovo');FH=null;last.fname=null;saveLbl();pushUndo();S={nodes:[],edges:[],nid:1,eid:1,areas:[],aid:1,ops:[],oid:1,wa:[],wid:1};sel.clear();selA.clear();draw=null;changed();fit();fit3d();$('menu').classList.remove('show')};
 let DL=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>DL=d).catch(()=>{})}catch(e){}
 /* v0.10.7.4 · salvataggio: «Salva con nome» apre la finestra del sistema (cartella, Google Drive su Android/Chromebook o Drive per desktop su PC/Mac);
    «Salva» riscrive lo stesso file; dove il browser non lo permette (pagina dentro Claude, Safari, Firefox) si usa Condividi o lo scaricamento */
@@ -9903,7 +9905,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.1',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -10435,7 +10437,7 @@ $('zPc').onclick=()=>zscPanel();$('zIn').onclick=()=>zWinBy(1.25);$('zOut').oncl
 $('dTxt').onclick=()=>startTxt('t');$('dNote').onclick=()=>startTxt('n');$('dLead').onclick=()=>startTxt('r');
 function scaleLbl(){$('bScaleT').textContent='1:'+prScale()}$('bScale').onclick=()=>pickOpt($('bScale'),SCALE_L.map(v=>[v,'Scala di stampa 1:'+v]),prScale(),v=>{pushUndo();S.scala=v;changed();scaleLbl();flash(`Scala di stampa 1:${S.scala}: testi alti ${fmt(2.5*S.scala/10)} cm veri (2,5 mm sul foglio)`)});$('dQuota').onclick=()=>{$('mQ').classList.remove('show');startQuota('quota')};$('dGuida').onclick=()=>{$('mQ').classList.remove('show');startGuida()};$('dMis').onclick=()=>{$('mQ').classList.remove('show');if(EL){elTool('mis');return}startQuota('mis')};
 /* v0.10.30.9 · c'è già un disegno? */
-function pjHas(){const has=o=>o&&((o.edges||[]).length||(o.areas||[]).length||(o.stairs||[]).length||(o.txts||[]).length||(o.dims||[]).length||(o.roofs||[]).length);return !!(has(S)||(S.floors||[]).some(F=>has(F.d)))}
+function pjHas(){const has=o=>o&&((o.edges||[]).length||(o.areas||[]).length||(o.stairs||[]).length||(o.txts||[]).length||(o.dims||[]).length||(o.roofs||[]).length);return !!(has(S)||(S.floors||[]).some(F=>has(F.d))||(S.foS&&[S.foS,S.foS.foF,S.foS.foSd].some(has)))}
 /* aggiunge il piano attivo del file I accanto al disegno (a destra), sul piano attivo, con id nuovi */
 function pjMerge(I,CI){const cl=x=>JSON.parse(JSON.stringify(x)),A=k=>Array.isArray(I[k])?cl(I[k]):[];
   const nodes=A('nodes'),edges=A('edges'),ops=A('ops'),wa=A('wa'),areas=A('areas'),dims=A('dims'),txts=A('txts'),lights=A('lights'),stairs=A('stairs'),roofs=A('roofs'),cals=A('cals'),vims=A('vims'),furn=A('furn');
