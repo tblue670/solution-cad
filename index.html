@@ -706,7 +706,8 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 #panel .arMtR i{width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.25);flex:none}
 #panel .arMtR span{flex:1}#panel .arMtR small{opacity:.6;font-size:12px}#panel .arMtR b{font-weight:400;opacity:.6}
 #panel .arMtE{display:flex;flex-direction:column;gap:6px;padding:2px 0 6px}#panel .arMtE .lbl{margin:2px 0 0}
-#panel .arPal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#panel .amCode{display:flex;align-items:center;gap:8px;margin:6px 0 2px;flex-wrap:wrap}.amCode .lbl{margin:0}.amCode .amTx{width:96px;flex:none;font-family:ui-monospace,monospace;text-transform:uppercase}.amCode .amRgb{flex:1;font-size:12.5px;color:var(--mut,#667);white-space:nowrap}.amCode .b{flex:none;min-width:40px;font-size:18px}
+.arPal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 #panel .arPal .b{height:34px;min-width:0;padding:0;border-radius:6px;border:1px solid rgba(0,0,0,.2)}
 #panel .arPal .b.on{outline:3px solid #2b6fd6;outline-offset:1px}
 #panel .arPal label.b{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--surf)}
@@ -719,7 +720,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.13</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.14</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -4261,6 +4262,15 @@ function arParts(f){const G=arParts0(f);if(!f.mt||!Object.keys(f.mt).length)retu
 /* gruppi di materiale dell'arredo, dal più grande */
 function arGroups(f){const G=new Map();for(const p of arParts0(f).parts){const k=p.c+'|'+(p.m||'');let g=G.get(k);if(!g)G.set(k,g={k,c:p.c,m:p.m||'',v:0,P:[]});g.P.push(p);if(p.main)g.main=1;g.v+=p.k==='b'?(p.w*p.d*p.h):p.r?(p.r*p.r*(p.h||p.l||p.r*2)):0.001}
   return[...G.values()].filter(g=>g.m!=='e').sort((a,b)=>(b.main||0)-(a.main||0)||b.v-a.v)}
+/* colori: codice esatto, Miei colori, colori del progetto */
+function amRGB(c){const m=/^#?([0-9a-f]{6})$/i.exec(String(c||'').trim());if(!m)return null;const n=parseInt(m[1],16);return[n>>16&255,n>>8&255,n&255]}
+function amHex(r,g,b){return'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
+function amParse(t){t=String(t||'').trim();if(/^#?[0-9a-f]{6}$/i.test(t))return('#'+t.replace('#','')).toLowerCase();const n=t.split(/[^0-9]+/).filter(x=>x!=='').map(Number);if(n.length===3&&n.every(v=>v>=0&&v<=255))return amHex(...n);return null}
+function amMine(){return Array.isArray(last.myCol)?last.myCol:[]}
+function amProj(){const o=[];const add=c=>{c=String(c||'').toLowerCase();if(/^#[0-9a-f]{6}$/.test(c)&&!o.includes(c)&&!AMCOL.includes(c))o.push(c)};for(const f of S.furn||[])for(const k in f.mt||{})add(f.mt[k].c);for(const k in S.arMtD||{})add(S.arMtD[k].c);for(const a of S.areas||[])if(a.type==='sol'||a.type==='lib')add(a.color);return o.slice(0,14)}
+function amExtra(c,K){const rgb=amRGB(c)||[0,0,0],sw=(L,t)=>L.length?`<span class="lbl">${t}</span><div class="arPal">${L.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" data-k="${K}" style="background:${x}" title="${x}"></button>`).join('')}</div>`:'';
+  const my=amMine(),inMy=my.includes(String(c).toLowerCase());
+  return`<div class="amCode"><span class="lbl">Codice</span><input type="text" class="amTx" data-k="${K}" value="${String(c).toUpperCase()}" spellcheck="false" autocomplete="off"><span class="amRgb">R ${rgb[0]} · G ${rgb[1]} · B ${rgb[2]}</span><button class="b" data-amy="${K}" data-c="${c}" title="${inMy?'Togli dai Miei colori':'Salva nei Miei colori'}">${inMy?'★':'☆'}</button></div>`+sw(my,'Miei colori')+sw(amProj(),'Colori del progetto')}
 /* nome della parte ricavato dalla forma: anta, maniglia, piano, zoccolo… */
 function arGrNm(f,g){const A=arParts0(f),D=A.d||f.D/100,H=A.h||f.H/100,P=g.P||[];
   const top=p=>(p.z||0)+(p.k==='b'?p.h:(p.r||0)*2),dd=p=>p.k==='b'?p.d:(p.r||0)*2,sz=p=>p.k==='b'?Math.max(p.w,p.d,p.h):Math.max(p.l||0,p.h||0,(p.r||0)*2);
@@ -4364,7 +4374,7 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
    <div class="row" style="gap:8px">${nf('arH','Altezza cm',fmt(f.H))}${nf('arZ','Da terra cm',fmt(+f.z||0))}</div>
    <span class="lbl">Rotazione</span><div class="row" style="gap:6px;align-items:center"><button class="b" id="arRl" title="Ruota di 90° in senso antiorario">⟲ 90°</button><input class="num" id="arA" inputmode="decimal" value="${fmt(arDegOf(f))}" style="width:80px;flex:none"><span>°</span><button class="b" id="arRr" title="Ruota di 90° in senso orario">⟳ 90°</button></div>
    ${(()=>{const GR=arGroups(f);if(!GR.length)return'';
-     const ed=g=>{const o=(f.mt||{})[g.k]||{},c=o.c||g.c,m=o.m!=null?o.m:g.m,K=esc(g.k);return`<div class="arMtE"><span class="lbl">Materiale</span><div class="seg wrap">${AMK.map(([k,v])=>`<button class="b ${m===k?'on':''}" data-amm="${k}" data-k="${K}">${v}</button>`).join('')}</div><span class="lbl">Colore</span><div class="arPal">${AMCOL.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" data-k="${K}" style="background:${x}" title="${x}"></button>`).join('')}<label class="b" title="Altro colore">＋<input type="color" class="amCol" data-k="${K}" value="${c}"></label></div></div>`};
+     const ed=g=>{const o=(f.mt||{})[g.k]||{},c=o.c||g.c,m=o.m!=null?o.m:g.m,K=esc(g.k);return`<div class="arMtE"><span class="lbl">Materiale</span><div class="seg wrap">${AMK.map(([k,v])=>`<button class="b ${m===k?'on':''}" data-amm="${k}" data-k="${K}">${v}</button>`).join('')}</div><span class="lbl">Colore</span><div class="arPal">${AMCOL.map(x=>`<button class="b ${x===c?'on':''}" data-amc="${x}" data-k="${K}" style="background:${x}" title="${x}"></button>`).join('')}<label class="b" title="Altro colore">＋<input type="color" class="amCol" data-k="${K}" value="${c}"></label></div>${amExtra(c,K)}</div>`};
      let h=ed(GR[0]);const RE=GR.slice(1).filter(g=>!GR[0].main||!g.main);
      const RN=[],SN=new Set();for(const g of RE){const n=arGrNm(f,g);if(!SN.has(n)){SN.add(n);RN.push([n,g])}}
      if(RN.length){h+=`<button class="b arMtR" id="arMtX"><span>Altre parti</span><b>${P.arx?'▴':'▾'}</b></button>`;
@@ -4385,6 +4395,8 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
   document.querySelectorAll('#panel [data-amm]').forEach(b=>b.onclick=()=>amSet(b.dataset.k,{m:b.dataset.amm}));
   document.querySelectorAll('#panel [data-amc]').forEach(b=>b.onclick=()=>amSet(b.dataset.k,{c:b.dataset.amc}));
   document.querySelectorAll('#panel .amCol').forEach(x=>x.onchange=()=>amSet(x.dataset.k,{c:x.value}));
+  document.querySelectorAll('#panel .amTx').forEach(x=>x.onchange=()=>{const c=amParse(x.value);if(!c){flash('Scrivi il codice come #C96F3B oppure 201 111 59');renderAr();return}amSet(x.dataset.k,{c})});
+  document.querySelectorAll('#panel [data-amy]').forEach(b=>b.onclick=()=>{const c=String(b.dataset.c).toLowerCase(),L=amMine().slice(),i=L.indexOf(c);if(i>=0)L.splice(i,1);else L.unshift(c);last.myCol=L.slice(0,21);save();renderAr()});
   document.querySelectorAll('#panel [data-amg]').forEach(b=>b.onclick=()=>{P.arg=P.arg===b.dataset.amg?null:b.dataset.amg;renderAr()});
   if($('arMtX'))$('arMtX').onclick=()=>{P.arx=!P.arx;renderAr()};
   if($('arMt0'))$('arMt0').onclick=()=>{pushUndo();delete f.mt;P.arg=null;re()};
@@ -7307,6 +7319,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.13.14','20/12',[['Colore degli arredi preciso: codice esatto (#RRGGBB o R G B) da leggere e scrivere, ★ per salvarlo nei Miei colori (validi in tutti i progetti) e la riga dei Colori del progetto già usati','Colore']]],
  ['1.13.13','20/12',[['Con l\'aggancio spento gli oggetti si spostano in modo continuo, senza scatti','Sposta']]],
  ['1.13.12','20/12',[['Aggiungi con pezzi sovrapposti (mensole una sopra l\'altra): ogni tocco aggiunge il pezzo successivo non ancora scelto','Aggiungi']]],
  ['1.13.11','20/12',[['Spostare un oggetto: parte dal punto che tocchi e segue il dito, senza salti in avanti','Sposta']]],
@@ -10030,7 +10043,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.13',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.14',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
