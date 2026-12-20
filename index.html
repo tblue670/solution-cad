@@ -683,7 +683,7 @@ body.fo #v3 .foL3{top:auto;bottom:6px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.4</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.12.5</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2327,16 +2327,26 @@ let SMERR=null;
 const FXH='rgba(255,255,255,.85)';
 function fxBoxOf(K2,o){const P=o.pts||[];let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of P){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
   let e0=0,e1=1,I=null;if(o.type==='sol'){e0=+o.z||0;e1=e0+(+o.h||0)}else{try{[e0,e1]=aRange(o)}catch(_){}if(o.type==='lib'){e0=+o.z||0;e1=e0}}
-  if(o.rv&&o.type==='sol'&&K2!=='T'){I=rvFix(o);p0=I.ax-I.R;p1=I.ax+I.R;q0=I.q0-(I.s>0?I.n*I.s:0);q1=I.q1;e0=I.ec-I.R;e1=I.ec+I.R}
+  if(o.rv&&o.type==='sol'&&K2!=='T'){I=rvFix(o);({p0,p1,q0,q1,e0,e1}=rvBoxSrc(I))}
   const w=foBoxW(K2,{p0,p1,q0,q1,e0,e1}),A=FO.act,a=foV(A,w.x0,w.y0,w.z0),b=foV(A,w.x1,w.y1,w.z1);
   return{p0:Math.min(a.p,b.p),p1:Math.max(a.p,b.p),q0:Math.min(a.q,b.q),q1:Math.max(a.q,b.q),e0:Math.min(a.e,b.e),e1:Math.max(a.e,b.e),I}}
+/* v1.12.5 · pezzo ruotato visto da un foglio qualsiasi: di testa (cerchio) o di fianco (profilo e sua copia speculare) */
+function rvBoxSrc(I){const h0=I.q0-(I.s>0?I.n*I.s:0),h1=I.q1,r0=I.ax-I.R,r1_=I.ax+I.R;return I.H?{p0:h0,p1:h1,q0:r0,q1:r1_,e0:I.ec-I.R,e1:I.ec+I.R}:{p0:r0,p1:r1_,q0:h0,q1:h1,e0:I.ec-I.R,e1:I.ec+I.R}}
+function rvVw(K2,I,K){const T=(h,u,w)=>{const p=I.H?h:I.ax+u,q=I.H?I.ax+u:h,W=foW(K2,p,q,I.ec+w);return foV(K,W.x,W.y,W.z)},o=T(0,0,0),dh=T(1,0,0),du=T(0,1,0);
+  if(Math.abs(dh.e-o.e)>0.5)return{end:1,c:{x:o.p,y:o.q}};const uu=Math.abs(du.e-o.e)<0.5;return{end:0,pt:(h,r)=>{const z=uu?T(h,r,0):T(h,0,r);return{x:z.p,y:z.q}}}}
+function rvMir(I,v){return I.H?{x:v.x,y:2*I.ax-v.y}:{x:2*I.ax-v.x,y:v.y}}
+/* sagoma di fianco: un poligono unico se il profilo ha un lato sull'asse, altrimenti profilo e copia speculare separati */
+function rvSilPolys(K2,I,K){const V=rvVw(K2,I,K);if(V.end)return null;const P=I.P||[],n=P.length;if(n<3)return null;const R=v=>Math.abs(v.x-I.ax),on=v=>R(v)<0.5;
+  let i0=-1;for(let i=0;i<n;i++)if(on(P[i])&&on(P[(i+1)%n])){i0=i;break}
+  if(i0<0)return[P.map(v=>V.pt(v.y,R(v))),P.map(v=>V.pt(v.y,-R(v)))];
+  const ch=[];for(let k=1;k<=n;k++)ch.push(P[(i0+k)%n]);return[ch.map(v=>V.pt(v.y,R(v))).concat(ch.slice(1,-1).reverse().map(v=>V.pt(v.y,-R(v))))]}
 function fxR(p){let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of p.pts){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}return{p0,p1,q0,q1,e0:+p.z||0,e1:(+p.z||0)+(+p.h||0)}}
 function fxSil(K2,I){const P=I.P||[],n=P.length,on=v=>Math.abs(v.x-I.ax)<0.5;if(n<3)return null;let i0=-1;for(let i=0;i<n;i++)if(on(P[i])&&on(P[(i+1)%n])){i0=i;break}if(i0<0)return null;
   const ch=[];for(let k=1;k<=n;k++)ch.push(P[(i0+k)%n]);const c=K2==='F'?I.ec:-I.ec,R=ch.map(v=>({x:r1(c+Math.abs(v.x-I.ax)),y:r1(v.y)})),L=ch.slice(1,-1).reverse().map(v=>({x:r1(c-Math.abs(v.x-I.ax)),y:r1(v.y)}));
   return R.concat(L)}
 function fxFill(p,K2,o){const r=fxBoxOf(K2,o);
-  let SIL=null;if(r.I&&FO.act!=='T'&&!(r.I.s>0))SIL=fxSil(K2,r.I);
-  if(SIL)p.pts=SIL;else if(r.I&&FO.act==='T'){const cx=(r.p0+r.p1)/2,cy=(r.q0+r.q1)/2,R=(r.p1-r.p0)/2,pts=[];for(let i=0;i<32;i++){const t=Math.PI*2*i/32;pts.push({x:r1(cx+R*Math.cos(t)),y:r1(cy+R*Math.sin(t))})}p.pts=pts}
+  let SIL=null,EN=false;if(r.I){EN=!!rvVw(K2,r.I,FO.act).end;if(!EN&&!(r.I.s>0)){const L=rvSilPolys(K2,r.I,FO.act);if(L&&L.length===1)SIL=L[0].map(v=>({x:r1(v.x),y:r1(v.y)}))}}
+  if(SIL)p.pts=SIL;else if(EN){const cx=(r.p0+r.p1)/2,cy=(r.q0+r.q1)/2,R=(r.p1-r.p0)/2,pts=[];for(let i=0;i<32;i++){const t=Math.PI*2*i/32;pts.push({x:r1(cx+R*Math.cos(t)),y:r1(cy+R*Math.sin(t))})}p.pts=pts}
   else p.pts=[{x:r1(r.p0),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q1)},{x:r1(r.p0),y:r1(r.q1)}];
   p.z=r1(r.e0);p.h=r1(Math.max(0.1,r.e1-r.e0));p.name=o.name||'';p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';p.fx={K:K2,id:o.id,o:JSON.stringify(o),r:fxR(p),h:isHole(o)?1:0};return p}
 function fxNew(K2,o,sh){if(!sh.aid)sh.aid=1;return fxFill({id:sh.aid++,type:'sol',layers:[],link:null,vpp:true},K2,o)}
@@ -2400,9 +2410,26 @@ function holePass(sh,inFo){const A=sh.areas||[];if(!A.some(a=>isHole(a)))return;
 function rvAx(P){let p0=1e9,p1=-1e9;for(const v of P){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x)}
   const vert=x=>P.some((v,i)=>{const w=P[(i+1)%P.length];return Math.abs(v.x-x)<0.6&&Math.abs(w.x-x)<0.6&&Math.abs(v.y-w.y)>0.5});
   return vert(p0)?p0:vert(p1)?p1:p0}
-function rvInfo(a){const P=a.pts||[],a0=rvAx(P),d=Math.max(0,+a.rv.d||0);let sl=0;for(const v of P)sl+=v.x-a0;const ax=sl<0?a0+d:a0-d;let R=0,r0=1e9,q0=1e9,q1=-1e9;for(const v of P){const r=Math.abs(v.x-ax);R=Math.max(R,r);r0=Math.min(r0,r);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
-  const n=Math.max(0.05,+a.rv.n||1),s=Math.max(0,+a.rv.s||0),ec=(+a.z||0)+(+a.h||0)/2;return{ax,R,r0:r0>1e8?0:r0,q0,q1,n,s,ec,P,L:sl<0}}
+function rvInfo(a){const H=a.rv.o==='h',P0=a.pts||[],P=H?P0.map(v=>({x:v.y,y:v.x})):P0;let a0;if(a.rv.a!=null&&isFinite(+a.rv.a)){let m=1e9;for(const v of P)m=Math.min(m,v.x);a0=m+(+a.rv.a)}else a0=rvAx(P);const d=Math.max(0,+a.rv.d||0);let sl=0;for(const v of P)sl+=v.x-a0;const ax=sl<0?a0+d:a0-d;let R=0,r0=1e9,q0=1e9,q1=-1e9;for(const v of P){const r=Math.abs(v.x-ax);R=Math.max(R,r);r0=Math.min(r0,r);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
+  const n=Math.max(0.05,+a.rv.n||1),s=Math.max(0,+a.rv.s||0),ec=(+a.z||0)+(+a.h||0)/2;return{ax,R,r0:r0>1e8?0:r0,q0,q1,n,s,ec,P,L:sl<0,H}}
 function rvFix(a){if(!a||!a.rv)return null;const I=rvInfo(a);a.z=r1(I.ec-I.R);a.h=r1(Math.max(0.1,2*I.R));I.ec=(+a.z)+(+a.h)/2;return I}
+/* v1.12.5 · scelta dell'asse col dito: lato verticale/orizzontale = asse su quel lato (raddrizzato se storto di poco); vertice o punto = asse che passa lì, nel verso scelto */
+let RVPK=null;
+function rvPick(sx,sy){const a=(S.areas||[]).find(x=>x.id===RVPK);RVPK=null;if(!a||!a.rv){render();return}const w=toW(sx,sy),tol=16/V.sc,Q=a.pts,n=Q.length;let best=null,bd=tol;
+  for(let i=0;i<n;i++){const A=Q[i],B=Q[(i+1)%n],dx=B.x-A.x,dy=B.y-A.y,L2=dx*dx+dy*dy;if(L2<1e-6)continue;const t=Math.max(0,Math.min(1,((w.x-A.x)*dx+(w.y-A.y)*dy)/L2)),d=Math.hypot(A.x+dx*t-w.x,A.y+dy*t-w.y);if(d<bd){bd=d;best={i,A,B,dx,dy,t}}}
+  const e=rvInfo(a).ec;pushUndo();let o=a.rv.o==='h'?'h':'v',at=null;
+  const vx=Q.find(v=>Math.hypot(v.x-w.x,v.y-w.y)<tol);
+  if(vx){at=o==='h'?vx.y:vx.x}
+  else if(best){const ang=Math.abs(Math.atan2(best.dy,best.dx))*180/Math.PI,hz=Math.min(ang,180-ang),vt=Math.abs(90-ang);
+    if(hz<=8){o='h';at=(best.A.y+best.B.y)/2;best.A.y=at;best.B.y=at}else if(vt<=8){o='v';at=(best.A.x+best.B.x)/2;best.A.x=at;best.B.x=at}
+    else{undo.pop();flash('Scegli un lato verticale od orizzontale, un vertice o un punto');RVPK=a.id;return}}
+  else at=o==='h'?w.y:w.x;
+  if(o==='h')a.rv.o='h';else delete a.rv.o;let m=1e9;for(const v of Q)m=Math.min(m,o==='h'?v.y:v.x);a.rv.a=r1(at-m);delete a.rv.d;
+  const I=rvInfo(a);a.z=r1(e-I.R);a.h=r1(2*I.R);dirty3d=true;changed();if(P&&P.mode==='area')try{renderArea()}catch(_){}flash(o==='h'?'Asse orizzontale':'Asse verticale')}
+setTimeout(()=>{const pl=$('plan');if(!pl)return;let d=null;const blk=e=>{if(RVPK==null)return false;e.stopPropagation();e.preventDefault();return true};
+  pl.addEventListener('pointerdown',e=>{if(blk(e))d={x:e.clientX,y:e.clientY,id:e.pointerId}},true);
+  pl.addEventListener('pointermove',e=>{blk(e)},true);
+  pl.addEventListener('pointerup',e=>{if(!blk(e)||!d||d.id!==e.pointerId)return;const mv=Math.hypot(e.clientX-d.x,e.clientY-d.y);d=null;if(mv>12)return;const r=pl.getBoundingClientRect();rvPick(e.clientX-r.left,e.clientY-r.top)},true)},0);
 /* volume (Pappo-Guldino): 2π · distanza del baricentro dall'asse · area del profilo · giri */
 function rvVol(a,Am2){const I=rvInfo(a),P=I.P;let A=0,cx=0;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],c=p.x*q.y-q.x*p.y;A+=c;cx+=(p.x+q.x)*c}
   if(Math.abs(A)<1e-6)return 0;cx/=3*A;return 2*Math.PI*Math.abs(cx-I.ax)/100*Am2*(I.s>0?I.n:1)}
@@ -2418,6 +2445,7 @@ function rvGeo(THREE,a){const I=rvFix(a),P0=I.P;if(P0.length<3)return new THREE.
     for(let k=0;k<NS;k++){const a1=vid(cA,k),b1=vid(cB,k),b2=vid(cB,k+1),a2=vid(cA,k+1);idx.push(a1,b1,b2,a1,b2,a2)}}
   if(!full){let tri=[];try{tri=THREE.ShapeUtils.triangulateShape(P.map(p=>new THREE.Vector2(p.r,p.h)),[])}catch(_){}
     for(const t of[0,TH]){const b0=pos.length/3,an=th0+t;for(const p of P)pos.push((I.ax+p.r*Math.cos(an))/100,(I.ec+p.r*Math.sin(an))/100,(p.h-I.s*t/(2*Math.PI))/100);for(const f of tri)idx.push(b0+f[0],b0+f[1],b0+f[2])}}
+  if(I.H){for(let i=0;i<pos.length;i+=3){const t=pos[i];pos[i]=pos[i+2];pos[i+2]=t}for(let i=0;i<idx.length;i+=3){const t=idx[i+1];idx[i+1]=idx[i+2];idx[i+2]=t}}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();return geo}
 /* ===== v1.12 · SMUSSO DRITTO O TONDO: un solo calcolo per spigoli di linee, muri, aree in pianta, pezzi del foglio e aree del prospetto ===== */
 const smT=()=>last.smK==='t',smR=()=>+last.smR>0?+last.smR:20;
@@ -2455,7 +2483,7 @@ function elSmuPick(p){const f=elFace(),tol=(22)/EV.sc;let best=null;for(const w 
 /* ===== v1.12 · AGGANCIO NEL FOGLIO: mentre disegni il punto si ferma sugli spigoli dei pezzi (anche di quelli degli altri fogli) ===== */
 function foSnapPt(wx,wy,tol){if(!FO)return null;const K=FO.act,pts=[];let L;try{L=foAll()}catch(_){return null}
   for(const o of L){if(o.K===K){if(o.k==='a'&&!selA.has(o.o.id))for(const v of o.pts)pts.push(v);continue}
-    if(o.rv&&K==='T'){const c=o.K==='F'?{x:o.rv.ax,y:o.rv.ec}:{x:-o.rv.ec,y:o.rv.ax};pts.push(c);for(const R of[o.rv.R,o.rv.r0])if(R>0.5)pts.push({x:c.x+R,y:c.y},{x:c.x-R,y:c.y},{x:c.x,y:c.y+R},{x:c.x,y:c.y-R});continue}
+    if(o.rv&&rvVw(o.K,o.rv,K).end){const c=rvVw(o.K,o.rv,K).c;pts.push(c);for(const R of[o.rv.R,o.rv.r0])if(R>0.5)pts.push({x:c.x+R,y:c.y},{x:c.x-R,y:c.y},{x:c.x,y:c.y+R},{x:c.x,y:c.y-R});continue}
     const a=foV(K,o.x0,o.y0,o.z0),b=foV(K,o.x1,o.y1,o.z1),p0=Math.min(a.p,b.p),p1=Math.max(a.p,b.p),q0=Math.min(a.q,b.q),q1=Math.max(a.q,b.q);
     pts.push({x:p0,y:q0},{x:p1,y:q0},{x:p0,y:q1},{x:p1,y:q1})}
   let best=null,bd=tol;for(const q of pts){const d=Math.hypot(q.x-wx,q.y-wy);if(d<bd){bd=d;best=q}}
@@ -2575,7 +2603,7 @@ function renderArea(){
     else if(Rr)h+=`<div class="row"><div><span class="lbl">▭ Lato 1 (cm)</span><input class="num" id="aRL" inputmode="decimal" value="${fmt(r1(Rr.L))}"></div><div><span class="lbl">Lato 2 (cm)</span><input class="num" id="aRW" inputmode="decimal" value="${fmt(r1(Rr.W))}"></div></div>`}
   if(a.type==='sol'||a.type==='lib'){const SO=a.type==='sol',FS=FO&&FO.act!=='T';
     if(FS&&SO&&!isHole(a)&&!a.fx)h+=`<span class="lbl">Forma</span><div class="seg"><button class="b ${a.rv?'':'on'}" data-arv="0">Estrusa</button><button class="b ${a.rv?'on':''}" data-arv="1">Ruotata</button></div>`;
-    if(a.rv&&SO){const I=rvInfo(a);h+=`<div class="row"><div><span class="lbl">Giri</span><input class="num" id="aRvN" inputmode="decimal" value="${fmt(+a.rv.n||1)}"></div><div><span class="lbl">Salita/giro (cm)</span><input class="num" id="aRvS" inputmode="decimal" value="${fmt(+a.rv.s||0)}"></div></div><div class="row"><div><span class="lbl">Dall'asse (cm)</span><input class="num" id="aRvD" inputmode="decimal" value="${fmt(+a.rv.d||0)}"></div><div><span class="lbl">Asse, prof. (cm)</span><input class="num" id="aRvC" inputmode="decimal" value="${fmt(r1(I.ec))}"></div></div><div class="hint" style="font-size:12px;margin-top:-4px">Ø ${fmt(r1(2*I.R))} cm${I.r0>0.5?' · foro Ø '+fmt(r1(2*I.r0))+' cm':''}${I.s>0?' · alta '+fmt(r1(I.q1-I.q0+I.n*I.s))+' cm':''}</div>`}
+    if(a.rv&&SO){const I=rvInfo(a);h+=`<span class="lbl">Asse</span><div class="seg"><button class="b ${I.H?'':'on'}" data-rvo="v">Verticale</button><button class="b ${I.H?'on':''}" data-rvo="h">Orizzontale</button></div><div class="seg"><button class="b ${RVPK===a.id?'on':''}" id="aRvPk" style="width:100%">Tocca l'asse nel disegno</button></div><div class="row"><div><span class="lbl">Giri</span><input class="num" id="aRvN" inputmode="decimal" value="${fmt(+a.rv.n||1)}"></div><div><span class="lbl">Salita/giro (cm)</span><input class="num" id="aRvS" inputmode="decimal" value="${fmt(+a.rv.s||0)}"></div></div><div class="row"><div><span class="lbl">Dall'asse (cm)</span><input class="num" id="aRvD" inputmode="decimal" value="${fmt(+a.rv.d||0)}"></div><div><span class="lbl">Asse, prof. (cm)</span><input class="num" id="aRvC" inputmode="decimal" value="${fmt(r1(I.ec))}"></div></div><div class="hint" style="font-size:12px;margin-top:-4px">Ø ${fmt(r1(2*I.R))} cm${I.r0>0.5?' · foro Ø '+fmt(r1(2*I.r0))+' cm':''}${I.s>0?' · alta '+fmt(r1(I.q1-I.q0+I.n*I.s))+' cm':''}</div>`}
     else h+=`<div class="row"><div><span class="lbl">${FS?'Da (cm)':'Quota (cm)'}</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z||0)}"></div><div><span class="lbl">Spessore (cm)</span><input class="num" id="aTh" inputmode="decimal" value="${fmt(SO?+a.h||0:0)}"></div></div>`;
     if(SO&&!a.rv)h+=`<div class="row"><div><span class="lbl">Cavo, parete (cm)</span><input class="num" id="aSp" inputmode="decimal" value="${fmt(+a.sp||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${+a.sp>0?'anello o tubo':'0 = pieno'}</div></div>`;
     else if(!SO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">Spessore 0 = superficie</div>`;
@@ -2622,7 +2650,9 @@ function renderArea(){
   if($('aRL'))$('aRL').onchange=$('aRW').onchange=()=>{const L2=parseFloat($('aRL').value.replace(',','.')),W2=parseFloat($('aRW').value.replace(',','.'));const R0=rectInfo(areaPoly(a));if(areaSetLW(a,L2,W2)){for(const x of AG){const Rx=rectInfo(areaPoly(x));if(!Rx)continue;Math.abs(Rx.L-R0.L)<0.6?areaSetLW(x,L2,W2):areaSetLW(x,W2,L2)}upd();renderArea()}};
   el.querySelectorAll('[data-arv]').forEach(b=>b.onclick=()=>{const on=b.dataset.arv==='1';if(on===!!a.rv)return;if(on){a.rv={n:1,s:0};rvFix(a);if(isHole(a)){delete a.op;delete a.dm}}else delete a.rv;dirty3d=true;upd();renderArea()});
   {const rvIn=(id,f)=>{if($(id))$(id).onchange=()=>{const v=parseFloat($(id).value.replace(',','.'));if(!isFinite(v))return;f(v);rvFix(a);dirty3d=true;upd();renderArea()}};
-   rvIn('aRvN',v=>{a.rv.n=Math.max(0.1,Math.min(50,v))});rvIn('aRvS',v=>{a.rv.s=Math.max(0,v)});rvIn('aRvD',v=>{const e=rvInfo(a).ec;if(v>0)a.rv.d=v;else delete a.rv.d;const I=rvInfo(a);a.z=r1(e-I.R);a.h=r1(2*I.R)});rvIn('aRvC',v=>{const I=rvInfo(a);a.z=r1(v-I.R);a.h=r1(2*I.R)})}
+   el.querySelectorAll('[data-rvo]').forEach(b=>b.onclick=()=>{const o=b.dataset.rvo;if((a.rv.o==='h'?'h':'v')===o)return;const e=rvInfo(a).ec;if(o==='h')a.rv.o='h';else delete a.rv.o;delete a.rv.a;const I=rvInfo(a);a.z=r1(e-I.R);a.h=r1(2*I.R);dirty3d=true;upd();renderArea()});
+    if($('aRvPk'))$('aRvPk').onclick=()=>{RVPK=RVPK===a.id?null:a.id;renderArea();if(RVPK)flash('Tocca un lato verticale od orizzontale, un vertice o un punto: lì passa l\'asse')};
+    rvIn('aRvN',v=>{a.rv.n=Math.max(0.1,Math.min(50,v))});rvIn('aRvS',v=>{a.rv.s=Math.max(0,v)});rvIn('aRvD',v=>{const e=rvInfo(a).ec;if(v>0)a.rv.d=v;else delete a.rv.d;const I=rvInfo(a);a.z=r1(e-I.R);a.h=r1(2*I.R)});rvIn('aRvC',v=>{const I=rvInfo(a);a.z=r1(v-I.R);a.h=r1(2*I.R)})}
   if($('aTh'))$('aTh').onchange=()=>{const v=parseFloat($('aTh').value.replace(',','.'))||0;if(v>0){if(a.type!=='sol'){const c0=a.color;a.type='sol';a.layers=[];a.mat=a.mat||last.smat||'ca';if(!c0||c0===DEFC.lib)a.color=SMATC[a.mat]||DEFC.sol}a.h=v;last.sh=v}else if(a.type==='sol'){a.type='lib';a.layers=defLayers('lib');delete a.h;delete a.sp}upd();renderArea()};
   if($('aSH'))$('aSH').oninput=()=>{const v=parseFloat($('aSH').value.replace(',','.'));if(v>0){a.h=v;last.sh=v;upd();refreshQty()}};
   el.querySelectorAll('[data-smat]').forEach(b=>b.onclick=()=>{const m0=a.mat||'ca';a.mat=b.dataset.smat;last.smat=a.mat;if(!a.color||a.color===SMATC[m0]||a.color===DEFC.sol||a.color===DEFC.lib)a.color=SMATC[a.mat];upd();renderArea()});
@@ -6024,7 +6054,7 @@ function foBoxW(K,o){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(const 
 function foItemsK(K){const s=foSh(K),out=[];
   for(const a of s.areas||[]){if(isHole(a)||a.fx)continue;const P=a.pts||[];if(P.length<3)continue;let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of P){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
     let e0=0,e1=1;try{[e0,e1]=aRange(a)}catch(_){}if(a.type==='lib'){e0=+a.z||0;e1=e0}
-    let RV=null;if(a.rv&&a.type==='sol'&&K!=='T'){RV=rvFix(a);p0=RV.ax-RV.R;p1=RV.ax+RV.R;q0=RV.q0-(RV.s>0?RV.n*RV.s:0);q1=RV.q1;e0=RV.ec-RV.R;e1=RV.ec+RV.R}
+    let RV=null;if(a.rv&&a.type==='sol'&&K!=='T'){RV=rvFix(a);({p0,p1,q0,q1,e0,e1}=rvBoxSrc(RV))}
     out.push(foBoxW(K,{k:'a',o:a,K,pts:P,p0,p1,q0,q1,e0,e1,c:a.color||'#c8b89a',g:a.mat==='vet',rv:RV}))}
   for(const f of s.furn||[]){let P;try{P=arParts(f)}catch(_){continue}const fz=+f.z||0,sz=f.H/(P.h*100);
     for(const p of P.parts){let Q;try{Q=arShape(p)}catch(_){continue}let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;const pts=[];
@@ -6046,15 +6076,15 @@ function foPaint(x,K,vw,L,ghost){const R=[],ink=dark?'#d4d9df':'#2b2f36';
   R.sort((a,b)=>(a.e1-b.e1)||(a.e0-b.e0));
   const X=p=>p*vw.sc+vw.ox,Y=q=>q*vw.sc+vw.oy;
   for(const r of R){x.beginPath();
-    if(r.own){r.o.pts.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();if(r.o.rv&&!(r.o.rv.s>0)){const ax=r.o.rv.ax;r.o.pts.forEach((v,i)=>i?x.lineTo(X(2*ax-v.x),Y(v.y)):x.moveTo(X(2*ax-v.x),Y(v.y)));x.closePath()}}
-    else if(r.o.rv&&K==='T'){const I=r.o.rv,c=r.o.K==='F'?{x:I.ax,y:I.ec}:{x:-I.ec,y:I.ax};x.arc(X(c.x),Y(c.y),Math.max(0.5,I.R*vw.sc),0,2*Math.PI);if(I.r0>0.5){x.moveTo(X(c.x)+I.r0*vw.sc,Y(c.y));x.arc(X(c.x),Y(c.y),I.r0*vw.sc,2*Math.PI,0,true)}}
-    else if(r.o.rv&&!(r.o.rv.s>0)){const I=r.o.rv,c=r.o.K==='F'?I.ec:-I.ec;for(const sg of[1,-1]){r.o.pts.forEach((v,i)=>{const px=X(c+sg*Math.abs(v.x-I.ax)),py=Y(v.y);i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath()}}
+    if(r.own){r.o.pts.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();if(r.o.rv&&!(r.o.rv.s>0)){const I=r.o.rv;r.o.pts.forEach((v,i)=>{const m=rvMir(I,v);i?x.lineTo(X(m.x),Y(m.y)):x.moveTo(X(m.x),Y(m.y))});x.closePath()}}
+    else if(r.o.rv&&rvVw(r.o.K,r.o.rv,K).end){const I=r.o.rv,c=rvVw(r.o.K,I,K).c;x.arc(X(c.x),Y(c.y),Math.max(0.5,I.R*vw.sc),0,2*Math.PI);if(I.r0>0.5){x.moveTo(X(c.x)+I.r0*vw.sc,Y(c.y));x.arc(X(c.x),Y(c.y),I.r0*vw.sc,2*Math.PI,0,true)}}
+    else if(r.o.rv&&!(r.o.rv.s>0)){for(const pl of rvSilPolys(r.o.K,r.o.rv,K)||[]){pl.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath()}}
     else if(r.o.rd&&r.o.rd.includes(K))x.ellipse((X(r.p0)+X(r.p1))/2,(Y(r.q0)+Y(r.q1))/2,Math.max(0.5,(X(r.p1)-X(r.p0))/2),Math.max(0.5,(Y(r.q1)-Y(r.q0))/2),0,0,7);
     else x.rect(X(r.p0),Y(r.q0),Math.max(1,X(r.p1)-X(r.p0)),Math.max(1,Y(r.q1)-Y(r.q0)));
     if(ghost){x.globalAlpha=r.o.g?0.25:0.38;x.fillStyle=r.o.c;x.fill();x.globalAlpha=1;x.strokeStyle=dark?'#8b95a3':'#7b8594';x.lineWidth=0.8;x.setLineDash([4,3]);x.stroke();x.setLineDash([])}
     else{x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;x.globalAlpha=r.o.g?1:0.96;x.fill();x.globalAlpha=1;x.strokeStyle=ink;x.lineWidth=0.9;x.stroke()}}
-  for(const o of RVG){const I=o.rv;if(!(I.s>0)){x.beginPath();o.pts.forEach((v,i)=>i?x.lineTo(X(2*I.ax-v.x),Y(v.y)):x.moveTo(X(2*I.ax-v.x),Y(v.y)));x.closePath();x.fillStyle=hexA(o.c,.9);x.fill();x.save();x.clip();let b0=1e9,b1=-1e9,c0=1e9,c1=-1e9;for(const v of o.pts){const px=X(2*I.ax-v.x),py=Y(v.y);b0=Math.min(b0,px);b1=Math.max(b1,px);c0=Math.min(c0,py);c1=Math.max(c1,py)}x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=1;x.beginPath();for(let k=b0-(c1-c0);k<b1;k+=7){x.moveTo(k,c1);x.lineTo(k+(c1-c0),c0)}x.stroke();x.restore();x.beginPath();o.pts.forEach((v,i)=>i?x.lineTo(X(2*I.ax-v.x),Y(v.y)):x.moveTo(X(2*I.ax-v.x),Y(v.y)));x.closePath();x.strokeStyle=TH.wallE;x.lineWidth=1.6;x.setLineDash([]);x.stroke()}
-    x.beginPath();x.moveTo(X(I.ax),Y(I.q0-(I.s>0?I.n*I.s:0))-14);x.lineTo(X(I.ax),Y(I.q1)+14);x.strokeStyle='#2b6fd6';x.lineWidth=1;x.setLineDash([10,3,2,3]);x.stroke();x.setLineDash([])}}
+  for(const o of RVG){const I=o.rv,MP=o.pts.map(v=>rvMir(I,v));if(!(I.s>0)){x.beginPath();MP.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();x.fillStyle=hexA(o.c,.9);x.fill();x.save();x.clip();let b0=1e9,b1=-1e9,c0=1e9,c1=-1e9;for(const v of MP){const px=X(v.x),py=Y(v.y);b0=Math.min(b0,px);b1=Math.max(b1,px);c0=Math.min(c0,py);c1=Math.max(c1,py)}x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=1;x.beginPath();for(let k=b0-(c1-c0);k<b1;k+=7){x.moveTo(k,c1);x.lineTo(k+(c1-c0),c0)}x.stroke();x.restore();x.beginPath();MP.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();x.strokeStyle=TH.wallE;x.lineWidth=1.6;x.setLineDash([]);x.stroke()}
+    x.beginPath();const h0=I.q0-(I.s>0?I.n*I.s:0);if(I.H){x.moveTo(X(h0)-14,Y(I.ax));x.lineTo(X(I.q1)+14,Y(I.ax))}else{x.moveTo(X(I.ax),Y(h0)-14);x.lineTo(X(I.ax),Y(I.q1)+14)}x.strokeStyle='#2b6fd6';x.lineWidth=1;x.setLineDash([10,3,2,3]);x.stroke();x.setLineDash([])}}
 /* v1.12.3 · fori nei riquadri non attivi: nel loro foglio pieni di bianco, visti da un altro foglio come linee nascoste tratteggiate */
 function foHoleItems(){const out=[];for(const K of FOK){const s=foSh(K);for(const a of s.areas||[]){if(!isHole(a)||a.fx||(a.pts||[]).length<3)continue;let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of a.pts){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
   let e0=+a.z||0,e1=e0+(+a.h||0);if(a.type!=='sol'){try{[e0,e1]=holeRange(a)}catch(_){}}out.push(foBoxW(K,{K,o:a,pts:a.pts,p0,p1,q0,q1,e0,e1}))}}return out}
@@ -7093,6 +7123,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.12.5','20/12',[['Foglio ortogonale, forma Ruotata: scegli tu l\'asse. Proprietà › Asse Verticale o Orizzontale, oppure Tocca l\'asse e tocca un lato, un vertice o un punto del disegno. Con l\'asse orizzontale il pezzo gira coricato','−']]],
  ['1.12.4','20/12',[['Foglio ortogonale: una tasca o un foro disegnato in una vista scava il pezzo nel 3D anche se il pezzo è disegnato in un\'altra vista','−'],['Foglio ortogonale: un foro si vede vuoto nelle viste da cui è aperto e tratteggiato in quelle da cui è nascosto, anche nel riquadro attivo','−'],['Le Proprietà di un\'area appena creata con il tasto Area si aprono nella colonna di lavoro','−'],['Foglio ortogonale: il pezzo ruotato si vede intero e uguale in tutti i riquadri; nel 3D si evidenzia il pezzo selezionato, anche se lo scegli da un\'altra vista','−']]],
  ['1.12.3','20/12',[['Foglio ortogonale: i fori si vedono in tutti i riquadri. Nel riquadro dove li hai disegnati sono vuoti, negli altri appaiono come linee tratteggiate','−']]],
  ['1.12.2','20/12',[['Cursore a sinistra o a destra: parte sotto il dito e si stacca man mano che lo muovi, senza salti quando tocchi un punto','⊙']]],
@@ -9789,7 +9820,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.4',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.12.5',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
