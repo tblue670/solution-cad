@@ -737,7 +737,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.14</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.14.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -3600,7 +3600,7 @@ function cmdPoint(cur,a){
     case 'pickP':{const id=hitEdge(...Object.values(toS(cur.x,cur.y)),a.touch);if(id==null){flash('Tocca sopra una linea');return}
       const e=edgeById(id),N=NM(),pr=proj(cur.x,cur.y,N[e.a],N[e.b]);if(pr.t<=0.01||pr.t>=0.99){flash('Troppo vicino all\'estremo');return}
       pushUndo();addMark(pr.x,pr.y,'⫶','#0f9d58');splitEdge(e,r1(pr.x),r1(pr.y));c.copies++;changed();break}
-    case 'pickE':case 'pickE1':case 'pickE2':{if(c.k==='smusso'&&c.step!=='pickE2'){const hA=smAreaHit(toW(a.sx,a.sy),(a.touch?26:14)/V.sc);if(hA){pushUndo();const r=smArea(hA.a,hA.i);if(r===true){c.copies++;dirty3d=true;changed()}else{undo.pop();flash(r)}break}}let id=hitEdge(a.sx,a.sy,a.touch);if(id==null){flash('Tocca sopra una linea o un muro');return}
+    case 'pickE':case 'pickE1':case 'pickE2':{if(c.k==='smusso'&&c.step!=='pickE2'){const hA=smAreaHit(toW(a.sx,a.sy),(a.touch?26:14)/V.sc);if(hA){pushUndo();const r=smArea(hA.a,hA.i);if(r===true){c.copies++;dirty3d=true;changed()}else{undo.pop();flash(r)}break}}let id=hitEdge(a.sx,a.sy,a.touch);if(id==null&&c.k==='offset'){const h=offAreaHit(toW(a.sx,a.sy),(a.touch?22:12)/V.sc);if(h){c.aid=h.a.id;c.ai=h.i;c.eid=null;c.step='side';break}}if(id==null){flash(c.k==='offset'?'Tocca una linea, un muro o il lato di un\'area':'Tocca sopra una linea o un muro');return}
       const wf=toW(a.sx,a.sy);
       if(c.k==='incolla'){const m=opPaste(c,id,wf);if(!m)return;c.copies=1;CMD=null;cursor=null;$('cbox').style.display='none';selOp=m[0];selOps.clear();if(m.length>1)m.forEach(x=>selOps.add(x));dirty3d=true;changed();updBar();render();flash('Incollata');return}
       if(c.k==='taglia'){pushUndo();if(trimEdge(id,wf)){c.copies++;changed()}else{undo.pop();flash('Nessun incrocio: niente da rifilare')}break}
@@ -3612,10 +3612,10 @@ function cmdPoint(cur,a){
       if(c.k==='unisci'){pushUndo();const n=joinEdges(chainOf(id),true);if(n){c.copies++;changed();flash(`Uniti ${n} tratti`+(JOINA>0.3?` (raddrizzati: erano storti fino a ${fmt(Math.round(JOINA*10)/10)}°)`:''))}else{undo.pop();flash('Nessun tratto allineato collegato (oltre 3° o con un muro che arriva in quel punto)')}break}
       if(c.k==='misura'){endCmd(true);sel=new Set([id]);kpEdit(id);return}
       if(c.k==='dividi'){c.eid=id;c.step='vals';askVals();break}
-      if(c.k==='offset'){c.eid=id;c.step='side';break}
+      if(c.k==='offset'){c.eid=id;c.aid=null;c.step='side';break}
       if(c.k==='angolo'||c.k==='smusso'){if(c.step==='pickE1'||c.step==='pickE'){c.e1=id;c.w1=wf;c.step='pickE2'}else{if(id===c.e1){flash('Tocca un\'altra linea');return}pushUndo();SMERR=null;if(cornerEdges(c.e1,c.w1,id,wf,c.k==='smusso'?lastSm:null)){c.copies++;changed()}else{undo.pop();flash(SMERR||'Le due linee sono parallele')}c.step='pickE1'}break}
       break}
-    case 'side':{pushUndo();const sn=undo[undo.length-1];if(offPlace(c,w)){c.copies++;c.lastCp={snap:sn,w:{x:w.x,y:w.y},eid:c.eid};changed()}else undo.pop();c.fixD=null;c.step='pickE';break}
+    case 'side':{if(c.aid!=null){pushUndo();const sn=undo[undo.length-1];if(offAreaPlace(c,w)){c.copies++;c.lastCp={snap:sn,w:{x:w.x,y:w.y},aid:c.aid,ai:c.ai};changed()}else undo.pop();c.fixD=null;c.aid=null;c.step='pickE';break}pushUndo();const sn=undo[undo.length-1];if(offPlace(c,w)){c.copies++;c.lastCp={snap:sn,w:{x:w.x,y:w.y},eid:c.eid};changed()}else undo.pop();c.fixD=null;c.step='pickE';break}
   }
   showCbox();render();
 }
@@ -3679,7 +3679,7 @@ function askVals(){
     if(!(nc>=1&&nr>=1)||nc*nr<2||nc*nr>400){KP.msg='Da 2 a 400 elementi';renderKp();return}pushUndo();const src={e:new Set(sel),a:new Set(selA)};
     for(let i=0;i<nc;i++)for(let j=0;j<nr;j++){if(!i&&!j)continue;applyTf(p=>({x:p.x+i*dx,y:p.y+j*dy}),true,false,0,src)}kpClose();changed();endCmd(true)}};
   else if(c.k==='offset'){const cor=c.step!=='side'&&c.lastCp;cfg={title:cor?'Parallela · distanza della copia appena messa':'Parallela · distanza',okLabel:'OK',fields:[{label:'Spazio libero cm',val:fmt(lastOff)}],ok:()=>{const d=num(KP.fields[0].val);if(!(d>=0)){KP.msg='Distanza non valida';renderKp();return}lastOff=d;kpClose();
-    if(cor){const L=c.lastCp,e0=c.eid;S=JSON.parse(L.snap);sel.clear();selA.clear();c.eid=L.eid;c.fixD=d;offPlace(c,L.w);c.fixD=null;c.eid=e0;changed()}else c.fixD=d;showCbox();render()}}}
+    if(cor){const L=c.lastCp,e0=c.eid;S=JSON.parse(L.snap);sel.clear();selA.clear();c.fixD=d;if(L.aid!=null){const a0=c.aid,i0=c.ai;c.aid=L.aid;c.ai=L.ai;offAreaPlace(c,L.w);c.aid=a0;c.ai=i0}else{c.eid=L.eid;offPlace(c,L.w);c.eid=e0}c.fixD=null;changed()}else c.fixD=d;showCbox();render()}}}
   else if(c.k==='smusso')cfg=smCfg(()=>{c.step='pickE1';showCbox()});
   else if(c.k==='op'){const LO=c.lastOp!=null?(S.ops||[]).find(o=>o.id===c.lastOp&&o.ty===c.ty):null,D=LO||OPDEF[c.ty],fin=OPT[c.ty].g==='fin'&&c.ty!=='pf';cfg={title:(LO?'Misure di quella appena messa (e delle prossime): ':'Misure: ')+OPT[c.ty].n,okLabel:'OK',fields:[{label:'Larghezza cm',val:fmt(D.w)},{label:'Altezza cm',val:fmt(D.h)},...(fin?[{label:'Davanzale cm',val:fmt(D.sill||0)}]:[])],ok:()=>{const w=num(KP.fields[0].val),h=num(KP.fields[1].val),sl=fin?num(KP.fields[2].val)||0:0;if(!(w>5&&h>5)){KP.msg='Misure non valide';renderKp();return}
     if(LO){const e=edgeById(LO.eid),N=NM(),L=e?Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y):0;if(e&&w>L-1){KP.msg='Il muro è lungo '+fmt(r1(L))+' cm: la larghezza non ci sta';renderKp();return}
@@ -3794,6 +3794,41 @@ function joinEdges(ids,tol){let amax=0;
     if(!done)break}
   JOINA=amax;return n;
 }
+/* v1.14.1 (Silvio 21/12): Parallela anche sulle aree. Tocchi il lato di un'area, poi dentro = area ristretta, fuori = allargata,
+   della distanza scritta o trascinata. Nasce un'area nuova dello stesso tipo (pianta e Foglio). */
+function offSegD(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/L));return Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t)}
+function offAreaHit(w,tol){let best=null;const RM=rooms();for(const a of S.areas||[]){if(!lyV('a',a)||(a.fx&&(!FO||a.fx.h))||(a.pts||[]).length<3)continue;let P;try{P=areaPoly(a,RM)}catch(_){P=a.pts}if(!P||P.length<3)continue;
+  for(let i=0;i<P.length;i++){const d=offSegD(w,P[i],P[(i+1)%P.length]);if(d<tol&&(!best||d<best.d-0.01||Math.abs(d-best.d)<=0.01&&Math.abs(shoe(P))<Math.abs(shoe(best.P))))best={a,i,d,P}}}return best}
+function offPolyA(P0,d){const P=[];for(const q of P0){const l=P[P.length-1];if(!l||Math.hypot(q.x-l.x,q.y-l.y)>0.05)P.push({x:q.x,y:q.y})}if(P.length>2&&Math.hypot(P[0].x-P[P.length-1].x,P[0].y-P[P.length-1].y)<0.05)P.pop();
+  /* pulizia dei contorni dei locali: punte e risvolti di pochi cm (soglie delle porte) e punti quasi allineati */
+  for(let it=0,ch=true;ch&&it<400&&P.length>3;it++){ch=false;for(let i=0;i<P.length&&P.length>3;i++){const a=P[(i+P.length-1)%P.length],q=P[i],b=P[(i+1)%P.length],l1=Math.hypot(q.x-a.x,q.y-a.y),l2=Math.hypot(b.x-q.x,b.y-q.y),lb=Math.hypot(b.x-a.x,b.y-a.y);
+    const dot=l1&&l2?((q.x-a.x)*(b.x-q.x)+(q.y-a.y)*(b.y-q.y))/(l1*l2):1,dl=lb?Math.abs((q.x-a.x)*(b.y-a.y)-(q.y-a.y)*(b.x-a.x))/lb:0;
+    if(l1<1.5||l2<1.5||dl<1.5||dot<-0.85&&Math.min(l1,l2)<25){P.splice(i,1);ch=true;i--}}}
+  const Q=P.filter((q,i)=>{const a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length],c=(q.x-a.x)*(b.y-q.y)-(q.y-a.y)*(b.x-q.x),La=Math.hypot(q.x-a.x,q.y-a.y),Lb=Math.hypot(b.x-q.x,b.y-q.y);return Math.abs(c)>1e-6*La*Lb+1e-9||((q.x-a.x)*(b.x-q.x)+(q.y-a.y)*(b.y-q.y))<0});
+  const n=Q.length;if(n<3)return null;const k=shoe(Q)>0?1:-1;
+  const L=Q.map((a,i)=>{const b=Q[(i+1)%n],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,u={x:dx/l,y:dy/l},nn={x:-u.y*k,y:u.x*k};return{p:{x:a.x+nn.x*d,y:a.y+nn.y*d},u,nn}});
+  /* lati corti che si capovolgono (spallette, risvolti) si tolgono e si riprova */
+  let LL=L,O=null;for(let it=0;it<60&&LL.length>=3;it++){const m=LL.length;O=[];
+    for(let i=0;i<m;i++){const A=LL[(i+m-1)%m],B=LL[i],cr=A.u.x*B.u.y-A.u.y*B.u.x;if(Math.abs(cr)<0.035&&A.u.x*B.u.x+A.u.y*B.u.y>0){O.push(B.p);continue}const t=((B.p.x-A.p.x)*B.u.y-(B.p.y-A.p.y)*B.u.x)/cr;O.push({x:A.p.x+A.u.x*t,y:A.p.y+A.u.y*t})}
+    const bad=[];for(let i=0;i<m;i++){const a=O[i],b=O[(i+1)%m];if((b.x-a.x)*LL[i].u.x+(b.y-a.y)*LL[i].u.y<=0.01)bad.push(i)}
+    if(!bad.length)break;if(bad.length>=m-2)return null;
+    /* toglie il lato capovolto più corto */
+    let w=bad[0],wl=1e18;for(const i of bad){const P1=Q[(i)%n];const l=Math.hypot(O[(i+1)%m].x-O[i].x,O[(i+1)%m].y-O[i].y);if(l<wl){wl=l;w=i}}LL=LL.filter((_,i)=>i!==w);O=null}
+  if(!O||O.length<3)return null;
+  const A0=Math.abs(shoe(Q)),A1=Math.abs(shoe(O));{let per=0;for(let i=0;i<n;i++)per+=Math.hypot(Q[(i+1)%n].x-Q[i].x,Q[(i+1)%n].y-Q[i].y);if(Math.abs(A1-A0)>per*Math.abs(d)*1.3+4*d*d+1)return null}if(d>0&&!(A1<A0)||d<0&&!(A1>A0))return null;return O}
+/* d>0 = verso l'interno: con k>0 la normale (-u.y,u.x) punta... la verifica col punto dentro fissa il verso */
+function offAreaCalc(c,w){const a=(S.areas||[]).find(x=>x.id===c.aid);if(!a||!w)return null;let P;try{P=areaPoly(a)}catch(_){P=a.pts}if(!P||P.length<3)return null;
+  const i=Math.min(c.ai||0,P.length-1),A=P[i],B=P[(i+1)%P.length];const ins=pip(w.x,w.y,P);
+  const L=Math.hypot(B.x-A.x,B.y-A.y)||1,dl=Math.abs(((w.x-A.x)*(B.y-A.y)-(w.y-A.y)*(B.x-A.x))/L);const free=c.fixD!=null?c.fixD:Math.max(0,Math.round(dl));if(free<0.1)return null;
+  let O=offPolyA(P,free);if(O){const shr=Math.abs(shoe(O))<Math.abs(shoe(P));if(shr!==ins)O=offPolyA(P,-free)}else O=offPolyA(P,-free);
+  if(O){const shr=Math.abs(shoe(O))<Math.abs(shoe(P));if(shr!==ins)O=null}return{a,P,O,free,ins}}
+function offAreaPlace(c,w){const I=offAreaCalc(c,w);if(!I){flash('Trascina più lontano dal lato');return false}if(!I.O){flash('Distanza troppo grande per questa forma');return false}lastOff=I.free;
+  const na=JSON.parse(JSON.stringify(I.a));na.id=S.aid++;na.pts=I.O.map(q=>({x:r1(q.x),y:r1(q.y)}));for(const k of['link','fx','hx','hs','hk','so','nm','_room'])delete na[k];
+  S.areas.push(na);selA=new Set([na.id]);sel.clear();dirty3d=true;flash((I.ins?'Ristretta':'Allargata')+' di '+fmt(I.free)+' cm');return true}
+function offAreaDraw(c){const I=cursor?offAreaCalc(c,cursor):null,a=(S.areas||[]).find(x=>x.id===c.aid);if(!a)return;let P;try{P=areaPoly(a)}catch(_){P=a.pts}
+  const i=Math.min(c.ai||0,P.length-1),A=toS(P[i].x,P[i].y),B=toS(P[(i+1)%P.length].x,P[(i+1)%P.length].y);g.save();g.setLineDash([]);g.strokeStyle='#e8590c';g.lineWidth=4;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();
+  if(I&&I.O){g.strokeStyle='#0f9d58';g.lineWidth=2;g.setLineDash([7,5]);g.fillStyle='rgba(15,157,88,.08)';g.beginPath();I.O.forEach((q,k)=>{const p=toS(q.x,q.y);k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});g.closePath();g.fill();g.stroke();
+    const p=toS(cursor.x,cursor.y);g.setLineDash([]);g.font='bold 13px system-ui,sans-serif';const t=(I.ins?'− ':'+ ')+fmt(I.free)+' cm',tw=g.measureText(t).width;g.fillStyle='#fff';g.fillRect(p.x+14,p.y-26,tw+10,20);g.fillStyle='#0f9d58';g.fillText(t,p.x+19,p.y-11)}g.restore()}
 /* v1.4.3 (Silvio): Parallela = copia completa a distanza trascinata. free = spazio libero filo-filo (linee: distanza), t = spostamento dei nodi */
 function offInfo(c,w){const e=edgeById(c.eid),N=NM();if(!e||!w||!N[e.a]||!N[e.b])return null;const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,u={x:(B.x-A.x)/L,y:(B.y-A.y)/L},n={x:-u.y,y:u.x};
   const s=(w.x-A.x)*n.x+(w.y-A.y)*n.y,sg=s>=0?1:-1,wl=e.kind==='wall'&&+e.th>0,th=wl?+e.th:0,dS=wl?(e.al==='P'?th:e.al==='C'?th/2:0):0,dO=th-dS;
@@ -3855,7 +3890,7 @@ function drawCmdPreview(){
   if(c.k==='spezza'&&cursor&&cursor.type==='edge')drawMark(cursor.x,cursor.y,'⫶','#0f9d58',1);
   if(c.k==='op'&&cursor){const gh=opGhost(cursor);if(gh&&!gh.bad)drawOp(gh,true);else if(gh&&gh.bad){const p=pt(cursor);label(p.x,p.y-26,gh.bad,'#d03030')}}
   if((c.k==='paral'||c.k==='collega')&&c.ref!=null){const e=edgeById(c.ref);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}}
-  if(c.k==='offset'&&c.step==='side'){const e=edgeById(c.eid);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
+  if(c.k==='offset'&&c.step==='side'&&c.aid!=null)offAreaDraw(c);if(c.k==='offset'&&c.step==='side'){const e=edgeById(c.eid);if(e){const A=pt(N[e.a]),B=pt(N[e.b]);g.strokeStyle='#e8590c';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
     const I=cursor&&!c.chain?offInfo(c,cursor):null;if(I&&Math.abs(I.t)>=1){g.strokeStyle='#0f9d58';g.lineWidth=2;g.setLineDash([7,5]);const ln=o=>{const a=pt({x:I.A.x+I.n.x*o,y:I.A.y+I.n.y*o}),b=pt({x:I.B.x+I.n.x*o,y:I.B.y+I.n.y*o});g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()};
       if(I.th){ln(I.t-I.dO);ln(I.t+I.dS)}else ln(I.t);g.setLineDash([]);const m=pt({x:(I.A.x+I.B.x)/2+I.n.x*I.t,y:(I.A.y+I.B.y)/2+I.n.y*I.t}),cs=pt(cursor);if(Math.hypot(cs.x-m.x,cs.y-m.y)<80){const us=I.u.x*(m.x-cs.x)+I.u.y*(m.y-cs.y)>=0?1:-1;m.x=cs.x+I.u.x*us*95;m.y=cs.y+I.u.y*us*95}const tx=fmt(I.free)+' cm';g.font='700 14px system-ui,sans-serif';const tw=g.measureText(tx).width+16;
       g.fillStyle='#fff';g.strokeStyle='#0f9d58';g.lineWidth=1.5;g.beginPath();g.roundRect(m.x-tw/2,m.y-30,tw,24,12);g.fill();g.stroke();g.fillStyle='#0f9d58';g.textAlign='center';g.textBaseline='middle';g.fillText(tx,m.x,m.y-18)}}
@@ -7504,6 +7539,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.14.1','21/12',[['Modifica › Parallela funziona anche sulle aree: tocchi il lato, poi dentro = area ristretta, fuori = allargata, della distanza scritta con ⌨ o trascinata. Nasce un\'area nuova dello stesso tipo','parallela offset area ristretta allargata bordo']]],
  ['1.14','21/12',[['Calcoli › ✎ Computo dei lavori: computo che parte vuoto per segnare le lavorazioni fatte. Tocchi un locale, un muro, una porta o un arredo, la quantità arriva dal disegno, la voce dal Prezzario o scritta a mano; numeri in pianta, totale, Stampa / PDF con la pianta ed Excel','computo dei lavori straordinari lavorazioni']]],
  ['1.13.26','21/12',[['Tablet: finestra delle Proprietà più stretta e alta solo quanto serve, con OK subito sotto; scritte corte (Prof., Spess., ＋ e −). Sul PC restano intere','proprietà finestra stretta tablet'],['Arredo: Rotazione e colori stanno nella finestra senza tagli','arredo rotazione']]],
  ['1.13.25','20/12',[['Proprietà dell\'arredo più compatte: Materiale a tendina e colore su una riga con «Altri…». Pavimento con skin: Posa a tendina','arredo materiale colore posa tendina']]],
@@ -10240,7 +10276,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.14',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.14.1',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
