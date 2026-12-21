@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.14.4**: Parallela sulle aree anche nel prospetto (tocco dentro l'area, distanza, Dentro/Fuori); nei PDF i simboli davanti ai materiali escono corretti.
 - **v1.14.3**: Computo dei lavori, la lavorazione scritta resta salvata anche se chiudi la finestra senza Aggiungi.
 - **v1.14.2**: Parallela sulle aree con un tocco dentro l'area (ritocco = area sotto), distanza e Dentro/Fuori nel tastierino.
 - **v1.14.1**: Modifica › Parallela anche sulle aree: tocchi il lato, dentro = area ristretta, fuori = allargata della distanza scelta.
