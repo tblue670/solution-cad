@@ -737,7 +737,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.15</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.15.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -7603,6 +7603,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.15.1','21/12',[['Terrazze a tasca: nel 3D si vedono i muri con le loro porte e finestre','terrazza tasca porta finestra tetto']]],
  ['1.15','21/12',[['Tetto con le aree: tipo Falda, con gronda sul muro, quota di colmo e incontri calcolati da soli','tetto falda colmo gronda'],['Tetto dai muri su piante a L, T, U e piegate: due falde, padiglione, falda unica','tetto padiglione'],['Sul tetto Sottrai fa terrazze a tasca e fori, Somma fa vani ascensore, camini e abbaini','tetto terrazza abbaino ascensore'],['Livello 8 Tetto per nasconderlo mentre lavori nelle stanze','livelli tetto']]],
  ['1.14.4','21/12',[['Parallela sulle aree anche nel prospetto: tocchi dentro l\'area, distanza, Dentro o Fuori','parallela prospetto parete area'],['PDF: i simboli davanti ai pavimenti e agli altri materiali escono corretti','pdf stampa simboli']]],
  ['1.14.3','21/12',[['Computo dei lavori: se chiudi la finestra o passi a disegnare con una lavorazione già scritta, la lavorazione resta salvata','computo dei lavori salva chiudi']]],
@@ -9431,7 +9432,12 @@ function fdSolve(L,rings){const n=L.length;if(!n)return[];const it=L.map(a=>({a,
 /* tutto il tetto del piano attivo */
 function fdCalc(){const AA=(S.areas||[]).filter(a=>fdIs(a)&&(a.pts||[]).length>=3);if(!AA.length)return null;const key=FDN+'|'+JSON.stringify(AA.map(a=>[a.id,a.type,a.pts,a.gi,a.gz,a.cz,a.o,a.on,a.rop,a.pz,a.qt,a.sop,fdTh(a)]));
   const h=FDC.get(key);if(h&&h.w===S.nodes)return h;let r;try{r=fdCalc0(AA)}catch(err){console.error(err);r={F:[],T:[],L:[]}}r.w=S.nodes;if(FDC.size>8)FDC.clear();FDC.set(key,r);FDLC=r;return r}
-function fdCalc0(AA){const fal=AA.filter(a=>a.type==='fal'),tsu=AA.filter(a=>a.type==='tsu'),rings=fdRings();
+/* muri veri lungo il lato di una tasca: [da, a, altezza] in centimetri lungo il lato */
+function fdSideW(p,q,WL){const l=fdL(p,q)||1,ux=(q.x-p.x)/l,uy=(q.y-p.y)/l,o=[];for(const w of WL){let c=RG.clip(w.P,-uy,ux,12-(-uy*p.x+ux*p.y));if(c.length>2)c=RG.clip(c,uy,-ux,12-(uy*p.x-ux*p.y));if(c.length<3)continue;const t=c.map(v=>(v.x-p.x)*ux+(v.y-p.y)*uy),a=Math.max(0,Math.min(...t)),b=Math.min(l,Math.max(...t));if(b-a>(w.d*ux+w.e*uy)**2*l*.02+4&&Math.abs(w.d*ux+w.e*uy)>.96)o.push([a/l,b/l,w.h])}return o}
+/* il pavimento della tasca è già quello del locale */
+const fdFloor0=t=>Math.abs(+t.pz||0)<3&&rooms().some(r=>{const c=t.pts.reduce((s,p)=>({x:s.x+p.x/t.pts.length,y:s.y+p.y/t.pts.length}),{x:0,y:0});return pip(c.x,c.y,r.net)});
+function fdCalc0(AA){const WL=[];if(AA.some(a=>a.type==='tsu'&&a.rop==='-')){const G=geom(),N=NM();for(const e of S.edges)if(e.kind==='wall'&&e.st!=='dem'&&G[e.id]&&N[e.a]&&N[e.b]){const l=fdL(N[e.a],N[e.b])||1;WL.push({P:RG.ccw(G[e.id]),h:+e.h||ceilH(),d:(N[e.b].x-N[e.a].x)/l,e:(N[e.b].y-N[e.a].y)/l})}}
+const fal=AA.filter(a=>a.type==='fal'),tsu=AA.filter(a=>a.type==='tsu'),rings=fdRings();
   const main=fdSolve(fal.filter(a=>!a.on),rings),F=[...main],T=[],zg=main.length?Math.min(...main.map(f=>Math.min(+f.a.gz||0,+f.a.cz||0))):270;for(const f of main)f.R0=f.R;
   for(const t of tsu){const Q=RG.ccw(t.pts),MQ=fdMP(Q),o={a:t,Q,MQ};
     if(t.rop==='-'){o.hit=[];for(const f of main){const I=fdI(f.R,MQ);if(I.length){o.hit.push({f,I});f.R=fdD(f.R,MQ)}}}
@@ -9443,13 +9449,13 @@ function fdCalc0(AA){const fal=AA.filter(a=>a.type==='fal'),tsu=AA.filter(a=>a.t
   for(const o of T){o.W=[];const t=o.a,Q=o.Q,neg=t.rop==='-',blank=t.pz==null||t.pz==='';if(neg&&blank)continue;const zt=+t.qt||0;
     for(let i=0;i<Q.length;i++){const p=Q[i],q=Q[(i+1)%Q.length],l=fdL(p,q);if(l<1)continue;const nx=(q.y-p.y)/l,ny=-(q.x-p.x)/l,ts=new Set([0,1]);
       const cut=fs=>{for(const f of fs)for(const pl of f.R0||f.R)for(const R0 of pl)for(let k=0;k+1<R0.length;k++){const a={x:R0[k][0],y:R0[k][1]},b={x:R0[k+1][0],y:R0[k+1][1]},ex=b.x-a.x,ey=b.y-a.y,dn=(q.x-p.x)*ey-(q.y-p.y)*ex;if(Math.abs(dn)<1e-6)continue;const wx=a.x-p.x,wy=a.y-p.y,s=(wx*ey-wy*ex)/dn,v=(wx*(q.y-p.y)-wy*(q.x-p.x))/dn;if(s>0.001&&s<0.999&&v>-0.001&&v<1.001)ts.add(s)}};
-      cut(main);if(o.top)cut(o.top);const tt=[...ts].sort((a,b)=>a-b),P=s=>({x:p.x+(q.x-p.x)*s,y:p.y+(q.y-p.y)*s});
+      cut(main);if(o.top)cut(o.top);const SW=neg?fdSideW(p,q,WL):[];for(const v of SW)for(const x of[v[0],v[1]])if(x>.001&&x<.999)ts.add(x);const tt=[...ts].sort((a,b)=>a-b),P=s=>({x:p.x+(q.x-p.x)*s,y:p.y+(q.y-p.y)*s});
       for(let k=0;k+1<tt.length;k++){const s0=tt[k],s1=tt[k+1];if((s1-s0)*l<0.5)continue;const A=P(s0),B=P(s1),m=P((s0+s1)/2);
-        if(neg){const f=at(main,{x:m.x+nx*2,y:m.y+ny*2},'R0');if(!f)continue;const z0=+t.pz,a1=fdZ(f,A)+f.tv,b1=fdZ(f,B)+f.tv;if(a1<=z0&&b1<=z0)continue;o.W.push({A,B,a0:z0,b0:z0,a1:Math.max(z0,a1),b1:Math.max(z0,b1)})}
+        if(neg){const f=at(main,{x:m.x+nx*2,y:m.y+ny*2},'R0');if(!f)continue;const z0=+t.pz,a1=fdZ(f,A)+f.tv,b1=fdZ(f,B)+f.tv;const sm=(s0+s1)/2,zw=Math.max(z0,...SW.filter(v=>v[0]<=sm&&v[1]>=sm).map(v=>v[2]));if(a1<=z0&&b1<=z0)continue;/* sopra il muro vero resta il bordo del tetto */o.W.push({A,B,a0:Math.max(z0,Math.min(zw,a1-f.tv)),b0:Math.max(z0,Math.min(zw,b1-f.tv)),a1:Math.max(z0,a1),b1:Math.max(z0,b1),...(zw>z0?{av:zw,bv:zw}:{})})}
         else{const f=at(main,{x:m.x-nx*2,y:m.y-ny*2},'R0'),r=o.top.length?at(o.top,{x:m.x-nx*2,y:m.y-ny*2},'R'):null;if(o.top.length&&!r)continue;
           const tz=v=>r?fdZ(r,v):zt,bz=v=>f?fdZ(f,v):zg,vz=v=>f?fdZ(f,v)+f.tv:zg,a1=tz(A),b1=tz(B);if(a1<=vz(A)&&b1<=vz(B))continue;
           o.W.push({A,B,a0:Math.min(a1,bz(A)),b0:Math.min(b1,bz(B)),a1,b1,av:vz(A),bv:vz(B),e0:k===0,e1:k+2===tt.length})}}}
-    if(neg)o.fl=o.hit.reduce((U,h)=>fdU(U,h.I),[]);else if(!o.top.length)o.cap=main.reduce((U,f)=>fdD(U,fdI(f.R0,fdHP(f.A,f.B,f.C+f.tv-zt))),o.MQ)}
+    if(neg)o.fl=fdFloor0(t)?[]:o.hit.reduce((U,h)=>fdU(U,h.I),[]);else if(!o.top.length)o.cap=main.reduce((U,f)=>fdD(U,fdI(f.R0,fdHP(f.A,f.B,f.C+f.tv-zt))),o.MQ)}
   return{F,T,main,L:fdLines(F),zg,rings}}
 /* linee del tetto: colmo, displuvio, compluvio, salto, gronda, bordo */
 function fdLines(F){const out=[],V=[];for(const f of F)for(const pl of f.R)for(const R0 of pl)for(let i=0;i+1<R0.length;i++)V.push({x:R0[i][0],y:R0[i][1]});
@@ -9496,7 +9502,7 @@ const fdOnRoof=P=>{if(!P||P.length<3)return false;const F=(S.areas||[]).filter(a
 /* quote del tetto sotto un'area: gronda più bassa e punto più alto */
 function fdUnder(P){const C=fdCalc(),M=fdMP(RG.ccw(P));let hi=-1e9,lo=1e9;if(C)for(const f of C.main)for(const pl of fdI(f.R0,M))for(const v of fdRingP(pl[0])){hi=Math.max(hi,fdZ(f,v)+f.tv);lo=Math.min(lo,+f.a.gz)}return hi>-1e8?{hi,lo}:null}
 function fdSup(a,op){a.type='tsu';a.link=null;delete a.fig;delete a.op;delete a.dm;delete a.h;delete a.sp;delete a.rv;delete a.mat;a.z=0;a.layers=[];a.skin=null;a.color=DEFC.tsu;a.pts=RG.ccw(a.pts).map(p=>({x:r1(p.x),y:r1(p.y)}));fdSupOp(a,op||last.fdOp||'+')}
-function fdSupOp(a,op){a.rop=op;last.fdOp=op;const u=fdUnder(a.pts)||{hi:fdDefH()+150,lo:fdDefH()};if(op==='-'){if(a.pz===undefined)a.pz=r1(u.lo);S.areas=S.areas.filter(x=>x.on!==a.id);delete a.sop}else{if(a.qt==null)a.qt=Math.ceil((u.hi+100)/10)*10}}
+function fdSupOp(a,op){a.rop=op;last.fdOp=op;const u=fdUnder(a.pts)||{hi:fdDefH()+150,lo:fdDefH()};if(op==='-'){if(a.pz===undefined)a.pz=u.lo<150&&u.lo>0&&S.edges.some(e=>e.kind==='wall')?0:r1(u.lo);S.areas=S.areas.filter(x=>x.on!==a.id);delete a.sop}else{if(a.qt==null)a.qt=Math.ceil((u.hi+100)/10)*10}}
 /* «Sopra: Falde»: due falde sul vano, lungo il lato più lungo */
 function fdVolRoof(a,keep){const old=(S.areas||[]).filter(x=>x.on===a.id),o0=old[0];S.areas=S.areas.filter(x=>x.on!==a.id);if(a.sop!=='fal')return;const st=keep&&o0?fdPl(o0).s*100:last.fdS||30;
   /* abbaino su una falda sola: il colmo segue la pendenza di quella falda; altrimenti il lato più lungo */
@@ -9696,7 +9702,7 @@ function fdQty(a){const C=fdCalc(),rows=[];if(a.type==='fal'){const f=fdOf(C,a.i
     for(const[k,n]of[['colmo','Colmo'],['displuvio','Displuvio'],['compluvio','Compluvio'],['conca','Compluvio'],['gronda','Gronda'],['bordo','Bordo laterale (scossalina)'],['salto','Raccordo sul salto di quota']])if(s[k]>0.01)rows.push({d:n,q:s[k],u:'ml'});
     return{A,per:mpPer(f.R)/100,rows}}
   const o=C&&C.T.find(o=>o.a.id===a.id);if(!o)return{A:0,per:0,rows};const A=Math.abs(shoe(a.pts))/10000,W=o.W.reduce((s,w)=>{const l=fdL(w.A,w.B);const a0=w.av!=null?Math.max(w.a0,Math.min(w.a1,w.av)):w.a0,b0=w.bv!=null?Math.max(w.b0,Math.min(w.b1,w.bv)):w.b0;return s+l*((w.a1-a0)+(w.b1-b0))/2},0)/10000;let per=0;a.pts.forEach((p,i)=>per+=fdL(p,a.pts[(i+1)%a.pts.length]));per/=100;
-  if(a.rop==='-'){if(a.pz==null||a.pz==='')rows.push({d:'Foro nel tetto',q:A,u:'m²'},{d:'Bordo del foro nel tetto',q:per,u:'ml'});else rows.push({d:'Terrazza a tasca · pavimento',q:mpArea(o.fl||[])/10000,u:'m²'},{d:'Terrazza a tasca · pareti',q:W,u:'m²'})}
+  if(a.rop==='-'){if(a.pz==null||a.pz==='')rows.push({d:'Foro nel tetto',q:A,u:'m²'},{d:'Bordo del foro nel tetto',q:per,u:'ml'});else {if(o.fl&&o.fl.length)rows.push({d:'Terrazza a tasca · pavimento',q:mpArea(o.fl)/10000,u:'m²'});if(W>.01)rows.push({d:'Terrazza a tasca · pareti',q:W,u:'m²'})}}
   else{rows.push({d:'Vano sul tetto · pareti',q:W,u:'m²'});if(o.cap)rows.push({d:'Vano sul tetto · copertura piana',q:mpArea(o.cap)/10000,u:'m²'})}return{A,per,rows}}
 /* ===== v0.10.15 · SEZIONI (portate da SimplyCAD v22.3-22.5, scelta di Silvio).
    In pianta: Vista › ✂ Nuova sezione, due punti → traccia A–A (tratto-punto, frecce verso dove si guarda). Toccando la lettera si riapre.
@@ -10700,7 +10706,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.15',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.15.1',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
