@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.13.26**: tablet, Proprietà larghe 240 e alte quanto il contenuto, scritte corte (sul PC intere).
 - **v1.13.25**: Proprietà dell'arredo compatte (Materiale a tendina, colore con «Altri…»); Posa del pavimento a tendina.
 - **v1.13.24**: Proprietà più compatte (Materiale a tendina, colore su una riga con «Altri…», Cavo come icona); finestra Tipo sul lato; Smusso sui pezzi delle altre viste del Foglio.
 - **v1.13.23**: Proprietà dell'area con le stesse caselle ovunque (Larghezza, Profondità, Spessore, Quota) in pianta e nelle tre viste del Foglio; le misure valgono per tutti i pezzi selezionati insieme.
