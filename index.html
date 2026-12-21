@@ -737,7 +737,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.14.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.14.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2236,6 +2236,7 @@ function preview(){
 function closePanel(ok){COLMORE=false;CVOPEN=null;
   if(!P)return;kpFldApply();$('panel').classList.remove('wide');
   if(P.mode==='dp'&&P.back){P=null;$('panel').style.display='none';openPrint();return}
+  if(P.mode==='cl'&&P.f&&String(P.f.d||'').trim()&&num(String(P.f.q))>0){try{clSave();flash('Lavorazione salvata nel computo')}catch(_){}}
   if(P.mode==='ver'||P.mode==='scm'||P.mode==='amet'||P.mode==='cmp'||P.mode==='qe'||P.mode==='prv'||P.mode==='dp'||P.mode==='cl'){P=null;$('panel').style.display='none';render();return}
   if(P.mode==='wa'&&selCp!=null){selCp=null;setTimeout(render,0)}
   if(P.mode==='txt'){closeTxt();return}
@@ -7554,6 +7555,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.14.3','21/12',[['Computo dei lavori: se chiudi la finestra o passi a disegnare con una lavorazione già scritta, la lavorazione resta salvata','computo dei lavori salva chiudi']]],
  ['1.14.2','21/12',[['Parallela sulle aree: basta toccare dentro l\'area (prende tutto il contorno; ritocco nello stesso punto = l\'area sotto), poi distanza e Dentro o Fuori nel tastierino','parallela area dentro fuori tocco']]],
  ['1.14.1','21/12',[['Modifica › Parallela funziona anche sulle aree: tocchi il lato, poi dentro = area ristretta, fuori = allargata, della distanza scritta con ⌨ o trascinata. Nasce un\'area nuova dello stesso tipo','parallela offset area ristretta allargata bordo']]],
  ['1.14','21/12',[['Calcoli › ✎ Computo dei lavori: computo che parte vuoto per segnare le lavorazioni fatte. Tocchi un locale, un muro, una porta o un arredo, la quantità arriva dal disegno, la voce dal Prezzario o scritta a mano; numeri in pianta, totale, Stampa / PDF con la pianta ed Excel','computo dei lavori straordinari lavorazioni']]],
@@ -10292,7 +10294,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.14.2',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.14.3',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
