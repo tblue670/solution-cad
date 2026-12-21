@@ -473,6 +473,14 @@ body.hand-r:not(.cp-r):not(.bv) #bot #gKP{border-right:0;padding-right:0;margin-
 
 /* v1.5.2 casella in modifica col tastierino */
 input.kpOn{outline:2px solid #2b6fd6!important;outline-offset:0;border-color:#2b6fd6!important;background:#eaf2fd!important;color:#1d2733!important}
+.clL{display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.clI{display:flex;align-items:flex-start;gap:7px;text-align:left;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:6px 7px;font:inherit;font-size:12.5px;color:inherit;cursor:pointer}
+.clI .n{flex:none;width:20px;height:20px;border-radius:50%;background:#2b6fd6;color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.clI .d{flex:1;min-width:0;line-height:1.25}.clI .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.clI .d small{display:block;color:#6b7280;font-size:11px;margin-top:2px}.clI b{flex:none;font-size:12.5px;white-space:nowrap}
+.clT{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--bd);padding:7px 2px 4px;margin:4px 0}.clT b{font-size:15px}
+#clSel_b{flex:1 1 0;min-width:0;width:auto!important;margin:0}#clU_b{flex:0 0 84px;width:84px!important;min-width:0;margin:0}#clAdd{flex:none;width:40px;margin:0}
+.clR{display:flex;flex-direction:column;gap:3px;max-height:220px;overflow:auto;margin:4px 0}
+.clR button{text-align:left;background:#fff;border:1px solid var(--bd);border-radius:7px;padding:5px 7px;font:inherit;font-size:11.5px;line-height:1.25;color:#333;cursor:pointer}.clR button b{display:block;font-size:11.5px;color:#1f2937}.clR button.on{border-color:#2b6fd6;background:#eef4fd}
 </style><style>
 body.hand-r:not(.cp-r):not(.bv) #bot{flex-direction:row-reverse}
 body.hand-r:not(.cp-r):not(.bv) #bot>.grp{flex-direction:row-reverse}
@@ -729,7 +737,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.13.26</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.14</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -845,6 +853,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
   <div class="mg">Misure e quantità</div>
   <button class="b" id="bAmet">📐 Analisi metrica <small>locali e muri</small></button>
   <button class="b" id="bComp">∑ Computo metrico <small>per categoria e per locale, con prezzi</small></button>
+  <button class="b" id="bCl">✎ Computo dei lavori <small>parte vuoto: tocchi in pianta e segni le lavorazioni fatte</small></button>
   <button class="b" id="bQe">€ Quadro economico <small>lavori, sicurezza, IVA, spese tecniche</small></button>
   <button class="b" id="bPrv">📄 Preventivo <small>PDF per il cliente dal computo con i prezzi</small></button>
   <button class="b" id="bAbc">▤ Abaco porte e finestre</button>
@@ -1568,7 +1577,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
   }
   if(tool==='line'&&canClose()){const s=toS(N[draw.start].x,N[draw.start].y),on=cursor&&cursor.mag;g.save();g.strokeStyle='#0f9d58';g.lineWidth=on?3:1.5;g.setLineDash(on?[]:[4,3]);g.beginPath();g.arc(s.x,s.y,on?17:13,0,7);g.stroke();g.setLineDash([]);
     g.font='15px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';hText('🧲',s.x+18,s.y-18);if(on)label(s.x,s.y-40,'chiudi la figura','#0f9d58');g.restore()}
-  drawVerOverlay();lyRst();drawABC();drawCalMarks();drawDims();drawQSel();drawDLbl();lyRst();drawLights();lyRst();drawTxts();lyRst();drawRoofs();drawSecs();if(PRT)return;drawSzSel();drawGLines();drawXS();drawNorthPlan();drawRuler();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();drawLPrev();drawArPrev();drawArSel();drawTourS();rwDraw();drawBox();drawPrintFrame();
+  drawVerOverlay();lyRst();drawABC();drawCalMarks();drawDims();drawQSel();drawDLbl();lyRst();drawLights();lyRst();drawTxts();lyRst();drawRoofs();drawSecs();if(PRT){if(CLPR)clDraw();return}drawSzSel();drawGLines();drawXS();drawNorthPlan();drawRuler();drawCmdPreview();drawQPrev();drawXPrev();drawPilPrev();drawLPrev();drawArPrev();drawArSel();drawTourS();rwDraw();drawBox();drawPrintFrame();
   // anteprima del tastierino
   drawKpSide();drawLineFulc();drawSelFulc();drawFreeEnds();const pv=kpPreviewSeg();
   if(pv){
@@ -1602,7 +1611,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     x=Math.max(4,Math.min(r.width-154,x));$('fClose').style.display=canClose()?'':'none';y=Math.max(4,Math.min(r.height-50,y));
     fb.style.left=x+'px';fb.style.top=y+'px';fb.style.display='flex';
   }else fb.style.display='none';
-  drawMarks();drawHov();
+  drawMarks();drawHov();clDraw();
   if(!S.edges.length&&!draw&&!FO){g.fillStyle=TH.empty;g.font='15px system-ui,sans-serif';g.textAlign='center';{const y0=r.height*0.42;if(tool==='line'){hText('Tocca per mettere il primo punto',r.width/2,y0);hText('oppure Aiuto › Esempio',r.width/2,y0+22)}else hText('Premi ✎ Disegna per iniziare',r.width/2,y0)}}
 }
 
@@ -2227,7 +2236,7 @@ function preview(){
 function closePanel(ok){COLMORE=false;CVOPEN=null;
   if(!P)return;kpFldApply();$('panel').classList.remove('wide');
   if(P.mode==='dp'&&P.back){P=null;$('panel').style.display='none';openPrint();return}
-  if(P.mode==='ver'||P.mode==='scm'||P.mode==='amet'||P.mode==='cmp'||P.mode==='qe'||P.mode==='prv'||P.mode==='dp'){P=null;$('panel').style.display='none';render();return}
+  if(P.mode==='ver'||P.mode==='scm'||P.mode==='amet'||P.mode==='cmp'||P.mode==='qe'||P.mode==='prv'||P.mode==='dp'||P.mode==='cl'){P=null;$('panel').style.display='none';render();return}
   if(P.mode==='wa'&&selCp!=null){selCp=null;setTimeout(render,0)}
   if(P.mode==='txt'){closeTxt();return}
   if(P.mode==='luce'){closeLight();return}
@@ -4306,6 +4315,127 @@ function amMine(){return Array.isArray(last.myCol)?last.myCol:[]}
 function amProj(){const o=[];const add=c=>{c=String(c||'').toLowerCase();if(/^#[0-9a-f]{6}$/.test(c)&&!o.includes(c)&&!AMCOL.includes(c))o.push(c)};for(const f of S.furn||[])for(const k in f.mt||{})add(f.mt[k].c);for(const k in S.arMtD||{})add(S.arMtD[k].c);for(const a of S.areas||[])if(a.type==='sol'||a.type==='lib')add(a.color);return o.slice(0,14)}
 /* tablet: scritte corte (Prof.), PC: intere */
 const LB=(l,s)=>`<span class="lgT">${l}</span><span class="shT">${s}</span>`;
+/* ===== v1.14 · COMPUTO DEI LAVORI (Silvio 21/12): computo che parte vuoto. Tocchi un locale, un muro, una porta, un arredo o un'area
+   e aggiungi una lavorazione: la quantità arriva dal disegno, la voce dal Prezzario o scritta a mano. Il numero blu in pianta = riga.
+   S.cl = {L:[{id,n,R:[riga]}],act,id,rid}; riga = {id,fl,k,ref,loc,su,opts,x,y,q,u,code,d,p}. Non tocca il disegno né il computo metrico. ===== */
+const CLU=['m²','m','m³','cad','kg','h','a corpo'];
+function clSt(){if(!S.cl)S.cl={L:[],id:1,rid:1};const C=S.cl;if(!C.L.length)C.L.push({id:C.id++,n:'Lavori',R:[]});if(!C.L.some(c=>c.id===C.act))C.act=C.L[0].id;return C}
+function clCur(){const C=clSt();return C.L.find(c=>c.id===C.act)}
+const clEur=v=>(Math.round((+v||0)*100)/100).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+const clQ=v=>(Math.round((+v||0)*100)/100).toLocaleString('it-IT',{maximumFractionDigits:2});
+const clTot=c=>c.R.reduce((s,r)=>s+(+r.q||0)*(+r.p||0),0);
+function openCl(){flInit();calcBegin('cl',{});clSt();pzLoad().then(()=>{if(P&&P.mode==='cl'&&P.f)clRender()}).catch(()=>{});clRender();render()}
+/* cosa c'è sotto il dito: apertura, arredo, muro o linea, locale, area */
+function clTarget(w,sx,sy,touch){const tol=(touch?22:12)/V.sc,H=+flCur().h||270;
+  const oid=opAt(w,tol,true);if(oid!=null){const o=(S.ops||[]).find(x=>x.id===oid);if(o){const n=(OPT[o.ty]&&OPT[o.ty].n)||'Apertura';return{k:'op',ref:oid,loc:n+' '+fmt(o.w)+'×'+fmt(o.h),opts:[['n','Numero',1,'cad'],['s','Superficie',(+o.w||0)*(+o.h||0)/1e4,'m²']]}}}
+  const fa=arsAt(w);if(fa.length){const f=fa[0];return{k:'ar',ref:f.id,loc:arNm(f),opts:[['n','Numero',1,'cad']]}}
+  const eid=hitEdge(sx,sy,touch);if(eid!=null){const e=edgeById(eid),N=NM();if(e&&N[e.a]&&N[e.b]){const L=Math.hypot(N[e.b].x-N[e.a].x,N[e.b].y-N[e.a].y)/100;
+    if(e.kind==='wall'){const h=(+e.h||H)/100,th=(+e.th||0)/100;return{k:'e',ref:eid,loc:'Muro '+clQ(L)+' m',opts:[['s','Superficie',L*h,'m²'],['l','Lunghezza',L,'m'],['v','Volume',L*h*th,'m³']]}}
+    return{k:'e',ref:eid,loc:'Linea '+clQ(L)+' m',opts:[['l','Lunghezza',L,'m']]}}}
+  const rm=rooms().filter(r=>pip(w.x,w.y,r.net)).sort((a,b)=>a.area-b.area)[0];
+  if(rm){let ri=null;try{ri=rmInfo(rm,false)}catch(_){}const h=((ri&&+ri.h)||H)/100,es=new Set(rm.edges);let op=0;for(const o of S.ops||[])if(es.has(o.eid))op+=(+o.w||0)*(+o.h||0)/1e4;
+    return{k:'rm',ref:rmKey(rm),loc:rm.name,opts:[['pav','Pavimento',rm.area,'m²'],['par','Pareti',Math.max(0,rm.per*h-op),'m²'],['sof','Soffitto',rm.area,'m²']]}}
+  for(const a of [...(S.areas||[])].reverse())if(!a.link&&(a.pts||[]).length>2&&pip(w.x,w.y,a.pts))return{k:'a',ref:a.id,loc:aName(a),opts:[['s','Superficie',Math.abs(shoe(a.pts))/1e4,'m²']]};
+  return null}
+const clWhere=r=>{const o=(r.opts||[]).length>1&&(r.opts||[]).find(x=>x[0]===r.su);return (r.loc||'')+(o?' · '+o[1]:'')};
+function clSu(f,su){const o=(f.opts||[]).find(x=>x[0]===su)||(f.opts||[])[0];if(!o)return;f.su=o[0];f.q=Math.round(o[2]*100)/100;f.u=o[3]}
+function clMeasQ(f){const M=f.meas||[];if(f.u==='m²'&&M.length>2)f.q=Math.round(Math.abs(shoe(M))/100)/100;else if(f.u==='cad')f.q=M.length;else{let L=0;for(let i=1;i<M.length;i++)L+=Math.hypot(M[i].x-M[i-1].x,M[i].y-M[i-1].y);f.q=Math.round(L)/100}}
+function clTap(sx,sy,touch){const w=toW(sx,sy),f=P.f;
+  if(f&&f.meas){f.meas.push({x:w.x,y:w.y});clMeasQ(f);clRender();render();return}
+  const c=clCur(),fl=flCur().id;
+  for(let i=c.R.length-1;i>=0;i--){const r=c.R[i];if(r.fl!==fl||r.x==null)continue;const p=toS(r.x,r.y);if(Math.hypot(p.x-sx,p.y-sy)<(touch?22:14)){clEdit(r.id);return}}
+  const T=clTarget(w,sx,sy,touch);if(!T){flash('Tocca un locale, un muro, una porta o un arredo');return}
+  const keep=f&&!f.id?{code:f.code,d:f.d,p:f.p,srch:f.srch,vu:f.vu}:{code:'',d:'',p:0,srch:'',vu:''};
+  P.f=Object.assign({id:null,fl,x:w.x,y:w.y},keep,T);clSu(P.f);if(keep.vu&&P.f.opts.some(o=>o[3]===keep.vu))clSu(P.f,P.f.opts.find(o=>o[3]===keep.vu)[0]);clRender();render()}
+function clEdit(id){const r=clCur().R.find(x=>x.id===id);if(!r)return;P.f=JSON.parse(JSON.stringify(r));P.f.srch='';P.f.vu=r.u;clRender();render()}
+function clNew0(){P.f={id:null,fl:flCur().id,x:null,y:null,k:'free',ref:null,loc:'',opts:[],su:'',q:1,u:'a corpo',code:'',d:'',p:0,srch:'',vu:''};clRender();render()}
+function clSave(){const f=P.f;if(!f)return;const q=num(String(f.q)),p=num(String(f.p));if(!String(f.d||'').trim()){flash('Scegli una voce o scrivi la descrizione');return}if(!(q>0)){flash('Scrivi la quantità');return}
+  pushUndo();const C=clSt(),c=clCur(),r={id:f.id||C.rid++,fl:f.fl,k:f.k,ref:f.ref,loc:f.loc||'',su:f.su||'',opts:f.opts||[],x:f.x,y:f.y,q,u:f.u,code:f.code||'',d:String(f.d).trim(),p:p>0?p:0};
+  const i=c.R.findIndex(x=>x.id===r.id);if(i>=0)c.R[i]=r;else c.R.push(r);P.f=null;save();clRender();render()}
+function clDel(){const f=P.f;if(!f||!f.id)return;pushUndo();const c=clCur();c.R=c.R.filter(x=>x.id!==f.id);P.f=null;save();clRender();render()}
+function clFind(t){if(!PZDB)return[];const W=String(t||'').toLowerCase().split(/\s+/).filter(x=>x.length>1);if(!W.length)return[];const o=[];
+  for(const x of PZDB){const s=(x[0]+' '+x[4]).toLowerCase();if(W.every(w=>s.includes(w))){o.push(x);if(o.length>=12)break}}return o}
+function clRender(){if(!P||P.mode!=='cl')return;const el=$('panel'),C=clSt(),c=clCur(),f=P.f;el.classList.remove('wide');let h;
+  if(!f){const fl=flCur().id;
+    h=`<div class="hd" id="pHd">∑ Computo dei lavori</div><div class="bd" id="cBd"><div class="row" style="gap:6px"><select id="clSel" style="flex:1;min-width:0;width:0">${C.L.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select><button class="b" id="clAdd" title="Nuovo computo" style="flex:none">＋</button></div>
+      <span class="lbl">Nome del computo</span><input class="txt" id="clNm" value="${esc(c.n)}">`;
+    if(!c.R.length)h+=`<div class="hint" style="font-size:12.5px">Tocca nella pianta un locale, un muro, una porta o un arredo per aggiungere una lavorazione.</div>`;
+    else h+=`<div class="clL">${c.R.map((r,i)=>`<button class="clI" data-cli="${r.id}"><span class="n">${i+1}</span><span class="d"><span class="t">${esc(r.d)}</span><small>${esc(clWhere(r))}${r.loc?' · ':''}${clQ(r.q)} ${esc(r.u)} × ${clEur(r.p)}${r.fl!==fl?' · '+esc((S.floors.find(x=>x.id===r.fl)||{}).name||''):''}</small></span><b>${clEur(r.q*r.p)}</b></button>`).join('')}</div>`;
+    h+=`<div class="clT"><span class="lbl" style="margin:0">Totale</span><b>${clEur(clTot(c))} €</b></div>
+      <button class="b" id="clMan" style="width:100%">✎ Voce senza oggetto</button>
+      <div class="row" style="gap:6px"><button class="b" id="clPdf" style="flex:1">🖨 Stampa / PDF</button><button class="b" id="clCsv" style="flex:none">Excel</button></div>
+      ${C.L.length>1||c.R.length?`<button class="b ${P.delArm?'warn on':''}" id="clDelC" style="width:100%">${P.delArm?'Tocca ancora: elimino «'+esc(c.n)+'»':'🗑 Elimina questo computo'}</button>`:''}</div>
+      <div class="ft"><button class="b on" id="pOk">Chiudi</button></div>`}
+  else{const R=clFind(f.srch),sel=f.code?(PZI&&PZI[f.code]):null;
+    h=`<div class="hd" id="pHd">${f.id?'✎ Lavorazione '+(c.R.findIndex(x=>x.id===f.id)+1):'＋ Lavorazione'}</div><div class="bd" id="cBd">`;
+    if(f.loc)h+=`<span class="lbl">${esc(f.loc)}${f.opts.length>1?' · su cosa':''}</span>`;
+    if(f.opts.length>1)h+=`<div class="seg">${f.opts.map(o=>`<button class="b ${f.su===o[0]?'on':''}" data-clsu="${o[0]}">${o[1]}</button>`).join('')}</div>`;
+    h+=`<span class="lbl">Quantità</span><div class="row" style="gap:6px"><input class="num" id="clQ" inputmode="decimal" value="${String(f.q).replace('.',',')}" style="flex:1;min-width:0;width:0"><select id="clU" style="flex:0 0 84px;width:84px">${CLU.map(u=>`<option ${u===f.u?'selected':''}>${u}</option>`).join('')}</select></div>`;
+    h+=f.meas?`<div class="hint" style="font-size:12px">Tocca i punti nella pianta: ${f.u==='m²'?'contorno della superficie':f.u==='cad'?'un tocco per pezzo':'la linea da misurare'} (${f.meas.length} punti)</div><div class="row" style="gap:6px"><button class="b" id="clMr" style="flex:1">↺ Ricomincia</button><button class="b on" id="clMf" style="flex:1">✓ Fine</button></div>`
+      :`<button class="b" id="clMs" style="width:100%">✎ Misura col dito</button>`;
+    h+=`<span class="lbl">Voce del prezzario</span><input class="txt" id="clS" placeholder="Parole o codice" value="${esc(f.srch||'')}" autocomplete="off">`;
+    if(f.srch&&!PZDB)h+=`<div class="hint" style="font-size:12px">${PZERR?'Prezzario non disponibile: scrivi la voce a mano.':'Carico il prezzario…'}</div>`;
+    if(R.length)h+=`<div class="clR">${R.map(x=>`<button data-clv="${esc(x[0])}" class="${x[0]===f.code?'on':''}"><b>${esc(x[0])} · ${esc(x[1])} · ${clEur(x[2])} €</b>${esc(x[4].length>110?x[4].slice(0,108)+'…':x[4])}</button>`).join('')}</div>`;
+    else if(f.srch&&PZDB)h+=`<div class="hint" style="font-size:12px">Nessuna voce trovata: scrivila a mano qui sotto.</div>`;
+    h+=`<span class="lbl">Descrizione${f.code?' · '+esc(f.code):''}</span><textarea id="clD" rows="3" style="width:100%;font:inherit;font-size:13px;border:1px solid var(--bd);border-radius:8px;padding:6px 8px;resize:vertical">${esc(f.d||'')}</textarea>
+      <span class="lbl">Prezzo € / ${esc(f.u)}</span><input class="num" id="clP" inputmode="decimal" value="${f.p?String(f.p).replace('.',','):''}" style="width:100%">
+      <div class="clT"><span class="lbl" style="margin:0">Importo</span><b id="clImp">${clEur((num(String(f.q))||0)*(num(String(f.p))||0))} €</b></div></div>
+      <div class="ft">${f.id?`<button class="b warn" id="clX" style="flex:none">🗑</button>`:''}<button class="b" id="clNo">Annulla</button><button class="b on" id="clOk">${f.id?'OK':'Aggiungi'}</button></div>`}
+  el.innerHTML=h;el.style.display='flex';dragPanel($('pHd'));const q=id=>$(id);
+  if(!f){q('pOk').onclick=()=>closePanel(true);
+    q('clSel').onchange=()=>{C.act=+q('clSel').value;P.delArm=0;save();clRender();render()};
+    q('clAdd').onclick=()=>{pushUndo();const n={id:C.id++,n:'Lavori '+(C.L.length+1),R:[]};C.L.push(n);C.act=n.id;save();clRender();render();setTimeout(()=>{const i=$('clNm');if(i){i.focus();i.select()}},50)};
+    q('clNm').onchange=()=>{const v=q('clNm').value.trim();if(v){c.n=v;save();clRender()}};
+    el.querySelectorAll('[data-cli]').forEach(b=>b.onclick=()=>clEdit(+b.dataset.cli));
+    q('clMan').onclick=clNew0;q('clPdf').onclick=()=>clPdf();q('clCsv').onclick=()=>clCsv();
+    if(q('clDelC'))q('clDelC').onclick=()=>{if(!P.delArm){P.delArm=1;clRender();return}pushUndo();C.L=C.L.filter(x=>x.id!==c.id);P.delArm=0;clSt();save();clRender();render()};
+    return}
+  const upImp=()=>{const e=q('clImp');if(e)e.textContent=clEur((num(String(f.q))||0)*(num(String(f.p))||0))+' €'};
+  el.querySelectorAll('[data-clsu]').forEach(b=>b.onclick=()=>{clSu(f,b.dataset.clsu);f.meas=null;clRender()});
+  q('clQ').oninput=()=>{f.q=q('clQ').value;upImp()};q('clQ').onchange=()=>{f.q=num(q('clQ').value)||0};
+  q('clU').onchange=()=>{f.u=q('clU').value;if(f.meas)clMeasQ(f);clRender()};
+  if(q('clMs'))q('clMs').onclick=()=>{f.meas=[];clRender();render()};
+  if(q('clMr'))q('clMr').onclick=()=>{f.meas=[];clMeasQ(f);clRender();render()};
+  if(q('clMf'))q('clMf').onclick=()=>{if(f.meas&&f.meas.length){f.x=f.meas[0].x;f.y=f.meas[0].y;if(!f.loc)f.loc='Misura'}f.meas=null;clRender();render()};
+  const S0=q('clS');S0.oninput=()=>{f.srch=S0.value;clearTimeout(P.st);P.st=setTimeout(()=>{if(!P||P.f!==f)return;const pos=S0.selectionStart;clRender();const s2=$('clS');if(s2){s2.focus();try{s2.setSelectionRange(pos,pos)}catch(_){}}},250)};
+  el.querySelectorAll('[data-clv]').forEach(b=>b.onclick=()=>{const x=PZI&&PZI[b.dataset.clv];if(!x)return;f.code=x[0];f.d=x[4];f.p=x[2];f.vu=x[1];const u=x[1]==='m2'?'m²':x[1]==='m3'?'m³':x[1];
+    const o=(f.opts||[]).find(o=>o[0]===f.su&&o[3]===u)||(f.opts||[]).find(o=>o[3]===u);if(o&&!f.meas){if(o[0]!==f.su)clSu(f,o[0])}else f.u=CLU.includes(u)?u:f.u;f.srch='';clRender()});
+  q('clD').oninput=()=>{f.d=q('clD').value;if(f.code&&PZI&&PZI[f.code]&&f.d!==PZI[f.code][4])f.code=''};
+  q('clP').oninput=()=>{f.p=q('clP').value;upImp()};q('clP').onchange=()=>{f.p=num(q('clP').value)||0};
+  q('clNo').onclick=()=>{P.f=null;clRender();render()};q('clOk').onclick=clSave;if(q('clX'))q('clX').onclick=clDel}
+/* numeri blu in pianta (solo con il Computo dei lavori aperto) */
+function clDraw(){if(typeof P==='undefined'||!P||P.mode!=='cl'||!S.cl)return;const c=clCur(),fl=flCur().id,f=P.f;
+  if(f&&f.k==='rm'){const rm=rooms().find(r=>rmKey(r)===f.ref);if(rm){g.save();g.strokeStyle='#e8590c';g.lineWidth=3;g.fillStyle='rgba(232,89,12,.10)';g.beginPath();rm.net.forEach((q,i)=>{const p=toS(q.x,q.y);i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});g.closePath();g.fill();g.stroke();g.restore()}}
+  if(f&&f.k==='e'){const e=edgeById(f.ref),N=NM();if(e&&N[e.a]&&N[e.b]){const A=toS(N[e.a].x,N[e.a].y),B=toS(N[e.b].x,N[e.b].y);g.save();g.strokeStyle='#e8590c';g.lineWidth=6;g.globalAlpha=.8;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.restore()}}
+  const dot=(x,y,t,col)=>{const p=toS(x,y);g.save();g.fillStyle=col;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,11,0,7);g.fill();g.stroke();g.fillStyle='#fff';g.font='bold 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,p.x,p.y+0.5);g.restore()};
+  c.R.forEach((r,i)=>{if(r.fl===fl&&r.x!=null)dot(r.x,r.y,String(i+1),f&&f.id===r.id?'#e8590c':'#2b6fd6')});
+  if(f&&!f.id&&f.x!=null&&f.fl===fl)dot(f.x,f.y,'+','#e8590c');
+  if(f&&f.meas&&f.meas.length){g.save();g.strokeStyle='#e8590c';g.lineWidth=3;g.beginPath();f.meas.forEach((q,i)=>{const p=toS(q.x,q.y);i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});if(f.u==='m²'&&f.meas.length>2)g.closePath();g.stroke();g.fillStyle='#e8590c';for(const q of f.meas){const p=toS(q.x,q.y);g.beginPath();g.arc(p.x,p.y,4,0,7);g.fill()}g.restore()}}
+function clCsv(){const c=clCur(),rows=[['N.','Codice','Descrizione','Dove','U.M.','Quantità','Prezzo €','Importo €']];c.R.forEach((r,i)=>rows.push([i+1,r.code,r.d,clWhere(r),r.u,+r.q,+r.p,(+r.q)*(+r.p)]));rows.push(['','','Totale lavori','','','','',clTot(c)]);csvDl('Computo_'+c.n.replace(/[^\w\-]+/g,'_')+'.csv',rows)}
+/* PDF A4: titolo, pianta con i numeri, tabella (va a capo e su più pagine) */
+function clPlanSvg(w,h){if(FO)return null;const B=drawBounds();if(!B)return null;const fl=flCur().id;let{x0,y0,x1,y1}=B;for(const r of clCur().R)if(r.fl===fl&&r.x!=null){x0=Math.min(x0,r.x);x1=Math.max(x1,r.x);y0=Math.min(y0,r.y);y1=Math.max(y1,r.y)}
+  x0-=60;y0-=60;x1+=60;y1+=60;const need=Math.max((x1-x0)*10/w,(y1-y0)*10/h),sc=[20,25,50,75,100,125,150,200,250,300,400,500,750,1000,1500,2000].find(n=>n>=need)||Math.ceil(need/1000)*1000;
+  const v={k:'pl',fl,w,h,sc,cx:(x0+x1)/2,cy:(y0+y1)/2},sv=new SvgCtx();sv.nid=900000;const f0=P.f;P.f=null;
+  CLPR=true;try{prWith(()=>shDraw(v,sv))}catch(e){console.warn(e);return null}finally{P.f=f0;CLPR=false}
+  return{sc,svg:`<defs><clipPath id="clpc"><rect width="${w*PU}" height="${h*PU}"/></clipPath>${sv.defs.join('')}</defs><g transform="scale(${1/PU})"><g clip-path="url(#clpc)">${sv.out.join('\n')}</g></g>`}}
+function clWrap(t,n){const o=[];let l='';for(const w of String(t).split(/\s+/)){if((l+' '+w).trim().length>n&&l){o.push(l);l=w}else l=(l+' '+w).trim()}if(l)o.push(l);return o.length?o:['']}
+function clPdf(){const c=clCur();if(!c.R.length){flash('Il computo è vuoto');return}flash('Preparo il PDF…');const xe=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const PL=clPlanSvg(188,125),pages=[];let b='',y=0;const head=dpHead?dpHead():'';
+  const T=(x,yy,t,o)=>`<text x="${x}" y="${yy}" font-family="Helvetica" font-size="${(o&&o.s)||2.6}"${o&&o.b?' font-weight="bold"':''}${o&&o.e?' text-anchor="end"':''} fill="${(o&&o.c)||'#222'}">${xe(t)}</text>`;
+  const X={n:12,c:19,d:44,w:118,u:150,q:166,p:182,i:199};
+  const th=()=>{b+=`<rect x="11" y="${y}" width="188" height="6" fill="#eef0f4"/>`;const yy=y+4.2,o={s:2.2,b:1,c:'#555'};b+=T(X.n,yy,'N.',o)+T(X.c,yy,'CODICE',o)+T(X.d,yy,'DESCRIZIONE',o)+T(X.w,yy,'DOVE',o)+T(X.u,yy,'U.M.',{...o,e:1})+T(X.q,yy,'QUANTITÀ',{...o,e:1})+T(X.p,yy,'PREZZO €',{...o,e:1})+T(X.i,yy,'IMPORTO €',{...o,e:1});y+=7};
+  const np=()=>{if(b)pages.push(b);b='';y=14};
+  np();b+=T(11,y+4,'Computo dei lavori · '+c.n,{s:5,b:1});y+=9;b+=T(11,y,[head,new Date().toLocaleDateString('it-IT'),c.R.some(r=>r.code)?'prezzi Prezzario Regione Liguria 2026':''].filter(Boolean).join(' · '),{s:2.6,c:'#555'});y+=5;
+  if(PL){b+=`<g transform="translate(11 ${y})">${PL.svg}</g><rect x="11" y="${y}" width="188" height="125" fill="none" stroke="#c9ced6" stroke-width="0.3"/>`+T(198,y+122,'Pianta '+(flCur().name||'')+' · scala 1:'+PL.sc,{s:2.2,e:1,c:'#666'});y+=130}
+  th();c.R.forEach((r,i)=>{const L=clWrap(r.d,44),W=clWrap(clWhere(r),14),n=Math.max(L.length,W.length),hh=n*3.4+2.4;if(y+hh>284){np();th()}const yy=y+3.4;
+    b+=T(X.n,yy,i+1)+T(X.c,yy,r.code||'—',{s:2.3})+L.map((l,k)=>T(X.d,yy+k*3.4,l)).join('')+W.map((l,k)=>T(X.w,yy+k*3.4,l,{s:2.4})).join('')+T(X.u,yy,r.u,{e:1})+T(X.q,yy,clQ(r.q),{e:1})+T(X.p,yy,clEur(r.p),{e:1})+T(X.i,yy,clEur(r.q*r.p),{e:1,b:1});
+    y+=hh;b+=`<line x1="11" y1="${y-0.6}" x2="199" y2="${y-0.6}" stroke="#e3e5e9" stroke-width="0.25"/>`});
+  if(y+10>284){np()}b+=`<line x1="11" y1="${y+0.5}" x2="199" y2="${y+0.5}" stroke="#222" stroke-width="0.5"/>`+T(X.d,y+5.5,'Totale lavori',{s:3.2,b:1})+T(X.i,y+5.5,clEur(clTot(c))+' €',{s:3.4,b:1,e:1});y+=10;np();
+  const P2=pages.map((s,k)=>({W:210,H:297,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm"><rect width="210" height="297" fill="#fff"/>${s}${pages.length>1?T(199,290,'pagina '+(k+1)+' di '+pages.length,{s:2.2,e:1,c:'#888'}):''}</svg>`}));
+  const fn='Computo_'+c.n.replace(/[^\w\-]+/g,'_')+'.pdf';CLLAST={pages:P2.length,svg:P2.map(p=>p.svg)};
+  return pdfVec(P2,{title:'Computo dei lavori · '+c.n}).then(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);CLLAST.n=blob.size;flash('PDF scaricato: '+fn)}).catch(e=>{console.warn(e);flash('Non riesco a creare il PDF: '+e.message)})}
+let CLLAST=null,CLPR=false;
+
 /* colore su una riga: attuale, colori del progetto, Altri… (tavolozza, Codice, Miei colori) */
 function colLine(c,at,inId,K){c=c||'#cccccc';const lc=String(c).toLowerCase(),pj=amProj().filter(x=>x!==lc).slice(0,3);
   return`<span class="lbl">Colore</span><div class="colR"><button class="on" style="background:${c}" ${at}="${c}" title="${String(c).toUpperCase()}"></button>${pj.map(x=>`<button style="background:${x}" data-amc="${x}" data-k="${K}" title="${x.toUpperCase()}"></button>`).join('')}<button class="b colM ${COLMORE?'on':''}" data-colm="1">Altri…</button></div>`+(COLMORE?`<div class="colP"><div class="sw">${COLS.map(x=>`<button style="background:${x}" class="${lc===x.toLowerCase()?'on':''}" ${at}="${x}"></button>`).join('')}<input type="color" id="${inId}" value="${c}" title="Altro colore"></div>${amExtra(c,K,1)}</div>`:'')}
@@ -5957,6 +6087,7 @@ cv.addEventListener('pointerdown',ev=>{
   if(ptr.size===2){if(act&&(act.k==='crad'||act.k==='node'||act.k==='wmove'||act.k==='apt'||act.k==='aside'||act.k==='amove'||act.k==='smove'||act.k==='arsz')&&act.started){S=JSON.parse(undo.pop())}act=null;cursor=null;
     BOX=null;const[a,b]=[...ptr.values()];gest={d0:dist(a,b)||1,m0:mid(a,b),sc0:V.sc,ox0:V.ox,oy0:V.oy};render();return}
   if(ptr.size>2)return;
+  if(P&&P.mode==='cl'&&!FO&&!EL&&!CMD&&tool==='sel'&&!(ev.button>0)){act={k:'tap',sx,sy,ox:V.ox,oy:V.oy,moved:false,shift:false,touch};return}
   if(DIRC.length){const h=DIRC.find(c=>Math.hypot(c.x-sx,c.y-sy)<(touch?27:21));if(h){act={k:'dirc',h};return}}
   if(VO||RTF||SZT||SHPK){act={k:'pan',b:0,sx,sy,ox:V.ox,oy:V.oy,vo:1};return}
   if(ev.button===1||ev.button===2){act={k:'pan',b:ev.button,sx,sy,ox:V.ox,oy:V.oy};HOV=null;return}
@@ -6092,7 +6223,7 @@ function endPtr(ev,cancel){
   if(cancel){cursor=null;render();return}
   if(a.k==='calpt'){calTap(toW(a.sx,a.sy),a.sx,a.sy);return}
   if(a.k==='rwtap'){rwTap(a.sx,a.sy);return}
-  if(a.k==='rmlbl'){RMDRAG=null;if(a.started)changed();else rmCard(a.key);return}
+  if(a.k==='rmlbl'){RMDRAG=null;if(a.started)changed();else if(P&&P.mode==='cl'&&!FO)clTap(a.sx,a.sy,a.touch);else rmCard(a.key);return}
   if(a.k==='prdrag'){S.prC=PRM.c;save();return}
   if(a.k==='caldrag'){if(a.moved){undo.push(a.snap);redo=[];save();renderCalPanel()}return}
   if(a.k==='line'){if(cursor){placePoint(cursor);lsOpen()}if(a.touch)cursor=null;render()}
@@ -7373,6 +7504,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.14','21/12',[['Calcoli › ✎ Computo dei lavori: computo che parte vuoto per segnare le lavorazioni fatte. Tocchi un locale, un muro, una porta o un arredo, la quantità arriva dal disegno, la voce dal Prezzario o scritta a mano; numeri in pianta, totale, Stampa / PDF con la pianta ed Excel','computo dei lavori straordinari lavorazioni']]],
  ['1.13.26','21/12',[['Tablet: finestra delle Proprietà più stretta e alta solo quanto serve, con OK subito sotto; scritte corte (Prof., Spess., ＋ e −). Sul PC restano intere','proprietà finestra stretta tablet'],['Arredo: Rotazione e colori stanno nella finestra senza tagli','arredo rotazione']]],
  ['1.13.25','20/12',[['Proprietà dell\'arredo più compatte: Materiale a tendina e colore su una riga con «Altri…». Pavimento con skin: Posa a tendina','arredo materiale colore posa tendina']]],
  ['1.13.24','20/12',[['Proprietà più compatte: Materiale a tendina, colore su una riga con «Altri…» (tavolozza, codice, Miei colori), Cavo come icona accanto a Spessore e Quota, Computo chiuso','materiale tendina colore altri cavo proprietà'],['La finestra Tipo, dopo aver chiuso una figura, si apre sempre sul lato','tipo finestra lato'],['Foglio ortogonale: lo Smusso funziona anche sullo spigolo di un pezzo disegnato in un\'altra vista: taglia lo spigolo per tutta la profondità del pezzo','smusso spigolo foglio']]],
@@ -7998,7 +8130,7 @@ function fzPrune(){const fz=fzCur();if(fz==='cmp')return;for(const id of [...sel
 function render(){if(FO&&!RFD){try{fxSync(0)}catch(e){console.error(e)}try{holePass(S,1)}catch(e){console.error(e)}try{foSort()}catch(_){}}if(!RFD++)RFC={};try{return render1()}finally{if(!--RFD){RFC=null;if(FO)try{foDraw()}catch(e){console.error(e)}}}}
 function render1(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun(render0);if(fzCur()==='prog')fzGhost();fzBtn();hintUpd();return r}
 /* v0.10.46 (Silvio 10/12): riga di istruzioni in basso: una frase corta che dice cosa puoi fare adesso, a ogni passo */
-function hintTxt(){if(SZSEL!=null&&tool==='sel'&&!CMD&&!EL&&!VO)return act&&act.k==='szmv'&&act.started?`spostata di ${fmt(r1(Math.abs(act.d||0)))} cm · ↶ = torna`:'Maniglia verde = sposti parallela · pallini = allunghi o giri · tocca ancora = apri';const t=hintTxt0(),p=tsHint();return p?(t?p+' · '+t:p):t}
+function hintTxt(){if(typeof P!=='undefined'&&P&&P.mode==='cl'&&!FO&&!EL)return P.f&&P.f.meas?'Tocca i punti da misurare, poi ✓ Fine':'Tocca un locale, un muro, una porta o un arredo · tocca un numero per modificare';if(SZSEL!=null&&tool==='sel'&&!CMD&&!EL&&!VO)return act&&act.k==='szmv'&&act.started?`spostata di ${fmt(r1(Math.abs(act.d||0)))} cm · ↶ = torna`:'Maniglia verde = sposti parallela · pallini = allunghi o giri · tocca ancora = apri';const t=hintTxt0(),p=tsHint();return p?(t?p+' · '+t:p):t}
 function hintTxt0(){try{
   if(VO)return null;if(CMD)return CMDH?CMDH.t:null;
   if(act&&act.k==='node'&&act.comp)return 'Il pallino rosso resta fermo: tira o gira l\'altro estremo · stacca il dito per finire';
@@ -8523,6 +8655,7 @@ bVer:{s:'verifica locali requisiti igienico sanitari dm 1975 altezza 270 240 sup
 bScm:{s:'superficie commerciale dpr 138 98 catastale vendita agenzia omi lorda balconi cantina giardino coefficienti',p:['Calcoli › 🏠 Superficie commerciale.','Usa le destinazioni scelte in Verifica locali: vani e accessori al 100%, balconi e terrazzi 30% fino a 25 m² e 10% oltre, cantine 50% o 25%, giardino 10% e 2%.','I muri contano per intero fino a 50 cm; verso parti comuni o altre proprietà a metà fino a 25 cm: disegna il vicino (o il vano scala) come locale e scegli «Parti comuni / altra proprietà».','Con più piani scegli «Tutti i piani». ⬇ CSV scarica la tabella.']},
 bAmet:{s:'analisi metrica tabella locali muri superfici volumi perimetri lunghezze spessori',p:['Calcoli › 📐 Analisi metrica.','«Locali»: superficie, perimetro, altezza, volume e finestre di ogni locale, con i totali.','«Muri»: muri raggruppati per stato e spessore, poi muro per muro con lunghezza, spessore, altezza e superficie netta.','⬇ CSV scarica la tabella aperta.']},
 bAbc:{s:'abaco porte finestre serramenti elenco misure',p:['Calcoli › ▤ Abaco porte e finestre (anche da Modifica).','Elenco per tipo, misure, davanzale e stato: tocca una riga per cambiarle tutte insieme.']},
+bCl:{s:'computo dei lavori straordinari lavorazioni fatte consuntivo contabilità numeri pianta prezzario voce a mano pdf excel stampa',p:['Calcoli › ✎ Computo dei lavori: un computo che parte vuoto, per segnare le lavorazioni fatte (lavori straordinari, consuntivi). Il computo metrico resta com\'è.','Tocca nella pianta un locale, un muro, una porta, una finestra o un arredo: si apre ＋ Lavorazione con la quantità presa dal disegno. Sul locale scegli Pavimento, Pareti (tolte porte e finestre) o Soffitto; sul muro Superficie, Lunghezza o Volume.','Cerca la voce nel Prezzario (parole o codice) oppure scrivi descrizione e prezzo a mano. La quantità si può correggere, oppure «Misura col dito» per misurare solo una parte.','In pianta compare un numero blu per ogni lavorazione: è il numero della riga. Tocca il numero per modificarla o eliminarla.','«Voce senza oggetto» per lavorazioni senza un punto in pianta (es. trasporti, pratiche).','Puoi tenere più computi nello stesso progetto (＋ accanto al nome). Stampa / PDF crea il foglio con la pianta numerata, la tabella e il totale; Excel scarica il CSV.']},
 bComp:{s:'computo metrico quantità metri quadri categorie locale voci escludi correggi aggiungi voce csv excel misure',p:['Calcoli › ∑ Computo metrico.','Le voci sono ricavate dal disegno e ordinate per categoria (demolizioni, murature, massetti, pavimenti, serramenti…), ognuna con le righe di misura per locale e il totale. «Per locale» mostra invece tutto quello che c\'è in ogni stanza.','☑ toglie o rimette una riga. Tocca il numero per correggere la quantità: resta segnata ✎ col valore del disegno accanto; se poi cambi il disegno compare ⚠ da rivedere. «ripristina» torna al valore del disegno.','＋ Voce scrive una voce a mano (descrizione, categoria, locale, unità, quantità): resta salvata nel progetto; «modifica» per cambiarla o eliminarla.','⬇ CSV per Excel, Copia per incollare il testo. Il riepilogo va anche nelle tavole: Tavole › ➕ Aggiungi vista › ☷ Computo metrico.','€ Prezzi: ogni voce ha il suo prezzo. LIG26 = proposto dal Prezzario Regione Liguria 2026 (comprende spese generali 15% e utile 10%), verde = dal tuo listino, a mano = scritto da te, € ? = da prezzare, arancio = solo posa: manca il materiale.','Tocca il prezzo: cerchi nel prezzario (parole o codice), scegli dal tuo listino o lo scrivi. «Solo m.o.» tiene solo la mano d\'opera. «Ricorda nel mio listino» lo propone da solo nei progetti dopo.','Prezzario ± % in alto: sconto o ricarico sui soli prezzi del prezzario. ⬇ CSV con prezzi e importi. € Quadro apre il quadro economico.','Va sempre ricontrollato a mano.']},
   bPrv:{s:'preventivo pdf cliente offerta prezzi condizioni firme intestazione logo numero',p:['Calcoli › 📄 Preventivo (o Preventivo in fondo al Computo con i prezzi).','Numero progressivo: il prossimo preventivo prende da solo il numero dopo; il numero resta legato al progetto.','Cliente, indirizzo e oggetto arrivano da Dati progetto; si possono cambiare qui. Intestazione e condizioni restano sul dispositivo per i prossimi preventivi; il logo è quello di Dati progetto.','Sconto, sicurezza e IVA sono quelli del Quadro economico.','Voci: le esistenti non entrano, quelle comprese escono con «compreso», quelle senza prezzo sono elencate: € Prezzo per darlo, Escludi per toglierle dal computo.','Scarica PDF o Condividi: A4 con voci per categoria (con quantità e prezzi o solo totali), totali, condizioni, firme e, se spuntata, la pianta di ogni piano.']},
   bQe:{s:'quadro economico prezzi totale iva sicurezza oneri spese tecniche imprevisti sconto preventivo costo lavori',p:['Calcoli › € Quadro economico.','A = totale dei lavori dal computo con i prezzi (tutti i piani). Sconto sui lavori, oneri della sicurezza (a corpo o % di A), IVA 10, 22, 4 % o esente, spese tecniche con cassa e IVA, imprevisti % di A.','☑ accende o spegne ogni riga. Le scelte restano nel progetto e diventano quelle di partenza dei progetti dopo.','Copia per incollare il quadro in un testo.']},
@@ -9411,7 +9544,7 @@ function tsCycle(sx,sy,touch,force){if(!tsOk()||!TCY)return false;if(!force&&Mat
 function tsRecord(sx,sy,touch){TCY=null;if(!tsOk())return;const L=tapStack(sx,sy,touch);if(L.length<2)return;const i=tsCur(L);if(i<0)return;
   TCY={sx,sy,touch,i,n:L.length,nm:tsName(L[i]),c:L[i]};CYC=null;updBar();hintUpd()}
 function tsHint(){if(!TCY||!tsOk()||!tsIs(TCY.c))return null;return `${TCY.i+1} di ${TCY.n}${TCY.c.k==='a'||TCY.c.k==='r'?' · '+TCY.nm:''} · tocca ancora = ${TCY.i+1<TCY.n?'sotto':'il primo'}`}
-function tapSelect(sx,sy,touch,shift){if(!shift&&tsCycle(sx,sy,touch))return;TCY=null;tapSelect0(sx,sy,touch,shift);if(!shift)tsRecord(sx,sy,touch)}
+function tapSelect(sx,sy,touch,shift){if(P&&P.mode==='cl'&&!FO&&!EL){clTap(sx,sy,touch);return}if(!shift&&tsCycle(sx,sy,touch))return;TCY=null;tapSelect0(sx,sy,touch,shift);if(!shift)tsRecord(sx,sy,touch)}
 addEventListener('keydown',e=>{if(e.key!=='Tab'||KP||!TCY||!tsOk())return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;if(tsCycle(TCY.sx,TCY.sy,TCY.touch,true))e.preventDefault()});
 cv.addEventListener('pointerup',e=>endPtr(e,false));
 cv.addEventListener('pointercancel',e=>endPtr(e,true));
@@ -9734,7 +9867,7 @@ $('bAdd').onclick=()=>{addMode=!addMode;updBar()};
 $('bTheme').onclick=()=>{setTheme(!dark);$('menu').classList.remove('show')};
 
 
-$('bComp').onclick=()=>{closeDD();openComp()};$('bQe').onclick=()=>{closeDD();openQe()};$('bPrv').onclick=()=>{closeDD();openPrv()};$('bVer').onclick=()=>{closeDD();openVer()};$('bScm').onclick=()=>{closeDD();openScm()};$('bDcf').onclick=()=>{closeDD();openDcf()};$('bAmet').onclick=()=>{closeDD();openAmet()};$('bAbc').onclick=()=>{closeDD();openAbaco()};$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione o prospetto: disegna una linea con la Matita e in Tipo scegli ✂ Sezione o ▥ Prospetto');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
+$('bComp').onclick=()=>{closeDD();openComp()};$('bCl').onclick=()=>{closeDD();if(FO){flash('Chiudi il Foglio ortogonale per usare il Computo dei lavori');return}openCl()};$('bQe').onclick=()=>{closeDD();openQe()};$('bPrv').onclick=()=>{closeDD();openPrv()};$('bVer').onclick=()=>{closeDD();openVer()};$('bScm').onclick=()=>{closeDD();openScm()};$('bDcf').onclick=()=>{closeDD();openDcf()};$('bAmet').onclick=()=>{closeDD();openAmet()};$('bAbc').onclick=()=>{closeDD();openAbaco()};$('vSecL').onclick=()=>{closeDD();if(!szList().length){flash('Nessuna sezione o prospetto: disegna una linea con la Matita e in Tipo scegli ✂ Sezione o ▥ Prospetto');return}if(szList().length===1)return szOpen(szList()[0].id);slPick($('mnVis'),szList().map(x=>({v:x.id,t:szTitle(x)})),y=>szOpen(y.v))};$('dRoof').onclick=()=>roofStart();{const FT={all:'tutti',cur:'solo il piano attivo',upto:'fino al piano attivo'},up=()=>{if($('vFl3T'))$('vFl3T').textContent=FT[last.fl3d||'all']};up();$('vFl3').onclick=()=>slPick($('vFl3'),Object.entries(FT).map(([v,t])=>({v,t:(v===(last.fl3d||'all')?'● ':'○ ')+t})),x=>{last.fl3d=x.v;up();dirty3d=true;save();if(T)T.need=1})}$('bFloor').onclick=()=>flMenu($('bFloor'));$('bPrint').onclick=openPrint;$('bHelp').onclick=()=>{const w=$('hlpW');if(w&&w.style.display==='flex')hlpClose();else hlpOpen()};
 ['bMod','bMod2','bMod3'].forEach(id=>$(id).onclick=e=>{e.stopPropagation();document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'));const m=$('mmenu');if(m.classList.contains('show'))m.classList.remove('show');else openMM($(id))});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#mmenu')&&!['bMod','bMod2','bMod3'].includes(e.target.id))$('mmenu').classList.remove('show')});
 $('bWFin').onclick=openWallFin;
@@ -10107,7 +10240,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.13.26',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.14',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
