@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.16**: Quota, Guida, Testo, Nota e Richiamo si mettono anche sulla parete nel prospetto, seguono porte, finestre e nicchie e si stampano nella tavola.
 - **v1.15.10**: Cerchio, Poligono, Semicerchio, Arco, Rettangolo e Area si disegnano anche sulla parete nel prospetto; con Sottrai diventano nicchie o fori passanti.
 - **v1.15.9**: nel 3D il soffitto non copre più le terrazze e non esce dalle falde del tetto.
 - **v1.15.8**: i muri laterali delle terrazze a tasca compaiono all'apertura del progetto e restano anche se si elimina il tetto.
