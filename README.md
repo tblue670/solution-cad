@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.19**: trascinando un punto di un'area, nicchia o foro i due lati vicini restano dritti; con ⛓ nella barra di stato si muove solo il punto. Il dito sulla figura la sposta anche vicino al bordo, le misure cambiano solo dai pallini, che nelle figure piccole si staccano verso fuori.
 - **v1.18.1**: selezione col riquadro anche sulla parete (doppio tocco e trascina; col mouse, trascina): aree, fori, porte, finestre, quote, testi e guide si spostano, copiano ed eliminano insieme. Fori, nicchie e aree tonde si spostano trascinandoli; il diametro cambia solo dal pallino.
 - **v1.18**: Salva come. Un disegno fatto nel Foglio ortogonale o sulla parete diventa Finestra, Porta, Nicchia, Foro o Arredo e resta in ★ Galleria serramenti; finestre e porte possono avere ogni forma e il foro nel muro la segue. Modifica disegno le riporta ad aree.
 - **v1.17**: Area libera anche sulla parete nel prospetto, di ogni forma, con spessore, materiale e colore (vetro trasparente compreso); Sottrai può togliere dall'area sotto, dal muro o da tutti e due. Finestra tonda: un cerchio con Sottrai fa il foro, un cerchio in vetro va a metà muro, due cerchi uno dentro l'altro fanno la cornice.
