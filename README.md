@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.18**: Salva come. Un disegno fatto nel Foglio ortogonale o sulla parete diventa Finestra, Porta, Nicchia, Foro o Arredo e resta in ★ Galleria serramenti; finestre e porte possono avere ogni forma e il foro nel muro la segue. Modifica disegno le riporta ad aree.
 - **v1.17**: Area libera anche sulla parete nel prospetto, di ogni forma, con spessore, materiale e colore (vetro trasparente compreso); Sottrai può togliere dall'area sotto, dal muro o da tutti e due. Finestra tonda: un cerchio con Sottrai fa il foro, un cerchio in vetro va a metà muro, due cerchi uno dentro l'altro fanno la cornice.
 - **v1.16**: Quota, Guida, Testo, Nota e Richiamo si mettono anche sulla parete nel prospetto, seguono porte, finestre e nicchie e si stampano nella tavola.
 - **v1.15.10**: Cerchio, Poligono, Semicerchio, Arco, Rettangolo e Area si disegnano anche sulla parete nel prospetto; con Sottrai diventano nicchie o fori passanti.
