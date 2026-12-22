@@ -236,6 +236,7 @@ body.ui-pc #sb .b,body.ui-pc #bot .b,body.ui-pc #top .b{height:28px;min-height:2
 #ewrap{position:absolute;inset:0}#elev.dockL #ewrap{left:36%}#elev.dockT #ewrap{top:36%}
 #ecv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #etnav{position:absolute;left:50%;transform:translateX(-50%);top:8px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 400px);min-width:0}#etnav .b{min-width:40px;padding:0 8px;flex:none}
+#eRet{position:absolute;left:8px;top:8px;z-index:4;max-width:170px;font-weight:600;border-color:#e8590c!important;color:#c2410c;background:var(--surf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.dark #eRet{color:#ff9d5c}
 #etitle{min-width:0;flex:0 1 auto;background:var(--surf);border:1px solid var(--bd);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 #ewrap .etools{position:absolute;right:8px;top:8px;display:flex;gap:6px}
 #emini{position:absolute;left:8px;top:52px;width:230px;height:190px;background:var(--surf);border:1px solid var(--bd);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden;z-index:2}
@@ -737,7 +738,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.15.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.15.4</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -771,7 +772,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
 <div id="sl2"></div>
 <div id="elB"><button class="b" id="elBk">◀ Torna al prospetto</button><button class="b" id="elBx" title="Non tornare">✕</button></div>
-<div id="elev"><div id="ewrap"><canvas id="ecv"></canvas><div id="efab"><button id="efKp" title="Misure">⌨</button><button class="u" id="efUp" title="Annulla ultimo punto">↶</button></div><div id="etnav"><button class="b" id="ePrev" title="Parete precedente">◀</button><div id="etitle"></div><button class="b" id="eNext" title="Parete successiva">▶</button></div><div class="etools"><button class="b" id="eSh" title="Metti il prospetto nella tavola di stampa">➕ Tavola</button><button class="b" id="eFit" title="Adatta">⤢</button><button class="b" id="eX" title="Chiudi il prospetto">✕</button></div></div>
+<div id="elev"><div id="ewrap"><canvas id="ecv"></canvas><div id="efab"><button id="efKp" title="Misure">⌨</button><button class="u" id="efUp" title="Annulla ultimo punto">↶</button></div><button class="b" id="eRet"></button><div id="etnav"><button class="b" id="ePrev" title="Parete precedente">◀</button><div id="etitle"></div><button class="b" id="eNext" title="Parete successiva">▶</button></div><div class="etools"><button class="b" id="eSh" title="Metti il prospetto nella tavola di stampa">➕ Tavola</button><button class="b" id="eFit" title="Adatta">⤢</button><button class="b" id="eX" title="Chiudi il prospetto">✕</button></div></div>
   <div id="emini" class="win"><div class="mh" id="emHd"><span>Pianta</span><button id="mBig" title="Ingrandisci">⤢</button><button id="mFitB" title="Inquadra pianta e prospetto">⤢</button><button id="mSw" title="Scambia di posto pianta e prospetto">⇄</button><button id="mDock" title="Affianca al prospetto">◫</button><button id="mXE" title="Chiudi il prospetto e torna alla pianta">✕</button><button id="mIcon" title="Chiudi (resta l'icona per riaprirla)">✕</button></div><canvas id="mcv"></canvas></div></div>
 
 <div id="bot">
@@ -5487,9 +5488,11 @@ function openElev(eid,side){window.ACTW='el';try{ACTW='el'}catch(_){}if(ELB){ELB
 }
 /* v0.10.3: dal prospetto alle altre viste e ritorno */
 let ELB=null;
-function showElB(){$('elB').style.display=ELB?'flex':'none'}
+function showElB(){$('elB').style.display=ELB?'flex':'none';$('elB').style.top=viewMode==='plan'?'':'104px'}
 function elStash(why){if(!EL)return;ELB={eid:EL.eid,side:EL.side,sel:EL.sel,ev:{...EV},view:viewMode,why};closeElev();showElB()}
-function elBack(){const b=ELB;ELB=null;showElB();if(!b)return;if(TOUR){TOUR.prev=b.view;const t=TOUR;endTour()}if(viewMode!==b.view)setView(b.view);openElev(b.eid,b.side);if(EL){if(b.sel!=null&&(S.wa||[]).some(w=>w.id===b.sel))EL.sel=b.sel;Object.assign(EV,b.ev);renderElev();updBar()}}
+function elBack(){const b=ELB;ELB=null;showElB();if(!b)return;if(TOUR){TOUR.prev=b.view;const t=TOUR;endTour()}if(b.why!=='view'&&viewMode!==b.view)setView(b.view);openElev(b.eid,b.side);if(EL){if(b.sel!=null&&(S.wa||[]).some(w=>w.id===b.sel))EL.sel=b.sel;Object.assign(EV,b.ev);renderElev();updBar()}}
+/* tasto in alto a sinistra: dice dove si torna */
+function elRetUpd(){const b=$('eRet');if(!b||!EL)return;const z=SZRET!=null?szList().find(x=>x.id===SZRET):null,t=z?szTitle(z):viewMode==='3d'?'3D':viewMode==='split'?(last.mini&&last.mini.st==='dock'?'3D':'Pianta e 3D'):'Pianta';b.textContent='◀ '+t.trim();b.title='Torna: '+t.trim();b.onclick=()=>$('eX').click()}
 function closeElev(){if(!EL)return;if(EMV)emvEnd(true);if(KP)kpClose();if(P&&P.mode==='wa')closePanel(true);EL=null;eact=null;ecur=null;$('elev').style.display='none';updBar();render();resize3d();if(SZRET!=null){const id=SZRET;SZRET=null;if(szList().some(x=>x.id===id))setTimeout(()=>szOpen(id),0)}}
 function layoutElev(fitToo){if(!EL)return;const el=$('elev'),mn=$('emini'),m=last.mini||(last.mini={st:'win'}),land=innerWidth>=innerHeight;
   el.classList.toggle('dockL',m.st==='dock'&&land);el.classList.toggle('dockT',m.st==='dock'&&!land);mn.className=m.st;el.classList.toggle('emDock',m.st==='dock');el.classList.toggle('esw',m.st==='dock'&&!!m.sw);{const b=$('mSw');if(b){b.textContent=land?'⇄':'⇅';if(!b._b){b._b=1;b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();const mm=last.mini||(last.mini={st:'win'});mm.sw=!mm.sw;save();layoutElev(true)}}}}
@@ -5508,7 +5511,7 @@ function renderElev(){if(!EL)return;const f=elFace();if(!f)return;if(EMV&&(EMV.e
   const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(ecv.width!==W||ecv.height!==H){ecv.width=W;ecv.height=H}
   const g0=g,V0={ox:V.ox,oy:V.oy,sc:V.sc},lb0=labelBox;g=eg;V.ox=EV.ox;V.oy=EV.oy;V.sc=EV.sc;
   try{drawElev(f,r,dpr)}finally{g=g0;V.ox=V0.ox;V.oy=V0.oy;V.sc=V0.sc;labelBox=lb0}efabUpd(r);
-  const nm=faceName(f);$('etitle').textContent=`▥ Parete ${nm==='esterno'?'esterna':'verso '+nm} · ${fmt(f.L)} × ${fmt(f.H)} cm`;renderMini()}
+  const nm=faceName(f);$('etitle').textContent=`▥ Parete ${nm==='esterno'?'esterna':'verso '+nm} · ${fmt(f.L)} × ${fmt(f.H)} cm`;elRetUpd();renderMini()}
 /* v0.10.34.4: ⌨ e ↶ tondi vicino all'ultimo punto anche nel prospetto */
 function efabUpd(r){const fb=$('efab');if(!fb)return;
   {const oid=EL&&EL.tool==='sel'&&EL.op!=null&&(S.ops||[]).some(o=>o.id===EL.op)?EL.op:null,sk=oid!=null?'elop'+oid:null;
@@ -5939,7 +5942,7 @@ function elBar0(){
 $('eRect').onclick=()=>elTool('rect');$('eMeas').onclick=()=>elTool('mis');$('eOp').onclick=()=>slPick($('eOp'),Object.entries(OPT).filter(([k,v])=>!v.hid).map(([k,v])=>({k,t:`${v.ic} ${v.n} · ${fmt(OPDEF[k].w)}×${fmt(OPDEF[k].h)}`,on:k===(last.oty||'bat')})),it=>elOpTool(it.k));$('eNic').onclick=()=>elTool('rect','nic');$('ePoly').onclick=()=>elTool('poly');
 $('eAll').onclick=()=>{const f=elFace();if(!f)return;const C=zoneList(f).filter(c=>!c.op);if(C.length<2){addWA(rectPts({u0:0,u1:f.L,v0:0,v1:f.H}));return}slPick($('eAll'),[...C.map(c=>({c,t:campoName(f,c)})),{c:{a:0,b:f.L},t:`Tutta la parete · ${fmt(r1(f.L))} cm (senza i muri)`}],it=>addWA(rectPts({u0:it.c.a,u1:it.c.b,v0:0,v1:f.H})))};
 $('eZoc').onclick=()=>{const f=elFace();if(f)addWA(rectPts({u0:0,u1:f.L,v0:0,v1:Math.min(f.H,last.zh||10)}),'zoc')};
-$('eGira').onclick=()=>{const f=elFace();if(!f)return;const o=f.side==='P'?'M':'P';if(!faceGeo(EL.eid,o)){flash('L\'altra faccia non si può aprire');return}const r=SZRET;openElev(EL.eid,o);SZRET=r;const nm=faceName(elFace());flash(`Altra faccia: ${nm==='esterno'?'parete esterna':'verso '+nm}`)};$('ePrev').onclick=()=>elStep(-1);$('eNext').onclick=()=>elStep(1);$('eX').onclick=closeElev;$('eFit').onclick=()=>{elFit();renderElev()};
+$('eGira').onclick=()=>{const f=elFace();if(!f)return;const o=f.side==='P'?'M':'P';if(!faceGeo(EL.eid,o)){flash('L\'altra faccia non si può aprire');return}const r=SZRET;openElev(EL.eid,o);SZRET=r;elRetUpd();const nm=faceName(elFace());flash(`Altra faccia: ${nm==='esterno'?'parete esterna':'verso '+nm}`)};$('ePrev').onclick=()=>elStep(-1);$('eNext').onclick=()=>elStep(1);$('eX').onclick=closeElev;$('eFit').onclick=()=>{elFit();renderElev()};
 $('eNo').onclick=()=>{if(KP)kpClose();EL.tool='sel';EL.dp=null;ecur=null;renderElev();updBar()};
 $('eEnd').onclick=elFinishPoly;$('efKp').onclick=()=>$('eKp').click();$('efUp').onclick=()=>$('eUp').click();
 $('eUp').onclick=()=>{if(EL.dp&&EL.dp.a)EL.dp=null;else if(EL.dp&&EL.dp.pts){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null}renderElev();updBar()};
@@ -6152,7 +6155,7 @@ function updBar(){try{$('xLine').classList.toggle('on',EL?(EL.tool==='poly'||EL.
 function setView(m){if(T)T.need=1;if(SZ.open&&$('sz')){SZ.open=false;SZ.id=null;SZ.prev=null;$('sz').style.display='none';document.body.classList.remove('sz-col')}
   if(EL)elStash('view');
   if(m==='plan'&&TOUR)endTour();
-  viewMode=m;$('plan').style.display=m==='3d'?'none':'block';$('v3').style.display=m==='plan'?'none':'block';splApply();
+  viewMode=m;showElB();$('plan').style.display=m==='3d'?'none':'block';$('v3').style.display=m==='plan'?'none':'block';splApply();
   updBar();save();requestAnimationFrame(()=>{render();resize3d()});
 }
 
@@ -7605,6 +7608,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.15.4','22/12',[['Prospetto: in alto a sinistra il tasto per tornare alla vista di prima (Pianta, 3D o Sezione)','prospetto torna indietro pianta 3d']]],
  ['1.15.3','22/12',[['Falde: ⛓ Stacca come nei muri, per la falda intera, un lato o un solo vertice','falda stacca vertice lato']]],
  ['1.15.2','22/12',[['Falde: i vertici si agganciano a quelli delle falde vicine e agli spigoli dei muri, colmi e sporti si incontrano in un punto solo','falda aggancio vertici sporto colmo']]],
  ['1.15.1','21/12',[['Terrazze a tasca: nel 3D si vedono i muri con le loro porte e finestre','terrazza tasca porta finestra tetto']]],
@@ -9862,7 +9866,7 @@ function szDrawPr(c,G,o,X,Y){const poly=P=>{c.beginPath();P.forEach((q,i)=>i?c.l
   for(const v of G.views){const A=X(v.a),B=X(v.b),T0=Y(v.z1),B0=Y(v.z0);c.fillStyle=dark?'#262b33':'#ffffff';c.fillRect(A,T0,B-A,B0-T0);
     if(v.wa&&v.wa.length){c.save();c.beginPath();c.rect(A,T0,B-A,B0-T0);c.clip();for(const w of v.wa){poly(w.pts);c.fillStyle=hexA(w.col||'#cccccc',.75);c.fill();c.strokeStyle=o.view;c.lineWidth=0.8;c.stroke()}c.restore()}
     for(const q of v.ops){c.fillStyle=q.door?(dark?'#3a3f47':'#eef1f4'):(dark?'#1e3a5f':'#dbeafe');c.fillRect(X(q.a),Y(q.zt),X(q.b)-X(q.a),Y(q.zb)-Y(q.zt))}}}
-function szToElev(v){const id=SZ.id;if(v.f&&v.f.id!=null&&S.floors&&v.f.id!==S.flCur)flSwitch(v.f.id);szClose();SZRET=id;openElev(v.e.id,v.fc.side);flash('Parete aperta: disegna come sempre; con ✕ torni al prospetto')}
+function szToElev(v){const id=SZ.id;if(v.f&&v.f.id!=null&&S.floors&&v.f.id!==S.flCur)flSwitch(v.f.id);szClose();SZRET=id;openElev(v.e.id,v.fc.side);elRetUpd();flash('Parete aperta: disegna come sempre; con ✕ torni al prospetto')}
 /* ---------- finestra ---------- */
 function szEl(){let P2=$('sz');if(P2)return P2;P2=document.createElement('div');P2.id='sz';
   P2.innerHTML=`<div class="szh"><b id="szT"></b><span class="sp"></span><button class="b" id="szSel" title="Scegli la sezione">A–A ▾</button><button class="b" id="szAll" title="Una finitura su tutte le pareti del prospetto">▤ Tutto</button><button class="b" id="szSh" title="Metti la sezione nella tavola di stampa">➕ Tavola</button><button class="b" id="szMeas" title="Misura: tocca due punti">📏 Misura</button><button class="b" id="szFlip" title="Guarda dall'altra parte">⇄ Gira</button><button class="b" id="szFit" title="Adatta">⤢</button><button class="b" id="szFull" title="Tutto schermo / affiancata">⛶</button><button class="b" id="szDel" title="Elimina la sezione">🗑</button><button class="b" id="szX" title="Chiudi">✕</button></div><canvas id="szCv"></canvas><div class="szf" id="szF"></div>`;
@@ -10794,7 +10798,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.15.3',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.15.4',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
