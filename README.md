@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.15.7**: I muri laterali delle terrazze a tasca sono muri veri: si selezionano, cambiano spessore, prendono porte e finestre; seguono terrazza e falde, con Stacca si slegano.
 - **v1.15.6**: Terrazze a tasca, i muri laterali restano nel 3D e nelle sezioni anche con il livello Tetto nascosto e si vedono in pianta.
 - **v1.15.5**: Prospetto, cambiando larghezza o altezza di nicchie, fori, aree e finestre resta fermo il lato appoggiato al soffitto o al bordo e si sposta quello opposto.
 - **v1.15.4**: Prospetto, in alto a sinistra il tasto per tornare alla vista di prima (Pianta, 3D o Sezione); «Torna al prospetto» non copre più la barra del 3D.
