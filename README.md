@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.15.2**: Falde, i vertici si agganciano a quelli delle falde vicine e agli spigoli dei muri; colmi e sporti si incontrano in un punto solo. I tetti già disegnati si sistemano all'apertura.
 - **v1.15.1**: Terrazze a tasca, nel 3D si vedono i muri con le loro porte e finestre; il pavimento parte da quello del locale quando la gronda è su un parapetto.
 - **v1.15**: Tetto con le aree. Ogni falda è un'area con gronda sul muro e quota di colmo, gli incontri si calcolano da soli; «Dai muri» fa due falde, padiglione o falda unica anche su piante a L, T, U e piegate; sul tetto Sottrai = terrazze a tasca e fori, Somma = vani ascensore, camini e abbaini; 3D, sezioni, prospetti, computo e stampa; livello 8 Tetto.
 - **v1.14.4**: Parallela sulle aree anche nel prospetto (tocco dentro l'area, distanza, Dentro/Fuori); nei PDF i simboli davanti ai materiali escono corretti.
