@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.15.9**: nel 3D il soffitto non copre più le terrazze e non esce dalle falde del tetto.
 - **v1.15.8**: i muri laterali delle terrazze a tasca compaiono all'apertura del progetto e restano anche se si elimina il tetto.
 - **v1.15.7**: I muri laterali delle terrazze a tasca sono muri veri: si selezionano, cambiano spessore, prendono porte e finestre; seguono terrazza e falde, con Stacca si slegano.
 - **v1.15.6**: Terrazze a tasca, i muri laterali restano nel 3D e nelle sezioni anche con il livello Tetto nascosto e si vedono in pianta.
