@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.21.2**: Foglio ortogonale: Inquadra centra il disegno in tutte le viste e nel 3D anche con muri e linee; i muri si vedono di fronte e di fianco e restano nell'arredo salvato. Tocca dentro un contorno chiuso di muri, poi Area.
 - **v1.21.1**: aree, in pianta, sulla parete e nel Foglio: il pallino bianco sposta solo quel punto, quello arancione a metà lato sposta il lato restando parallelo.
 - **v1.21**: una linea, un arco o una figura con Altezza, Spessore, Quota e Materiale diventa una superficie verticale (box doccia, parapetti, pannelli) in pianta, 3D, sezioni, prospetti e computo, senza dividere il locale. Elenco unico di materiali per muri, linee, aree e pezzi, con vetro satinato, specchio, policarbonato, gres, rame, ottone e tessuto.
 - **v1.20.1**: Copia, Incolla e Taglia in tutto il CAD: testi, luci, arredi, quote, guide, scale, contropareti e linee di sezione; fra pianta, prospetto, Foglio ortogonale e 3D; anche in un altro progetto.
