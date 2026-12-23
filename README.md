@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.20.1**: Copia, Incolla e Taglia in tutto il CAD: testi, luci, arredi, quote, guide, scale, contropareti e linee di sezione; fra pianta, prospetto, Foglio ortogonale e 3D; anche in un altro progetto.
 - **v1.20**: Copia e Incolla. Nel prospetto la selezione, anche in gruppo, si incolla dove tocchi su un'altra parete alla stessa altezza da terra; in pianta muri, aree, arredi e testi vanno dove tocchi, anche su un altro piano, e porte e finestre sul muro toccato. Sul PC Ctrl+C, Ctrl+X, Ctrl+V.
 - **v1.19**: trascinando un punto di un'area, nicchia o foro i due lati vicini restano dritti; con ⛓ nella barra di stato si muove solo il punto. Il dito sulla figura la sposta anche vicino al bordo, le misure cambiano solo dai pallini, che nelle figure piccole si staccano verso fuori.
 - **v1.18.1**: selezione col riquadro anche sulla parete (doppio tocco e trascina; col mouse, trascina): aree, fori, porte, finestre, quote, testi e guide si spostano, copiano ed eliminano insieme. Fori, nicchie e aree tonde si spostano trascinandoli; il diametro cambia solo dal pallino.
