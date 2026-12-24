@@ -493,7 +493,7 @@ body.hand-r #bsh .sh-r,body.hand-r #bshG{justify-content:flex-end}
 </style><style>
 #sb{position:fixed;left:0;right:0;bottom:60px;height:34px;background:#24282e;border-top:1px solid #1b1e23;display:flex;align-items:center;gap:4px;padding:0 8px;z-index:9;color:#aeb5bf;font-size:12px;white-space:nowrap;overflow:hidden}
 #sb .b{height:28px;min-width:30px;font-size:12.5px;color:#d7dbe0;background:transparent;border:1px solid #444a53;border-radius:4px;padding:0 9px}#sb .b:hover{background:#3a4048}#sb .b.on{background:#3d4652;color:#fff}
-#sb .sp{flex:1;min-width:4px}#sb #zRot{padding:0 5px;display:inline-flex;align-items:center;justify-content:center}#sb #zRot.gir{color:#f08c4a;border-color:#f08c4a}#sb #zRot.dis{opacity:.35}#vgR{position:absolute;transform:translate(-50%,-50%);z-index:6;min-width:96px}
+#sb .sp{flex:1;min-width:4px}@media (max-width:900px){body.sbI #sb #sbI .b,body.sbI #sb #sbAid .b.k{padding:0 4px}}#sb #zAdd.on{background:#2b6fd6;border-color:#2b6fd6;color:#fff}#sb #zAdd.dis{opacity:.35}#sb #zRot{padding:0 5px;display:inline-flex;align-items:center;justify-content:center}#sb #zRot.gir{color:#f08c4a;border-color:#f08c4a}#sb #zRot.dis{opacity:.35}#vgR{position:absolute;transform:translate(-50%,-50%);z-index:6;min-width:96px}
 #sbAid{display:flex;gap:3px;margin-left:6px;padding-left:6px;border-left:1px solid #444a53}#sbAid .b.k{flex-direction:row;height:28px;min-width:0;padding:0 7px;gap:4px;font-size:12px}#sbAid .b.k i{font-style:normal;font-size:14px;line-height:1}#sbAid .b.k i svg.ic{width:16px;height:16px;vertical-align:middle}#sbAid .b.k.on{background:#1c5f9e;border-color:#3d8bd6;color:#fff}#sbAid .b.k.snoff{opacity:.75}
 body.bar-u #bot #eGrid,body.bar-u #bot #eSnap,body.bar-u #bot #bKp,body.bar-u #bot #bUp,body.efab-on #bot #eKp,body.efab-on #bot #eUp{display:none!important}
 #gElS.ann #eSim,#gElS.ann #eDiv,#gElS.ann #eSmu,#gElS.ann #eOff,#gElS.ann #bMoreES{display:none!important}
@@ -753,7 +753,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.25</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.26</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -775,7 +775,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
   <button class="b" id="bFull" title="Schermo intero">⛶</button>
   <input type="file" id="file" accept=".json,application/json">
 </div>
-<div id="sb"><button class="b" id="sbVal" title="Misura: tocca per il tastierino" style="display:none"></button><button class="b sbFx" id="sbK" title="Tastierino: misure dell'oggetto, del tratto o del comando">⌨</button><button class="b sbFx" id="sbP" title="Proprietà dell'oggetto selezionato"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="b vo-k" id="bFloor" title="Piani dell'edificio">🏢 <span id="bFloorT">Piano terra</span> ▾</button><button class="b" id="bLay" title="Livelli: visibili, congelati, sposta">☰ Livelli</button><span id="sbI"></span><button class="b" id="bFz" title="Fase: stato di fatto, progetto, comparativa">◧ <span id="bFzT">Stato di fatto</span> ▾</button><span id="sbAid"></span><span class="sp"></span><span id="sbSc" title="Scala di stampa (File › Impostazioni)"></span><span id="zm"><button class="b" id="zRot" title="Gira foglio: guarda la pianta da un altro lato"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="9" width="9" height="11" rx="1"/><path d="M4 9.5A8.6 8.6 0 0 1 18.6 6M18.9 2.6V6.3H15.2"/></svg></button><button class="b" id="zOut" title="Rimpicciolisci">−</button><button class="b" id="zPc" title="Scala sullo schermo: tocca per sceglierla"></button><button class="b" id="zIn" title="Ingrandisci">+</button></span></div>
+<div id="sb"><button class="b" id="sbVal" title="Misura: tocca per il tastierino" style="display:none"></button><button class="b sbFx" id="sbK" title="Tastierino: misure dell'oggetto, del tratto o del comando">⌨</button><button class="b sbFx" id="sbP" title="Proprietà dell'oggetto selezionato"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="b vo-k" id="bFloor" title="Piani dell'edificio">🏢 <span id="bFloorT">Piano terra</span> ▾</button><button class="b" id="bLay" title="Livelli: visibili, congelati, sposta">☰ Livelli</button><span id="sbI"></span><button class="b" id="bFz" title="Fase: stato di fatto, progetto, comparativa">◧ <span id="bFzT">Stato di fatto</span> ▾</button><span id="sbAid"></span><span class="sp"></span><span id="sbSc" title="Scala di stampa (File › Impostazioni)"></span><span id="zm"><button class="b" id="zPc" title="Scala sullo schermo: tocca per sceglierla"></button><button class="b" id="zAdd" title="Aggiungi: tocca più oggetti per selezionarli insieme">Aggiungi</button><button class="b" id="zRot" title="Gira foglio: guarda la pianta da un altro lato"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="9" width="9" height="11" rx="1"/><path d="M4 9.5A8.6 8.6 0 0 1 18.6 6M18.9 2.6V6.3H15.2"/></svg></button><button class="b" id="zOut" title="Rimpicciolisci">−</button><button class="b" id="zIn" title="Ingrandisci">+</button></span></div>
 <div id="lt"></div>
 <div id="main">
   <div id="foHd"><span class="foTi">Foglio ortogonale</span><input id="foNm" type="text" placeholder="Nome dell'arredo" autocomplete="off"><button class="b" id="foNew" title="Svuota il foglio per un arredo nuovo">Nuovo arredo</button><button class="b on" id="foSv">Salva come arredo</button><button class="b" id="foSvK" title="Salva come finestra, porta, nicchia o foro">Finestra, porta, foro… ▾</button><button class="b" id="foX" title="Chiudi il foglio e torna al progetto">✕</button></div>
@@ -805,11 +805,11 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
   </div>
   <div class="grp" id="gSel">
     <span class="hint" id="hSel"></span>
-    <button class="b k big" id="bWhat"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bSim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k big" id="bMod2"><i>⚒</i><span>Modifica</span></button><button class="b k " id="bElev"><i>▥</i><span>Prospetto</span></button><button class="b k " id="bMkArea"><i>▦</i><span>Area</span></button><button class="b k " id="bWFin"><i>🎨</i><span>Finiture</span></button><button class="b k " id="bSwap"><i>⇄</i><span>Muri</span></button><button class="b k " id="bTrim" data-qc="taglia"><i>✂</i><span>Rifila</span></button><button class="b k alt" id="bDetach"><i>⛓</i><span>Stacca</span></button><button class="b k alt" id="bMvW"><i>✥</i><span>Sposta</span></button><button class="b k " id="bCpW"><i>⧉</i><span>Copia</span></button><button class="b k cbp cbno" id="bWPst" title="Incolla quello che hai copiato"><i>📋</i><span>Incolla</span></button><button class="b k alt" id="bCut"><i>✂</i><span>Taglia</span></button><button class="b k alt" id="bQcChiudi" data-qc="chiudi"><i>🧲</i><span>Chiudi muri</span></button><button class="b k alt" data-qc="estendi"><i>↦</i><span>Estendi</span></button><button class="b k alt" data-qc="angolo"><i>⌐</i><span>Angolo</span></button><button class="b k alt" data-qc="spezza"><i>⫶</i><span>Dividi in un punto</span></button><button class="b k alt" data-qc="dividi"><i>┼</i><span>Dividi in parti</span></button><button class="b k alt" id="bAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k alt" id="bChain"><i>⛓</i><span>Tutta la figura</span></button><button class="b k warn" id="bDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bDesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreS"><i>⋯</i><span>Altro</span></button>
+    <button class="b k big" id="bWhat"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bSim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k big" id="bMod2"><i>⚒</i><span>Modifica</span></button><button class="b k " id="bElev"><i>▥</i><span>Prospetto</span></button><button class="b k " id="bMkArea"><i>▦</i><span>Area</span></button><button class="b k " id="bWFin"><i>🎨</i><span>Finiture</span></button><button class="b k " id="bSwap"><i>⇄</i><span>Muri</span></button><button class="b k " id="bTrim" data-qc="taglia"><i>✂</i><span>Rifila</span></button><button class="b k alt" id="bDetach"><i>⛓</i><span>Stacca</span></button><button class="b k alt" id="bMvW"><i>✥</i><span>Sposta</span></button><button class="b k " id="bCpW"><i>⧉</i><span>Copia</span></button><button class="b k cbp cbno" id="bWPst" title="Incolla quello che hai copiato"><i>📋</i><span>Incolla</span></button><button class="b k alt" id="bCut"><i>✂</i><span>Taglia</span></button><button class="b k alt" id="bQcChiudi" data-qc="chiudi"><i>🧲</i><span>Chiudi muri</span></button><button class="b k alt" data-qc="estendi"><i>↦</i><span>Estendi</span></button><button class="b k alt" data-qc="angolo"><i>⌐</i><span>Angolo</span></button><button class="b k alt" data-qc="spezza"><i>⫶</i><span>Dividi in un punto</span></button><button class="b k alt" data-qc="dividi"><i>┼</i><span>Dividi in parti</span></button><button class="b k alt" id="bChain"><i>⛓</i><span>Tutta la figura</span></button><button class="b k warn" id="bDel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bDesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreS"><i>⋯</i><span>Altro</span></button>
   </div>
   <div class="grp" id="gArea">
     <span class="hint" id="hArea"></span>
-    <button class="b k big" id="bAProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bASim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bAZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bAMv"><i>✥</i><span>Sposta</span></button><button class="b k " id="bACp"><i>⧉</i><span>Copia</span></button><button class="b k cbp cbno" id="bAPst" title="Incolla quello che hai copiato"><i>📋</i><span>Incolla</span></button><button class="b k " id="bACut"><i>✂</i><span>Taglia</span></button><button class="b k " id="bASvAr"><i>🪑</i><span>Salva come arredo</span></button><button class="b k " id="bMod3"><i>⚒</i><span>Modifica</span></button><button class="b k " id="bADet"><i>⛓</i><span>Stacca</span></button><button class="b k alt" id="bAAdd"><i>＋</i><span>Aggiungi</span></button><button class="b k warn" id="bADel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bADesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreA"><i>⋯</i><span>Altro</span></button>
+    <button class="b k big" id="bAProp"><i>☰</i><span>Proprietà</span></button><button class="b k " id="bASim"><i>🟰</i><span>Uguali</span></button><button class="b k " id="bAZ3"><i>🧊</i><span>Zona 3D</span></button><button class="b k " id="bAMv"><i>✥</i><span>Sposta</span></button><button class="b k " id="bACp"><i>⧉</i><span>Copia</span></button><button class="b k cbp cbno" id="bAPst" title="Incolla quello che hai copiato"><i>📋</i><span>Incolla</span></button><button class="b k " id="bACut"><i>✂</i><span>Taglia</span></button><button class="b k " id="bASvAr"><i>🪑</i><span>Salva come arredo</span></button><button class="b k " id="bMod3"><i>⚒</i><span>Modifica</span></button><button class="b k " id="bADet"><i>⛓</i><span>Stacca</span></button><button class="b k warn" id="bADel"><i>🗑</i><span>Elimina</span></button><button class="b k " id="bADesel"><i>✕</i><span>Deseleziona</span></button><button class="b k more" id="bMoreA"><i>⋯</i><span>Altro</span></button>
   </div>
   <div class="grp" id="gSt">
     <span class="hint" id="hSt"></span>
@@ -6571,7 +6571,7 @@ ecv.addEventListener('pointerup',e=>eEnd(e,false));ecv.addEventListener('pointer
 ecv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!eact&&EL&&EL.tool!=='sel'){ecur=null;renderElev()}});
 
 ecv.addEventListener('wheel',ev=>{ev.preventDefault();const f=Math.exp(-ev.deltaY*0.0015),w={x:(ev.offsetX-EV.ox)/EV.sc,y:(ev.offsetY-EV.oy)/EV.sc};EV.sc=Math.max(0.05,Math.min(20,EV.sc*f));EV.ox=ev.offsetX-w.x*EV.sc;EV.oy=ev.offsetY-w.y*EV.sc;renderElev()},{passive:false});
-function elTap(sx,sy){const re=!!(P&&(P.mode==='wa'||P.mode==='op'));elTap0(sx,sy);if(re&&EL){if(EL.op!=null){if(!P||P.mode!=='op'||P.id!==EL.op)openOp(EL.op)}else if(EL.sel!=null){if(!P||P.mode!=='wa'||P.id!==EL.sel)openWA(EL.sel)}}}
+function elTap(sx,sy){if(addMode){addTapEl(sx,sy);return}const re=!!(P&&(P.mode==='wa'||P.mode==='op'));elTap0(sx,sy);if(re&&EL){if(EL.op!=null){if(!P||P.mode!=='op'||P.id!==EL.op)openOp(EL.op)}else if(EL.sel!=null){if(!P||P.mode!=='wa'||P.id!==EL.sel)openWA(EL.sel)}}}
 function elTap0(sx,sy){const q=eW(sx,sy),f=elFace();if(!f)return;if(EL.xs){EL.xs=null;if(KP)kpClose()}if(P&&P.mode==='wa')closePanel(true);if(elAnnTap(sx,sy))return;
   const ol=opRects(f,true).filter(h=>q.u>=h.a&&q.u<=h.b&&q.v>=h.v0&&q.v<=h.v1).map(h=>({o:h.op.id}));
   const list=[...ol,...(S.wa||[]).filter(w=>w.eid===f.e.id&&w.side===f.side&&!w.tk&&pipUV(q,w.pts)).sort((a,b)=>{const t=w=>isNic(w)||w.type==='lib';return t(a)&&t(b)?S.wa.indexOf(b)-S.wa.indexOf(a):t(b)-t(a)||waSortK(b)-waSortK(a)}).map(w=>({w:w.id}))];
@@ -6699,19 +6699,18 @@ function updBar(){try{$('xLine').classList.toggle('on',EL?(EL.tool==='poly'||EL.
   if(showA){const RM=rooms(),as=S.areas.filter(a=>selA.has(a.id));
     if(as.length===1){const a=as[0],q=areaQty(a,RM),cy=CYC&&CYC.ids.includes(a.id)&&CYC.ids.length+(CYC.room?1:0)>1?`${CYC.ids.indexOf(a.id)+1} di ${CYC.ids.length+(CYC.room?1:0)} · `:'';$('hArea').textContent=cy+`${AIC[a.type]} ${ATY[a.type]} · ${aName(a)} · ${fm2(q.A)} m²${finOf(a)?' · '+finOf(a):''}`}
     else $('hArea').textContent=`${as.length} aree · ${fm2(as.reduce((s,a)=>s+areaQty(a,RM).A,0))} m² · ☰ Proprietà le cambia insieme`;
-    $('bADet').style.display=as.length&&as.every(a=>a.type==='fal')?'':'none';$('bAProp').style.display='';if(pick)$('hArea').textContent=pick.k==='start'?'📍 Tocca il punto da cui parte la posa':'📐 Tocca il muro a cui allineare le file';$('bAAdd').classList.toggle('on',addMode)}
+    $('bADet').style.display=as.length&&as.every(a=>a.type==='fal')?'':'none';$('bAProp').style.display='';if(pick)$('hArea').textContent=pick.k==='start'?'📍 Tocca il punto da cui parte la posa':'📐 Tocca il muro a cui allineare le file';}
   $('gLine').classList.toggle('show',tool==='line');
   $('gSel').classList.toggle('show',showSel);
   const ob=obCur();$('gOb').classList.toggle('show',!!ob);if(ob){$('hOb').textContent=ob.n;$('bBProp').style.display=ob.p?'':'none'}
   $('gNone').classList.toggle('show',tool==='sel'&&!sel.size&&!selA.size&&selOp==null&&!poCur()&&!ob);
-  if(!sel.size&&!selA.size)addMode=false;
+  addUpd();
   if(tool==='line'){$('hLine').textContent=(areaIntent?'▦ Contorno dell\'area · ':'')+(draw&&draw.cur!=null&&draw.cur===draw.start&&draw.newEdges.length>=3?'Forma chiusa · scegli Muro, Linea o Area':draw&&draw.cur?(canClose()?'Punto successivo · 🧲 sul primo punto chiude · numero arancione = cambia l\'ultimo':'Punto successivo · numero arancione = cambia l\'ultimo tratto'):'Tocca il primo punto');$('bClose').disabled=!canClose();$('bClose').style.display=lastPT==='mouse'?'':'none';{const on=!!(draw&&draw.newEdges&&draw.newEdges.some(id=>edgeById(id)));$('bEnd').disabled=on;for(const id of ['bQW','bQL','bQA','bQM'])$(id).style.display=on?'':'none';$('bQA').disabled=!(canClose()||(draw&&draw.cur===draw.start&&draw.newEdges.length>=3));$('bQW').querySelector('span').textContent='Muro '+fmt(last.th)}$('bKp').classList.toggle('on',!!KP&&!editId);$('bUp').disabled=!(draw&&draw.hist&&draw.hist.length)}
   if(showSel){const es=S.edges.filter(e=>sel.has(e.id)),nw=es.filter(e=>e.kind==='wall').length;
     $('hSel').textContent=nw===es.length?`${nw} ${nw===1?'muro':'muri'}`:nw?`${nw} muri · ${es.length-nw} linee`:`${es.length} ${es.length===1?'linea':'linee'}`;
     const rm=rooms().find(r=>r.edges.length===sel.size&&r.edges.every(id=>sel.has(id)));
     if(rm)$('hSel').textContent=`${rm.name} · ${fm2(rm.area)} m² · perimetro ${fm2(rm.per)} m`;
     $('bMkArea').style.display=rm?'':'none';if(!(last.bcu||{}).gSel)$('bMkArea').classList.toggle('sec',!rm);$('bWFin').style.display=nw?'':'none';
-    $('bAdd').classList.toggle('on',addMode);
     $('bSwap').querySelector('span').textContent=nw?'In linee':'In muri';$('bElev').style.display=nw?'':'none'}
   elBar();if($('bsh')&&$('bsh').classList.contains('show')){const g=$($('bsh').dataset.g);if(!g||!g.classList.contains('show'))bshClose()}setTimeout(pillPlace,0);setTimeout(palUpd,0);
 }
@@ -6943,7 +6942,7 @@ function esHit(sx,sy,touch){let b=null,d=touch?20:10;for(const h of ESD){const l
 /* un lato si sposta parallelo, quelli vicini si allungano o si accorciano */
 function esDrag(a,sx,sy){if(!a.started){if(Math.hypot(sx-a.sx,sy-a.sy)<5)return;pushUndo();a.started=true;const s0=sel;sel=new Set([a.id]);try{a.M=wmPlan()}finally{sel=s0}}
   const w=toW(sx,sy);wmApply(a.M,w.x-a.w0.x,w.y-a.w0.y,sx,sy);dirty3d=true;render()}
-function esEnd(a,cancel){WMV=null;if(!a.started){const h=whHit(a.sx,a.sy);if(!cancel&&!(h&&whTap(h)))tapSelect(a.sx,a.sy,a.touch,false);return}if(cancel){S=JSON.parse(undo.pop());dirty3d=true;save();render();return}cursor=null;changed()}
+function esEnd(a,cancel){WMV=null;if(!a.started){const h=whHit(a.sx,a.sy);if(!cancel&&!(h&&!addMode&&whTap(h)))tapSelect(a.sx,a.sy,a.touch,false);return}if(cancel){S=JSON.parse(undo.pop());dirty3d=true;save();render();return}cursor=null;changed()}
 /* fine del disegno: nessuna finestra, resta scelto ciò che si è disegnato e la barra ha In muri, Area e Proprietà */
 function whatAuto(st){const ar=areaIntent;openWhat('new',st);if(!P||P.mode!=='new')return;tool='sel';P.kind=ar&&P.hasC?'area':'line';if(P.kind==='area')P.atype=last.aty||'pav';const sn=P.snap;preview();closePanel(true);if(ar)qkUndo(sn);updBar();render()}
 /* ---------- puntatore ---------- */
@@ -7114,10 +7113,10 @@ function endPtr(ev,cancel){
   else if(a.k==='tap'&&!a.moved){tapSelect(a.sx,a.sy,a.touch,a.shift);if(a.touch)LTAP={t:Date.now(),x:a.sx,y:a.sy}}
   else if(a.k==='cmd'){if(a.pt){if(cursor)cmdPoint(cursor,a);if(a.touch)cursor=null;render()}else if(!a.moved)cmdPoint(null,a);if(CMD&&a.touch)CMD.hov=null}
   else if(a.k==='oplbl'){if(KP)kpClose();const k='op'+a.id;BUB.want=k;BUB.op=1;try{opKpM(a.id,{m:'w',a:'sx',b:'dx'}[a.which])}finally{BUB.op=0}if(KP)KP.selSig=KP.supK=k}
-  else if(a.k==='optap'){if(!tsCycle(a.sx,a.sy,a.touch)){selOp=a.id;sel.clear();selA.clear();dirty3d=true;render();updBar();tsRecord(a.sx,a.sy,a.touch)}}
+  else if(a.k==='optap'){if(addMode)tsPick({k:'o',id:a.id},a.sx,a.sy);else if(!tsCycle(a.sx,a.sy,a.touch)){selOp=a.id;sel.clear();selA.clear();dirty3d=true;render();updBar();tsRecord(a.sx,a.sy,a.touch)}}
   else if(a.k==='opjamb'){if(a.started){cursor=null;changed();const o=S.ops.find(x=>x.id===a.id);if(o)flash('Larghezza '+fmt(+o.w)+' cm')}else{if(OPFU&&OPFU.id===a.id&&OPFU.sg===a.sg)OPFU=null;else OPFU={id:a.id,sg:a.sg};render();flash(OPFU?'Pallino rosso: questo stipite resta fermo':'Resta fermo il centro')}}
   else if(a.k==='szend'||a.k==='szmv'){if(a.started){changed();if(SZ.open&&SZ.id===a.id){SZ.view=null;szRender()}flash(a.k==='szmv'?`Linea spostata di ${fmt(r1(Math.abs(a.d||0)))} cm`:'Linea cambiata')}else tapSelect(a.sx,a.sy,a.touch,false)}
-  else if(a.k==='opdrag'){if(a.started){cursor=null;changed()}else if(!tsCycle(a.sx,a.sy,a.touch)){selOp=a.id;sel.clear();selA.clear();selSt=null;dirty3d=true;render();updBar();tsRecord(a.sx,a.sy,a.touch)}}
+  else if(a.k==='opdrag'){if(a.started){cursor=null;changed()}else if(addMode)tsPick({k:'o',id:a.id},a.sx,a.sy);else if(!tsCycle(a.sx,a.sy,a.touch)){selOp=a.id;sel.clear();selA.clear();selSt=null;dirty3d=true;render();updBar();tsRecord(a.sx,a.sy,a.touch)}}
   else if(a.k==='kside'){if(KP&&KP.mode==='edit'&&editId!=null){{const e=edgeById(editId),snap=JSON.stringify(S);if(e&&e.kind==='wall'&&wallRefSet([e],()=>a.sd)){undo.push(snap);redo=[];changed()}}kpSideSet(editId,a.sd);KPSL={e:editId,k:KP.side};render();flash(KP.fields[0].label+': '+KP.fields[0].val+' cm')}}
   else if(a.k==='label')kpEdit(a.id);
   else if(a.k==='pick'){const ar=S.areas.find(x=>x.id===pick.aid);
@@ -7125,7 +7124,7 @@ function endPtr(ev,cancel){
     pick=null;cursor=null;changed();if(P&&P.mode==='area')renderArea()}
   else if(a.k==='crad'){if(a.started){cursor=null;changed();if(P&&P.mode==='area')renderArea()}}
   else if(a.k==='apt'||a.k==='aside'){if(a.started){cursor=null;changed()}else tapSelect(a.sx,a.sy,a.touch,false)}
-  else if(a.k==='pmv'){if(a.started){cursor=null;render();pfabUpd()}else if(a.wl&&whTap(a.wl))render();else tapSelect(a.sx,a.sy,a.touch,false)}
+  else if(a.k==='pmv'){if(a.started){cursor=null;render();pfabUpd()}else if(a.wl&&!addMode&&whTap(a.wl))render();else tapSelect(a.sx,a.sy,a.touch,false)}
   else if(a.k==='wmove'){WMV=null;if(a.started)changed();else tapSelect(a.sx,a.sy,a.touch,false)}
   else if(a.k==='arsz'){if(a.started){cursor=null;changed();updBar();const f=(S.furn||[]).find(x=>x.id===a.id);if(f)flash(arNm(f)+' '+fmt(f.W)+' × '+fmt(f.D)+' cm')}else tapSelect(a.sx,a.sy,a.touch,false)}
   else if(a.k==='smove'){if(a.started){cursor=null;const s0=(S.stairs||[]).find(x=>x.id===a.id);if(s0&&!last.nosnap&&stairAnchor(s0,15))flash('Scala agganciata allo spigolo del muro');changed()}else tapSelect(a.sx,a.sy,a.touch,false)}
@@ -7208,8 +7207,8 @@ function sel3dPick(cx,cy){if(!T)return;const{THREE,cam,ren}=T,r=ren.domElement.g
   if(inc){clip3d(hit,rc);return}
   if(!hit){if(sel.size||selA.size||selOp!=null||selAr!=null||selSt!=null||selL!=null)deselAll();T.need=1;return}
   const nW=hit.face.normal.clone().transformDirection(hit.object.matrixWorld),q=hit.point.clone().addScaledVector(nW,-0.02),w={x:q.x*100,y:q.z*100};
-  const s=toS(w.x,w.y),hz=q.y*100-(T.flY||0);{const oid=opAt(w,4,false);const op=oid!=null&&(S.ops||[]).find(o=>o.id===oid);if(op){const z0=+op.sill||0,z1=z0+(+op.h||210);if(hz>=z0-6&&hz<=z1+6){if(selOp===oid)openOp(oid);else tsPick({k:'o',id:oid},s.x,s.y);T.need=1;sel3dUpd();return}}}
-  {const fid=fd3dAt(w,hz);if(fid!=null){if(selA.size===1&&selA.has(fid))openArea(fid);else tsPick({k:'a',id:fid},s.x,s.y);T.need=1;sel3dUpd();return}}
+  const s=toS(w.x,w.y),hz=q.y*100-(T.flY||0);{const oid=opAt(w,4,false);const op=oid!=null&&(S.ops||[]).find(o=>o.id===oid);if(op){const z0=+op.sill||0,z1=z0+(+op.h||210);if(hz>=z0-6&&hz<=z1+6){if(selOp===oid&&!addMode)openOp(oid);else tsPick({k:'o',id:oid},s.x,s.y);T.need=1;sel3dUpd();return}}}
+  {const fid=fd3dAt(w,hz);if(fid!=null){if(selA.size===1&&selA.has(fid)&&!addMode)openArea(fid);else tsPick({k:'a',id:fid},s.x,s.y);T.need=1;sel3dUpd();return}}
   {const A=areasAt(w).find(a=>!fdIs(a)&&aUpTop(a)>=0&&hz>=(+a.z||0)-3&&hz<=aUpTop(a)+3);const F=A?null:arsAt(w).find(f=>hz>=(+f.z||0)-3&&hz<=(+f.z||0)+(+f.H||0)+3);
    if(A){if(selA.size===1&&selA.has(A.id))openArea(A.id);else tsPick({k:'a',id:A.id},s.x,s.y);T.need=1;sel3dUpd();return}
    if(F){if(selAr===F.id)openAr(F.id);else tsPick({k:'ar',id:F.id},s.x,s.y);T.need=1;sel3dUpd();return}}
@@ -7488,7 +7487,7 @@ function foInit(){for(const K of FOK){const c=$('foC'+K);if(!c)continue;c.addEve
   /* i comandi che lavorano sul progetto chiudono prima il foglio */
   document.addEventListener('click',e=>{if(FO&&e.target&&e.target.closest&&e.target.closest('#bNew,#bOpen,#bBk,#bDp,#bSv,#bCalIn,#bCalSet,#bPrint,#bDcf,#bVer,#bScm,#bAmet,#bComp,#bQe,#bPrv,#bAbc,#dElev,#vSecL'))foExit()},true);
   addEventListener('resize',()=>{if(FO)requestAnimationFrame(render)})}
-function deselAll(){TSEL.clear();sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;selL=null;selAr=null;if(P)closePanel(true);dirty3d=true;render();updBar()}
+function deselAll(){addMode=false;XS=null;TSEL.clear();sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;selL=null;selAr=null;if(P)closePanel(true);dirty3d=true;render();updBar()}
 function secondary(sx,sy){
   if(KP){kpKey('OK');return}
   if(P&&P.mode!=='cal'){closePanel(true);return}
@@ -7508,6 +7507,36 @@ function drawHov(){if(!HOV||lastPT!=='mouse')return;const N=NM();g.save();g.stro
   g.restore()}
 cv.addEventListener('pointerleave',()=>{if(HOV){HOV=null;render()}});
 let addMode=false;let pick=null;
+/* v1.26 · Aggiungi: acceso, ogni tocco aggiunge l'oggetto (di qualunque tipo) o lo toglie se c'è già. Vale anche il tasto Maiusc del PC.
+   Il tocco sceglie come sempre; qui la scelta si unisce a quella di prima. */
+let ADDT=0,ADDH=false;
+const SKS=['st','tx','li','dm','gd','op','ar'],addCan=()=>EL?EL.tool==='sel'&&!CMD:tool==='sel'&&!CMD&&!pick;
+function selNow(){const X={e:new Set(sel),a:new Set(selA)},on=xsOn();for(const k of SKS)X[k]=new Set(on&&XS[k]?XS[k]:[]);
+  if(selSt!=null)X.st.add(selSt);if(selL!=null)X.li.add(selL);if(selAr!=null)X.ar.add(selAr);
+  if(selTxt!=null){X.tx.add(selTxt);TSEL.forEach(i=>X.tx.add(i))}if(selDim!=null){X.dm.add(selDim);DSEL.forEach(i=>X.dm.add(i))}if(selOp!=null){X.op.add(selOp);selOps.forEach(i=>X.op.add(i))}return X}
+const selCnt=X=>Object.values(X).reduce((n,v)=>n+(v instanceof Set?v.size:0),0);
+function selPut(X){sel=new Set(X.e);selA=new Set(X.a);selSt=selTxt=selL=selAr=selDim=selCp=selOp=null;selOps.clear();TSEL.clear();DSEL.clear();XS=null;SZSEL=null;CYC=null;
+  const n=SKS.reduce((m,k)=>m+X[k].size,0);if(!n)return;const k=!sel.size&&!selA.size&&SKS.find(q=>X[q].size===n),L=k?[...X[k]]:null;
+  if(k==='op'){selOp=L[0];if(n>1)L.forEach(i=>selOps.add(i));return}
+  if(k==='dm'){selDim=L[0];L.slice(1).forEach(i=>DSEL.add(i));return}
+  if(k==='tx'){selTxt=L[0];L.slice(1).forEach(i=>TSEL.add(i));return}
+  if(n===1&&k&&k!=='gd'){poSel(k,L[0]);return}
+  XS={sig:xsSig()};for(const q of SKS)XS[q]=new Set(X[q])}
+/* unisce Y a X: se c'è già tutto lo toglie */
+function selJoin(X,Y,K){const all=K.every(k=>[...Y[k]].every(i=>X[k].has(i)));for(const k of K)for(const i of Y[k])all?X[k].delete(i):X[k].add(i)}
+function addTap(sx,sy,touch){if(PMV)pmEnd();if(KP)kpClose();if(P)closePanel(true);const X=selNow(),w=toW(sx,sy),other=X.a.size||SKS.some(k=>X[k].size);
+  /* solo locali interi scelti: il tocco dentro un altro locale aggiunge i suoi muri */
+  const rmE=!other&&X.e.size&&hitEdge(sx,sy,touch)==null?rooms():[],full=r=>r.edges.length>1&&r.edges.every(i=>X.e.has(i)),rm=rmE.some(full)?rmE.filter(r=>pip(w.x,w.y,r.poly)).sort((a,b)=>a.area-b.area)[0]:null;
+  let Y;selPut({e:[],a:[],...Object.fromEntries(SKS.map(k=>[k,new Set()]))});
+  if(rm){Y=selNow();rm.edges.forEach(i=>Y.e.add(i))}
+  else{ADDT=1;addMode=false;try{tapSelect0(sx,sy,touch,false)}finally{ADDT=0;addMode=ADDM}Y=selNow();
+    if(Y.e.size>1&&(other||X.e.size)&&hitEdge(sx,sy,touch)==null)Y.e.clear();
+    if(Y.a.size===1&&X.a.size){const as=areasNear(sx,sy,touch,true).concat(areasAt(w)),L=as.length&&aUpTop(as[0])>=0?as.filter(x=>aUpTop(x)>=0):as,nw=L.find(x=>!X.a.has(x.id));if(L.some(x=>Y.a.has(x.id))&&nw)Y.a=new Set([nw.id])}}
+  if(P)closePanel(true);selJoin(X,Y,['e','a',...SKS]);selPut(X);ADDH=false;TCY=null;ARHAD=null;dirty3d=true;render();updBar();hintUpd()}
+let ADDM=false;
+function addTapEl(sx,sy){const X=elXsNow();if(KP)kpClose();if(P)closePanel(true);EL.sel=EL.op=EL.gd=EL.ms=EL.xs=null;selDim=selTxt=null;DSEL.clear();TSEL.clear();elTap0(sx,sy);if(!EL)return;const Y=elXsNow();selJoin(X,Y,XK);elXsSet(X);ADDH=false;hintUpd()}
+const addN=()=>EL?elXsN(elXsNow()):selCnt(selNow());
+function addUpd(){const b=$('zAdd');if(PRT||!b)return;const c=addCan(),n=c?addN():0;if(!c||(ADDH&&!n))addMode=false;ADDH=n>0;b.classList.toggle('on',addMode);b.classList.toggle('dis',!c)}
 let CYC=null;
 /* ===== v0.10.9.28 · Riquadro di selezione (come AutoCAD, scelto da Silvio): da sinistra a destra solo ciò che è tutto dentro (blu continuo),
    da destra a sinistra anche ciò che tocca (verde tratteggiato). Mouse: sinistro trascinato in Seleziona; tablet: doppio tocco e trascina. Maiusc aggiunge. ===== */
@@ -8437,6 +8466,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.26','24/12',[['Aggiungi, nella barra in basso: acceso, tocchi gli oggetti uno alla volta e restano selezionati insieme, anche di tipo diverso (arredi, muri, aree, porte, scale, luci, testi, quote). Un altro tocco toglie l’oggetto. Vale in pianta, sulla parete e nel Foglio ortogonale','aggiungi selezione multipla selezionare più arredi insieme'],['Più arredi, luci, testi o scale selezionati insieme: distanza e angolo scritti nel tastierino ora li spostano e li copiano tutti','spostare più arredi distanza angolo copia tastierino']]],
  ['1.25','24/12',[['Proprietà e tastierino sono una finestra sola, in basso: tocchi la casella, scrivi con i tasti subito sotto e confermi lì accanto. I tasti dei numeri restano sempre nello stesso posto; i pannelli lunghi scorrono sopra','proprietà tastierino pannello numeri misure finestra']]],
  ['1.24','24/12',[['Gira foglio, nella barra di stato vicino allo zoom: trascina la maniglia al centro e guardi la pianta da un altro lato, con lo scatto del pulsante Angolo. Raddrizza riporta il foglio dritto. Il disegno, le misure e la stampa non cambiano','gira foglio ruota vista pianta orientamento raddrizza']]],
  ['1.23.1','24/12',[['Barra degli strumenti: Deseleziona, Copia, Incolla e Altro stanno sempre nello stesso posto, qualunque cosa sia selezionata; quando non servono restano in grigio','barra strumenti deseleziona copia incolla posto fisso'],['Proprietà di arredi, luci, testi, quote e scale: in basso sempre Annulla a sinistra e Conferma a destra; Elimina è nell’ultima riga della finestra','proprietà annulla conferma elimina'],['Foglio ortogonale: quando salvi di nuovo un arredo già inserito, il 3D del progetto mostra subito i pezzi aggiornati','arredo foglio salvare 3d aggiornato']]],
@@ -8582,6 +8612,7 @@ const TOURL=[
  ['bRul','Guide','Linee colorate mentre disegni: rossa parallela, verde a squadra, azzurra allineata. Il rombo è il punto medio.'],
  ['bGrid','Griglia','Mostra o nasconde la griglia e il suo passo.'],
  ['bSnap','Aggancio','Acceso: i punti si attaccano a nodi, spigoli e muri vicini. Spento: il punto resta dove lasci il dito.'],
+ ['zAdd','Aggiungi','Acceso, ogni tocco aggiunge un oggetto alla selezione: arredi, muri, aree, porte, scale, luci, testi e quote, anche insieme. Un altro tocco lo toglie. Poi li sposti, copi, giri o elimini tutti insieme.'],
  ['zRot','Gira foglio','Compare la maniglia al centro della pianta: trascinala e il foglio gira, con lo scatto del pulsante Angolo. Tocca di nuovo per togliere la maniglia. Raddrizza riporta il foglio dritto. Misure, coordinate e stampa non cambiano.'],
  ['zPc','Zoom','− e + rimpiccioliscono e ingrandiscono; il numero è la scala sullo schermo, toccalo per sceglierla.'],
  ['bHelp','Aiuto','Cerca qualsiasi comando scrivendo una parola. Da qui riapri questa visita guidata.']];
@@ -9096,7 +9127,7 @@ function render1(){if(PRT||FZFORCE)return fzRun(render0);fzPrune();const r=fzRun
 /* v0.10.46 (Silvio 10/12): riga di istruzioni in basso: una frase corta che dice cosa puoi fare adesso, a ogni passo */
 function hintTxt(){if(typeof P!=='undefined'&&P&&P.mode==='cl'&&!FO&&!EL)return P.f&&P.f.meas?'Tocca i punti da misurare, poi ✓ Fine':'Tocca un locale, un muro, una porta o un arredo · tocca un numero per modificare';if(SZSEL!=null&&tool==='sel'&&!CMD&&!EL&&!VO)return act&&act.k==='szmv'&&act.started?`spostata di ${fmt(r1(Math.abs(act.d||0)))} cm · ↶ = torna`:'Maniglia verde = sposti parallela · pallini = allunghi o giri · tocca ancora = apri';const t=hintTxt0(),p=tsHint();return p?(t?p+' · '+t:p):t}
 function hintTxt0(){try{
-  if(VO)return null;if(CMD)return CMDH?CMDH.t:null;
+  if(VO)return null;if(addMode&&!CMD&&!(act&&act.started)){const n=addN();return(n?n+(n>1?' selezionati':' selezionato')+' · ':'')+'tocca per aggiungere, ritocca per togliere'}if(CMD)return CMDH?CMDH.t:null;
   if(act&&act.k==='node'&&act.comp)return 'Il pallino rosso resta fermo: tira o gira l\'altro estremo · stacca il dito per finire';
   if(act&&act.k==='node'&&act.started)return 'Porta il pallino dove vuoi · su un altro pallino si attacca';
   if(PMV)return 'Tocca nel vuoto = confermi · ↶ = annulli · ⌨ = cm esatti';
@@ -9168,7 +9199,7 @@ function pmMid(){if(sel.size!==1||selA.size)return null;const e=edgeById([...sel
 function pmHandle(){if(PMV)return{x:PMV.H0.x+PMV.De.x,y:PMV.H0.y+PMV.De.y};{const C=circSel();if(C)return{x:C.O.x,y:C.O.y}}{const m=pmMid();if(m)return m}const N=NM(),w0=SELTAP;let H=null,bd=1e18,cx=0,cy=0,n=0;
   const cand=p=>{cx+=p.x;cy+=p.y;n++;if(!w0)return;const d=(p.x-w0.x)**2+(p.y-w0.y)**2;if(d<bd){bd=d;H={x:p.x,y:p.y}}};
   for(const id of pmNodes(sel))if(N[id])cand(N[id]);for(const a of S.areas||[])if(selA.has(a.id))(areaPoly(a)||[]).forEach(cand);
-  if(!n){const ob=poObj(poCur());if(ob)return{x:ob.x,y:ob.y}}
+  if(!n){const ob=poObj(poCur());if(ob)return{x:ob.x,y:ob.y}}if(!n)xsPts().forEach(cand);
   return H||(n?{x:cx/n,y:cy/n}:null)}
 
 /* v0.10.44 (Silvio 09/12): scale, testi e punti luce sulla bolla (Misura | Sposta, ☰ Proprietà), trascinamento = sposta, 🟰 Uguali per i testi */
@@ -9308,7 +9339,7 @@ function pmKp(pre){const P=PMV;if(!P)return;P.lock=null;const D=P.De,L=Math.roun
     ok:()=>{const d=num(KP.fields[0].val),dr=dirNow();if(!dr){KP.msg='Trascina verso dove vuoi o scrivi l\'angolo';KP.act=1;renderKp();return}if(!d){KP.msg='Scrivi la distanza';KP.act=0;renderKp();return}const Dk={x:dr.x*d,y:dr.y*d};
       if(P.copy){const n=nC(),sv={d:KP.fields[0].val,n:String(n),dir:{...dr}},au=KP.auto,sk=KP.supK;kpClose();P.cpv=null;P.D={x:0,y:0};pmApply();const E=P.E,A=P.A,H0=P.H0;PMV=null;let r=null;
         if(P.O){let nid=null;for(let k=1;k<=n;k++)nid=poCopy(P.O,Dk,k);changed();if(nid!=null){TSEL.clear();poSel(P.O.k,nid);const h={x:H0.x+Dk.x*n,y:H0.y+Dk.y*n};SELTAP=h;pmStart0(h);pmKp(sv);if(KP){KP.auto=au;KP.selSig=bubSig();KP.supK=KP.selSig}}else pfabUpd();updBar();flash((n>1?n+' copie':'Copiato')+' a '+fmt(d)+' cm · OK = ancora, ✕ = basta');return}
-        for(let k=1;k<=n;k++)r=applyTf(q=>({x:q.x+Dk.x*k,y:q.y+Dk.y*k}),true,false,0,{e:E,a:A});changed();
+        for(let k=1;k<=n;k++){if(E.size||A.size)r=applyTf(q=>({x:q.x+Dk.x*k,y:q.y+Dk.y*k}),true,false,0,{e:E,a:A});if(P.XP)for(const t of['st','ar','li','tx'])if(P.XP[t].length)poCopy({k:t,items:P.XP[t]},Dk,k)}changed();
         if(r&&(r.e.size||r.a.size)){sel.clear();selA.clear();r.e.forEach(id=>sel.add(id));r.a.forEach(id=>selA.add(id));const h={x:H0.x+Dk.x*n,y:H0.y+Dk.y*n};SELTAP=h;pmStart0(h);pmKp(sv);if(KP){KP.auto=au;KP.selSig=bubSig();KP.supK=KP.selSig}}else pfabUpd();
         flash((n>1?n+' copie':'Copiato')+' a '+fmt(d)+' cm · OK = ancora, ✕ = basta');return}
       kpClose();P.D=Dk;pmApply();pmEnd();flash('Spostato di '+fmt(d)+' cm')}})}
@@ -9720,6 +9751,7 @@ bLay:{s:'livelli layer nascondi congela visibile',p:['Tocca l\'icona Livelli nel
 bFloor:{s:'piani piano terra primo interrato aggiungere',p:['Tocca il piano nella riga in basso: elenco dei piani, tocca quello dove vuoi lavorare.','Con qualcosa selezionato: ⇅ Sposta la selezione su un altro piano.','Modifica › ▤ Piani: aggiungi un piano, duplicalo scegliendo cosa copiare, cambia le altezze.']},
 xUndo:{s:'annulla indietro errore ctrl z',p:['Tocca ↶ nella riga in basso (Ctrl+Z). ↷ rifà (Ctrl+Y).']},
 zRot:{s:'gira foglio ruota ruotare vista pianta orientamento raddrizza angolo storto',p:['Nella barra di stato, prima dello zoom.','Trascina la maniglia al centro della pianta: il foglio gira con lo scatto del pulsante Angolo (90, 45, 15 gradi o Libero).','Tocca di nuovo il tasto per togliere la maniglia e lavorare con il foglio girato. Il tasto resta arancione finché il foglio è girato.','Raddrizza riporta il foglio dritto. Il disegno, le misure e la stampa non cambiano.']},
+zAdd:{s:'aggiungi selezione multipla più oggetti insieme selezionare arredi',p:['Seleziona un oggetto, poi tocca Aggiungi nella barra in basso.','Ogni tocco aggiunge un altro oggetto, anche di tipo diverso; un altro tocco sullo stesso lo toglie.','Trascina uno di quelli scelti per spostarli tutti, oppure ⌨ per scrivere distanza e angolo. Copia, Taglia ed Elimina valgono per tutti.','Tocca di nuovo Aggiungi per spegnerlo, Deseleziona per ricominciare.']},
 zPc:{s:'zoom scala schermo ingrandire',p:['Nella riga in basso: − e + ingrandiscono, il numero 1:N sceglie la scala sullo schermo, ⤢ Inquadra mostra tutto.']},
 bSet:{s:'impostazioni preferenze opzioni',p:['Tocca ⚙ in alto a destra: cursore, aggancio, righello, barra, testi e quote nuovi, scala di stampa, controsoffitti.']},
 /* ---------- Argomenti ---------- */
@@ -9736,7 +9768,7 @@ dGuida:{s:'guida linee costruzione riferimento distanza parallela spigolo',p:['A
    ❓ in alto accanto a ⚙ (anche Ctrl+K o F1): scrivi una o due parole; i comandi si prendono DA SOLI dai menu (anche quelli nuovi),
    con il percorso; ▶ Usa lo lancia, 📖 Come si usa mostra i passi (HELPG), 👉 Mostrami dove apre il menu e fa lampeggiare la voce. ===== */
 const HLPM=[['mnFile','menu','File'],['mnDis','mDis','Inserisci'],['mnQ','mQ','Annota'],['mnVis','mVis','Vista'],['mn3d','m3d','3D'],['mnCal','mCal','Calcoli'],['bSet','mSet','⚙ Impostazioni']];
-const HLPX=[['xLine','✎','Disegna','Riga in basso'],['xSel','↖','Seleziona','Riga in basso'],['xUndo','↶','Annulla e rifai','Riga in basso'],['xDel','🗑','Elimina','Riga in basso'],['xFit','⤢','Inquadra tutto','Riga in basso'],['bFz','◧','Fase','Riga di stato'],['bSnap','⊙','Aggancio','Riga di stato'],['bRul','📐','Guide colorate e punto medio','Riga di stato'],['bFull','⛶','Schermo intero','Barra in alto'],['bEx','📄','Esempio','❓ Aiuto'],['b3tour','🚶','Tour','Barra del 3D'],['b3dn','🌙','Notte e giorno','Barra del 3D'],['bSet','⚙','Impostazioni','Barra in alto'],['bLay','☰','Livelli','Riga in basso'],['bFloor','🏢','Piani','Riga in basso'],['zRot','⟳','Gira foglio','Riga di stato'],['zPc','⤢','Zoom e scala sullo schermo','Riga in basso']];
+const HLPX=[['xLine','✎','Disegna','Riga in basso'],['xSel','↖','Seleziona','Riga in basso'],['xUndo','↶','Annulla e rifai','Riga in basso'],['xDel','🗑','Elimina','Riga in basso'],['xFit','⤢','Inquadra tutto','Riga in basso'],['bFz','◧','Fase','Riga di stato'],['bSnap','⊙','Aggancio','Riga di stato'],['bRul','📐','Guide colorate e punto medio','Riga di stato'],['bFull','⛶','Schermo intero','Barra in alto'],['bEx','📄','Esempio','❓ Aiuto'],['b3tour','🚶','Tour','Barra del 3D'],['b3dn','🌙','Notte e giorno','Barra del 3D'],['bSet','⚙','Impostazioni','Barra in alto'],['bLay','☰','Livelli','Riga in basso'],['bFloor','🏢','Piani','Riga in basso'],['zAdd','＋','Aggiungi alla selezione','Riga di stato'],['zRot','⟳','Gira foglio','Riga di stato'],['zPc','⤢','Zoom e scala sullo schermo','Riga in basso']];
 const hFold=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const hTxt=el=>{const c=el.cloneNode(true);c.querySelectorAll('small,ic-g,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 const hIc=el=>{const g=el.querySelector('ic-g');return g?g.textContent.trim():''};
@@ -10975,20 +11007,20 @@ function szLineAt(sx,sy){let best=null,bd=14;if(S.szOff){SZD=99;return null}for(
 let SZD=99;
 function szLblAt(sx,sy){const b=SZLBL.find(b=>Math.hypot(b.x-sx,b.y-sy)<16);return b?b.id:null}
 
-function tapSelect0(sx,sy,touch,shift){ARHAD=selAr;selAr=null;SELTAP=toW(sx,sy);if(!shift&&!(xsOn()&&pmOnSel(sx,sy,touch)))XS=null;{const r=$('cv').getBoundingClientRect();window.__tapP={x:r.left+sx,y:r.top+sy}}if(KP&&editId)kpClose();{const zid=szLblAt(sx,sy);if(zid!=null){SZSEL=null;szOpen(zid);return}}
-  {const hadZ=SZSEL;SZSEL=null;if(!shift&&!addMode){const zl=szLineAt(sx,sy);if(zl!=null&&(SZD<6||hitEdge(sx,sy,touch)==null)){if(hadZ===zl){render();szOpen(zl);return}sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;TSEL.clear();selL=null;selAr=null;SZSEL=zl;render();updBar();return}}if(hadZ!=null)render()}{const rid=!VO&&roofLblAt(sx,sy);if(rid!=null&&rid!==false){roofEdit(rid);return}}
+function tapSelect0(sx,sy,touch,shift){ARHAD=selAr;selAr=null;SELTAP=toW(sx,sy);if(!shift&&!(xsOn()&&pmOnSel(sx,sy,touch)))XS=null;{const r=$('cv').getBoundingClientRect();window.__tapP={x:r.left+sx,y:r.top+sy}}if(KP&&editId)kpClose();if(!ADDT){const zid=szLblAt(sx,sy);if(zid!=null){SZSEL=null;szOpen(zid);return}}
+  {const hadZ=SZSEL;SZSEL=null;if(!shift&&!addMode&&!ADDT){const zl=szLineAt(sx,sy);if(zl!=null&&(SZD<6||hitEdge(sx,sy,touch)==null)){if(hadZ===zl){render();szOpen(zl);return}sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;TSEL.clear();selL=null;selAr=null;SZSEL=zl;render();updBar();return}}if(hadZ!=null)render()}{const rid=!VO&&!ADDT&&roofLblAt(sx,sy);if(rid!=null&&rid!==false){roofEdit(rid);return}}
   {const hadL=selL;selL=null;selAr=null;if(!shift&&!addMode){const lq=lightAt(sx,sy);if(lq){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;TSEL.clear();selL=lq.id;render();updBar();if(hadL===lq.id)openLight(lq.id);return}}if(hadL!=null&&P&&P.mode==='luce')closePanel(true)}
   {const hadX=selTxt;selTxt=null;if(!txtAt(sx,sy))TSEL.clear();if(!shift&&!addMode){const tq=txtAt(sx,sy);if(tq){sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;if(tq.id!==hadX&&!TSEL.has(tq.id))TSEL.clear();selTxt=tq.id;render();updBar();if(hadX===tq.id||TSEL.has(tq.id)&&hadX!=null)openTxt(tq.id);return}}if(hadX!=null&&P&&P.mode==='txt')closePanel(true)}
   {const hadD=selDim;selDim=null;if(!shift&&!addMode){const dq=dimAt(sx,sy);if(dq){const again=hadD===dq.id;sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;if(!again)DSEL.clear();selDim=dq.id;qSegSet(dq,sx,sy,again);render();updBar();if(again)openDim(dq.id);return}}if(hadD!=null&&P&&P.mode==='dim')closePanel(true)}
   {const hadR=ARHAD;ARHAD=null;if(!shift&&!addMode){const fq=hiAreaOver(toW(sx,sy))?null:arAt(toW(sx,sy));if(fq){sel.clear();selA.clear();poSel('ar',fq.id);selOp=null;selOps.clear();selCp=null;selDim=null;DSEL.clear();TSEL.clear();dirty3d=true;render();updBar();if(hadR===fq.id)openAr(fq.id);return}}if(hadR!=null&&P&&P.mode==='ar')closePanel(true)}
   selOp=null;selOps.clear();const hadSt=selSt;selSt=null;const hadCp=selCp;selCp=null;
-  if(!shift&&!addMode){const cw=(S.wa||[]).some(x=>x.type==='cp')?cpAtW(toW(sx,sy),(touch?8:5)/V.sc):null;if(cw){sel.clear();selA.clear();selCp=cw.w.id;dirty3d=true;render();updBar();openWA(cw.w.id);return}}
+  if(!shift&&!addMode&&!ADDT){const cw=(S.wa||[]).some(x=>x.type==='cp')?cpAtW(toW(sx,sy),(touch?8:5)/V.sc):null;if(cw){sel.clear();selA.clear();selCp=cw.w.id;dirty3d=true;render();updBar();openWA(cw.w.id);return}}
   if(hadCp!=null&&P&&P.mode==='wa')closePanel(true);
   shift=shift||addMode;
   const id=hitEdge(sx,sy,touch);
   if(id==null){
     {const st=stairAt(toW(sx,sy));if(st&&!shift){sel.clear();selA.clear();selSt=st.id;dirty3d=true;render();updBar();if(hadSt===st.id)openStair(st.id);return}}
-    if(!shift&&!VO&&(S.roofs||[]).length){const rid=roofLineAt(sx,sy,touch?10:6);if(rid!=null){sel.clear();selA.clear();render();updBar();roofEdit(rid);return}}
+    if(!shift&&!VO&&!ADDT&&(S.roofs||[]).length){const rid=roofLineAt(sx,sy,touch?10:6);if(rid!=null){sel.clear();selA.clear();render();updBar();roofEdit(rid);return}}
     if(!shift&&!VO){const fid=fdLineAt(sx,sy,touch?14:8);if(fid!=null){if(selA.size===1&&selA.has(fid)&&!sel.size)openArea(fid);else{sel.clear();selA=new Set([fid])}dirty3d=true;render();updBar();return}}
     /* v0.10.50: la guida si seleziona col tocco (arancione, 🗑, trascini = sposti) */
     if(!shift&&(S.guides||[]).length){const w=toW(sx,sy),tl=(touch?14:8)/V.sc;let gb=null,gd0=tl;for(const gq of annL('guides')){const d=gq.m&&Math.hypot(gq.m.x-w.x,gq.m.y-w.y)<tl*1.5?0:Math.abs((w.x-gq.a.x)*-gq.t.y+(w.y-gq.a.y)*gq.t.x);if(d<gd0){gd0=d;gb=gq}}
@@ -11048,7 +11080,7 @@ function tsCur(L){const r=L.findIndex(c=>c.k==='r'&&tsIs(c));if(r>=0)return r;re
 function tsName(c){try{switch(c.k){case'o':{const o=S.ops.find(x=>x.id===c.id),T=o&&OPT[o.ty];return T?(T.g==='porta'?'Porta':T.g==='vano'?'Vano':'Finestra'):'Apertura'}
   case'e':{const e=edgeById(c.id);return e&&e.kind==='wall'?'Muro':'Linea'}case'a':{const a=S.areas.find(x=>x.id===c.id);return a?(ATY[a.type]||'Area'):'Area'}
   case'r':return 'Locale';case'd':return 'Quota';case't':return 'Testo';case'l':return 'Punto luce';case's':return 'Scala';case'g':return 'Guida';case'cp':return 'Controparete';case'z':return 'Linea di sezione'}}catch(_){}return ''}
-function tsPick(c,sx,sy){sel.clear();selA.clear();selOp=null;selOps.clear();selSt=null;selCp=null;selDim=null;DSEL.clear();selTxt=null;TSEL.clear();selL=null;selAr=null;SZSEL=null;XS=null;CYC=null;
+function tsPick(c,sx,sy){if(addMode&&!EL){const X=selNow();if(PMV)pmEnd();if(KP)kpClose();addMode=false;try{tsPick(c,sx,sy)}finally{addMode=true}selJoin(X,selNow(),['e','a',...SKS]);selPut(X);ADDH=false;TCY=null;dirty3d=true;render();updBar();hintUpd();return}sel.clear();selA.clear();selOp=null;selOps.clear();selSt=null;selCp=null;selDim=null;DSEL.clear();selTxt=null;TSEL.clear();selL=null;selAr=null;SZSEL=null;XS=null;CYC=null;
   if(P&&P.mode!=='cal')closePanel(true);
   switch(c.k){case'o':selOp=c.id;break;case'l':selL=c.id;break;case't':selTxt=c.id;break;case'z':SZSEL=c.id;break;case'cp':selCp=c.id;break;case's':selSt=c.id;break;case'ar':selAr=c.id;break;
     case'd':{selDim=c.id;const dm=(S.dims||[]).find(x=>x.id===c.id);if(dm)qSegSet(dm,sx,sy,false);break}
@@ -11064,7 +11096,7 @@ function tsCycle(sx,sy,touch,force){if(!tsOk()||!TCY)return false;if(!force&&Mat
 function tsRecord(sx,sy,touch){TCY=null;if(!tsOk())return;const L=tapStack(sx,sy,touch);if(L.length<2)return;const i=tsCur(L);if(i<0)return;
   TCY={sx,sy,touch,i,n:L.length,nm:tsName(L[i]),c:L[i]};CYC=null;updBar();hintUpd()}
 function tsHint(){if(!TCY||!tsOk()||!tsIs(TCY.c))return null;return `${TCY.i+1} di ${TCY.n}${TCY.c.k==='a'||TCY.c.k==='r'?' · '+TCY.nm:''} · tocca ancora = ${TCY.i+1<TCY.n?'sotto':'il primo'}`}
-function tapSelect(sx,sy,touch,shift){if(P&&P.mode==='cl'&&!FO&&!EL){clTap(sx,sy,touch);return}if(!shift&&tsCycle(sx,sy,touch))return;TCY=null;tapSelect0(sx,sy,touch,shift);if(!shift)tsRecord(sx,sy,touch)}
+function tapSelect(sx,sy,touch,shift){if(P&&P.mode==='cl'&&!FO&&!EL){clTap(sx,sy,touch);return}if((addMode||shift)&&addCan()&&!EL&&!VO){ADDM=addMode;addTap(sx,sy,touch);return}if(!shift&&tsCycle(sx,sy,touch))return;TCY=null;tapSelect0(sx,sy,touch,shift);if(!shift)tsRecord(sx,sy,touch)}
 addEventListener('keydown',e=>{if(e.key!=='Tab'||KP||!TCY||!tsOk())return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;if(tsCycle(TCY.sx,TCY.sy,TCY.touch,true))e.preventDefault()});
 cv.addEventListener('pointerup',e=>endPtr(e,false));
 cv.addEventListener('pointercancel',e=>endPtr(e,true));
@@ -11181,7 +11213,7 @@ const GRIDS=[1,5,10,25,50,0];for(const id of ['bGrid','eGrid'])$(id).onclick=()=
 /* v0.10.20.1 · comandi della selezione (Impostazioni, scelta di Silvio): c = barra corta + griglia Altro (base), p = barretta vicino alla selezione, f = barra completa */
 const BARN={u:'riga unica: fissi a sinistra, selezione a destra',f:'riga con tutti i comandi'};
 const BPRIM={gSel:['bWhat','bMod2','bCpW','bWPst','bDel','bDesel'],gArea:['bAProp','bMod3','bACp','bAPst','bADel','bADesel'],gOp:['bOProp','bOFlip','bOHinge','bOCp','bOPst','bODel','bODesel']};
-const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bSwap','bTrim','bDetach','bADet','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bMvW','bSCp','bSPst','bSCut','bCpW','bACp','bOCp','bWPst','bAPst','bOPst','bOCut','bCut','bACut','bASvAr','bAAdd','bAdd']]];
+const BSHG=[['Vedi',['bSim','bZ3','bElev','bASim','bAZ3','bOSim','bOZ3']],['Misure e forma',['bSwap','bTrim','bDetach','bADet','bChain','bOHinge','bOFlip','bOSt']],['Crea e modifica',['bMkArea','bWFin','bMod3','bAMv','bOMv','bMvW','bSCp','bSPst','bSCut','bCpW','bACp','bOCp','bWPst','bAPst','bOPst','bOCut','bCut','bACut','bASvAr']]];
 for(const g in BPRIM){const G=$(g);G.classList.add('pill');G.querySelectorAll('.b.k').forEach(b=>{if(!BPRIM[g].includes(b.id)&&!b.classList.contains('more')&&!b.classList.contains('alt'))b.classList.add('sec')})}
 function barMode(){if(!last.barU32){last.barU32=1;last.bar='u';last.ui='c';last.top='mix';save()}last.bar='u';const v='u';const B=document.body;B.classList.toggle('bar-f',v==='f');B.classList.remove('bar-p','bar-m');B.classList.toggle('bar-u',true);palDock(false);return v}
 /* v0.10.28 · Silvio: comandi base fissi in basso, comandi del momento in una palette che sposti tu (non segue la selezione) */
@@ -11396,7 +11428,6 @@ $('sCmdP').onclick=e=>{e.stopPropagation();pickOpt($('sCmdP'),Object.entries(CMD
 addEventListener('resize',()=>cpApply());setTimeout(cpApply,0);
 $('bFing').onclick=e=>{e.stopPropagation();pickOpt($('bFing'),Object.entries(FINGN).map(([k,v])=>[k,'☝ Cursore '+v]),last.fing||'fix',v=>{last.fing=v;fingUpd();save();setUpd();flash('Cursore '+FINGN[last.fing])})};
 $('bWhat').onclick=()=>openWhat('edit',null);$('bSwap').onclick=swapSel;$('bChain').onclick=chainAll;$('bDel').onclick=delSel;
-$('bAdd').onclick=()=>{addMode=!addMode;updBar()};
 $('bTheme').onclick=()=>{setTheme(!dark);$('menu').classList.remove('show')};
 
 
@@ -11472,7 +11503,7 @@ $('bMkArea').onclick=makeAreaFromRoom;
 const skPUpd=()=>{try{$('bSkPT').textContent=SKPN[skMode()]}catch(e){}};skPUpd();$('bSkP').onclick=e=>{e.stopPropagation();pickOpt($('bSkP'),[['semp','Semplici · colore e righe dei pezzi (veloce)'],['real','Reali · venature e tonalità'],['off','Spente · solo il colore dell\'area']],skMode(),v=>{last.skP=v;save();skPUpd();render();if(EL)renderElev()})};
 $('bAProp').onclick=()=>{const id=[...selA][0];if(id!=null)openArea(id)};
 $('bADel').onclick=delAreas;
-$('bAAdd').onclick=()=>{addMode=!addMode;updBar()};
+$('zAdd').onclick=()=>{if(!addCan()){flash('Aggiungi vale quando selezioni: finisci prima il comando');return}addMode=!addMode;ADDH=false;updBar();hintUpd()};
 $('bSProp').onclick=()=>openStair(selSt);
 $('bSDel').onclick=()=>delStair();$('bSDesel').onclick=()=>{if(P&&P.mode==='stair')closePanel(true);selSt=null;dirty3d=true;render();updBar()};
 $('bADesel').onclick=()=>{if(P&&P.mode==='area')closePanel(true);selA.clear();addMode=false;dirty3d=true;render();updBar()};
@@ -11771,7 +11802,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.25',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.26',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}

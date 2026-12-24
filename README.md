@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.26**: Aggiungi, nella barra in basso. Acceso, ogni tocco aggiunge un oggetto alla selezione, di qualunque tipo, o lo toglie se c'è già. Vale in pianta, sulla parete e nel Foglio ortogonale.
 - **v1.25**: Proprietà e tastierino in una finestra sola, in basso. Si scrive direttamente nella casella del pannello, i tasti dei numeri restano sempre nello stesso posto e i pannelli lunghi scorrono sopra.
 - **v1.24**: Gira foglio, nella barra di stato vicino allo zoom. Una maniglia al centro della pianta gira la vista con lo scatto del pulsante Angolo, Raddrizza la riporta dritta. Il disegno, le misure e la stampa non cambiano.
 - **v1.23.1**: nella barra degli strumenti Deseleziona, Copia, Incolla e Altro hanno un posto fisso; nelle Proprietà in basso sempre Annulla e Conferma, Elimina nell'ultima riga. Un arredo del Foglio salvato di nuovo si aggiorna subito anche nel 3D del progetto.
