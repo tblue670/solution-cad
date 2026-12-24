@@ -753,7 +753,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.26</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.27</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1595,7 +1595,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
       const Lc=Math.hypot(C.D.x,C.D.y),e1=toS(PMV.H0.x+C.D.x*C.n,PMV.H0.y+C.D.y*C.n);0}
     if(false){const dl=pmDirList(PMV),dk=PMV.dir;for(const it of dl){const on=dk&&Math.abs(dk.x-it.d.x)<1e-6&&Math.abs(dk.y-it.d.y)<1e-6;const w={x:it.w.x+(PMV.cpv?0:PMV.De.x),y:it.w.y+(PMV.cpv?0:PMV.De.y)};dcAdd(w,it.d,it.o*V.sc+30,on,it)}DIRC.cb=h=>{if(KP&&KP.pmDir)KP.pmDir(h.data)}}
     if(PMV.lock){g.save();g.strokeStyle='rgba(15,157,88,.45)';g.setLineDash([3,4]);g.lineWidth=1.2;g.beginPath();g.arc(H0s.x,H0s.y,PMV.lock*V.sc,0,7);g.stroke();g.restore()}
-    const L=Math.hypot(PMV.De.x,PMV.De.y);if(PMV.lock){const an=((Math.round(-Math.atan2(PMV.De.y,PMV.De.x)*180/Math.PI)%360)+360)%360,lx=Math.max(90,Math.min(innerWidth-90,H.x));label(lx,H.y+34,(PMV.copy?'⧉ copia · ':'')+'🔒 '+fmt(PMV.lock)+' cm · '+an+'°','#0f9d58')}}
+    const L=Math.hypot(PMV.De.x,PMV.De.y);if(PMV.lock){const an=((Math.round(-Math.atan2(PMV.De.y,PMV.De.x)*180/Math.PI)%360)+360)%360,lx=Math.max(90,Math.min(innerWidth-90,H.x));label(lx,H.y+34,(PMV.copy?'⧉ copia · ':'')+fmt(PMV.lock)+' cm · '+an+'°','#0f9d58')}}
   setTimeout(()=>{if(!RFD++)RFC={};try{pfabUpd()}finally{if(!--RFD)RFC=null}},0);
   // linea elastica
   if(tool==='line'&&draw&&draw.cur&&cursor&&N[draw.cur]&&!(KP&&KP.mode==='draw'&&kpPreviewSeg())){
@@ -1944,7 +1944,7 @@ function renderKp(){
   el.classList.remove('min');
   const tb=KP.tab?kpTabOk():null;
   let h=`<div class="hd" id="kpHd"><span class="grip" title="Trascina per spostare la bolla">⠿⠿</span>${tb?`<span class="kpTi">${KP.tab==='s'?(kpCpOn()?'Copia':'Sposta'):'Misure'}</span>${KP.mode==='edit'&&KP.tab==='m'?`<button class="x ${last.lenFree?'on':''}" id="kpLf" title="Stacca: gli altri muri attaccati restano fermi">⛓</button>`:''}<button class="x" id="kpPr" title="Proprietà: tipo, spessore, materiale">☰</button>`:`<span>${KP.title==='Sposta'&&kpCpOn()?'Copia':KP.title}</span>`}<button class="x" id="kpMin" title="Riduci la bolla">▾</button><button class="x" id="kpX" title="Chiudi">✕</button></div><div class="flds ${KP.fcls||''}">`;
-  KP.fields.map((f,i)=>[f,i]).sort((p,q)=>(p[0].o==null?p[1]:p[0].o)-(q[0].o==null?q[1]:q[0].o)).forEach(([f,i])=>{h+=`<button class="fld ${i===KP.act?'on':''}${kpOff(f)?' off':''}${f.d?' s':''}" data-f="${i}" ${f.k?`data-k="${f.k}"`:''}><small>${f.label}</small><b>${f.val||(f.mx?'—':'&nbsp;')}</b></button>`});
+  KP.fields.map((f,i)=>[f,i]).sort((p,q)=>(p[0].o==null?p[1]:p[0].o)-(q[0].o==null?q[1]:q[0].o)).forEach(([f,i])=>{if(f.hid)return;h+=`<button class="fld ${i===KP.act?'on':''}${kpOff(f)?' off':''}${f.d?' s':''}" data-f="${i}" ${f.k?`data-k="${f.k}"`:''}><small>${f.label}</small><b>${f.val||(f.mx?'—':'&nbsp;')}</b></button>`});
   h+=`</div><div class="ext">${KP.extra?KP.extra():''}${KP.msg?`<div class="msg2">${KP.msg}</div>`:''}</div><div class="keys">`;
   for(const k of ['7','8','9','⌫','4','5','6','C','1','2','3','±','0',',','OK'])h+=`<button class="b ${k==='OK'?'ok':''}" data-key="${k}">${k==='OK'?(KP.okLabel||'OK'):k}</button>`;
   h+='</div>';el.innerHTML=h;
@@ -3313,7 +3313,7 @@ const CMDL=[
   {g:'Trasforma',k:'specchia',ic:'⇋',n:'Specchia',d:'rispetto a una linea'},
   {g:'Trasforma',k:'scala',ic:'⤡',n:'Scala',d:'ingrandisci o riduci'},
   {g:'Trasforma',k:'serie',ic:'▦',n:'Serie',d:'copie in righe e colonne',hid:1},
-  {g:'Linee e muri',k:'offset',ic:'⫽',n:'Parallela',d:'copia a distanza (offset)'},
+  {g:'Linee e muri',k:'offset',ic:'⫽',n:'Parallela',d:'copia a distanza di qualunque oggetto (offset)'},
   {g:'Linee e muri',k:'taglia',ic:'✂',n:'Rifila',d:'toglie il pezzo fino agli incroci'},
   {g:'Linee e muri',k:'estendi',ic:'↦',n:'Estendi',d:'fino alla linea più vicina'},
   {g:'Linee e muri',k:'chiudi',ic:'🧲',n:'Chiudi muri',d:'segna gli estremi aperti e li chiude'},
@@ -3341,19 +3341,18 @@ function openMM(anchor){const m=$('mmenu');
   m.style.left=Math.max(6,Math.min(innerWidth-m.offsetWidth-6,r.left))+'px';m.style.top=(r.top>innerHeight/2?Math.max(58,r.top-mh-6):r.bottom+6)+'px';
   m.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{m.classList.remove('show');startCmd(b.dataset.cmd)});
 }
-/* v1.6 Sposta / Copia: aprono il tastierino dello spostamento sulla selezione (stesso meccanismo del trascinamento) */
+/* Sposta apre il tastierino dello spostamento sulla selezione; Copia (v1.27) memorizza e basta, poi Incolla. Copie a distanza: tastierino, ⧉ */
 function kpCpOn(){return !!((typeof PMV!=='undefined'&&PMV&&PMV.copy)||(KP&&KP.cp)||(typeof EMV!=='undefined'&&EMV&&EMV.copy))}
 function mvHas(){return !!(sel.size||selA.size||(typeof selOp!=='undefined'&&selOp!=null)||(typeof selDim!=='undefined'&&selDim!=null)||poCur()||(EL&&typeof bubKey==='function'&&bubKey()))}
 function mvCmd(cp){if(cp&&!EL&&(!mvHas()||selDim!=null)&&clipCopy())return;if(!mvHas()){flash(cp?'Seleziona prima cosa copiare':'Seleziona prima cosa spostare');return}
-  if(cp)clipCopy(1);
+  if(cp){if(clipCopy(1)){BUB.want=null;if(KP)kpClose();updBar();render();if(EL)renderElev();flash('Copiato: Incolla lo mette dove tocchi')}else flash('Questo oggetto non si copia');return}
   if(typeof P!=='undefined'&&P)closePanel(true);
   if(KP&&!(KP.tab==='s'||KP.title==='Sposta'||(typeof PMV!=='undefined'&&PMV))){BUB.want=null;kpClose()}
   if(!KP)pillTap('k');
   if(KP&&KP.tab&&KP.tab!=='s')kpGoTab('s');
   if(!KP){flash('Questo oggetto si sposta trascinandolo');return}
   const cb=document.querySelector('#kpCopy,#kpOCp');
-  if(cp&&!kpCpOn()){if(cb)cb.click();else flash('Questo oggetto non si copia da qui')}
-  else if(!cp&&kpCpOn()&&cb)cb.click();
+  if(kpCpOn()&&cb)cb.click();
   try{sbFxUpd()}catch(e){}}
 const NEEDSEL=['sposta','copia','ruota','specchia','scala','serie'];
 function startCmd(k){
@@ -3372,7 +3371,7 @@ function startCmd(k){
   if(k==='elimina'&&!sel.size&&!selA.size&&(selL!=null||selSt!=null)){if(PMV)pmEnd();if(selSt!=null){if(KP)kpClose();delStair();flash('Scala eliminata');updBar();return}const id=selL;if(P&&P.mode==='luce'){P=null;$('panel').style.display='none'}if(KP)kpClose();pushUndo();S.lights=(S.lights||[]).filter(x=>x.id!==id);selL=null;selAr=null;dirty3d=true;changed();updBar();flash('Punto luce eliminato');return}
   if(k==='offset'&&EL){elOffStart();return}
   if(k==='divarea'&&EL){elDivStart();return} /* v0.10.9.14 (Silvio): ogni comando vale anche nel prospetto */
-  if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();$('menu').classList.remove('show');
+  const OFS=k==='offset'&&!EL&&!CMD?offSel():null;if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();$('menu').classList.remove('show');
   if(k==='tutto'){sel=new Set(S.edges.filter(e=>lyE('e',e)).map(e=>e.id));selA=new Set((S.areas||[]).filter(a=>lyE('a',a)).map(a=>a.id));tool='sel';dirty3d=true;render();updBar();return}
   if(k==='elimina'){if(sel.size)delSel();if(selA.size)delAreas();return}
   if(k==='ricmuri'){rwStart();return}
@@ -3387,6 +3386,7 @@ function startCmd(k){
   if(NEEDSEL.includes(k))CMD.step=(sel.size||selA.size)?firstStep(k):'sel';
   else CMD.step={chiudi:'gap',offset:'pickE',taglia:'pickE',estendi:'pickE',angolo:'pickE1',smusso:'vals',spezza:'pickP',dividi:'pickE',unisci:'pickE',stacca:'pickE',divarea:'pickA',paral:'pickE',collega:'pickE'}[k];
   if(k==='specchia')CMD.keep=true;
+  if(k==='offset'&&OFS){if(OFS.T){showCbox();offPick(CMD,OFS.T);updBar();return}if(OFS.eid!=null){showCbox();CMD.eid=OFS.eid;CMD.step='side'}}
   if(k==='scala'&&CMD.step!=='sel')CMD.step='base';
   showCbox();if(CMD.step==='vals')askVals();
   render();updBar();
@@ -3399,6 +3399,7 @@ function cmdText(){const c=CMD;if(c.k==='guida')return gText(c);if(c.k==='quota'
   if(c.k==='smusso'&&c.step==='pickE1')t='Tocca lo spigolo di un\'area, oppure la prima linea dal lato da tenere';
   if(c.k==='incolla')t=c.step==='paste'?viewMode==='3d'&&!FO?'Tocca dove incollare':'Tocca dove incollare: il punto verde va lì':c.clip&&CLIP&&CLIP.wa.length?'Tocca il muro dal lato dove incollare: l\'altezza da terra resta uguale':'Tocca il muro dove incollare: va dove tocchi';
   if(c.k==='estendi')t='Tocca una linea vicino all\'estremo da allungare';
+  if(c.k==='offset'){if(c.step==='pickE')t='Tocca un oggetto, una linea o un muro';if(c.step==='akp')t='Scrivi la distanza e tocca il verso'}
   if(c.k==='chiudi'){const n=gapList().length;t=n?`${n} ${n===1?'estremo aperto':'estremi aperti'}: tocca un pallino rosso per chiuderlo, oppure «Chiudi tutti»`:'Nessun estremo aperto vicino a un altro muro (entro '+GAPD+' cm)'}
   if(c.k==='unisci')t='Tocca un tratto: si unisce ai tratti allineati collegati';
   if(c.k==='stacca')t='Tocca il muro, la linea o la falda da staccare';
@@ -3717,7 +3718,7 @@ function clipOps(L){if(!L.length)return null;const o=L[0],G=opGeom(o);if(!G)retu
 function clipInsert(D){const C=cbPl(),NX=cbCx(),sp=C.cx.k===NX.k,df=C.cx.v!==NX.v&&/[FSW]/.test(C.cx.v+NX.v),Z=C.ar.filter(x=>x.a.type==='sol'&&!isHole(x.a)).map(x=>+x.a.z||0),dz=df&&Z.length?(FO?foDep(FO.act)[0]:0)-Math.min(...Z):0,fgm={},mv=q=>({...q,x:r1(q.x+D.x),y:r1(q.y+D.y)}),nm=new Map(),em=new Map(),wm=new Map(),om=new Map(),am=new Map(),sm=sp&&C.fl===S.flCur;pushUndo();
   for(const k of['wa','ops','dims','txts','guides','areas','furn','stairs','lights'])S[k]=S[k]||[];const nid=(c,L)=>{S[c]=Math.max(S[c]||1,...L.map(o=>o.id+1));return S[c]++};
   for(const n of C.n){const q=mv(n);nm.set(n.id,addNode(q.x,q.y))}
-  for(const e of C.e){const n={...cbC(e),id:S.eid++,a:nm.get(e.a),b:nm.get(e.b)};cbLy(C,n);if(n.fg!=null&&!sp){if(fgm[n.fg]==null&&C.fg&&C.fg[n.fg]){if(!S.figs)S.figs={};S.fid=S.fid||1;S.figs[S.fid]=cbC(C.fg[n.fg]);fgm[n.fg]=S.fid++}if(fgm[n.fg]!=null)n.fg=fgm[n.fg];else delete n.fg}S.edges.push(n);em.set(e.id,n.id)}
+  for(const e of C.e){const n={...cbC(e),id:S.eid++,a:nm.get(e.a),b:nm.get(e.b)};cbLy(C,n);if(n.fg!=null){if(fgm[n.fg]==null&&C.fg&&C.fg[n.fg]){if(!S.figs)S.figs={};S.fid=S.fid||1;S.figs[S.fid]=cbC(C.fg[n.fg]);fgm[n.fg]=S.fid++}if(fgm[n.fg]!=null)n.fg=fgm[n.fg];else delete n.fg}S.edges.push(n);em.set(e.id,n.id)}
   if(C.lb){const t=FO?foT():S;t.foLib=Object.assign(t.foLib||{},cbC(C.lb));Object.assign(SCLIB,cbC(C.lb))}
   for(const w of C.wa){const n=cbC(w);n.id=nid('wid',S.wa);n.eid=em.get(w.eid);n.k=null;n.wx=null;cbLy(C,n);S.wa.push(n);wm.set(w.id,n.id)}
   for(const o of C.op){const n={...cbC(o),id:nid('oid',S.ops),eid:em.get(o.eid),x:null};cbLy(C,n);S.ops.push(n);om.set(o.id,n.id)}
@@ -3814,7 +3815,7 @@ function cmdPoint(cur,a){
     case 'pickP':{const id=hitEdge(...Object.values(toS(cur.x,cur.y)),a.touch);if(id==null){flash('Tocca sopra una linea');return}
       const e=edgeById(id),N=NM(),pr=proj(cur.x,cur.y,N[e.a],N[e.b]);if(pr.t<=0.01||pr.t>=0.99){flash('Troppo vicino all\'estremo');return}
       pushUndo();addMark(pr.x,pr.y,'⫶','#0f9d58');splitEdge(e,r1(pr.x),r1(pr.y));c.copies++;changed();break}
-    case 'akp':case 'pickE':case 'pickE1':case 'pickE2':{if(c.k==='incolla'&&c.clip){clipPick(a.sx,a.sy,a.touch);if(CMD&&a.touch){cursor=null;render()}return}if(c.k==='stacca'&&fdHas()){let f=fdLineAt(a.sx,a.sy,a.touch?12:8);if(f==null&&hitEdge(a.sx,a.sy,a.touch)==null){const wt=toW(a.sx,a.sy),h=(S.areas||[]).filter(x=>x.type==='fal'&&lyE('a',x)&&pip(wt.x,wt.y,x.pts)).pop();if(h)f=h.id}const x=f!=null&&fdBy(f);if(x&&x.type==='fal'){if(fdSep([x])){c.copies++;const m=x.pts.reduce((o,p)=>({x:o.x+p.x/x.pts.length,y:o.y+p.y/x.pts.length}),{x:0,y:0});addMark(m.x,m.y,'⛓','#0f9d58')}render();break}}if(c.k==='smusso'&&c.step!=='pickE2'){const hA=smAreaHit(toW(a.sx,a.sy),(a.touch?26:14)/V.sc);if(hA){pushUndo();const r=smArea(hA.a,hA.i);if(r===true){c.copies++;dirty3d=true;changed()}else{undo.pop();flash(r)}break}}let id=hitEdge(a.sx,a.sy,a.touch);if(id==null&&c.k==='offset'){const wt=toW(a.sx,a.sy),L=offAreasIn(wt);if(L.length){let k=0;if(c.step==='akp'&&c.aw&&Math.hypot(c.aw.x-a.sx,c.aw.y-a.sy)<(a.touch?24:10)){const j=L.findIndex(x=>x.id===c.aid);k=j>=0?(j+1)%L.length:0}c.aid=L[k].id;c.ai=null;c.eid=null;c.aw={x:a.sx,y:a.sy};c.step='akp';showCbox();render();askVals();return}const h=offAreaHit(toW(a.sx,a.sy),(a.touch?22:12)/V.sc);if(h){c.aid=h.a.id;c.ai=h.i;c.eid=null;c.step='side';break}}if(id==null){flash(c.k==='offset'?'Tocca una linea, un muro o il lato di un\'area':'Tocca sopra una linea o un muro');return}
+    case 'akp':case 'pickE':case 'pickE1':case 'pickE2':{if(c.k==='incolla'&&c.clip){clipPick(a.sx,a.sy,a.touch);if(CMD&&a.touch){cursor=null;render()}return}if(c.k==='stacca'&&fdHas()){let f=fdLineAt(a.sx,a.sy,a.touch?12:8);if(f==null&&hitEdge(a.sx,a.sy,a.touch)==null){const wt=toW(a.sx,a.sy),h=(S.areas||[]).filter(x=>x.type==='fal'&&lyE('a',x)&&pip(wt.x,wt.y,x.pts)).pop();if(h)f=h.id}const x=f!=null&&fdBy(f);if(x&&x.type==='fal'){if(fdSep([x])){c.copies++;const m=x.pts.reduce((o,p)=>({x:o.x+p.x/x.pts.length,y:o.y+p.y/x.pts.length}),{x:0,y:0});addMark(m.x,m.y,'⛓','#0f9d58')}render();break}}if(c.k==='smusso'&&c.step!=='pickE2'){const hA=smAreaHit(toW(a.sx,a.sy),(a.touch?26:14)/V.sc);if(hA){pushUndo();const r=smArea(hA.a,hA.i);if(r===true){c.copies++;dirty3d=true;changed()}else{undo.pop();flash(r)}break}}let id=hitEdge(a.sx,a.sy,a.touch);if(c.k==='offset'){if(c.step==='akp'){cursor=null;if(a.vs)return;const L=offAt(a.sx,a.sy,a.touch,1),j=L.findIndex(x=>offSame(x,c.T));if(c.aw&&Math.hypot(c.aw.x-a.sx,c.aw.y-a.sy)<(a.touch?24:10)){if(L.length>1)offPick(c,L[(j+1)%L.length],a.sx,a.sy);return}if(c.od&&j<0){if(L.length)offPick(c,L[0],a.sx,a.sy);return}c.aw={x:a.sx,y:a.sy};offTap(c,a.sx,a.sy);render();return}const L=offAt(a.sx,a.sy,a.touch);if(L.length){offPick(c,L[0],a.sx,a.sy);return}}if(id==null&&c.k==='offset'){const h=offAreaHit(toW(a.sx,a.sy),(a.touch?22:12)/V.sc);if(h){c.aid=h.a.id;c.ai=h.i;c.eid=null;c.step='side';break}}if(id==null){flash(c.k==='offset'?'Tocca un oggetto, una linea o un muro':'Tocca sopra una linea o un muro');return}
       const wf=toW(a.sx,a.sy);
       if(c.k==='incolla'){const m=opPaste(c,id,wf);if(!m)return;c.copies=1;CMD=null;cursor=null;$('cbox').style.display='none';selOp=m[0];selOps.clear();if(m.length>1)m.forEach(x=>selOps.add(x));dirty3d=true;changed();updBar();render();flash('Incollata');return}
       if(c.k==='taglia'){pushUndo();if(trimEdge(id,wf)){c.copies++;changed()}else{undo.pop();flash('Nessun incrocio: niente da rifilare')}break}
@@ -3909,6 +3910,8 @@ function circH(C){let mx=0,my=0;for(const q of C.P){mx+=q.x;my+=q.y}mx=mx/C.P.le
   C.u={x:ux,y:uy};const of=hOff(2*C.O.r*V.sc,2*C.O.r*V.sc);C.hx=ux*of;C.hy=uy*of;C.H={x:C.O.x+ux*(C.O.r+of/V.sc),y:C.O.y+uy*(C.O.r+of/V.sc)};return C}
 function figScaleSel(r){const F=figOfSel();if(!F||!(r>0))return;const k=r/F.O.r;for(const n of F.ns){n.x=r1(F.O.x+(n.x-F.O.x)*k);n.y=r1(F.O.y+(n.y-F.O.y)*k)}}
 /* tastierino dei comandi */
+/* Dentro e Fuori: uno acceso, oppure nessuno = di fianco. In grigio per gli oggetti senza contorno */
+const offOD=(od,ct)=>`<div class="seg">${[['in','Dentro'],['out','Fuori']].map(([v,t])=>`<button class="b ${ct&&od===v?'on':''}" data-od="${v}" ${ct?'':'disabled style="opacity:.38"'}>${t}</button>`).join('')}</div>${ct&&od?'':'<div class="hint" style="font-size:12px">Copia di fianco: tocca il verso</div>'}`;
 function askVals(){
   const c=CMD;if(!c)return;let cfg=null;
   if(c.k==='sposta'||c.k==='copia')cfg={title:c.n+' · spostamento',okLabel:'Applica',fields:[{label:'Distanza cm',val:''},{label:'Angolo ° ('+[0,90,180,270].map(d=>d+' '+vAr(d)).join(' · ')+')',val:'0'}],
@@ -3920,11 +3923,12 @@ function askVals(){
   else if(c.k==='serie')cfg={title:'Serie',okLabel:'Crea',fields:[{label:'Colonne',val:'3'},{label:'Righe',val:'1'},{label:'Passo X cm',val:'100'},{label:'Passo Y cm',val:'100'}],ok:()=>{const nc=Math.round(num(KP.fields[0].val)),nr=Math.round(num(KP.fields[1].val)),dx=num(KP.fields[2].val)||0,dy=num(KP.fields[3].val)||0;
     if(!(nc>=1&&nr>=1)||nc*nr<2||nc*nr>400){KP.msg='Da 2 a 400 elementi';renderKp();return}pushUndo();const src={e:new Set(sel),a:new Set(selA)};
     for(let i=0;i<nc;i++)for(let j=0;j<nr;j++){if(!i&&!j)continue;applyTf(p=>({x:p.x+i*dx,y:p.y+j*dy}),true,false,0,src)}kpClose();changed();endCmd(true)}};
-  else if(c.k==='offset'&&c.step==='akp'){const a=(S.areas||[]).find(x=>x.id===c.aid),OD=[['in','Dentro'],['out','Fuori']];cfg={title:'Parallela · '+(a?aName(a):'area'),okLabel:'OK',fields:[{label:'Distanza cm',val:fmt(lastOff||10)}],
-    extra:()=>`<div class="seg">${OD.map(([v,t])=>`<button class="b ${(last.offDir||'in')===v?'on':''}" data-od="${v}">${t}</button>`).join('')}</div>`,
-    bind:el2=>el2.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{last.offDir=b.dataset.od;save();renderKp();render()}),
-    ok:()=>{const d=num(KP.fields[0].val),a2=(S.areas||[]).find(x=>x.id===c.aid);if(!(d>0)){KP.msg='Scrivi la distanza';renderKp();return}if(!a2){kpClose();return}const ins=(last.offDir||'in')==='in',O=offAreaO(a2,d,ins);if(!O){KP.msg='Distanza troppo grande per questa forma';renderKp();return}
-      lastOff=d;kpClose();pushUndo();offAreaNew(a2,O);c.copies++;c.lastCp=null;c.aid=null;c.step='pickE';changed();flash((ins?'Ristretta':'Allargata')+' di '+fmt(d)+' cm');showCbox();render()}}}
+  else if(c.k==='offset'&&c.step==='akp'){const ct=offCt(c.T);cfg={title:'Parallela · '+offNm(c.T),okLabel:'OK',fields:[{label:c.od&&ct?'Distanza cm':'Spazio libero cm',val:fmt(lastOff||10)}],
+    extra:()=>offOD(c.od,ct),bind:el2=>el2.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{if(!ct)return;c.od=c.od===b.dataset.od?null:b.dataset.od;KP.msg='';KP.fields[0].label=c.od?'Distanza cm':'Spazio libero cm';renderKp();render()}),
+    ok:()=>{const d=num(KP.fields[0].val),od=ct?c.od:null,T=c.T,no=m=>{KP.msg=m;renderKp()};if(!(od?d>0:d>=0)){no('Scrivi la distanza');return}
+      if(od){if(!offCont(T,d,od==='in')){no('Distanza troppo grande per questa forma');return}kpClose();pushUndo();if(T.k==='a'){const a=S.areas.find(x=>x.id===T.id);offAreaNew(a,offAreaO(a,d,od==='in'))}else offFigNew(T,d,od==='in');changed()}
+      else{if(T.k==='op'){const r=offOp(T,c.sd,d);if(r.err){no(r.err);return}}kpClose();const e=offSide(c,d);if(e){flash(e);return}changed()}
+      lastOff=d;c.copies++;c.lastCp=null;c.T=null;c.aw=null;c.step='pickE';dirty3d=true;flash(od?(od==='in'?'Ristretta':'Allargata')+' di '+fmt(d)+' cm':'Copia di fianco a '+fmt(d)+' cm');showCbox();updBar();render()}}}
   else if(c.k==='offset'){const cor=c.step!=='side'&&c.lastCp;cfg={title:cor?'Parallela · distanza della copia appena messa':'Parallela · distanza',okLabel:'OK',fields:[{label:'Spazio libero cm',val:fmt(lastOff)}],ok:()=>{const d=num(KP.fields[0].val);if(!(d>=0)){KP.msg='Distanza non valida';renderKp();return}lastOff=d;kpClose();
     if(cor){const L=c.lastCp,e0=c.eid;S=JSON.parse(L.snap);sel.clear();selA.clear();c.fixD=d;if(L.aid!=null){const a0=c.aid,i0=c.ai;c.aid=L.aid;c.ai=L.ai;offAreaPlace(c,L.w);c.aid=a0;c.ai=i0}else{c.eid=L.eid;offPlace(c,L.w);c.eid=e0}c.fixD=null;changed()}else c.fixD=d;showCbox();render()}}}
   else if(c.k==='smusso')cfg=smCfg(()=>{c.step='pickE1';showCbox()});
@@ -4075,20 +4079,53 @@ function offAreasIn(w){const RM=rooms(),o=[];for(const a of S.areas||[]){if(!lyV
 function offAreaO(a,d,ins){let P;try{P=areaPoly(a)}catch(_){P=a.pts}if(!P||P.length<3||!(d>0))return null;const A0=Math.abs(shoe(P));
   for(const sg of[1,-1]){const O=offPolyA(P,sg*d);if(O&&(Math.abs(shoe(O))<A0)===ins)return O}return null}
 function offAreaNew(a,O){const na=JSON.parse(JSON.stringify(a));na.id=S.aid++;na.pts=O.map(q=>({x:r1(q.x),y:r1(q.y)}));for(const k of['link','fx','hx','hs','hk','so','nm','_room','mw'])delete na[k];S.areas.push(na);selA=new Set([na.id]);sel.clear();dirty3d=true;return na}
-function offAkpDraw(c){const a=(S.areas||[]).find(x=>x.id===c.aid);if(!a)return;let P;try{P=areaPoly(a)}catch(_){P=a.pts}const path=Q=>{g.beginPath();Q.forEach((q,k)=>{const p=toS(q.x,q.y);k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});g.closePath()};
-  g.save();g.setLineDash([]);g.strokeStyle='#e8590c';g.lineWidth=4;path(P);g.stroke();
-  const d=KP&&KP.fields&&KP.fields[0]?num(KP.fields[0].val):lastOff,O=d>0?offAreaO(a,d,(last.offDir||'in')==='in'):null;
-  if(O){g.strokeStyle='#0f9d58';g.lineWidth=2;g.setLineDash([7,5]);g.fillStyle='rgba(15,157,88,.08)';path(O);g.fill();g.stroke()}g.restore()}
+/* v1.27 (Silvio): Parallela di qualunque oggetto. Dentro o Fuori = contorno più piccolo o più grande; spenti = copia uguale di fianco, dal lato toccato, con lo spazio libero scritto.
+   T = {k:'a'|'f'|'ar'|'st'|'op'|'li',id,ids} ('f' = figura chiusa di linee o muri) */
+function offLoops(){const N=NM(),G=new Map(),o=[];for(const e of S.edges){if(!lyV('e',e))continue;const k=e.fg||0;if(!G.has(k))G.set(k,new Set());G.get(k).add(e.id)}
+  for(const I of G.values())for(const C of comps(I))if(C.closed){const W=walk(C,null);if(!W.complete)continue;const P=W.nodes.map(i=>N[i]).filter(Boolean);if(P.length>2)o.push({k:'f',ids:new Set(C.edges.map(e=>e.id)),id:Math.min(...C.edges.map(e=>e.id)),P,A:Math.abs(shoe(P)),th:C.edges[0].kind==='wall'?+C.edges[0].th||0:0})}return o}
+const offLp=T=>offLoops().find(x=>x.id===T.id),offX=T=>({e:T.k==='f'?T.ids:new Set(),a:new Set(T.k==='a'?[T.id]:[]),...Object.fromEntries(SKS.map(k=>[k,new Set(k===T.k?[T.id]:[])]))}),offCt=T=>T.k==='a'||T.k==='f',offSame=(p,q)=>p&&q&&p.k===q.k&&p.id===q.id;
+function offNm(T){const f=L=>(S[L]||[]).find(x=>x.id===T.id);return T.k==='a'?aName(f('areas')||{id:T.id}):T.k==='f'?'figura':T.k==='ar'?arNm(f('furn')):T.k==='st'?'scala':T.k==='li'?'punto luce':(o=>o?opNm(o):'porta')(f('ops'))}
+/* cosa c'è sotto il dito, dal più piccolo */
+function offAt(sx,sy,touch,all){const w=toW(sx,sy),L=[];const o=opAt(w,4/V.sc);if(o!=null)L.push({k:'op',id:o});for(const l of S.lights||[]){if(!lyE('f',l))continue;const p=toS(l.x,l.y);if(Math.hypot(sx-p.x,sy-p.y)<16)L.push({k:'li',id:l.id})}
+  if(L.length&&!all)return L;const id=hitEdge(sx,sy,touch),e=id!=null&&edgeById(id),N=NM(),on=e&&(e.kind==='wall'&&geom()[id]?pip(w.x,w.y,geom()[id]):proj(w.x,w.y,N[e.a],N[e.b]).d*V.sc<8);if(on&&!all)return L;
+  const F=arAt(w),st=stairAt(w);if(F)L.push({k:'ar',id:F.id});if(st)L.push({k:'st',id:st.id});if(id!=null&&!L.length&&!all)return L;
+  const RM=rooms(),A=offAreasIn(w).map(a=>({k:'a',id:a.id,A:Math.abs(shoe(areaPoly(a,RM)||a.pts))}));return L.concat(A.concat(offLoops().filter(x=>pip(w.x,w.y,x.P))).sort((x,y)=>x.A-y.A))}
+/* oggetto già scelto prima di aprire il comando */
+function offSel(){const X=selNow(),n=selCnt(X);if(!n)return null;if(X.e.size===n){if(n===1)return{eid:[...X.e][0]};const l=offLoops().find(x=>x.ids.size===n&&[...x.ids].every(i=>X.e.has(i)));return l?{T:l}:null}
+  if(n>1)return null;for(const[k,s2]of[['a','a'],['ar','ar'],['st','st'],['op','op'],['li','li']])if(X[s2].size)return{T:{k,id:[...X[s2]][0]}};return null}
+function offBox(T){const q=vsPts(offX(T));return vsBox(q.P,q.a)}
+function offD(T,k,d){const B=offBox(T);if(!B||!(d>=0))return null;const n=vsDir(B,k||0),l=(k%2?B.v1-B.v0:B.u1-B.u0)+d;return{x:n.x*l,y:n.y*l}}
+function offTap(c,sx,sy){const B=offBox(c.T);if(B)c.sd=vsSide(B,toW(sx,sy),c.T.k==='op')}
+function offPick(c,T,sx,sy){c.T=T;c.eid=null;c.aid=null;c.aw=sx==null?null:{x:sx,y:sy};c.sd=0;if(sx!=null)offTap(c,sx,sy);c.step='akp';showCbox();render();askVals()}
+/* contorno: area o figura */
+function offCont(T,d,ins){if(T.k==='a'){const a=(S.areas||[]).find(x=>x.id===T.id);return a?offAreaO(a,d,ins):null}const l=offLp(T);if(!l||!(d>0))return null;const t=d+l.th;for(const g1 of[1,-1]){const O=offPolyA(l.P,g1*t);if(O&&(Math.abs(shoe(O))<l.A)===ins)return O}return null}
+/* una figura copiata è una figura a sé */
+function offFg(ids){const m={};for(const e of S.edges)if(ids.has(e.id)&&e.fg&&S.figs&&S.figs[e.fg]){if(!m[e.fg]){S.fid=S.fid||1;S.figs[S.fid]=cbC(S.figs[e.fg]);m[e.fg]=S.fid++}e.fg=m[e.fg]}}
+function offFigNew(T,d,ins){const l=offLp(T),N=NM(),e=edgeById(l.id),A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,m={x:(A.x+B.x)/2,y:(A.y+B.y)/2},n={x:-(B.y-A.y)/L*.1,y:(B.x-A.x)/L*.1},g1=pip(m.x+n.x,m.y+n.y,l.P)===ins?1:-1;offsetEdge(l.id,d+l.th,{x:m.x+n.x*g1,y:m.y+n.y*g1},true,l.ids);offFg(sel);selA.clear()}
+/* porta o finestra: scorre sul suo muro. Restituisce la posizione oppure perché non ci sta */
+function offOp(T,k,d){const o=(S.ops||[]).find(x=>x.id===T.id),G=o&&opGeom(o);if(!G)return{err:'Porta non trovata'};const B=offBox(T),n=vsDir(B,k),g1=n.x*G.u.x+n.y*G.u.y>0?1:-1,x=G.d+g1*(G.w+d);if(x-G.w/2<-.05||x+G.w/2>G.L+.05)return{x,g1,G,o,err:'Non ci sta: il muro finisce prima'};
+  for(const q of S.ops||[]){if(q.id===o.id||q.eid!==o.eid)continue;const H=opGeom(q);if(H&&Math.abs(H.d-x)<(H.w+G.w)/2-.05&&(+q.sill||0)<(+o.sill||0)+ +o.h-.05&&(+o.sill||0)<(+q.sill||0)+ +q.h-.05)return{x,g1,G,o,err:'Lì c\'è già una porta o una finestra'}}return{x,g1,G,o}}
+/* copia uguale di fianco: la stessa strada di Copia e Incolla */
+function offSide(c,d){const T=c.T;if(T.k==='op'){const r=offOp(T,c.sd,d);if(r.err)return r.err;pushUndo();const n={...cbC(r.o),id:S.oid++,d:r1(r.x)},G=opGeom(n);n.x=G.c.x;n.y=G.c.y;n.ux=G.u.x;n.uy=G.u.y;S.ops.push(n);sel.clear();selA.clear();selOp=n.id;return 0}
+  const D=offD(T,c.sd,d);if(!D)return'Scrivi la distanza';const K=CLIP;CMD=null;try{selPut(offX(T));const C=clipPlan();if(!C)return'Oggetto non trovato';CLIP=C;clipInsert(D)}finally{CLIP=K;CMD=c;if(KP)kpClose()}return 0}
+function offGhost(T,D){const N=NM(),g1=(Q,cl)=>{g.beginPath();Q.forEach((q,i)=>{const p=toS(q.x+D.x,q.y+D.y);i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});if(cl)g.closePath();g.fill();g.stroke()};
+  if(T.k==='a'){const a=(S.areas||[]).find(x=>x.id===T.id);if(a)g1(areaPoly(a),1)}else if(T.k==='f'){const l=offLp(T);if(l){if(l.th){const G=geom();for(const i of l.ids)if(G[i])g1(G[i],1)}else g1(l.P,1)}}
+  else if(T.k==='ar'){const f=(S.furn||[]).find(x=>x.id===T.id);if(f)g1(arCorners(f),1)}else if(T.k==='st'){const f=(S.stairs||[]).find(x=>x.id===T.id);if(f)stairWorldPolys(f).forEach(o=>g1(o.pts,1))}
+  else if(T.k==='li'){const f=(S.lights||[]).find(x=>x.id===T.id);if(f){const p=toS(f.x+D.x,f.y+D.y);g.beginPath();g.arc(p.x,p.y,9,0,7);g.fill();g.stroke()}}else{const o=(S.ops||[]).find(x=>x.id===T.id),G=o&&opGeom(o);if(G)g1([[-1,1],[1,1],[1,-1],[-1,-1]].map(([i,j])=>lp(G,i*G.w/2,j>0?G.dS:-G.dO)),1)}}
+function offAkpDraw(c){const T=c.T;if(!T)return;g.save();g.setLineDash([]);g.lineJoin='round';g.strokeStyle='#e8590c';g.fillStyle='rgba(232,89,12,.06)';g.lineWidth=3;offGhost(T,{x:0,y:0});
+  const d=KP&&KP.fields&&KP.fields[0]?num(KP.fields[0].val):lastOff;g.strokeStyle='#0f9d58';g.fillStyle='rgba(15,157,88,.12)';g.lineWidth=2;g.setLineDash([7,5]);
+  if(c.od&&offCt(T)){const O=d>0?offCont(T,d,c.od==='in'):null;if(O){g.beginPath();O.forEach((q,k)=>{const p=toS(q.x,q.y);k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});g.closePath();g.fill();g.stroke()}}
+  else if(d>=0){let D;if(T.k==='op'){const r=offOp(T,c.sd,d);if(r.G){if(r.err)g.strokeStyle='#d03030';D={x:r.G.u.x*r.g1*(r.G.w+d),y:r.G.u.y*r.g1*(r.G.w+d)}}}else D=offD(T,c.sd,d);if(D)offGhost(T,D)}g.restore()}
 /* v1.4.3 (Silvio): Parallela = copia completa a distanza trascinata. free = spazio libero filo-filo (linee: distanza), t = spostamento dei nodi */
 function offInfo(c,w){const e=edgeById(c.eid),N=NM();if(!e||!w||!N[e.a]||!N[e.b])return null;const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,u={x:(B.x-A.x)/L,y:(B.y-A.y)/L},n={x:-u.y,y:u.x};
   const s=(w.x-A.x)*n.x+(w.y-A.y)*n.y,sg=s>=0?1:-1,wl=e.kind==='wall'&&+e.th>0,th=wl?+e.th:0,dS=wl?(e.al==='P'?th:e.al==='C'?th/2:0):0,dO=th-dS;
   const free=c.fixD!=null?c.fixD:Math.max(0,Math.round(sg>0?s-dS:-s-dO));return{e,A,B,u,n,sg,th,dS,dO,free,t:sg*(free+th)}}
 function offPlace(c,w){const I=offInfo(c,w);if(!I)return false;if(Math.abs(I.t)<1){flash('Trascina più lontano dalla linea');return false}lastOff=I.free;
-  if(c.chain)return offsetEdge(c.eid,Math.abs(I.t),w,true);
+  if(c.chain){const r=offsetEdge(c.eid,Math.abs(I.t),w,true);offFg(sel);return r}
   const r=applyTf(p=>({x:p.x+I.n.x*I.t,y:p.y+I.n.y*I.t}),true,false,0,{e:new Set([c.eid]),a:new Set()});if(!r)return false;sel=r.e;return true}
-function offsetEdge(id,d,sidePt,chain){
+function offsetEdge(id,d,sidePt,chain,only){
   const N=NM();let pts,closed=false,src=[edgeById(id)];
-  if(chain){const ids=chainOf(id);const c=comps(ids)[0];if(c){const w=walk(c,null);if(w.complete){pts=w.nodes.map(k=>N[k]);closed=c.closed;src=w.seq.map(s=>s[0])}}}
+  if(chain){const ids=only||chainOf(id);const c=comps(ids)[0];if(c){const w=walk(c,null);if(w.complete){pts=w.nodes.map(k=>N[k]);closed=c.closed;src=w.seq.map(s=>s[0])}}}
   if(!pts){const e=edgeById(id);pts=[N[e.a],N[e.b]]}
   const segs=[];const M=closed?pts.length:pts.length-1;for(let k=0;k<M;k++){const A=pts[k],B=pts[(k+1)%pts.length],L=Math.hypot(B.x-A.x,B.y-A.y)||1;segs.push({A,B,u:{x:(B.x-A.x)/L,y:(B.y-A.y)/L}})}
   // da che parte: rispetto al tratto più vicino al tocco
@@ -6260,7 +6297,7 @@ function emvEnd(quiet){const M=EMV;if(!M)return;EMV=null;const nz=emvNz(M);
   if(M.copy){let l1=null,xc=null;const ms=EL&&EL.ms&&EL.ms.size>1?EL.ms:null,mc=new Set();for(let k=1;k<=M.n;k++){const wm=new Map();for(const id of M.ids){const w=(S.wa||[]).find(x=>x.id===id);if(!w)continue;const c=JSON.parse(JSON.stringify(w));c.id=S.wid++;c.k=null;c.pts=M.P0[id].map(q=>({u:r1(q.u+M.D.u*k),v:r1(q.v+M.D.v*k)}));S.wa.push(c);wm.set(id,c.id);if(k===M.n&&ms&&ms.has(id))mc.add(c.id);if(id===M.base||!l1)l1=c}if(M.X)xc=emvXcopy(M,{u:M.D.u*k,v:M.D.v*k},wm)}
     if(xc&&EL)EL.xs=xc;else if(l1&&EL){EL.sel=l1.id;EL.ms=mc.size>1&&mc.has(l1.id)?mc:null}}
   if(quiet){dirty3d=true;save();return}changed();updBar();flash(M.copy?(M.n>1?M.n+' copie fatte':'Copia fatta'):'Spostato di '+fmt(r1(Math.hypot(M.D.u,M.D.v)))+' cm')}
-function emvGrab(a){if(!emvHas(a.id)){if(EMV)emvEnd(true);if(!emvStart(a.id))return}a.D0={...EMV.D};a.q0=eW(a.sx,a.sy)}
+function emvGrab(a){if(!emvHas(a.id)){if(EMV)emvEnd(true);if(!emvStart(a.id))return}a.D0={...EMV.D};a.q0=eW(a.sx,a.sy);EMV.lock=vsEl()?num(KP.fields[0].val):null;if(!EMV.lock&&KP)KP.touched=0}
 function emvDrag(a,sx,sy){const M=EMV,f=elFace();if(!M||!f||!a.D0)return;const q=(c=>eW(c.x,c.y))(fposD(sx,sy));let D={u:Math.round(a.D0.u+q.u-a.q0.u),v:Math.round(a.D0.v+q.v-a.q0.v)};
   if(M.lock){let g=Math.atan2(D.v,D.u)*180/Math.PI;const n90=Math.round(g/90)*90,n45=Math.round(g/45)*45;g=Math.abs(g-n90)<8?n90:Math.abs(g-n45)<4?n45:Math.round(g);D={u:r1(Math.cos(g*Math.PI/180)*M.lock),v:r1(Math.sin(g*Math.PI/180)*M.lock)}}
   else{if(ortho){if(Math.abs(D.u)>=Math.abs(D.v))D.v=0;else D.u=0}const U=emvBox(M);if(!M.copy){D.u=Math.max(-U.u0,Math.min(f.L-U.u1,D.u));D.v=Math.max(-U.v0,Math.min(f.H-U.v1,D.v))}if(M.nv)D.v=0}
@@ -6272,15 +6309,15 @@ function efuTap(a){const w=(S.wa||[]).find(x=>x.id===a.id);if(!w||EL.sel!==w.id|
   renderElev();if(KP&&KP.mode==='wab'&&KP.tab==='m')renderKp();flash(EFU?'Resta fermo il pallino rosso':'Resta fermo lo spigolo in basso a sinistra');return true}
 function kpWB(id,tab){const xs=id==null&&!!elXs(),w=(S.wa||[]).find(x=>x.id===id),f=xs?elFace():w&&faceGeo(w.eid,w.side);if(!f)return;const rect=!xs&&!(EL.sel===id&&waGrp().length>1);if(!rect)tab='s';EL.wtab=tab;const sk='elwa'+(xs?'X':id);
   if(tab==='s'){if(!emvHas(id)){if(EMV)emvEnd(true);if(!emvStart(id))return}const M=EMV,D=M.D,L0=Math.hypot(D.u,D.v);
-    const F=[{label:'Distanza cm',val:L0>0.04?fmt(r1(L0)):''},{label:'Angolo °',val:L0>0.04?fmt(emvDeg(D)):''}];if(M.copy)F.push({label:'Copie',val:String(M.n)});
+    const F=[{label:'Distanza cm',val:L0>0.04?fmt(r1(L0)):''},{label:'Angolo °',hid:1,val:L0>0.04?fmt(emvDeg(D)):''}];if(M.copy)F.push({label:'Copie',val:String(M.n)});
     const rd=()=>{const d=num(KP.fields[0].val),a=num(KP.fields[1].val);return d>0&&!isNaN(a)?{u:r1(Math.cos(a*Math.PI/180)*d),v:r1(Math.sin(a*Math.PI/180)*d)}:null};
     const nC=()=>M.copy&&KP.fields[2]?Math.max(1,Math.min(100,Math.round(num(KP.fields[2].val)||1))):1;
     const prev=()=>{if(EMV!==M||M.drag||M.lock)return;const Dk=rd();if(Dk)M.D=Dk;M.n=nC();emvApply()};
-    kpOpen({mode:'wab',waId:id,rect,title:'Sposta',okLabel:'OK',tab:'s',fields:F,fcls:M.copy?'f3':'',
-      extra:()=>`<div class="seg kpI"><button class="b ${M.copy?'on':''}" id="kpCopy" title="Copia: l'originale resta">⧉</button><button class="b ${M.lock?'on':''}" id="kpLock" title="Blocca la distanza e scegli il verso col dito">🔒</button></div><div class="hint" style="font-size:12px">${M.lock?`<b style="color:#0f9d58">🔒 ${fmt(M.lock)} cm: trascina per girare</b>`:'Angolo: 0° = destra, 90° = su · puoi anche trascinare'}</div>`,
-      bind:el2=>{const lk=el2.querySelector('#kpLock');if(lk)lk.onclick=()=>{if(M.lock){M.lock=null;renderKp();return}const d=num(KP.fields[0].val);if(!(d>0)){KP.msg='Prima scrivi la distanza';renderKp();return}M.lock=d;renderKp()};
-        const cb=el2.querySelector('#kpCopy');if(cb)cb.onclick=()=>{M.copy=!M.copy;if(M.copy){if(!KP.fields[2])KP.fields.push({label:'Copie',val:'1',fresh:true});KP.fcls='f3'}else{KP.fields.length=2;KP.fcls='';if(KP.act>1)KP.act=0;M.n=1}emvApply();renderKp()};prev()},
-      ok:()=>{const Dk=rd();if(!Dk){KP.msg='Scrivi distanza e angolo, oppure trascina';renderKp();return}M.n=nC();if(!emvFits(M,Dk,M.n)){KP.msg='Non entra nella parete';renderKp();return}
+    kpOpen({mode:'wab',waId:id,rect,title:'Sposta',okLabel:'OK',tab:'s',fields:F,fcls:'',
+      extra:()=>`<div class="seg kpI"><button class="b ${M.copy?'on':''}" id="kpCopy" title="Copia: l'originale resta">⧉</button></div>${vsHint()}`,
+      bind:el2=>{if(!eact)M.lock=null;
+        const cb=el2.querySelector('#kpCopy');if(cb)cb.onclick=()=>{M.copy=!M.copy;if(M.copy){if(!KP.fields[2])KP.fields.push({label:'Copie',val:'1',fresh:true});}else{KP.fields.length=2;if(KP.act>1)KP.act=0;M.n=1}emvApply();renderKp()};prev()},
+      ok:()=>{const Dk=rd();if(!Dk){KP.msg=num(KP.fields[0].val)>0?'Tocca il verso':'Scrivi la distanza';renderKp();return}M.n=nC();if(!emvFits(M,Dk,M.n)){KP.msg='Non entra nella parete';renderKp();return}
         M.D=Dk;emvApply();if(EMV===M)emvEnd();if(KP&&KP.mode==='wab')kpClose()}});if(KP){KP.selSig=KP.supK=sk}return}
   waKp(id,sk)}
 /* nuova misura n di un lato lo-hi dentro 0-M: resta fermo il lato appoggiato al bordo (soffitto, fine parete), altrimenti il primo; se non basta lo spazio scorre. null = più grande della parete */
@@ -6475,8 +6512,8 @@ function elBar0(){
   {const w=EL.op==null&&EL.sel!=null&&(S.wa||[]).find(x=>x.id===EL.sel);$('eSv').style.display=!elAnnSel()&&w&&(w.type==='lib'||isWH(w))&&!w.tk&&!w.tg?'':'none'}
   if(EL.tool==='sel'&&elAnnSel()){$('gElS').classList.add('show');$('eProp').style.display=EL.gd!=null?'none':'';const t=selTxt!=null&&(S.txts||[]).find(x=>x.id===selTxt);$('hElS').textContent=EL.gd!=null?'┆ Guida':t?TXK[t.k].join(' '):'📐 Quota';setTimeout(barOvf,0);return}$('eProp').style.display='';
   if(EL.tool!=='sel'){$('gElD').classList.add('show');const n=EL.dp&&EL.dp.pts?EL.dp.pts.length:0;
-    $('hElD').textContent=EL.tool==='pst'?(CLIP&&CLIP.k==='pl'?'📋 Tocca dove incollare':'📋 Tocca dove incollare: l\'altezza da terra resta uguale'):EL.tool==='mis'?(EL.dp&&EL.dp.m&&EL.dp.m.length===1?'📏 Tocca il secondo punto: distanza tra i due · le misure non restano nel disegno':'📏 Tocca un punto: distanze dai bordi della zona · poi un secondo punto per la distanza tra i due'):EL.tool==='smu'?'◺ Tocca lo spigolo da smussare · '+smLbl():EL.tool==='off'?'⫽ Tocca dentro l\'area':EL.tool==='div'?(EL.sel==null?'✂ Tocca l\'area da dividere':n?'✂ Tocca il secondo punto: l\'area si divide lungo la linea':'✂ Tocca il primo punto della linea che divide l\'area'):EL.tool==='fig'?`${FIGI[EL.dp.ft]} ${FIGH[EL.dp.ft][EL.dp.f.length]}`:EL.tool==='op'?`${OPT[EL.oty||'bat'].ic} ${OPMD?OPMD.n:OPT[EL.oty||'bat'].n} · tocca la parete dove metterla, oppure ⌨ Misure`:EL.tool==='rect'?(EL.mk==='nic'?(EL.dp&&EL.dp.a?'▣ Nicchia · tocca l\'angolo opposto':'▣ Nicchia o foro · tocca il primo angolo, oppure ⌨ Misure'):EL.dp&&EL.dp.a?'▭ Tocca l\'angolo opposto':'▭ Tocca il primo angolo, oppure ⌨ Misure'):(n?`⬠ ${n} punti · tocca il successivo, o il primo per chiudere`:'⬠ Tocca il primo punto');
-    $('eEnd').disabled=EL.tool!=='poly';$('eKp').disabled=EL.tool==='mis'||EL.tool==='pst'||EL.tool==='fig'&&!elFigHasKp()||EL.tool==='off'&&EL.sel==null;$('eUp').disabled=!['poly','rect','fig'].includes(EL.tool)?true:EL.tool==='fig'?!EL.dp.f.length:EL.tool==='rect'?!(EL.dp&&EL.dp.a):!n;$('eKp').classList.toggle('on',!!KP)}
+    $('hElD').textContent=EL.tool==='pst'?(CLIP&&CLIP.k==='pl'?'📋 Tocca dove incollare':'📋 Tocca dove incollare: l\'altezza da terra resta uguale'):EL.tool==='mis'?(EL.dp&&EL.dp.m&&EL.dp.m.length===1?'📏 Tocca il secondo punto: distanza tra i due · le misure non restano nel disegno':'📏 Tocca un punto: distanze dai bordi della zona · poi un secondo punto per la distanza tra i due'):EL.tool==='smu'?'◺ Tocca lo spigolo da smussare · '+smLbl():EL.tool==='off'?(EL.ot?'⫽ Scrivi la distanza e tocca il verso':'⫽ Tocca un\'area, una nicchia, una porta o una finestra'):EL.tool==='div'?(EL.sel==null?'✂ Tocca l\'area da dividere':n?'✂ Tocca il secondo punto: l\'area si divide lungo la linea':'✂ Tocca il primo punto della linea che divide l\'area'):EL.tool==='fig'?`${FIGI[EL.dp.ft]} ${FIGH[EL.dp.ft][EL.dp.f.length]}`:EL.tool==='op'?`${OPT[EL.oty||'bat'].ic} ${OPMD?OPMD.n:OPT[EL.oty||'bat'].n} · tocca la parete dove metterla, oppure ⌨ Misure`:EL.tool==='rect'?(EL.mk==='nic'?(EL.dp&&EL.dp.a?'▣ Nicchia · tocca l\'angolo opposto':'▣ Nicchia o foro · tocca il primo angolo, oppure ⌨ Misure'):EL.dp&&EL.dp.a?'▭ Tocca l\'angolo opposto':'▭ Tocca il primo angolo, oppure ⌨ Misure'):(n?`⬠ ${n} punti · tocca il successivo, o il primo per chiudere`:'⬠ Tocca il primo punto');
+    $('eEnd').disabled=EL.tool!=='poly';$('eKp').disabled=EL.tool==='mis'||EL.tool==='pst'||EL.tool==='fig'&&!elFigHasKp()||EL.tool==='off'&&!EL.ot;$('eUp').disabled=!['poly','rect','fig'].includes(EL.tool)?true:EL.tool==='fig'?!EL.dp.f.length:EL.tool==='rect'?!(EL.dp&&EL.dp.a):!n;$('eKp').classList.toggle('on',!!KP)}
   else if(EL.op!=null&&(S.ops||[]).some(o=>o.id===EL.op)){const op=S.ops.find(o=>o.id===EL.op);$('gElS').classList.add('show');$('hElS').textContent=`${OPT[op.ty].ic} ${opNm(op)} · ${fmt(+op.w)} × ${fmt(+op.h)}${+op.sill?' · davanzale '+fmt(+op.sill):''} · ${STN[op.st]}`}
   else if(EL.sel!=null){const w=S.wa.find(x=>x.id===EL.sel);if(w){$('gElS').classList.add('show');const q=waQty(w,f);if(isNic(w)&&waGrp().length<2){const B=waBox(w);$('hElS').textContent=`${WIC.nic} ${w.name||(q.thr?w.da==='a'?'Foro nell\'area':'Foro passante':'Nicchia')} · ${fmt(B.u1-B.u0)} × ${fmt(B.v1-B.v0)}${q.thr?'':' · prof. '+fmt(q.d)} cm`}else if(waGrp().length>1){const G=waGrp();$('hElS').textContent=`${G.length} aree insieme · ${fm2(G.reduce((s2,x)=>{const fx=faceGeo(x.eid,x.side);return s2+(fx?waQty(x,fx).A:0)},0))} m² · ☰ Proprietà le cambia insieme`}else $('hElS').textContent=`${WIC[w.type]} ${w.name||WTY[w.type]} · ${fm2(q.A)} m²${w.skin?' · '+w.skin.name:''}${w.type==='pit'&&q.A<0.005&&areaUV(w.pts)>1?' · coperta dal rivestimento':''}`}}
   else{$('gEl').classList.add('show');const nm=faceName(f);$('hEl').textContent=`▥ ${nm==='esterno'?'Parete esterna':'Verso '+nm}`}
@@ -6550,7 +6587,7 @@ function eSecondary(sx,sy){if(CMD&&CMD.el&&!KP&&!P){endCmd(true);updBar();return
   if(EL.tool==='poly'&&EL.dp&&EL.dp.pts&&EL.dp.pts.length){elFinishPoly();return}
   if(EL.tool!=='sel'||EL.dp){EL.tool='sel';EL.dp=null;ecur=null;renderElev();updBar();return}
   elTap(sx,sy)}
-function eEnd(ev,cancel){eptr.delete(ev.pointerId);if(egest){if(eptr.size<2)egest=null;eact=null;return}if(!eact)return;let a=eact;eact=null;if(a.k==='rot'||a.k==='no'){rgEnd(a,cancel);renderElev();return}if(a.k==='box'){if(cancel){renderElev();return}if(a.moved){elBoxSel(a);return}a=a.was}if(a.touch!==false&&ev.pointerType!=='mouse'&&!cancel&&!a.started&&!a.moved&&EL.tool==='sel'&&!CMD)ELTAP={t:Date.now(),x:a.sx,y:a.sy};if(a.k==='pan'){if(a.b===2&&!a.mv&&!cancel)eSecondary(a.sx,a.sy);return}if(cancel){ecur=null;if(CMD&&CMD.el){cursor=null;delete CMD.gs}renderElev();return}
+function eEnd(ev,cancel){eptr.delete(ev.pointerId);if(egest){if(eptr.size<2)egest=null;eact=null;return}if(!eact)return;let a=eact;eact=null;if(!cancel&&!a.started&&!a.moved&&!a.mv&&a.sx!=null&&a.k!=='pan'&&vsEl()||!cancel&&a.k==='lbl'&&vsEl()){vsTapEl(a.sx,a.sy);return}if(a.k==='rot'||a.k==='no'){rgEnd(a,cancel);renderElev();return}if(a.k==='box'){if(cancel){renderElev();return}if(a.moved){elBoxSel(a);return}a=a.was}if(a.touch!==false&&ev.pointerType!=='mouse'&&!cancel&&!a.started&&!a.moved&&EL.tool==='sel'&&!CMD)ELTAP={t:Date.now(),x:a.sx,y:a.sy};if(a.k==='pan'){if(a.b===2&&!a.mv&&!cancel)eSecondary(a.sx,a.sy);return}if(cancel){ecur=null;if(CMD&&CMD.el){cursor=null;delete CMD.gs}renderElev();return}
   if(a.k==='cmd'){if(CMD&&CMD.el){const c=cursor;elIn(()=>cmdPoint(c,a));if(a.touch)cursor=null}renderElev();updBar();return}
   if(a.k==='ann'){if(a.m==='ful')qFulTap(a.i);else if(a.started){changed();updBar()}else elTap(a.sx,a.sy);return}
   if(a.k==='pt'){if(ecur)elPoint(ecur);if(a.touch)ecur=null;renderElev()}
@@ -6561,7 +6598,7 @@ function eEnd(ev,cancel){eptr.delete(ev.pointerId);if(egest){if(eptr.size<2)eges
   else if(a.k==='tap'){if(!a.moved&&EL.tool==='off'){elOffPick(a.sx,a.sy);return}if(!a.moved){if(EMV&&EMV.pushed){emvEnd();return}if(EMV)EMV=null;elTap(a.sx,a.sy)}}
   else if(a.k==='omove'){if(a.started)changed();else elTap(a.sx,a.sy)}
   else if(a.k==='lbl'){if(EMV)emvEnd();if(EL.op!=null)kpOpE(EL.op,a.which);else kpWA(EL.sel,a.which)}}
-ecv.addEventListener('pointerdown',ev=>{if(!EMV||!EL||EL.tool!=='sel'||eptr.size!==1||!eact)return;const a=eact,mv=a.k==='lbl'?a.mv:a;if(a.k==='tap'||a.k==='pan')return;if(mv&&mv.k==='move'&&emvHas(mv.id))return;emvEnd()});
+ecv.addEventListener('pointerdown',ev=>{if(!EMV||!EL||EL.tool!=='sel'||eptr.size!==1||!eact||vsEl())return;const a=eact,mv=a.k==='lbl'?a.mv:a;if(a.k==='tap'||a.k==='pan')return;if(mv&&mv.k==='move'&&emvHas(mv.id))return;emvEnd()});
 /* riquadro: col mouse trascinando dove non c'è una cosa selezionata, col dito doppio tocco e trascina */
 var ELTAP=null;
 ecv.addEventListener('pointerdown',ev=>{const L=ELTAP;ELTAP=null;if(!EL||EL.tool!=='sel'||CMD||PRT||!eact||eptr.size!==1||eact.k==='pan')return;const sx=ev.offsetX,sy=ev.offsetY,touch=ev.pointerType!=='mouse';
@@ -6587,22 +6624,29 @@ function elDivPick(p){const f=elFace(),L=(S.wa||[]).filter(w=>w.eid===f.e.id&&w.
 $('eDiv').onclick=()=>elDivStart();$('eSmu').onclick=()=>elSmuStart();
 /* v1.14.4 (Silvio 21/12): ⫽ Parallela sulle aree anche nel prospetto, come in pianta: area selezionata (o tocco dentro; ritocco nello stesso punto = quella sotto),
    distanza e Dentro | Fuori nel tastierino, OK = area nuova dello stesso tipo. Fuori si ferma ai bordi della parete. */
-function elOffStart(){if(!EL)return;if(KP)kpClose();if(P&&(P.mode==='wa'||P.mode==='op'))closePanel(true);const w=EL.sel!=null&&(S.wa||[]).find(x=>x.id===EL.sel);if(w&&isNic(w)){flash('Parallela vale per le aree, non per nicchie e fori');return}
-  EL.tool='off';EL.op=null;EL.ms=null;EL.dp=null;EL.offT=null;if(!w)EL.sel=null;ecur=null;renderElev();updBar();if(w)elOffAsk()}
-function elOffPick(sx,sy){const f=elFace(),q=eW(sx,sy),L=(S.wa||[]).filter(w=>w.eid===f.e.id&&w.side===f.side&&!isNic(w)&&pipUV(q,w.pts)).sort((a,b)=>areaUV(a.pts)-areaUV(b.pts));if(!L.length){flash('Tocca dentro un\'area');return}
-  let k=0;const t=EL.offT;if(t&&Math.hypot(t.x-sx,t.y-sy)<24){const j=L.findIndex(w=>w.id===EL.sel);k=j>=0?(j+1)%L.length:0}EL.offT={x:sx,y:sy};EL.sel=L[k].id;renderElev();updBar();elOffAsk()}
+function elOffStart(){if(!EL)return;const op=EL.op!=null?EL.op:null,sl=EL.op==null&&waGrp().length<2?EL.sel:null;if(EMV)emvEnd(true);if(KP)kpClose();if(P&&(P.mode==='wa'||P.mode==='op'))closePanel(true);const w=sl!=null&&(S.wa||[]).find(x=>x.id===sl);
+  EL.tool='off';EL.op=null;EL.ms=EL.xs=null;EL.dp=null;EL.offT=null;EL.od=null;EL.sd=0;EL.ot=w?{k:'wa',id:w.id}:op!=null?{k:'op',id:op}:null;EL.sel=w?w.id:null;ecur=null;renderElev();updBar();if(EL.ot)elOffAsk()}
+function elOffPick(sx,sy){const f=elFace(),q=eW(sx,sy),L=opRects(f,true).filter(h=>opVis(h.op)&&(h.P?pipUV(q,h.P):q.u>=h.a&&q.u<=h.b&&q.v>=h.v0&&q.v<=h.v1)).map(h=>({k:'op',id:h.op.id})).concat((S.wa||[]).filter(w=>w.eid===f.e.id&&w.side===f.side&&!w.tk&&pipUV(q,w.pts)).sort((a,b)=>areaUV(a.pts)-areaUV(b.pts)).map(w=>({k:'wa',id:w.id})));
+  const T=EL.ot,t=EL.offT,j=L.findIndex(x=>offSame(x,T)),same=t&&Math.hypot(t.x-sx,t.y-sy)<24;let N=null;if(T&&KP){if(same){if(L.length<2)return;N=L[(j+1)%L.length]}else if(EL.od&&elOffW()&&j<0){N=L[0];if(!N)return}}else{N=L[0];if(!N){flash('Tocca un\'area, una nicchia, una porta o una finestra');return}}
+  EL.offT={x:sx,y:sy};if(N){EL.ot=N;EL.sel=N.k==='wa'?N.id:null}const B=elOffBox();if(B)EL.sd=vsSide(B,{x:q.u,y:-q.v},EL.ot.k==='op'&&!opMovesV(S.ops.find(o=>o.id===EL.ot.id)));renderElev();updBar();if(N||!KP)elOffAsk()}
+const elOffW=()=>{const w=EL.ot&&EL.ot.k==='wa'&&(S.wa||[]).find(x=>x.id===EL.ot.id);return w&&!isNic(w)?w:null};
+function elOffP(){const T=EL.ot;if(!T)return null;if(T.k==='wa'){const w=(S.wa||[]).find(x=>x.id===T.id);return w?w.pts.map(q=>({x:q.u,y:-q.v})):null}const h=opRects(elFace(),true).find(x=>x.op.id===T.id);return h?(h.P||rectPts({u0:h.a,u1:h.b,v0:h.v0,v1:h.v1})).map(q=>({x:q.u,y:-q.v})):null}
+function elOffBox(){const P=elOffP();return P&&vsBox(P,vsAng(P))}
+function elOffD(d){const B=elOffBox();if(!B||!(d>=0))return null;const n=vsDir(B,EL.sd),l=(EL.sd%2?B.v1-B.v0:B.u1-B.u0)+d;return{u:r1(n.x*l),v:r1(-n.y*l)}}
 function elOffPts(w,d,ins){if(!(d>0))return null;const f=elFace(),P0=w.pts.map(q=>({x:q.u,y:q.v})),A0=Math.abs(shoe(P0));let O=null;
   for(const sg of[1,-1]){const Q=offPolyA(P0,sg*d);if(Q&&(Math.abs(shoe(Q))<A0)===ins){O=Q;break}}if(!O)return null;
   if(!ins){const c=[{x:0,y:0},{x:f.L,y:0},{x:f.L,y:f.H},{x:0,y:f.H}];for(let i=0;i<4&&O.length>2;i++)O=halfPoly(O,c[i],c[(i+1)%4],1)}
   return O.length>2&&Math.abs(shoe(O))>=1&&Math.abs(Math.abs(shoe(O))-A0)>1?O.map(q=>({u:r1(q.x),v:r1(q.y)})):null}
-function elOffAsk(){const w=(S.wa||[]).find(x=>x.id===EL.sel);if(!w)return;const OD=[['in','Dentro'],['out','Fuori']],ins=()=>(last.offDir||'in')==='in';
-  kpOpen({mode:'eoff',title:'Parallela · '+(w.name||WTY[w.type]),okLabel:'OK',fields:[{label:'Distanza cm',val:fmt(lastOff||10)}],
-    extra:()=>`<div class="seg">${OD.map(([v,t])=>`<button class="b ${(last.offDir||'in')===v?'on':''}" data-od="${v}">${t}</button>`).join('')}</div>`,
-    bind:el2=>el2.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{last.offDir=b.dataset.od;save();KP.msg='';renderKp();renderElev()}),
-    ok:()=>{const d=num(KP.fields[0].val),w2=(S.wa||[]).find(x=>x.id===EL.sel);if(!(d>0)){KP.msg='Scrivi la distanza';renderKp();return}if(!w2){kpClose();return}
-      const Q=elOffPts(w2,d,ins());if(!Q){KP.msg=ins()?'Distanza troppo grande per questa forma':'L\'area arriva già ai bordi della parete';renderKp();return}
-      const di=ins();lastOff=d;kpClose();pushUndo();const n=JSON.parse(JSON.stringify(w2));n.id=S.wid++;n.k=null;n.name='';n.pts=Q;S.wa.push(n);EL.sel=n.id;EL.tool='sel';EL.offT=null;dirty3d=true;changed();renderElev();updBar();flash((di?'Ristretta':'Allargata')+' di '+fmt(d)+' cm')}})}
-function elOffDraw(poly){const w=(S.wa||[]).find(x=>x.id===EL.sel);if(!w)return;const Q=elOffPts(w,num(KP.fields[0].val),(last.offDir||'in')==='in');if(!Q)return;poly(Q);g.fillStyle='rgba(15,157,88,.12)';g.fill();g.strokeStyle='#0f9d58';g.lineWidth=2.5;g.setLineDash([7,5]);g.stroke();g.setLineDash([])}
+function elOffAsk(){const T=EL.ot;if(!T)return;const w=elOffW(),ct=!!w,nm=T.k==='op'?opNm(S.ops.find(o=>o.id===T.id)):(x=>x.name||(isNic(x)?'nicchia':WTY[x.type]))(S.wa.find(x=>x.id===T.id));
+  kpOpen({mode:'eoff',title:'Parallela · '+nm,okLabel:'OK',fields:[{label:EL.od&&ct?'Distanza cm':'Spazio libero cm',val:fmt(lastOff||10)}],
+    extra:()=>offOD(EL.od,ct),bind:el2=>el2.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{if(!ct)return;EL.od=EL.od===b.dataset.od?null:b.dataset.od;KP.msg='';KP.fields[0].label=EL.od?'Distanza cm':'Spazio libero cm';renderKp();renderElev()}),
+    ok:()=>{const d=num(KP.fields[0].val),od=ct?EL.od:null,no=m=>{KP.msg=m;renderKp()};if(!(od?d>0:d>=0)){no('Scrivi la distanza');return}
+      if(od){const di=od==='in',Q=elOffPts(w,d,di);if(!Q){no(di?'Distanza troppo grande per questa forma':'L\'area arriva già ai bordi della parete');return}
+        lastOff=d;kpClose();pushUndo();const n=JSON.parse(JSON.stringify(w));n.id=S.wid++;n.k=null;n.name='';n.pts=Q;S.wa.push(n);EL.sel=n.id;EL.tool='sel';EL.offT=EL.ot=null;dirty3d=true;changed();renderElev();updBar();flash((di?'Ristretta':'Allargata')+' di '+fmt(d)+' cm');return}
+      const D=elOffD(d),X={eid:EL.eid,side:EL.side,wa:new Set(),op:new Set(),dm:new Set(),tx:new Set(),gd:new Set()},s0=EL.sel;if(!D)return;X[T.k].add(T.id);EL.tool='sel';EL.sel=EL.op=null;EL.xs=X;const M=emvStart(null),ko=!M||!emvFits(M,D,1);
+      if(ko){EMV=null;EL.xs=null;EL.sel=s0;EL.tool='off';no('Non entra nella parete');return}
+      lastOff=d;kpClose();EL.offT=EL.ot=null;M.copy=true;M.n=1;M.D=D;emvApply();emvEnd();if(EL.xs)elXsSet(EL.xs);flash('Copia di fianco a '+fmt(d)+' cm')}})}
+function elOffDraw(poly){const P=elOffP();if(!P||!KP)return;const w=elOffW(),d=num(KP.fields[0].val),U=P.map(q=>({u:q.x,v:-q.y}));poly(U);g.strokeStyle='#e8590c';g.lineWidth=3;g.setLineDash([]);g.stroke();let Q=null;if(w&&EL.od)Q=elOffPts(w,d,EL.od==='in');else{const D=elOffD(d);if(D)Q=U.map(q=>({u:q.u+D.u,v:q.v+D.v}))}if(!Q)return;poly(Q);g.fillStyle='rgba(15,157,88,.12)';g.fill();g.strokeStyle='#0f9d58';g.lineWidth=2.5;g.setLineDash([7,5]);g.stroke();g.setLineDash([])}
 $('eOff').onclick=()=>elOffStart();$('eSv').onclick=()=>swOpen();$('swX').onclick=swClose;$('swW').addEventListener('pointerdown',e=>{if(e.target.id==='swW')swClose()});
 /* ---------- pianta nella finestrina ---------- */
 function renderMini(){if(!EL)return;const r=mcv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(r.width<2||r.height<2)return;
@@ -7025,7 +7069,7 @@ function cvMove(ev){
   else if(act.k==='szend'||act.k==='szmv'){szDrag(sx,sy)}
   else if(act.k==='opdrag'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;const op=S.ops.find(o=>o.id===act.id),G=op&&opGeom(op);if(!G)return;
     if(!act.started){pushUndo();act.started=true;selOp=act.id;sel.clear();selA.clear();selSt=null;updBar();if(KP&&KP.mode==='opb'&&KP.opId===act.id&&KP.tab!=='s'){const au=KP.auto;kpClose();BUB.op=au?1:0;try{kpOpB(act.id,'s')}finally{BUB.op=0}if(KP){KP.selSig='op'+act.id;KP.supK=KP.selSig}}}setCursor(sx,sy,act.touch,null,true);const pr=proj(cursor.x,cursor.y,G.A,G.B);op.d=Math.max(G.w/2,Math.min(G.L-G.w/2,r1(pr.t*G.L)));dirty3d=true;render();if(KP&&KP.mode==='opb'&&KP.opId===op.id&&KP.tab==='s')KP.refresh()}
-  else if(act.k==='cmd'){if(!act.pt&&CMD)CMD.hov={x:sx,y:sy};if(act.pt){cmdCursor(sx,sy,act.touch);render()}else{if(!act.moved&&Math.hypot(sx-act.sx,sy-act.sy)>7)act.moved=true;if(act.moved){V.ox=act.ox+sx-act.sx;V.oy=act.oy+sy-act.sy;render()}}}
+  else if(act.k==='cmd'){if(!act.pt&&CMD)CMD.hov={x:sx,y:sy};if(act.pt){if(CMD&&CMD.step==='akp'&&CMD.T){if(act.vs||Math.hypot(sx-act.sx,sy-act.sy)>9){act.vs=1;offTap(CMD,sx,sy);render()}return}cmdCursor(sx,sy,act.touch);render()}else{if(!act.moved&&Math.hypot(sx-act.sx,sy-act.sy)>7)act.moved=true;if(act.moved){V.ox=act.ox+sx-act.sx;V.oy=act.oy+sy-act.sy;render()}}}
   else if(act.k==='qdrag'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<6)return;
     if(!act.started){pushUndo();act.started=true;act.o0={};for(const dm of qGroup())act.o0[dm.id]=+dm.off||0}
     const w=toW(sx,sy);for(const dm of qGroup()){const G2=dimGeo(dm);if(!G2)continue;dm.off=r1(act.o0[dm.id]+(w.x-act.w0.x)*G2.n.x+(w.y-act.w0.y)*G2.n.y)}render();if(KP&&KP.mode==='qb'&&KP.tab==='s'&&KP.refresh)KP.refresh()}
@@ -7058,7 +7102,7 @@ function cvMove(ev){
   }
   else if(act.k==='kside'){if(Math.hypot(sx-act.sx,sy-act.sy)>=12)act={k:'pmv',touch:act.touch,sx:act.sx,sy:act.sy,started:false}}
   else if(act.k==='pmv'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;
-    if(!act.started){act.started=true;const lz=KP&&KP.lazy;if(KP&&!KP.pmv)kpClose();if(!PMV)pmStart(toW(act.sx,act.sy));act.cw0=toW(act.sx,act.sy);act.D0={...PMV.D};if(!KP&&BUB.want===bubSig()){BUB.op=1;try{pmKp()}finally{BUB.op=0}if(KP){KP.auto=1;KP.selSig=bubSig();KP.supK=KP.selSig}}pfabUpd()}
+    if(!act.started){act.started=true;const lz=KP&&KP.lazy;if(KP&&!KP.pmv)kpClose();if(!PMV)pmStart(toW(act.sx,act.sy));act.cw0=toW(act.sx,act.sy);act.D0={...PMV.D};{const d=vsOn()?Math.abs(num(KP.fields[0].val)):0;PMV.lock=d||null;if(d)PMV.cpv=null;else if(KP)KP.touched=0}if(!KP&&BUB.want===bubSig()){BUB.op=1;try{pmKp()}finally{BUB.op=0}if(KP){KP.auto=1;KP.selSig=bubSig();KP.supK=KP.selSig}}pfabUpd()}
     const c=fposD(sx,sy),w=toW(c.x,c.y),T={x:PMV.H0.x+act.D0.x+(w.x-act.cw0.x),y:PMV.H0.y+act.D0.y+(w.y-act.cw0.y)},q=PMV.lock?pmLock(T):pmSnap(T);PMV.D={x:q.x-PMV.H0.x,y:q.y-PMV.H0.y};PMV.fg=1;pmApply();PMV.fg=0;bubLive();
     cursor={x:q.x,y:q.y,type:q.type,touch:act.touch,fx:sx,fy:sy,drag:true};dirty3d=true;render()}
   else if(act.k==='arsz'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<6)return;arSzMove(act,sx,sy)}
@@ -7087,8 +7131,9 @@ function endPtr(ev,cancel){
   if(!act)return;const a=act;act=null;
   if(a.k==='vrot'){if(cancel)vgSet(a.a0);vgKeep();render();return}
   if(a.k==='dirc'){if(!cancel&&DIRC.cb)DIRC.cb(a.h);return}
-  if(a.k==='box'){BOX=null;if(cancel){render();return}if(a.moved)boxSelect(a);else tapSelect(a.sx,a.sy,a.touch,a.shift);return}
+  if(a.k==='box'){BOX=null;if(cancel){render();return}if(!a.moved&&vsOn()){vsTap(a.sx,a.sy);return}if(a.moved)boxSelect(a);else tapSelect(a.sx,a.sy,a.touch,a.shift);return}
   if(a.k==='pan'){cv.style.cursor='';if(a.vo&&!a.mv&&!cancel){if(RTF)roofTap(a.sx,a.sy);else if(SZT)szTap(a.sx,a.sy);else if(SHPK)shPickTap(a.sx,a.sy);else voInfo(a.sx,a.sy);return}if(a.b===2&&!a.mv&&!cancel)secondary(a.sx,a.sy);return}
+  if(!cancel&&!a.started&&!a.moved&&a.sx!=null&&!['pan','cmd','line','pick'].includes(a.k)&&vsOn()){BOX=null;LTAP=null;vsTap(a.sx,a.sy);return}
   if(a.k==='rot'||a.k==='no'){rgEnd(a,cancel);render();return}
   if(a.k==='eside'){esEnd(a,cancel);return}
   if(cancel){cursor=null;render();return}
@@ -7510,6 +7555,40 @@ let addMode=false;let pick=null;
 /* v1.26 · Aggiungi: acceso, ogni tocco aggiunge l'oggetto (di qualunque tipo) o lo toglie se c'è già. Vale anche il tasto Maiusc del PC.
    Il tocco sceglie come sempre; qui la scelta si unisce a quella di prima. */
 let ADDT=0,ADDH=false;
+/* v1.27 · verso toccato: riquadro dell'oggetto (girato come lui) e direzione del tocco rispetto al riquadro. Vale per Sposta e per Parallela */
+function vsAng(P,op){if(P.length<2||!op&&roundInfo(P))return 0;let b=0,a=0;P.forEach((p,i)=>{if(op&&i===P.length-1)return;const q=P[(i+1)%P.length],l=Math.hypot(q.x-p.x,q.y-p.y);if(l>b+.05){b=l;a=Math.atan2(q.y-p.y,q.x-p.x)}});const h=Math.PI/2;a-=Math.round(a/h)*h;return Math.abs(a)<.001?0:a}
+function vsBox(P,a){const c=Math.cos(a),n=Math.sin(a);let u0=1e18,u1=-1e18,v0=1e18,v1=-1e18;for(const p of P){const u=p.x*c+p.y*n,v=p.y*c-p.x*n;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}return P.length?{a,u0,u1,v0,v1}:null}
+/* dal bordo del riquadro verso il tocco; se il tocco è dentro, verso il lato più vicino */
+function vsVec(B,w){const c=Math.cos(B.a),n=Math.sin(B.a),u=w.x*c+w.y*n,v=w.y*c-w.x*n;let du=u<B.u0?u-B.u0:u>B.u1?u-B.u1:0,dv=v<B.v0?v-B.v0:v>B.v1?v-B.v1:0;
+  if(!du&&!dv){du=(u-(B.u0+B.u1)/2)/Math.max(1,B.u1-B.u0);dv=(v-(B.v0+B.v1)/2)/Math.max(1,B.v1-B.v0)}return{x:du*c-dv*n,y:du*n+dv*c,du,dv}}
+/* i quattro lati: k 0 destra, 1 giù, 2 sinistra, 3 su (nel riquadro) */
+const vsSide=(B,w,h)=>{const q=vsVec(B,w);return h||Math.abs(q.du)>=Math.abs(q.dv)?q.du>=0?0:2:q.dv>=0?1:3},vsDir=(B,k)=>({x:Math.round(Math.cos(B.a+k*Math.PI/2)*1e9)/1e9,y:Math.round(Math.sin(B.a+k*Math.PI/2)*1e9)/1e9});
+/* scatto del pulsante Angolo, più i lati dell'oggetto se è storto */
+function vsSnap(B,q){const a=Math.atan2(q.y,q.x),df=x=>Math.abs(Math.atan2(Math.sin(a-x),Math.cos(a-x))),am=angM(),st=(am||90)*Math.PI/180;let b=Math.round(a/st)*st;if(!am&&df(b)>.12)b=Math.round(a*180/Math.PI)*Math.PI/180;
+  if(B.a)for(let k=0;k<4;k++){const x=B.a+k*Math.PI/2;if(df(x)<=df(b)+.02||df(x)<.1)b=x}return b}
+/* punti di una selezione {e,a,ar,st,op,tx,li} com'è adesso */
+function vsPts(X){const N=NM(),P=[],h=k=>X[k]&&X[k].size;let a=0;const n=['e','a',...SKS].reduce((m,k)=>m+(h(k)?1:0),0),one=k=>n===1&&X[k]&&X[k].size===1;
+  if(h('e')){const E=S.edges.filter(e=>X.e.has(e.id)&&N[e.a]&&N[e.b]);for(const e of E){const A=N[e.a],B=N[e.b],L=Math.hypot(B.x-A.x,B.y-A.y)||1,t=e.kind==='wall'?+e.th||0:0,s0=e.al==='P'?t:e.al==='C'||!e.al?t/2:0,m={x:-(B.y-A.y)/L,y:(B.x-A.x)/L};for(const k of t?[s0,s0-t]:[0])P.push({x:A.x+m.x*k,y:A.y+m.y*k},{x:B.x+m.x*k,y:B.y+m.y*k})}
+    if(n===1){const C=comps(X.e);if(C.length===1){const W=walk(C[0],null);if(W.complete)a=vsAng(W.nodes.map(i=>N[i]),!C[0].closed)}}}
+  if(h('a')){const RM=rooms();for(const o of S.areas||[])if(X.a.has(o.id)){const Q=areaPoly(o,RM)||[];P.push(...Q);if(one('a'))a=vsAng(Q)}}
+  if(h('ar'))for(const o of S.furn||[])if(X.ar.has(o.id)){P.push(...arCorners(o));if(one('ar')){const q=Math.PI/2;a=(o.a||0)-Math.round((o.a||0)/q)*q}}
+  if(h('st'))for(const o of S.stairs||[])if(X.st.has(o.id)){stairWorldPolys(o).forEach(p=>P.push(...p.pts));if(one('st')){const q=Math.PI/2;a=(o.rot||0)-Math.round((o.rot||0)/q)*q}}
+  if(h('op'))for(const o of S.ops||[])if(X.op.has(o.id)){const G=opGeom(o);if(G){P.push(...[[-1,1],[1,1],[1,-1],[-1,-1]].map(([i,j])=>lp(G,i*G.w/2,j>0?G.dS:-G.dO)));if(one('op'))a=Math.atan2(G.u.y,G.u.x)}}
+  for(const[k,L]of[['tx','txts'],['li','lights']])if(h(k))for(const o of S[L]||[])if(X[k].has(o.id))P.push({x:o.x,y:o.y});
+  if(h('gd'))for(const o of S.guides||[])if(X.gd.has(o.id))P.push(o.m||o.a);if(h('dm'))for(const o of S.dims||[])if(X.dm.has(o.id)){const G=dimGeo(o);if(G)P.push(...G.Q)}
+  return{P,a:Math.abs(a)<.001?0:a}}
+/* Sposta in pianta e nel Foglio: distanza scritta, il tocco dà il verso */
+const vsOn=()=>!!(PMV&&KP&&KP.pmv&&(KP.touched||PMV.rep)&&tool==='sel'&&!CMD&&!EL&&num(KP.fields[0].val));
+function vsTap(sx,sy){const M=PMV,D=M.De,G=vsPts(selNow()),B=vsBox(G.P.map(p=>({x:p.x-D.x,y:p.y-D.y})),G.a);if(!B)return;const w=toW(sx,sy);let a;
+  if(M.M&&!M.copy&&!M.det){const n=M.M.one.n,q=vsVec(B,w);a=Math.atan2(n.y,n.x);if(q.x*n.x+q.y*n.y<0)a+=Math.PI}else a=vsSnap(B,vsVec(B,w));
+  M.lock=null;KP.fields[1].val=String(((-a*180/Math.PI)%360+360)%360).replace('.',',');KP.msg='';renderKp();render()}
+/* sulla parete */
+const vsEl=()=>!!(EL&&EMV&&KP&&KP.mode==='wab'&&KP.tab==='s'&&KP.touched&&num(KP.fields[0].val)>0);
+function vsTapEl(sx,sy){const M=EMV,U=emvBox(M),q=eW(sx,sy);let B=U.u1<U.u0?null:{a:0,u0:U.u0,u1:U.u1,v0:-U.v1,v1:-U.v0};if(M.ids.length===1&&!M.X){const P=M.P0[M.ids[0]].map(p=>({x:p.u,y:-p.v}));B=vsBox(P,vsAng(P))}
+  if(!B){const o=M.X&&(M.X.tx[0]||(M.X.gd[0]&&(M.X.gd[0].m||M.X.gd[0].a)));B=vsBox([o?{x:o.x,y:o.y}:{x:q.u-1,y:-q.v}],0)}
+  const w={x:q.u,y:-q.v},a=M.nv?vsVec(B,w).x<0?Math.PI:0:vsSnap(B,vsVec(B,w));M.lock=null;KP.fields[1].val=String(((-a*180/Math.PI)%360+360)%360).replace('.',',');KP.msg='';renderKp()}
+const vsHint=()=>KP&&num(KP.fields[0].val)&&KP.fields[1].val===''?'<div class="hint" style="font-size:12px">Tocca il verso</div>':'';
+
 const SKS=['st','tx','li','dm','gd','op','ar'],addCan=()=>EL?EL.tool==='sel'&&!CMD:tool==='sel'&&!CMD&&!pick;
 function selNow(){const X={e:new Set(sel),a:new Set(selA)},on=xsOn();for(const k of SKS)X[k]=new Set(on&&XS[k]?XS[k]:[]);
   if(selSt!=null)X.st.add(selSt);if(selL!=null)X.li.add(selL);if(selAr!=null)X.ar.add(selAr);
@@ -8466,6 +8545,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.27','24/12',[['Sposta: scrivi i centimetri e tocca il verso, col dito o col mouse; l’oggetto va da quella parte. Tocchi un altro verso e cambia, OK conferma. Il verso segue lo scatto del pulsante Angolo nella barra in basso','sposta copia verso direzione centimetri tastierino angolo distanza'],['Copia memorizza e basta, senza aprire il tastierino: poi Incolla e tocchi dove metterlo. Per le copie a distanza esatta c’è ⧉ nel tastierino','copia incolla tastierino'],['Parallela vale per qualunque oggetto: aree, figure, arredi, porte, finestre, scale, luci e nicchie. Con Dentro e Fuori spenti la copia va di fianco, uguale, con lo spazio libero scritto: tocchi il verso per scegliere il lato','parallela di fianco copia distanza spazio libero offset']]],
  ['1.26','24/12',[['Aggiungi, nella barra in basso: acceso, tocchi gli oggetti uno alla volta e restano selezionati insieme, anche di tipo diverso (arredi, muri, aree, porte, scale, luci, testi, quote). Un altro tocco toglie l’oggetto. Vale in pianta, sulla parete e nel Foglio ortogonale','aggiungi selezione multipla selezionare più arredi insieme'],['Più arredi, luci, testi o scale selezionati insieme: distanza e angolo scritti nel tastierino ora li spostano e li copiano tutti','spostare più arredi distanza angolo copia tastierino']]],
  ['1.25','24/12',[['Proprietà e tastierino sono una finestra sola, in basso: tocchi la casella, scrivi con i tasti subito sotto e confermi lì accanto. I tasti dei numeri restano sempre nello stesso posto; i pannelli lunghi scorrono sopra','proprietà tastierino pannello numeri misure finestra']]],
  ['1.24','24/12',[['Gira foglio, nella barra di stato vicino allo zoom: trascina la maniglia al centro e guardi la pianta da un altro lato, con lo scatto del pulsante Angolo. Raddrizza riporta il foglio dritto. Il disegno, le misure e la stampa non cambiano','gira foglio ruota vista pianta orientamento raddrizza']]],
@@ -9130,7 +9210,7 @@ function hintTxt0(){try{
   if(VO)return null;if(addMode&&!CMD&&!(act&&act.started)){const n=addN();return(n?n+(n>1?' selezionati':' selezionato')+' · ':'')+'tocca per aggiungere, ritocca per togliere'}if(CMD)return CMDH?CMDH.t:null;
   if(act&&act.k==='node'&&act.comp)return 'Il pallino rosso resta fermo: tira o gira l\'altro estremo · stacca il dito per finire';
   if(act&&act.k==='node'&&act.started)return 'Porta il pallino dove vuoi · su un altro pallino si attacca';
-  if(PMV)return 'Tocca nel vuoto = confermi · ↶ = annulli · ⌨ = cm esatti';
+  if(vsOn()||vsEl())return 'Tocca il verso · OK = confermi · ↶ = annulli';if(PMV)return 'Tocca nel vuoto = confermi · ↶ = annulli · ⌨ = cm esatti';
   if(EL){if(EL.tool!=='sel')return null;if(EMV&&EMV.pushed)return 'Tocca nel vuoto = confermi · ↶ = annulli · ⌨ = cm esatti';
     if(selDim!=null)return KP&&KP.mode==='qb'?(KP.tab==='s'?'Trascina la quota o scrivi la distanza della linea':'Pallino rosso = resta fermo · tocca l\'altro per cambiarlo'):'Trascina = sposti la linea · ⌨ = misura · ☰ o tocca di nuovo = proprietà';if(selTxt!=null)return 'Trascina = sposti · ☰ o tocca di nuovo = proprietà';if(EL.gd!=null)return 'Trascina = sposti la guida';
     if(EL.op!=null)return 'Trascina = sposti sulla parete · ⌨ = misure esatte';
@@ -9280,7 +9360,7 @@ function pmGeo(P){const N=NM(),pts=[];for(const id of P.ns)if(N[id])pts.push(N[i
   P.geo={list:[{w:{x:x1,y:cy},d:{x:1,y:0},k:W,o:0},{w:{x:x0,y:cy},d:{x:-1,y:0},k:W,o:0},{w:{x:cx,y:y0},d:{x:0,y:-1},k:H,o:0},{w:{x:cx,y:y1},d:{x:0,y:1},k:H,o:0}]}}
 function pmDirList(P){if(!P.geo)pmGeo(P);let L=P.geo.list;if(P.geo.one&&P.M&&!P.copy&&!P.det)L=L.slice(0,2);return L}
 function pmApply(){const P=PMV,N=NM(),r=v=>Math.round(v*10)/10;
-  if(P.M){wmApply(P.M,P.D.x,P.D.y,0,0);WMV=null;const n=P.M.one.n,d=Math.round(P.D.x*n.x+P.D.y*n.y);P.De={x:n.x*d,y:n.y*d};return}
+  if(P.M){P.M.fine=!P.fg||!!P.lock;wmApply(P.M,P.D.x,P.D.y,0,0);WMV=null;const n=P.M.one.n,d0=P.D.x*n.x+P.D.y*n.y,d=P.fg&&!P.lock?Math.round(d0):r(d0);P.De={x:n.x*d,y:n.y*d};return}
   const dx=P.D.x,dy=P.D.y;P.De={x:dx,y:dy};
   for(const id in P.NP0){const p=P.NP0[id];if(N[id]){N[id].x=r(p.x+dx);N[id].y=r(p.y+dy)}}
   for(const a of S.areas||[]){const p0=P.AP0[a.id];if(p0)a.pts=p0.map(q=>({x:r(q.x+dx),y:r(q.y+dy)}));const so=P.SO0[a.id];if(so&&a.so){a.so.ox=r(so.ox+dx);a.so.oy=r(so.oy+dy)}}
@@ -9326,17 +9406,17 @@ function pmPerp(){if(sel.size!==1||selA.size||poCur())return null;const e=edgeBy
   let n={x:-(B.y-A.y)/L,y:(B.x-A.x)/L};if(e.kind==='wall'){const fi=kpSides(e.id).find(x=>x.k!=='ax');if(fi&&fi.f){const fm={x:(fi.f.A.x+fi.f.B.x)/2,y:(fi.f.A.y+fi.f.B.y)/2},am={x:(A.x+B.x)/2,y:(A.y+B.y)/2},d={x:am.x-fm.x,y:am.y-fm.y},dl=Math.hypot(d.x,d.y);if(dl>0.01)n={x:d.x/dl,y:d.y/dl}}}return n}
 function pmKp(pre){const P=PMV;if(!P)return;P.lock=null;const D=P.De,L=Math.round(Math.hypot(D.x,D.y)*10)/10;
   if(pre){P.copy=true;P.rep=true;P.dir=pre.dir}else P.dir=L>0.4?{x:D.x/Math.hypot(D.x,D.y),y:D.y/Math.hypot(D.x,D.y)}:null;
-  const F=[{label:'Distanza cm',val:pre?pre.d:(L>0.4?fmt(L):'')},{label:'Angolo °',val:P.dir?fmt(dirDeg(P.dir)):''}];if(P.copy)F.push({label:'Copie',val:pre?pre.n:'1'});
+  const F=[{label:'Distanza cm',val:pre?pre.d:(L>0.4?fmt(L):'')},{label:'Angolo °',hid:1,val:P.dir?fmt(dirDeg(P.dir)):''}];if(P.copy)F.push({label:'Copie',val:pre?pre.n:'1'});
   const nC=()=>P.copy&&KP.fields[2]?Math.max(1,Math.min(200,Math.round(num(KP.fields[2].val)||1))):1;
-  const dirNow=()=>{const v=KP.fields[1].val;if(v!==''&&!isNaN(num(v))){P.dir=degDir(num(v));return P.dir}if(v===''){const pd=pmPerp();if(pd)return pd}return P.dir};
-  const prev=()=>{if(KP.live)return;const d=num(KP.fields[0].val),dr=dirNow();if(dr&&d){const Dk={x:dr.x*d,y:dr.y*d};if(P.copy){P.D={x:0,y:0};pmApply();P.cpv={D:Dk,n:nC()}}else{P.cpv=null;P.D=Dk;pmApply()}}else{P.cpv=null;P.D={x:0,y:0};pmApply()}dirty3d=true};
-  kpOpen({title:P.rep?'⧉ Ripeti la copia':'Sposta',okLabel:'OK',fields:F,fcls:P.copy?'f3':'',tab:P.rep?null:'s',pmv:1,
+  const dirNow=()=>{const v=KP.fields[1].val;if(v!==''&&!isNaN(num(v))){P.dir=degDir(num(v));return P.dir}return P.dir};
+  const prev=()=>{if(KP.live)return;if(!act)P.lock=null;const d=num(KP.fields[0].val),dr=dirNow();if(dr&&d){const Dk={x:dr.x*d,y:dr.y*d};if(P.copy){P.D={x:0,y:0};pmApply();P.cpv={D:Dk,n:nC()}}else{P.cpv=null;P.D=Dk;pmApply()}}else{P.cpv=null;P.D={x:0,y:0};pmApply()}dirty3d=true};
+  kpOpen({title:P.rep?'⧉ Ripeti la copia':'Sposta',okLabel:'OK',fields:F,fcls:'',tab:P.rep?null:'s',pmv:1,
     onX:P.rep?()=>{if(!PMV)return;P.cpv=null;P.D={x:0,y:0};pmApply();PMV=null;undo.pop();pfabUpd();render();flash('Copie finite')}:null,
-    extra:()=>`<div class="seg kpI"><button class="b ${P.copy?'on':''}" id="kpCopy" title="Copia: l'originale resta">⧉</button><button class="b ${P.lock?'on':''}" id="kpLock" title="Blocca la distanza e scegli il verso col dito">🔒</button>${!P.copy&&pmAtt(P)?`<button class="b ${P.det?'on':''}" id="kpDet" title="Stacca dai muri attaccati">⛓</button>`:''}${P.copy?'':fdKpB()}</div>${P.lock?`<div class="hint" style="font-size:12px;color:#0f9d58;font-weight:600">🔒 ${fmt(P.lock)} cm: trascina per girare</div>`:''}`,
-    bind:el2=>{fdKpOn(el2);const lk=el2.querySelector('#kpLock');if(lk)lk.onclick=()=>{if(P.lock){P.lock=null;renderKp();return}const d=num(KP.fields[0].val);if(!(d>0)){KP.msg='Prima scrivi la distanza';renderKp();return}P.cpv=null;P.lock=d;P.rep=false;renderKp();flash('Distanza bloccata a '+fmt(d)+' cm: trascina verso dove vuoi')};
+    extra:()=>`<div class="seg kpI"><button class="b ${P.copy?'on':''}" id="kpCopy" title="Copia: l'originale resta">⧉</button>${!P.copy&&pmAtt(P)?`<button class="b ${P.det?'on':''}" id="kpDet" title="Stacca dai muri attaccati">⛓</button>`:''}${P.copy?'':fdKpB()}</div>${vsHint()}`,
+    bind:el2=>{fdKpOn(el2);
       const dt=el2.querySelector('#kpDet');if(dt)dt.onclick=()=>{pmDet(!P.det);last.lenFree=!!PMV.det;save();flash(PMV.det?'Staccato: i muri attaccati restano fermi':'Riattaccato');renderKp()};
-      const cb=el2.querySelector('#kpCopy');if(cb)cb.onclick=()=>{if(!P.copy&&P.det)pmDet(false);P.copy=!P.copy;if(P.copy){if(!KP.fields[2])KP.fields.push({label:'Copie',val:'1',fresh:true});KP.fcls='f3'}else{P.cpv=null;KP.fields.length=2;KP.fcls='';if(KP.act>1)KP.act=0;if(P.rep){P.rep=false;KP.onX=null;KP.title='Sposta';KP.tab='s'}}renderKp()};prev()},
-    ok:()=>{const d=num(KP.fields[0].val),dr=dirNow();if(!dr){KP.msg='Trascina verso dove vuoi o scrivi l\'angolo';KP.act=1;renderKp();return}if(!d){KP.msg='Scrivi la distanza';KP.act=0;renderKp();return}const Dk={x:dr.x*d,y:dr.y*d};
+      const cb=el2.querySelector('#kpCopy');if(cb)cb.onclick=()=>{if(!P.copy&&P.det)pmDet(false);P.copy=!P.copy;if(P.copy){if(!KP.fields[2])KP.fields.push({label:'Copie',val:'1',fresh:true});}else{P.cpv=null;KP.fields.length=2;if(KP.act>1)KP.act=0;if(P.rep){P.rep=false;KP.onX=null;KP.title='Sposta';KP.tab='s'}}renderKp()};prev()},
+    ok:()=>{const d=num(KP.fields[0].val),dr=dirNow();if(!dr){KP.msg='Tocca il verso';KP.act=0;renderKp();return}if(!d){KP.msg='Scrivi la distanza';KP.act=0;renderKp();return}const Dk={x:dr.x*d,y:dr.y*d};
       if(P.copy){const n=nC(),sv={d:KP.fields[0].val,n:String(n),dir:{...dr}},au=KP.auto,sk=KP.supK;kpClose();P.cpv=null;P.D={x:0,y:0};pmApply();const E=P.E,A=P.A,H0=P.H0;PMV=null;let r=null;
         if(P.O){let nid=null;for(let k=1;k<=n;k++)nid=poCopy(P.O,Dk,k);changed();if(nid!=null){TSEL.clear();poSel(P.O.k,nid);const h={x:H0.x+Dk.x*n,y:H0.y+Dk.y*n};SELTAP=h;pmStart0(h);pmKp(sv);if(KP){KP.auto=au;KP.selSig=bubSig();KP.supK=KP.selSig}}else pfabUpd();updBar();flash((n>1?n+' copie':'Copiato')+' a '+fmt(d)+' cm · OK = ancora, ✕ = basta');return}
         for(let k=1;k<=n;k++){if(E.size||A.size)r=applyTf(q=>({x:q.x+Dk.x*k,y:q.y+Dk.y*k}),true,false,0,{e:E,a:A});if(P.XP)for(const t of['st','ar','li','tx'])if(P.XP[t].length)poCopy({k:t,items:P.XP[t]},Dk,k)}changed();
@@ -9346,15 +9426,15 @@ function pmKp(pre){const P=PMV;if(!P)return;P.lock=null;const D=P.De,L=Math.roun
 /* durante il trascinamento la bolla mostra distanza e angolo veri, senza ricalcolare */
 function bubLive(){if(!KP||!KP.pmv||!PMV)return;const D=PMV.De,L=Math.hypot(D.x,D.y);if(L<0.05)return;const el=$('kp');
   if(!PMV.lock)KP.fields[0].val=fmt(Math.round(L*10)/10);PMV.dir={x:D.x/L,y:D.y/L};KP.fields[1].val=fmt(dirDeg(PMV.dir));KP.fields[0].fresh=KP.fields[1].fresh=true;
-  const bs=el.querySelectorAll('[data-f] b');if(bs[0])bs[0].textContent=KP.fields[0].val;if(bs[1])bs[1].textContent=KP.fields[1].val;if(el.classList.contains('min')){const sp=el.querySelector('.pill span');if(sp)sp.textContent='Sposta · '+KP.fields[KP.act===1?1:0].val+(KP.act===1?'°':' cm')}}
+  const bs=el.querySelectorAll('[data-f] b');if(bs[0])bs[0].textContent=KP.fields[0].val;if(el.classList.contains('min')){const sp=el.querySelector('.pill span');if(sp)sp.textContent='Sposta · '+KP.fields[0].val+' cm'}}
 /* ---------- accensione automatica della bolla ---------- */
 function bubSig(){return [...sel].join(',')+'|'+[...selA].join(',')+'|'+poKey()}
 function bubLazy(sig){/* aree o più oggetti: la bolla è pronta, lo spostamento parte solo quando la usi (così ↶ resta pulito) */
   const ats=()=>{const ns=pmNodes(sel);return S.edges.some(e=>!sel.has(e.id)&&(ns.has(e.a)||ns.has(e.b)))};
   const go=()=>{const k=KP,a=k?k.act:0,cp=k&&k.cp;kpClose();const h=pmHandle();if(!h)return;pmStart(h);BUB.op=1;try{pmKp()}finally{BUB.op=0}if(!KP)return;KP.auto=1;KP.selSig=sig;KP.supK=sig;KP.act=a;if(cp){const b=$('kpCopy');if(b)b.click()}};
-  kpOpen({title:'Sposta',okLabel:'OK',fields:[{label:'Distanza cm',val:''},{label:'Angolo °',val:''}],tab:null,auto:1,selSig:sig,supK:sig,lazy:go,
-    extra:()=>`<div class="seg kpI"><button class="b" id="kpCopy" title="Copia: l'originale resta">⧉</button><button class="b" id="kpLock" title="Blocca la distanza e scegli il verso col dito">🔒</button>${sel.size&&ats()?'<button class="b" id="kpDet" title="Stacca dai muri attaccati">⛓</button>':''}${fdKpB()}</div>`,
-    bind:el=>{fdKpOn(el);for(const id of['kpLock','kpDet']){const b=el.querySelector('#'+id);if(b)b.onclick=()=>{go();const b2=$(id);if(b2)b2.click()}}const c=el.querySelector('#kpCopy');if(c)c.onclick=()=>{KP.cp=1;go()}},
+  kpOpen({title:'Sposta',okLabel:'OK',fields:[{label:'Distanza cm',val:''},{label:'Angolo °',hid:1,val:''}],tab:null,auto:1,selSig:sig,supK:sig,lazy:go,
+    extra:()=>`<div class="seg kpI"><button class="b" id="kpCopy" title="Copia: l'originale resta">⧉</button>${sel.size&&ats()?'<button class="b" id="kpDet" title="Stacca dai muri attaccati">⛓</button>':''}${fdKpB()}</div>`,
+    bind:el=>{fdKpOn(el);for(const id of['kpDet']){const b=el.querySelector('#'+id);if(b)b.onclick=()=>{go();const b2=$(id);if(b2)b2.click()}}const c=el.querySelector('#kpCopy');if(c)c.onclick=()=>{KP.cp=1;go()}},
     ok:()=>{go();if(KP&&KP.ok)KP.ok()}})}
 function bubAuto(){if(EL&&!(CMD&&CMD.el)&&selDim==null||VO||(typeof SV!=='undefined'&&SV&&SV.on)){kpIdleUpd();return}
   if(BUB.want==='guida'){if(CMD&&CMD.k==='guida'&&CMD.pv){if(!KP)gKp()}else BUB.want=null;kpIdleUpd();return}
@@ -9391,7 +9471,7 @@ function wmPlan(){const N=NM(),SE=S.edges.filter(e=>sel.has(e.id)&&N[e.a]&&N[e.b
     if(att)M.one={t,n:{x:-t.y,y:t.x},sl}}
   return M}
 function wmApply(M,dx,dy,sx,sy){const N=NM(),r=v=>Math.round(v*10)/10;
-  if(M.one){const{n,t,sl}=M.one;let d=Math.round(dx*n.x+dy*n.y);
+  if(M.one){const{n,t,sl}=M.one;let d=M.fine?r(dx*n.x+dy*n.y):Math.round(dx*n.x+dy*n.y);
     for(const id of M.ids){const p=M.P0[id],q={x:p.x+n.x*d,y:p.y+n.y*d},s=sl[id];if(s){const den=s.x*t.y-s.y*t.x;if(Math.abs(den)>1e-6){const k=((q.x-p.x)*t.y-(q.y-p.y)*t.x)/den;N[id].x=r(p.x+s.x*k);N[id].y=r(p.y+s.y*k);continue}}N[id].x=r(q.x);N[id].y=r(q.y)}
     WMV={sx,sy,t:'⇅ '+fmt(Math.abs(d))+' cm'}}
   else{dx=Math.round(dx);dy=Math.round(dy);for(const id of M.ids){const p=M.P0[id];N[id].x=r(p.x+dx);N[id].y=r(p.y+dy)}WMV={sx,sy,t:'✥ '+fmt(Math.round(Math.hypot(dx,dy)))+' cm'}}}
@@ -9717,13 +9797,13 @@ sQE:{s:'fine quota freccia tick pallino',p:['⚙ › 📐 Quote nuove: fine (tra
 sQm:{s:'quote interne esterne impostazioni',p:['⚙ › 📐 Quote: interne o esterne di base.']},
 sCso:{s:'controsoffitti 3d trasparenti pieni',p:['⚙ › ▧ Controsoffitti: come si vedono nel 3D (da sotto, trasparenti, pieni).']},
 /* ---------- Modifica ---------- */
-'cmd:sposta':{s:'spostare muovere traslare',p:['Seleziona quello che vuoi spostare, poi Modifica › ✥ Sposta (o Sposta nell\'Altro).','Scrivi la distanza e l\'angolo (0° = destra, 90° = su), oppure trascina col dito: l\'anteprima verde mostra dove va.','Tocca nel vuoto o OK per confermare; ↶ annulla. Puoi anche trascinare subito l\'oggetto selezionato senza il comando.']},
-'cmd:copia':{s:'copiare duplicare serie ripeti',p:['Seleziona quello che vuoi copiare, poi Modifica › ⧉ Copia (o Copia nell\'Altro).','Scrivi distanza, angolo e quante copie: vanno tutte allo stesso passo. Puoi anche trascinare per scegliere la direzione.','Dopo OK puoi ripetere la copia con gli stessi valori; ✕ per finire.']},
+'cmd:sposta':{s:'spostare muovere traslare',p:['Seleziona quello che vuoi spostare, poi Modifica › ✥ Sposta (o Sposta nell\'Altro).','Scrivi i centimetri e tocca il verso: l\'oggetto va da quella parte. Un altro tocco cambia verso. Lo scatto è quello del pulsante Angolo in basso.','OK per confermare; ↶ annulla. Senza numeri trascini col dito e confermi toccando nel vuoto. Puoi anche trascinare subito l\'oggetto selezionato senza il comando.']},
+'cmd:copia':{s:'copiare duplicare serie ripeti',p:['Seleziona quello che vuoi copiare, poi Modifica › ⧉ Copia (o Copia nell\'Altro).','Tocca Incolla, poi dove metterlo.','Distanza esatta: apri il tastierino ⌨, Sposta, ⧉, scrivi la distanza e quante copie, poi tocca il verso.','Dopo OK puoi ripetere la copia con gli stessi valori; ✕ per finire.']},
 'cmd:ruota':{s:'ruotare girare angolo',p:['Modifica › ⟳ Ruota con gli elementi selezionati.','Tocca il centro di rotazione, poi la direzione, oppure ⌨ scrivi l\'angolo. «Copia: sì» lascia l\'originale.']},
 'cmd:specchia':{s:'specchiare simmetria ribaltare',p:['Modifica › ⇋ Specchia con gli elementi selezionati.','Tocca i due punti della linea di specchio. «Tieni l\'originale» sceglie se resta anche l\'originale.']},
 'cmd:scala':{s:'scalare ingrandire ridurre fattore',p:['Modifica › ⤡ Scala con gli elementi selezionati.','Tocca il punto fisso, poi scrivi il fattore o tocca le due misure.']},
 'cmd:serie':{s:'serie matrice righe colonne ripetere copie',p:['Seleziona, tocca ⌨ vicino alla maniglia e accendi ⧉.','Scrivi distanza, verso e quante copie, poi OK: ogni OK in più ripete la copia. ✕ per finire.','Per righe e colonne: fai una fila, selezionala tutta e copiala nell\'altro verso.']},
-'cmd:offset':{s:'parallela offset copia distanza area ristretta allargata prospetto',p:['Modifica › ⫽ Parallela (vale anche nel prospetto).','Area: tocca dentro, scrivi la distanza e scegli Dentro o Fuori. Nasce un\'area nuova.','Tocca la linea o il muro, poi trascina il dito: la copia segue con lo spazio libero scritto e si mette quando alzi il dito. ⌨ corregge la distanza della copia appena messa. La copia ha porte, finestre, rivestimenti, nicchie e fori del muro.']},
+'cmd:offset':{s:'parallela offset copia distanza area ristretta allargata prospetto',p:['Modifica › ⫽ Parallela (vale anche nel prospetto).','Tocca un oggetto qualunque (area, figura, arredo, porta, finestra, scala, luce, nicchia), scrivi lo spazio libero e tocca il verso: nasce una copia uguale di fianco.','Dentro o Fuori accesi: contorno più piccolo o più grande (aree e figure chiuse). Un altro tocco li spegne.','Tocca la linea o il muro, poi trascina il dito: la copia segue con lo spazio libero scritto e si mette quando alzi il dito. ⌨ corregge la distanza della copia appena messa. La copia ha porte, finestre, rivestimenti, nicchie e fori del muro.']},
 'cmd:taglia':{s:'rifila taglia tagliare togliere pezzo trim',p:['Modifica › ✂ Rifila (anche ✂ nella barra del muro selezionato).','Tocca il pezzo di linea o di muro da togliere: sparisce fino agli incroci, compreso il moncone oltre lo spigolo.']},
 'cmd:estendi':{s:'estendi allunga prolunga extend',p:['Modifica › ↦ Estendi.','Tocca una linea vicino all\'estremo da allungare: arriva alla linea più vicina.']},
 'cmd:chiudi':{s:'chiudi muri estremi aperti buchi collegare',p:['Modifica › 🧲 Chiudi muri.','Gli estremi aperti diventano pallini rossi: tocca un pallino per chiuderlo, o «🧲 Chiudi tutti».']},
@@ -9759,7 +9839,7 @@ bSet:{s:'impostazioni preferenze opzioni',p:['Tocca ⚙ in alto a destra: cursor
 'tp:uguali':{t:'Seleziona uguali e modifica insieme',ic:'🟰',rel:'tSel',s:'uguali stesso tipo stesse misure tutte le finestre insieme',p:['Seleziona una porta, una finestra o un\'area (in pianta o nel prospetto).','Nella barra premi 🟰 Uguali e scegli: stesso tipo, stesse misure (pilastri), stessa finitura; nel prospetto su questa parete o su tutte.','Premi ☰ Proprietà: ogni modifica vale per tutte le selezionate.','Nome, forma e posizione restano quelli di ognuna; lati e diametro cambiano insieme solo se hanno le stesse misure.']},
 'tp:guida':{t:'Tenere aperta la scheda mentre lavori',ic:'📌',rel:'tSel',s:'guida scheda aperta passi tieni aperta fissa aiuto mentre lavoro',p:['Apri ❓ Aiuto e cerca il comando.','Apri 📖 Come si usa e premi 📌 Tieni aperta.','La scheda diventa una striscia in alto: ◀ ▶ scorrono i passi, ☰ li mostra tutti, ✕ la chiude.','Trascina la scritta della striscia per spostarla dove non dà fastidio.']},
 dGuida:{s:'guida linee costruzione riferimento distanza parallela spigolo',p:['Annota › ┆ Guida. Premi su un muro e trascina verso un lato: nasce una guida parallela tratteggiata.','⌨ = Distanza esatta (da uno spigolo anche l\'Angolo). Tocca nel vuoto = la metti; il comando resta acceso.','Le guide agganciano i punti mentre disegni e non si stampano. «✕ Togli guide» le cancella tutte.']},
-'tp:sposta':{t:'Spostare e copiare',ic:'✥',rel:'tSel',s:'sposta spostare muovi trascina copia copie distanza blocca',p:['Seleziona e trascina: l\'oggetto diventa verde tratteggiato (provvisorio), l\'originale resta grigio.','Per la misura esatta tocca ⌨: Distanza (e Angolo). ⧉ fa una o più copie, 🔒 blocca la distanza.','Tocca nel vuoto = confermi. ↶ = annulli e torna dov\'era.']},
+'tp:sposta':{t:'Spostare e copiare',ic:'✥',rel:'tSel',s:'sposta spostare muovi trascina copia copie distanza blocca',p:['Seleziona e trascina: l\'oggetto diventa verde tratteggiato (provvisorio), l\'originale resta grigio.','Per la misura esatta tocca ⌨, scrivi i centimetri e tocca il verso. ⧉ fa una o più copie.','OK = confermi. ↶ = annulli e torna dov\'era.']},
 'tp:tastierino':{t:'Tastierino ⌨ delle misure',ic:'⌨',rel:'tLine',s:'tastierino numeri scrivere misura lunghezza',p:['Con un oggetto selezionato la riga in basso mostra le misure: ↔ lunghezza, ▭ spessore, ↕ altezza. Toccane una per il tastierino.','Nel muro L1 / Asse / L2 sceglie la linea che misuri e da cui conti: il corpo del muro non si sposta.','Pallino rosso = quel capo resta fermo; senza, resta fermo il centro. ⛓ stacca dai muri vicini.','Durante il disegno ⌨ dà lunghezza e angolo del tratto successivo.']},
 'tp:prospetto':{t:'Disegnare sul prospetto',ic:'▥',rel:'dElev',s:'prospetto zona campo rivestimento zoccolino nicchia controparete parete',p:['Apri il prospetto (seleziona il muro e premi ▥ Prospetto).','La parete è divisa in zone dai muri che la incrociano e dalle porte/finestre: le misure del ⌨ partono dai bordi della zona.','▭ Rettangolo, Matita per le forme libere, ▤ Tutto, ▁ Zoccolino (nicchie e fori: area con «− Sottrai»); ✂ Dividi area per dividere; ⏫ Primo piano / ⏬ In fondo per l\'ordine.','Tipo «Area libera»: spessore, materiale e colore a scelta, anche vetro trasparente. Disegnata dentro un foro si mette a metà muro.','Finestra tonda: un cerchio con «− Sottrai» e Foro passante, un cerchio in Vetro per il vetro; per la cornice un cerchio più grande e sopra uno più piccolo con «− Sottrai».','Annota › 📏 Misura veloce dà le distanze dai bordi senza lasciare segni; ⇄ Gira mostra l\'altra faccia dello stesso muro.']},
 'tp:sommasottrai':{t:'Somma o Sottrai (aree sovrapposte)',ic:'±',rel:'dArea',s:'somma sottrai foro nicchia sovrapposizione isola veletta profondità',p:['Ogni area sopra un\'altra cosa ha ＋ Somma o − Sottrai nel suo pannello.','− Sottrai fa un foro: scegli la profondità (solo questo strato, da cima a fondo, da quota a quota).','Un controsoffitto ＋ più piccolo a quota diversa diventa un\'isola con le velette calcolate.']}
@@ -11802,7 +11882,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.26',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.27',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
