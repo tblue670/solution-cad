@@ -64,6 +64,12 @@ html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-a
 .hlpGlow{animation:hlpPulse .6s ease-in-out 6;outline:2px solid #f59f00!important;outline-offset:1px;position:relative;z-index:2}
 #shW{position:absolute;inset:0;background:#5b636e;z-index:24;display:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}#shBox{position:absolute}#shBox svg{display:block;box-shadow:0 4px 18px rgba(0,0,0,.35);background:#fff}
 #shPk{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:45;display:none;gap:10px;align-items:center;background:#1c7ed6;color:#fff;padding:6px 8px 6px 14px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);font:600 14px system-ui,sans-serif}
+#mtD{display:none;position:fixed;inset:0;z-index:4000;background:rgba(15,20,28,.45);align-items:flex-start;justify-content:center;padding:72px 12px 12px}
+#mtD .mtB{width:340px;max-width:100%;max-height:calc(100dvh - 90px);overflow-y:auto;background:var(--surf);color:var(--ink);border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#mtD .mtH{font-weight:600;font-size:16px}#mtD .lbl{font-size:12px;color:var(--mut);margin-bottom:-4px}#mtD input.txt{height:42px;border:1px solid var(--bd);border-radius:8px;padding:0 10px;background:var(--surf);color:var(--ink);font-size:16px;width:100%;box-sizing:border-box}
+#mtD .mtP{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}#mtD .mtP button,#mtD .mtP input{height:38px;width:100%;border-radius:8px;border:2px solid var(--bd);padding:0;cursor:pointer}#mtD .mtP .on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+#mtD .mtS{display:flex;gap:8px}#mtD .mtS .b{flex:1;min-height:42px}#mtD .mtF{margin-top:4px;padding-top:10px;border-top:1px solid var(--bd)}
+#mtD .mtL{display:flex;flex-direction:column;gap:6px}#mtD .mtL .b{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;justify-content:flex-start}#mtD .mtL i{width:26px;height:26px;border-radius:6px;border:1px solid var(--bd);flex:none}#mtD .mtL span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mtD .mtL small{color:var(--mut)}
 #panel.wide{width:440px}#panel{flex-direction:column;position:fixed;right:12px;top:66px;width:320px;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);overflow:hidden;background:var(--surf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:30;display:none}
 #panel .hd{padding:8px 8px 8px 14px;font-weight:600;font-size:15px;border-bottom:1px solid var(--bd);cursor:move;touch-action:none;display:flex;align-items:center;gap:6px;flex:none}
 #panel .hd>span{flex:1}
@@ -230,6 +236,7 @@ body.ui-pc #sb .b,body.ui-pc #bot .b,body.ui-pc #top .b{height:28px;min-height:2
 #kp .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}
 #kp .keys .b{height:50px;font-size:20px;padding:0}
 #kp .keys .ok{grid-column:span 2;background:var(--acc);color:#fff;border-color:var(--acc);font-size:17px;font-weight:600}
+.slG{font-size:12px;color:var(--mut);padding:8px 8px 2px;flex:none}
 .sel2{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;text-align:left;font-size:15px}.sel2::after{content:'▾';opacity:.6}.sel2.sm{min-height:36px;width:auto;font-size:14px;padding:0 8px}
 #sl2{position:fixed;z-index:46;display:none;flex-direction:column;gap:2px;padding:6px;background:var(--surf);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.22);overflow-y:auto}#sl2 .b{justify-content:flex-start;min-height:44px;text-align:left;width:100%}#sl2 .b.on{font-weight:600}
 #elB{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:12;display:none;gap:4px}#elB .b{box-shadow:0 6px 18px rgba(0,0,0,.2);background:var(--surf)}#elBk{font-weight:600;border-color:#e8590c!important;color:#c2410c}
@@ -757,7 +764,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.29.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.30</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2312,11 +2319,42 @@ const PBW=()=>!!(typeof PRT!=='undefined'&&PRT&&last.prBw);
 function eCol(e){if(PBW())return '#111418';return e.col||lyCol('e',e)||(e.imp?null:e.kind==='wall'?last.colWall:last.colLine)||null}
 function dmCol(dm){if(PBW())return '#111418';return dm.col||lyCol('q',dm)||(dark?'#7dd3fc':'#0b63c4')}
 function txCol(t){if(PBW())return '#111418';return t.col||lyCol('x',t)||(dark?'#e5e7eb':'#1d232b')}
-const SMAT={lat:'Laterizio',mur:'Muratura',ca:'C.a.',cg:'Cartongesso',pie:'Pietra / granito',mar:'Marmo',gre:'Gres / ceramica',leg:'Legno',lam:'Laminato / MDF',vet:'Vetro',vsa:'Vetro satinato',spe:'Specchio',pol:'Policarbonato',pla:'Plastica',acc:'Acciaio',all:'Alluminio',ram:'Rame',ott:'Ottone',tes:'Tessuto',imb:'Imbottito'};
-const SMATC={lat:'#c07a5a',mur:'#b5654a',ca:'#9aa1a9',cg:'#eceae4',pie:'#7d7f82',mar:'#e8e4dc',gre:'#cfc8bb',leg:'#c8a77e',lam:'#e6dccb',vet:'#bfe0ec',vsa:'#e3eef2',spe:'#cfdbe2',pol:'#dcebf0',pla:'#f2f2ef',acc:'#8d949c',all:'#c9cdd2',ram:'#b87349',ott:'#c9a24d',tes:'#b9ada0',imb:'#8a9bb0'};
+const SMAT={lat:'Laterizio',mur:'Muratura',ca:'C.a.',cg:'Cartongesso',pie:'Pietra / granito',mar:'Marmo',gre:'Gres / ceramica',leg:'Legno',lam:'Laminato / MDF',vet:'Vetro',vsa:'Vetro satinato',spe:'Specchio',pol:'Policarbonato',pla:'Plastica',acc:'Acciaio',all:'Alluminio',ram:'Rame',ott:'Ottone',tes:'Tessuto',imb:'Imbottito',ref:'Refrattario',cot:'Cotto',cem:'Cemento / malta',ges:'Gesso',ghi:'Ghisa',fer:'Ferro',ino:'Acciaio inox',cor:'Acciaio corten',bro:'Bronzo',zin:'Lamiera zincata',sug:'Sughero',iso:'Isolante',gom:'Gomma'};
+const SMATC={lat:'#c07a5a',mur:'#b5654a',ca:'#9aa1a9',cg:'#eceae4',pie:'#7d7f82',mar:'#e8e4dc',gre:'#cfc8bb',leg:'#c8a77e',lam:'#e6dccb',vet:'#bfe0ec',vsa:'#e3eef2',spe:'#cfdbe2',pol:'#dcebf0',pla:'#f2f2ef',acc:'#8d949c',all:'#c9cdd2',ram:'#b87349',ott:'#c9a24d',tes:'#b9ada0',imb:'#8a9bb0',ref:'#d9b98c',cot:'#b86b45',cem:'#b3b3ae',ges:'#f3f1ea',ghi:'#45484c',fer:'#686c71',ino:'#b9bec3',cor:'#8a4b2f',bro:'#8c6a3c',zin:'#a9b0b5',sug:'#b58a5a',iso:'#f0d77a',gom:'#2f3032'};
 const SMATN={...SMAT,ca:'Calcestruzzo armato'};
 /* trasparenti e metallici: opacità nel 3D (glO) */
-const GLK={vet:.35,vsa:.75,pol:.55},isGl=m=>GLK[m]>0,glO=m=>GLK[m]||1,isMe=m=>['acc','all','ram','ott','spe'].includes(m),WPL=['lat','mur','ca','cg','pie'];
+const GLK={vet:.35,vsa:.75,pol:.55},isGl=m=>GLK[m]>0,glO=m=>GLK[m]||1,MEK=new Set(['acc','all','ram','ott','spe','ino','bro','zin']),isMe=m=>MEK.has(m),WPL=['lat','mur','ca','cg','pie'];
+/* materiali creati da chi usa il programma: valgono in tutti i progetti di questo dispositivo e viaggiano nel file. MYM = [{k, n nome, c colore, t aspetto: o opaco, m metallo, v vetro, h 1 = tolto dall'elenco}] */
+const MATK='solutioncad_mat_v1',MATT={o:'Opaco',m:'Metallo',v:'Vetro'};let MYM=[];
+const matClean=m=>m&&/^u_[a-z0-9]{1,24}$/.test(m.k)&&/^#[0-9a-f]{6}$/i.test(m.c)&&String(m.n||'').trim()?{k:m.k,n:String(m.n).replace(/[<>&"'`]/g,' ').replace(/\s+/g,' ').trim().slice(0,40),c:m.c.toLowerCase(),t:MATT[m.t]?m.t:'o',...(m.h?{h:1}:{})}:null;
+function matReg(m){SMAT[m.k]=SMATN[m.k]=m.n;SMATC[m.k]=m.c;if(m.t==='v')GLK[m.k]=.35;else delete GLK[m.k];if(m.t==='m')MEK.add(m.k);else MEK.delete(m.k)}
+function matSave(){try{localStorage.setItem(MATK,JSON.stringify(MYM));return true}catch(e){flash('Memoria del dispositivo piena: il materiale resta solo finché non chiudi');return false}}
+try{for(const m of JSON.parse(localStorage.getItem(MATK)||'[]')){const q=matClean(m);if(q){MYM.push(q);matReg(q)}}}catch(e){}
+/* nel file del progetto vanno solo quelli usati */
+function matUsed(){const t=JSON.stringify(S),L=MYM.filter(m=>t.includes(m.k));return L.length?L:undefined}
+function matIn(L){if(!Array.isArray(L))return;let n=0;for(const m of L){const q=matClean(m);if(!q||MYM.some(x=>x.k===q.k))continue;MYM.push(q);matReg(q);n++}if(n)matSave()}
+const MATG=[['Muratura e pietra',['lat','mur','ca','cem','cg','ges','pie','mar','gre','cot','ref']],['Legno',['leg','lam','sug']],['Vetro e plastica',['vet','vsa','spe','pol','pla','gom']],['Metalli',['fer','ghi','acc','ino','cor','all','ram','ott','bro','zin']],['Tessuti e altro',['tes','imb','iso']]];
+const matList=k=>{const o=m=>`<option value="${m}" ${k===m?'selected':''}>${SMAT[m]}</option>`,U=MYM.filter(m=>!m.h||m.k===k).sort((a,b)=>a.n.localeCompare(b.n));return(U.length?`<optgroup label="I miei materiali">${U.map(m=>o(m.k)).join('')}</optgroup>`:'')+MATG.map(([t,L])=>`<optgroup label="${t}">${L.map(o).join('')}</optgroup>`).join('')+`<optgroup label="Aggiungi"><option value="+mat">＋ Nuovo materiale…</option>${MYM.some(m=>!m.h)?'<option value="*mat">Modifica i miei materiali…</option>':''}</optgroup>`};
+/* le voci «Nuovo» e «Modifica» aprono la finestra: l'elenco torna com'era e poi prende il materiale creato */
+document.addEventListener('change',e=>{const t=e.target;if(!t||t.tagName!=='SELECT')return;if(t.value!=='+mat'&&t.value!=='*mat'){t._mv=t.value;return}e.stopImmediatePropagation();const md=t.value,d=[...t.options].find(o=>o.defaultSelected);t.value=t._mv||(d?d.value:'-');const id=t.id;
+  matDlg(md==='+mat'?'new':'list',k=>{const q=$(id);if(!q)return;if(k){if(![...q.options].some(o=>o.value===k))q.add(new Option(SMAT[k],k));q.value=k;q.dispatchEvent(new Event('change',{bubbles:true}))}else{const v=q.value,w=document.createElement('select');w.innerHTML=(q.options[0].value==='-'?'<option value="-">Niente</option>':'')+matList(v);q.innerHTML=w.innerHTML;q.value=v;const b=$(id+'_b');if(b)b.textContent=q.selectedOptions[0]?q.selectedOptions[0].textContent:''}})},true);
+const MATP=['#45484c','#8d949c','#c9cdd2','#b87349','#c9a24d','#8a4b2f','#b5654a','#c8a77e','#7a5637','#e8e4dc','#7d8f6a','#5b7c99'];
+function matDlg(md,cb){let el=$('mtD');if(!el){el=document.createElement('div');el.id='mtD';document.body.appendChild(el);for(const n of['pointerdown','pointerup','pointermove','click','touchstart','keydown'])el.addEventListener(n,e=>e.stopPropagation())}
+  const close=k=>{el.style.display='none';el.innerHTML='';cb(k)},frm=m=>{const q=m?{...m}:{n:'',c:MATP[0],t:'o'};
+    const draw=()=>{const n=$('mtN')?$('mtN').value:q.n;el.innerHTML=`<div class="mtB"><div class="mtH">${m?'Modifica materiale':'Nuovo materiale'}</div><span class="lbl">Nome</span><input class="txt" id="mtN" maxlength="40" autocomplete="off" value="${esc(n)}"><span class="lbl">Colore</span><div class="mtP">${MATP.map(c=>`<button data-c="${c}" class="${c===q.c?'on':''}" style="background:${c}" title="${c}"></button>`).join('')}<input type="color" id="mtC" value="${q.c}" title="Altro colore"></div><span class="lbl">Aspetto nel 3D</span><div class="mtS">${Object.entries(MATT).map(([k,v])=>`<button class="b ${q.t===k?'on':''}" data-t="${k}">${v}</button>`).join('')}</div>${m?'<div class="mtS"><button class="b" id="mtE">Elimina</button></div>':''}<div class="mtS mtF"><button class="b" id="mtNo">Annulla</button><button class="b on" id="mtOk">Conferma</button></div></div>`;
+      el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{q.c=b.dataset.c;draw()});$('mtC').onchange=()=>{q.c=$('mtC').value;draw()};el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{q.t=b.dataset.t;draw()});
+      $('mtNo').onclick=()=>m?lst():close(null);$('mtN').onkeydown=e=>{if(e.key==='Enter')$('mtOk').click()};
+      if($('mtE'))$('mtE').onclick=()=>{const x=MYM.find(x=>x.k===m.k);x.h=1;matSave();if(MYM.some(x=>!x.h))lst();else close(null)};
+      $('mtOk').onclick=()=>{const n2=$('mtN').value.replace(/[<>&"'`]/g,' ').replace(/\s+/g,' ').trim();if(!n2){$('mtN').focus();$('mtN').style.borderColor='#d03030';return}
+        const same=[...Object.keys(SMAT)].find(k=>(!m||k!==m.k)&&SMAT[k].toLowerCase()===n2.toLowerCase());
+        if(same){const x=MYM.find(x=>x.k===same);if(m||!(x&&x.h)){flash(`«${esc(SMAT[same])}» c'è già nell'elenco`);if(!m)close(same);return}delete x.h;Object.assign(x,{n:n2,c:q.c,t:q.t});matReg(x);matSave();close(x.k);return}
+        if(!m){const x={k:'u_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:n2,c:q.c,t:q.t};MYM.push(x);matReg(x);matSave();close(x.k);return}
+        const x=MYM.find(x=>x.k===m.k),c0=x.c;Object.assign(x,{n:n2,c:q.c,t:q.t});matReg(x);matSave();matRecol(x.k,c0,x.c);lst()}};
+    draw();if(!m)setTimeout(()=>{if($('mtN'))$('mtN').focus()},50)};
+  const lst=()=>{el.innerHTML=`<div class="mtB"><div class="mtH">I miei materiali</div><div class="mtL">${MYM.filter(m=>!m.h).map(m=>`<button class="b" data-k="${m.k}"><i style="background:${m.c}"></i><span>${esc(m.n)}</span><small>${MATT[m.t]}</small></button>`).join('')||'<span class="hint">Nessun materiale</span>'}</div><div class="mtS mtF"><button class="b on" id="mtOk">Chiudi</button></div></div>`;el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>frm(MYM.find(m=>m.k===b.dataset.k)));$('mtOk').onclick=()=>close(null)};
+  el.style.display='flex';md==='new'?frm(null):lst()}
+/* cambiato il colore di un materiale: lo prendono i pezzi che avevano ancora quello di prima */
+function matRecol(k,c0,c1){const go=o=>{if(!o||typeof o!=='object')return;if(!Array.isArray(o)&&o.mat===k&&o.color===c0)o.color=c1;for(const v of Object.values(o))if(v&&typeof v==='object')go(v)};if(c0!==c1){go(S);if(FO){for(const q of Object.values(FO.sh))if(q!==S)go(q);go(FO.home)}}dirty3d=true;changed();render()}
 const WMATN=SMAT,WDMN={pieno:'pieni',doppia:'doppia linea',retino:'retino del materiale',contorno:'solo contorno'};
 function wallHatch(p,mat,col){g.save();g.beginPath();g.moveTo(p[0].x,p[0].y);for(let i=1;i<p.length;i++)g.lineTo(p[i].x,p[i].y);g.closePath();g.clip();
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of vHat(p)){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}const H=y1-y0;
@@ -2378,7 +2416,7 @@ function svSz({ivs,proj,z0,p1,dx,dy,L,Gm,ds},cut,view){const WF=S.edges.filter(e
       const f=ha<hb,sa=turn(i),sb=turn(i+1);view.push({...o,a:Math.max(0,Math.min(ha,hb)),b:Math.min(L,Math.max(ha,hb)),d,ta:f?sa:sb,tb:f?sb:sa})}}}
 function svSzDraw(c,L,o,X,Y,cut){for(const v of cut?L:[...L].sort((a,b)=>b.d-a.d)){const A=X(v.a),B=X(v.b),T0=Y(v.z1),B0=Y(v.z0);c.fillStyle=hexA(v.col,v.al);c.fillRect(A,T0,cut?Math.max(1.5,B-A):B-A,B0-T0);c.strokeStyle=cut?o.ink:o.view;c.lineWidth=cut?1.4:.9;c.beginPath();if(cut)c.rect(A,T0,Math.max(1.5,B-A),B0-T0);else{c.moveTo(A,T0);c.lineTo(B,T0);c.moveTo(A,B0);c.lineTo(B,B0);if(v.ta){c.moveTo(A,T0);c.lineTo(A,B0)}if(v.tb){c.moveTo(B,T0);c.lineTo(B,B0)}}c.stroke()}}
 /* Proprietà della linea: altezza, spessore, quota e materiale */
-const matOpts=k=>Object.entries(SMAT).map(([m,v])=>`<option value="${m}" ${k===m?'selected':''}>${v}</option>`).join('');
+const matOpts=matList;
 function svInit(es){const e=es.find(isSV),d=last.svd||{},t=e?e.lt:null;return{svh:t?+t.h:0,svt:t?+t.th:+d.th||1,svz:t?+t.z||0:+d.z||0,svm:t?t.m:SMAT[d.m]?d.m:'vet'}}
 function svHtml(q){if(FO||S.edges.some(e=>sel.has(e.id)&&e.imp))return'';const on=+q.svh>0,f=(l,id,v)=>`<div><span class="lbl">${l} (cm)</span><input class="num" id="${id}" inputmode="decimal" value="${fmt(v)}"></div>`;
   return`<div class="row">${f('Altezza','pSh',q.svh)}${on?f(LB('Spessore','Spess.'),'pSt',q.svt):'<div class="hint" style="font-size:12px;align-self:end">Con un\'altezza la linea diventa una superficie verticale</div>'}</div>`+(on?`<div class="row">${f('Quota','pSz',q.svz)}<div><span class="lbl">Materiale</span><select id="pSm">${matOpts(q.svm)}</select></div></div>`:'')}
@@ -2860,7 +2898,7 @@ function renderArea(){
     else h+=`<div class="row"><div><span class="lbl">Altezza (cm)</span><input class="num" id="aTh" inputmode="decimal" value="${fmt(SO?+a.h||0:0)}"></div><div><span class="lbl">Quota (cm)</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z||0)}"></div>${cvI}</div>`;
     if(SO&&!a.rv&&(cvV>0||CVOPEN===a.id))h+=`<div class="row"><div><span class="lbl">Cavo, parete (cm)</span><input class="num" id="aSp" inputmode="decimal" value="${fmt(a.fx?foCvOf(a):+a.sp||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${+a.sp>0?'anello o tubo':'0 = pieno'}</div></div>`;
     else if(!SO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">Altezza 0 = superficie</div>`;
-    {const RX=aRealX(a),HO=isHole(RX)&&SO,FL=HO&&RX.fill;const mv=HO?(FL?(a.mat||'ca'):'-'):a.mat==='-'?'-':(a.mat||'ca');h+=`<span class="lbl">Materiale</span><select id="aMat"><option value="-" ${mv==='-'?'selected':''}>Niente</option>${Object.entries(SMAT).map(([k,v])=>`<option value="${k}" ${mv===k?'selected':''}>${v}</option>`).join('')}</select>`;if(HO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">${FL?'Il vuoto lasciato dalla sottrazione è riempito con questo materiale':'Niente = la sottrazione lascia il buco'}</div>`}
+    {const RX=aRealX(a),HO=isHole(RX)&&SO,FL=HO&&RX.fill;const mv=HO?(FL?(a.mat||'ca'):'-'):a.mat==='-'?'-':(a.mat||'ca');h+=`<span class="lbl">Materiale</span><select id="aMat"><option value="-" ${mv==='-'?'selected':''}>Niente</option>${matList(mv)}</select>`;if(HO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">${FL?'Il vuoto lasciato dalla sottrazione è riempito con questo materiale':'Niente = la sottrazione lascia il buco'}</div>`}
     if(!FO&&!a.link&&fdOnRoof(areaPoly(a)))h+=`<span class="lbl">Appoggiata a</span><div class="seg"><button class="b on" data-app="p">Pavimento</button><button class="b" data-app="t">Tetto</button></div>`;
     h+=SO?`<div><span class="lbl">${a.rv?'Profilo':'Base'}${ng>1?' (questa)':''}</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m · volume ${fq(a.rv?rvVol(a,q.A):q.A*(+a.h||0)/100,'m³')} m³</span></div>`:`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`}
   else if(zl)h+=`<div class="row"><div><span class="lbl">${zl}</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z)}"></div><div><span class="lbl">Superficie</span><b style="font-size:18px">${fm2(q.A)} m²</b></div></div>`;
@@ -2918,7 +2956,7 @@ function renderArea(){
   if($('aTh'))$('aTh').onchange=()=>{areaSetTh(a,parseFloat($('aTh').value.replace(',','.'))||0);upd();renderArea()};
   if($('aSH'))$('aSH').oninput=()=>{const v=parseFloat($('aSH').value.replace(',','.'));if(v>0){a.h=v;last.sh=v;upd();refreshQty()}};
   const smSet=b=>{if(a.fx&&a.fx.h){const m=b.dataset.smat;fxEditReal(a,o=>{if(m==='-')delete o.fill;else{o.fill=1;o.mat=m;if(!o.color||o.color===FXH)o.color=SMATC[m]}});upd();renderArea();return}
-    if(b.dataset.smat==='-'){if(isHole(a))delete a.fill;else a.mat='-';upd();renderArea();return}if(isHole(a))a.fill=1;const m0=a.mat||'ca';a.mat=b.dataset.smat;last.smat=a.mat;if(!a.color||a.color===SMATC[m0]||a.color===DEFC.sol||a.color===DEFC.lib)a.color=SMATC[a.mat];upd();renderArea()};
+    if(b.dataset.smat==='-'){if(isHole(a))delete a.fill;else a.mat='-';upd();renderArea();return}if(isHole(a))a.fill=1;const m0=a.mat||'ca';a.mat=b.dataset.smat;last.smat=a.mat;if(!a.color||a.color===SMATC[m0]||a.color===DEFC.sol||a.color===DEFC.lib||FO&&a.color==='#c8a77e')a.color=SMATC[a.mat];upd();renderArea()};
   el.querySelectorAll('[data-smat]').forEach(b=>b.onclick=()=>smSet(b));if($('aMat'))$('aMat').onchange=()=>smSet({dataset:{smat:$('aMat').value}});
   el.querySelectorAll('[data-lm]').forEach(sl=>sl.onchange=()=>{a.layers[+sl.dataset.lm].m=sl.value;upd();renderArea()});
   el.querySelectorAll('[data-lt]').forEach(i=>i.oninput=()=>{const v=parseFloat(i.value.replace(',','.'));if(v>=0){a.layers[+i.dataset.lt].th=v;upd();refreshQty()}});
@@ -6541,7 +6579,7 @@ function renderWA(){
   if(w.type==='lib'){const n=libIn(w,f),k=libPm(w,n),B=[['f','Sulla parete']];if(n)B.push(n.thr?['c','A metà muro']:['b','Sul fondo']);
     h+=`<div class="row"><div><span class="lbl">${LB('Profondità','Prof.')} (cm)</span><input class="num" id="wLt" inputmode="decimal" value="${fmt(waTh(w))}"></div><div><span class="lbl">Dal muro (cm)</span><input class="num" id="wLz" inputmode="decimal" value="${fmt(libZ(w,f,n))}"></div></div>`;
     if(n)h+=`<div class="seg">${B.map(([a,t])=>`<button class="b ${k===a?'on':''}" data-wpm="${a}">${t}</button>`).join('')}</div>`;
-    h+=`<span class="lbl">Materiale</span><select id="wMat"><option value="-" ${w.mat==='-'?'selected':''}>Niente</option>${Object.entries(SMAT).map(([a,t])=>`<option value="${a}" ${w.mat===a?'selected':''}>${t}</option>`).join('')}</select>`}
+    h+=`<span class="lbl">Materiale</span><select id="wMat"><option value="-" ${w.mat==='-'?'selected':''}>Niente</option>${matList(w.mat)}</select>`}
   if(!sk)h+=colLine(w.color||'#cccccc','data-wcol','wCol','W');
   if(w.type==='riv'||w.type==='zoc'){const B=waBox(w);h+=`<div class="row">${w.type==='zoc'?`<div><span class="lbl">Altezza (cm)</span><input class="num" id="wZh" inputmode="decimal" value="${fmt(B.v1-B.v0)}"></div>`:''}<div><span class="lbl">${LB('Profondità','Prof.')} (cm)</span><input class="num" id="wTh" inputmode="decimal" value="${fmt(+w.th||0)}"></div></div>`}
   if(w.type!=='lib')h+=`<button class="b ${w.vpp?'on':''}" id="wVpp">Vuoto per pieno: ${w.vpp?'sì (porte e finestre non si tolgono)':'no (porte e finestre si tolgono)'}</button>`;
@@ -7491,7 +7529,7 @@ function foBoxFit(){const L=foAll();for(const K of FOK){const s=foSh(K),N={};for
 function foBox(L){L=L||foAll();if(!L.length)return null;const b={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,z0:1e9,z1:-1e9};for(const o of L){for(const k of['x0','y0','z0'])b[k]=Math.min(b[k],o[k]);for(const k of['x1','y1','z1'])b[k]=Math.max(b[k],o[k])}return b}
 /* profondità di un pezzo nuovo disegnato di fronte (o di fianco): 20 cm, a filo del davanti dei pezzi già disegnati */
 function foDep(K){const b=foBox(foAll().filter(o=>o.k!=='w'));let r=null;if(b){r=K==='T'?[b.z0,b.z1]:K==='F'?[b.y0,b.y1]:K==='D'?[b.x0,b.x1]:[-b.x1,-b.x0]}if(!r||!(r[1]-r[0]>=1))return K==='T'?[0,20]:[-10,10];return[r[1]-20,r[1]]}
-function foNewArea(a){if(!FO||FO.noNA||a.link||isHole(a))return;const d=foDep(FO.act);a.type='sol';a.layers=[];a.color=last.foC||'#c8a77e';a.mat=last.smat&&SMAT[last.smat]?last.smat:'leg';a.z=r1(d[0]);a.h=r1(Math.max(1,d[1]-d[0]))}
+function foNewArea(a){if(!FO||FO.noNA||a.link||isHole(a))return;const d=foDep(FO.act);a.type='sol';a.layers=[];a.mat=last.smat&&SMAT[last.smat]?last.smat:'leg';a.color=last.foC||SMATC[a.mat]||'#c8a77e';a.z=r1(d[0]);a.h=r1(Math.max(1,d[1]-d[0]))}
 /* ---- disegno di una vista: i pezzi del suo foglio con la loro forma, quelli degli altri fogli col loro ingombro (un pezzo estruso visto di lato è un rettangolo) ---- */
 /* v1.12.9 · il pezzo selezionato è arancione in tutte le viste (anche quando lo selezioni dal suo sostituto) */
 function foSelKeys(){const Z=new Set();if(!FO)return Z;for(const a of S.areas||[]){if(!selA.has(a.id))continue;Z.add(a.fx?a.fx.K+':'+a.fx.id:FO.act+':'+a.id)}return Z}
@@ -7600,7 +7638,7 @@ function foPlace(f,X,op){const c=Math.cos(X.a||0),s=Math.sin(X.a||0),W2=(u,v)=>(
 function foSmonta(f){if(!f)return;if(FO.act!=='T'){flash('Smonta l\'arredo nel riquadro dall\'alto');return}pushUndo();S.furn=S.furn.filter(x=>x!==f);const n0=S.areas.length;foPlace(f,{x:f.x,y:f.y,a:f.a||0,z:+f.z||0});selAr=null;selA.clear();
   for(const a of S.areas.slice(n0))selA.add(a.id);if(P)closePanel(true);dirty3d=true;changed();updBar();flash('Arredo smontato in pezzi · ↶ Annulla lo rimette intero')}
 /* ---- Salva come arredo: i tre fogli insieme diventano un modello; i pezzi restano sul foglio, l'arredo va in ★ Miei (se viene da un arredo tuo lo aggiorna) ---- */
-const foArm=a=>a.arm||({vet:'g',vsa:'g',pol:'g',acc:'m',all:'m',ram:'m',ott:'m',spe:'m',mar:'c',gre:'c',pla:'st',imb:'f',tes:'f'})[a.mat]||'w';
+const foArm=a=>a.arm||({vet:'g',vsa:'g',pol:'g',acc:'m',all:'m',ram:'m',ott:'m',spe:'m',mar:'c',gre:'c',pla:'st',imb:'f',tes:'f',iso:'f',gom:'f'})[a.mat]||(isGl(a.mat)?'g':isMe(a.mat)?'m':'w');
 function foSave(quiet){try{fxSync(1)}catch(e){console.error(e)}const L=foAll();if(!L.length){if(!quiet)flash('Il foglio è vuoto: disegna i pezzi dell\'arredo');return}
   if(!(T&&T.THREE)){if(!quiet)flash('Aspetta che il 3D sia pronto, poi salva di nuovo');return}
   const b=foBox(L),x0=b.x0,x1=b.x1,y0=b.y0,y1=b.y1,z0=b.z0,z1=b.z1,cx=(x0+x1)/2,cy=(y0+y1)/2,G=new Map(),hp=[],grp=(c,m,tx)=>{const k=c+'|'+(m||'w')+(tx?'|'+skTxId(tx):'');let a=G.get(k);if(!a)G.set(k,a={c,m:m||'w',a:[],...(tx?{tx,uv:[]}:{})});return tx?a:a.a};
@@ -8669,7 +8707,8 @@ async function bkDirPick(){if(!window.showDirectoryPicker||INFR){flash('Questo b
 async function bkDirAgain(){if(!BKDIR)return bkDirPick();try{BKDOK=(await BKDIR.requestPermission({mode:'readwrite'}))==='granted';if(BKDOK){const L=await bkList();if(L[0])await bkFolder(L[0])}}catch(e){BKDOK=false}openBk()}
 async function bkDirOff(){BKDIR=null;BKDOK=false;try{await bkReq('k','readwrite',o=>o.delete('dir'))}catch(e){}openBk()}
 async function bkBack(id){const L=await bkList(),c=L.find(x=>x.id===id);if(!c)return;let d;try{d=JSON.parse(c.txt)}catch(e){flash('Copia rovinata');return}if(!d.S||!Array.isArray(d.S.nodes)){flash('Copia rovinata');return}
-  await bkPut('prima di tornare a una copia');pushUndo();S=d.S;if(!S.areas)S.areas=[];sel.clear();selA.clear();dirty3d=true;changed();fit();fit3d();closePanel(true);
+  await bkPut('prima di tornare a una copia');pushUndo();if(d.MT)try{matIn(d.MT)}catch(_){}
+  S=d.S;if(!S.areas)S.areas=[];sel.clear();selA.clear();dirty3d=true;changed();fit();fit3d();closePanel(true);
   const dt=new Date(c.t);flash(`Tornato alla copia del ${dt.toLocaleDateString('it-IT')} ${dt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})} · il disegno di prima è tra le copie`,6000)}
 async function openBk(){flInit();calcBegin('bk',{});const L=await bkList(),now=Date.now();P.arm=P.arm||null;
   const ago=t=>{const m=Math.round((now-t)/60000);return m<1?'adesso':m<60?m+' min fa':m<1440?Math.floor(m/60)+' h fa':Math.floor(m/1440)+' g fa'};
@@ -8692,6 +8731,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.30','24/12',[['Materiali: nuovi nell’elenco ghisa, ferro, acciaio inox, corten, bronzo, lamiera zincata, refrattario, cotto, cemento, gesso, sughero, isolante e gomma','materiale ghisa ferro bronzo refrattario lista elenco'],['Materiali tuoi: in fondo all’elenco, Nuovo materiale. Scegli nome, colore e aspetto; lo ritrovi in tutti i progetti','libreria materiali nuovo materiale personalizzato aggiungere creare']]],
  ['1.29.3','24/12',[['Foglio ortogonale: la skin messa a un pezzo da qualsiasi vista vale per il pezzo, nel 3D e in tutti i riquadri','skin mattoni piastrelle 3D vista frontale fianco dall’alto']]],
  ['1.29.2','24/12',[['Foglio ortogonale: la skin si vede in tutti i riquadri, anche di fianco e dall’alto','skin mattoni piastrelle viste laterali fianco alto riquadri'],['Foglio ortogonale, vista grande: in cima restano solo gli altri riquadri','ingrandisci riquadro vista grande piccoli']]],
  ['1.29.1','24/12',[['Foglio ortogonale: nel 3D la skin si vede anche sui pezzi con fori o rastremati, e copre pure i fianchi. Resta anche dopo Salva come arredo','skin mattoni piastrelle 3D foro caminetto arredo salvato texture']]],
@@ -12040,7 +12080,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.29.3',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.30',S,CI:calImgsFor(S),M3:m3Used(),MT:matUsed()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -12601,6 +12641,7 @@ function pjMerge(I,CI){const cl=x=>JSON.parse(JSON.stringify(x)),A=k=>Array.isAr
   add('nodes',nodes.filter(n=>[...nm.values()].includes(n.id)));add('edges',E);add('ops',O);add('wa',W);add('areas',areas);add('dims',D);add('dims',annD);add('txts',txts);add('txts',annT);add('lights',lights);add('stairs',stairs);add('roofs',roofs);add('cals',cals);add('vims',vims);add('furn',furn);
   return{n:E.filter(e=>e.kind==='wall').length,fl:Array.isArray(I.floors)?I.floors.length:1}}
 async function loadPj(f){if(FO)foExit();try{let d=JSON.parse(await f.text());if(!d.S&&Array.isArray(d.walls)){await scImgDims(d);const r=scImport(d);d={S:r.S,CI:r.CI,M3:r.M3,SC:1};setTimeout(()=>scReport(r.rep),300)}if(!d.S||!Array.isArray(d.S.nodes))throw 0;if(d.M3)try{m3In(d.M3)}catch(_){}
+  if(d.MT)try{matIn(d.MT)}catch(_){}
   if(pjHas()){bkPut('prima di Apri file');pushUndo();const r=pjMerge(d.S,d.CI);if(!S.areas)S.areas=[];sel.clear();selA.clear();dirty3d=true;changed();fit();fit3d();const nmF=String(f.name||'file').replace(/\.json$/i,'');
     flash(`«${nmF}» aggiunto accanto al disegno (${r.n} muri)${r.fl>1?' · solo il piano che era attivo nel file':''} · ↶ Annulla lo toglie · per aprirlo da solo premi prima Nuovo`,6000);return 'merge'}
   pushUndo();S=d.S;if(d.CI)for(const[k,v]of Object.entries(d.CI))calPut(k,v);if(d.SC)try{scPost()}catch(e){console.warn(e)}if(!S.areas)S.areas=[];sel.clear();selA.clear();vA(0);last.va=0;changed();fit();fit3d();return true}catch(e){flash('File non valido: non è un progetto Solution CAD o SimplyCAD');return false}}
@@ -12702,10 +12743,10 @@ let slPick=null;
 /* v0.10.3: elenco proprio al posto della tendina di sistema (su Android si apriva a tutto schermo con un'animazione) */
 {const L=$('sl2');let cur=null;
   const close=()=>{L.style.display='none';cur=null};
-  const open=(s,btn)=>{cur=s;L.innerHTML=[...s.options].map((o,i)=>`<button class="b ${o.selected?'on':''}" data-i="${i}">${esc(o.textContent)}</button>`).join('');
+  const open=(s,btn)=>{cur=s;let gp=null;L.innerHTML=[...s.options].map((o,i)=>{const g=o.parentNode.tagName==='OPTGROUP'?o.parentNode:null,t=g&&g!==gp?`<div class="slG">${esc(g.label)}</div>`:'';gp=g;return t+`<button class="b ${o.selected?'on':''}" data-i="${i}">${esc(o.textContent)}</button>`}).join('');
     L.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;close();if(s.selectedIndex!==i){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}))}else btn.textContent=s.options[i].textContent});
     const r=btn.getBoundingClientRect();L.style.display='flex';L.style.left=r.left+'px';L.style.width=Math.max(r.width,180)+'px';const h=Math.min(L.scrollHeight+4,innerHeight-80);L.style.maxHeight=h+'px';
-    const below=innerHeight-r.bottom-8;L.style.top=(below>=h?r.bottom+4:Math.max(56,r.top-h-4))+'px'};
+    const below=innerHeight-r.bottom-8;L.style.top=(below>=h?r.bottom+4:Math.max(56,r.top-h-4))+'px';const on=L.querySelector('.on');if(on)L.scrollTop=Math.max(0,on.offsetTop-h/2)};
   const enh=()=>{for(const s of document.querySelectorAll('#panel select,#lib select,#kp select')){if(s.dataset.enh)continue;s.dataset.enh=1;const b=document.createElement('button');b.type='button';b.className='b sel2'+(s.closest('.lay')?' sm':'');b.id=s.id?s.id+'_b':'';b.textContent=s.options[s.selectedIndex]?s.options[s.selectedIndex].textContent:'';s.style.display='none';s.after(b);
     b.onclick=ev=>{ev.stopPropagation();if(cur===s){close();return}open(s,b)};s.addEventListener('change',()=>{b.textContent=s.options[s.selectedIndex]?s.options[s.selectedIndex].textContent:''})}};
   slPick=(btn,items,cb)=>{cur={};L.innerHTML=items.map((it,i)=>`<button class="b ${it.on?'on':''}" data-i="${i}">${esc(it.t)}</button>`).join('');
@@ -12798,7 +12839,7 @@ function build3dFloor(){
     else if(a.type==='sol'){dep=Math.max(+a.h||0,1)/100;y0=(+a.z||0)/100}
     else if(a.type==='sla'){dep=Math.max(tot,4)/100;y0=-dep}
     else if(a.type==='lib'&&+a.z)y0=(+a.z)/100+0.005;
-    if(a.type==='sol'&&isGl(a.mat)){mat.transparent=true;mat.opacity=glO(a.mat);mat.depthWrite=false}else if(a.type==='sol'&&['spe','ram','ott'].includes(a.mat)){mat.metalness=a.mat==='spe'?.35:.6;mat.roughness=a.mat==='spe'?.05:.45}
+    if(a.type==='sol'&&isGl(a.mat)){mat.transparent=true;mat.opacity=glO(a.mat);mat.depthWrite=false}else if(a.type==='sol'&&isMe(a.mat)&&!['acc','all'].includes(a.mat)){mat.metalness=a.mat==='spe'?.35:.6;mat.roughness=a.mat==='spe'?.05:.45}
     const RND=(a.fig&&['cer','semi'].includes(a.fig.t))||!!roundInfo(P2);
     if(!FO&&tgOn(a)&&!SCCSG)csgLoad();if((FO&&FOCSGM||!FO&&SCCSG&&tgOn(a))&&a.type==='sol'){const PL=FO?FOCSGM.get(FOCSGK+':'+a.id):{L:[]};if(PL){let ok=0;try{for(const geo of foCsgGeo(THREE,FO?FOCSGK:'T',a,RM,PL)){for(const m of skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat)){m.castShadow=true;m.receiveShadow=true;group.add(m)}if(EDG3)group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge));ok=1}}catch(e){console.error(e)}if(ok)continue}}
     if(a.rv&&a.type==='sol'&&FO){const geo=rvGeo(THREE,a);for(const m of skMeshes(THREE,geo,a,P2,FOCSGK,mat)){m.castShadow=true;m.receiveShadow=true;group.add(m)}if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);group.add(ed)}continue}
