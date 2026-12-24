@@ -77,7 +77,7 @@ html,body{overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-a
 #panel .row input{width:100%}
 #panel .ft{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd);flex:none}
 #panel.cmp{width:292px}#panel.cmp .bd{padding:10px 12px;gap:10px}#panel.cmp .ft{padding:8px 12px}#panel.cmp .k3{display:flex;gap:6px}#panel.cmp .k3 .b{flex:1;min-height:44px}#panel.cmp .row{gap:8px}#panel.cmp .r3{display:flex;align-items:flex-end;gap:8px}#panel.cmp .r3>div{flex:1;min-width:0}#panel.cmp .r3 input.num{width:100%;height:40px;font-size:16px}#panel.cmp .rib{flex:none;width:48px;min-height:40px;height:40px;font-size:18px;padding:0}
-#panel .ft .b{flex:1}
+#panel .ft .b{flex:1}#panel .pdel{margin-top:8px}#panel .pdel .b{flex:1}
 #panel:not(.wide):not(.cmp){width:272px}#panel .bd{padding:10px 12px;gap:8px}#panel .lbl{margin-bottom:-4px}#panel .row{gap:8px}#panel .row input.num{height:34px;font-size:15px}#panel select,#panel input.txt{height:34px}#panel .seg .b{height:36px}
 #panel .row>div.cvc{flex:0 0 40px}#panel .cvc .b{height:34px;min-width:40px;width:40px;padding:0}#panel .cvc .b.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 #panel .colR{display:flex;gap:6px;align-items:center}#panel .colR>button:not(.b){width:30px;height:30px;border-radius:7px;border:2px solid var(--bd);padding:0;cursor:pointer;flex:none}#panel .colR>button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);margin-right:4px}#panel .colR .colM{margin-left:auto;height:34px}#panel .colR .colM.on{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -520,6 +520,7 @@ body.bar-u #gFix .b.k span{display:none}body.bar-u #gFix .b.k{min-width:46px;pad
 #bsh .sh-r .b{width:88px;height:60px;flex-direction:column;gap:3px;background:#33383f;border:1px solid #444a53;border-radius:6px;color:#e6e9ee;font-size:12px;white-space:normal;line-height:1.1;text-align:center;padding:2px}
 #bsh .sh-r .b.on{border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}#bsh .sh-r .b.warn{color:#ff8a80}
 body:not(.bar-f) #bot .b.k.sec{display:none!important}.b.xsno,.b.cbno{display:none!important}body.bar-f #bMoreO{display:none!important}
+#bot .b.k.fx{width:52px;min-width:52px!important;max-width:52px;overflow:hidden}body.bv #bot .b.k.fx{width:46px;min-width:46px!important;max-width:46px;height:44px}#bot .b.k.fx.cbno{display:inline-flex!important;opacity:.4;pointer-events:none}
 body.bar-p #bot .grp.pill.show{position:fixed;left:var(--px,50%);top:var(--py,50%);z-index:30;background:#2a2e35;border:1px solid #56606d;border-radius:10px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.35);gap:2px}
 body.bar-p #bot .grp.pill .sep,body.bar-p #bot .grp.pill .hint{display:none!important}body.bar-p #bot .grp.pill .b.k{height:50px}
 #mnFile svg.ic,#mnDis svg.ic,#bMod svg.ic,#mnQ svg.ic,#mnVis svg.ic,#mn3d svg.ic{display:none}
@@ -742,7 +743,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.23</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.23.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2221,6 +2222,10 @@ function preview(){
   else if(P.kind==='trac'||P.kind==='scav')S.edges.forEach(e=>{if(sel.has(e.id)){e.kind='line';e.lt={t:P.kind==='trac'?'tr':'sc',w:+P.lw||0,d:+P.ld||0};if(P.kind==='trac')e.lt.su=P.lsu||'muro'}});
   pRefApply();changed();
 }
+/* v1.23.1: Annulla nelle finestre che scrivono subito nel disegno (arredo, luce, testo, quota) */
+const pnlS=(mode,id)=>P&&P.mode===mode&&P.id===id&&P.s0?{s0:P.s0,u0:P.u0,ur:P.ur}:{s0:JSON.stringify(S),u0:undo.length,ur:undo};
+function pnlNo(){const p=P;if(!p)return;if(p.isNew&&undo.length)S=JSON.parse(undo.pop());else if(p.s0&&p.s0!==JSON.stringify(S)){S=JSON.parse(p.s0);if(p.ur===undo&&undo.length>p.u0)undo.length=p.u0;redo=[]}
+  P=null;$('panel').style.display='none';if(selTxt!=null&&!(S.txts||[]).some(t=>t.id===selTxt))selTxt=null;dirty3d=true;changed();updBar();if(EL)renderElev()}
 function closePanel(ok){COLMORE=false;CVOPEN=null;FDPK=null;
   if(!P)return;kpFldApply();$('panel').classList.remove('wide');
   if(P.mode==='dp'&&P.back){P=null;$('panel').style.display='none';openPrint();return}
@@ -4794,7 +4799,7 @@ function kpAr(o,ob){const F=[{label:'Larghezza',val:fmt(ob.W)},{label:'Profondit
     pushUndo();arResize(ob,w,d);ob.H=h;if(z||ob.z)ob.z=z;dirty3d=true;changed();kpPOre();flash(arNm(ob)+' '+fmt(w)+' × '+fmt(d)+' cm')};
   return{F,ok}}
 /* ---- Proprietà ---- */
-function openAr(id){const f=(S.furn||[]).find(x=>x.id===id);if(!f)return;if(ARLIB)closeLib();if(KP)kpClose();if(P&&P.mode!=='ar')closePanel(true);P={mode:'ar',id};renderAr()}
+function openAr(id){const f=(S.furn||[]).find(x=>x.id===id);if(!f)return;if(ARLIB)closeLib();if(KP)kpClose();if(P&&P.mode!=='ar')closePanel(true);P={mode:'ar',id,...pnlS('ar',id)};renderAr()}
 function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('panel').style.display='none';return}const L0=arSpec(f),L={n:L0.name,W:Math.round(L0.w*100),D:Math.round(L0.d*100),H:Math.round(L0.h*100),san:ARSAN.has(f.t)};
   const nf=(id,l,v)=>`<div><span class="lbl">${l}</span><input class="num" id="${id}" inputmode="decimal" value="${v}"></div>`;
   $('panel').innerHTML=`<div class="hd" id="pHd">🪑 ${esc(arNm(f))}</div><div class="bd">
@@ -4812,8 +4817,8 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
    ${L.san?'<div class="hint" style="font-size:12px">Sanitario: va nel computo come fornitura e posa.</div>':''}
    <button class="b" id="arMy" style="width:100%">★ Salva nei miei</button>
    <button class="b" id="arFo" style="width:100%">⊞ ${FO?'Smonta in pezzi':'Modifica nel foglio'}</button>
-   ${f.W!==L.W||f.D!==L.D||f.H!==L.H?`<button class="b" id="arRs" style="width:100%">↺ Misure di base ${fmt(L.W)}×${fmt(L.D)}×${fmt(L.H)}</button>`:''}</div>
-   <div class="ft"><button class="b warn" id="arDel">🗑 Elimina</button><button class="b on" id="pOk">OK</button></div>`;
+   ${f.W!==L.W||f.D!==L.D||f.H!==L.H?`<button class="b" id="arRs" style="width:100%">↺ Misure di base ${fmt(L.W)}×${fmt(L.D)}×${fmt(L.H)}</button>`:''}<div class="seg pdel"><button class="b warn" id="arDel">🗑 Elimina</button></div></div>
+    <div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;changed();renderAr()};
   const nv=(id,fn,min)=>{const i=$(id);i.onchange=()=>{const v=num(i.value);if(isNaN(v)||v<min){renderAr();return}pushUndo();fn(v);re()}};
   nv('arW',v=>arResize(f,v,f.D),1);nv('arD',v=>arResize(f,f.W,v),1);nv('arH',v=>f.H=v,0);nv('arZ',v=>{if(v)f.z=v;else delete f.z},0);nv('arA',v=>{f.a=-v*Math.PI/180;arRot(f,0)},-1e9);
@@ -4839,7 +4844,7 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
   if($('arRs'))$('arRs').onclick=()=>{pushUndo();arResize(f,L.W,L.D);f.H=L.H;re()};
   $('arMy').onclick=()=>{const c0=arMtCols(f)[0];arMy().unshift(Object.assign({t:f.t,nm:arNm(f)+(c0&&!f.nm?' · '+amColNm(c0):''),W:f.W,D:f.D,H:f.H,z:+f.z||0},f.mt?{mt:JSON.parse(JSON.stringify(f.mt))}:{}));save();flash('«'+arNm(f)+'» salvato in ★ Miei')};
   $('arFo').onclick=()=>{if(FO)foSmonta(f);else foEnter({ar:JSON.parse(JSON.stringify(f)),fid:f.id})};$('arDel').onclick=()=>{selAr=f.id;P=null;$('panel').style.display='none';arDel()};
-  $('pOk').onclick=()=>{P=null;$('panel').style.display='none';render();updBar()}}
+  $('pNo').onclick=pnlNo;$('pOk').onclick=()=>{P=null;$('panel').style.display='none';render();updBar()}}
 function arDel(){if(selAr==null)return;pushUndo();const f=(S.furn||[]).find(x=>x.id===selAr);S.furn=(S.furn||[]).filter(x=>x.id!==selAr);selAr=null;if(P&&P.mode==='ar'){P=null;$('panel').style.display='none'}if(KP)kpClose();dirty3d=true;changed();updBar();flash((f?arNm(f):'Arredo')+' eliminato')}
 /* ---- 3D: pezzi con materiali (da SimplyCAD), uniti per materiale e riusati per gli oggetti uguali ---- */
 const ARMC=new Map(),ARGEO=new Map(),ARMG=new Map();
@@ -4904,7 +4909,7 @@ let M3DB=null;const m3db=()=>M3DB||(M3DB=new Promise((res,rej)=>{try{const r=ind
 const m3tx=(mode,fn)=>m3db().then(d=>new Promise((res,rej)=>{const t=d.transaction('m',mode),r=fn(t.objectStore('m'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}));
 function m3Put(m){return m3tx('readwrite',s=>s.put({key:m.key,name:m.name,w:m.w,d:m.d,h:m.h,tris:m.tris,hull:m.hull,groups:m.groups.map(g=>({c:g.c,m:g.m,pos:g.pos}))})).catch(()=>{})}
 function m3Del(k){return m3tx('readwrite',s=>s.delete(k)).catch(()=>{})}
-function m3Reg(m){ARM3.set(m.key,m);try{ARMT.clear()}catch(_){}for(const k of [...ARM3G.keys()])if(k.startsWith(m.key+':'))ARM3G.delete(k);for(const k of [...ARMG.keys()])if(k.startsWith(m.key+'|'))ARMG.delete(k);
+function m3Reg(m){ARM3.set(m.key,m);for(const k of [...ARGEO.keys()])if(k.startsWith('mesh|')&&k.includes('|'+m.key+':'))ARGEO.delete(k);try{ARMT.clear()}catch(_){}for(const k of [...ARM3G.keys()])if(k.startsWith(m.key+':'))ARM3G.delete(k);for(const k of [...ARMG.keys()])if(k.startsWith(m.key+'|'))ARMG.delete(k);
   SCLIB[m.key]={k:m.key,g:'Miei',name:m.name,w:m.w,d:m.d,h:m.h,z:0,m3d:1,parts:m.groups.map((g,i)=>({k:'mesh',ref:m.key,gi:i,x:0,y:0,z:0,w:m.w,d:m.d,h:m.h,c:g.c,m:g.m||'w',p:i?0:1}))}}
 window.arHull=ref=>{const m=ARM3.get(ref);return m?m.hull:null};
 window.arMeshGeo=(THREE,ref,gi)=>{const k=ref+':'+gi;let g=ARM3G.get(k);if(g)return g;const m=ARM3.get(ref);g=new THREE.BufferGeometry();const p=m&&m.groups[gi]?m.groups[gi].pos:new Float32Array(0);
@@ -5106,7 +5111,7 @@ function renderStair(){const s=(S.stairs||[]).find(x=>x.id===P.id);if(!s){closeP
   const col={ok:'#16a34a',warn:'#d97706',bad:'#dc2626'},ic={ok:'🟢',warn:'🟡',bad:'🔴'};
   h+=`<div id="stChk">${stairChecks(s).map(([l,t])=>`<div style="font-size:12px;line-height:1.35;margin:2px 0;color:${col[l]}">${ic[l]} ${t}</div>`).join('')}<div class="hint" style="font-size:11px">Indicazioni non vincolanti (DM 236/89, regola di Blondel): verifica sui testi ufficiali e sul regolamento comunale.</div></div>`;
   h+=`<details class="sec" data-sec="comp" ${SECOPEN.comp?'open':''}><summary>Computo</summary><div><table>${q.rows.map(r=>`<tr><td>${r.d}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}</table></div></details>`;
-  h+=`</div><div class="ft"><button class="b warn" id="stDel">🗑</button><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
+  h+=`<div class="seg pdel"><button class="b warn" id="stDel">🗑 Elimina</button></div></div><div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   const el=$('panel');el.innerHTML=h;
   const upd=(re)=>{stairSync(s);stairKeep(s);if(re&&PDOWN){PEND_RS=true;re=false}last.stk=stairKindOf(s);last.stH=+s.H||300;dirty3d=true;save();render();updBar();if(re)renderStair();else{const c=$('stChk');if(c)c.innerHTML=stairChecks(s).map(([l,t])=>`<div style="font-size:12px;line-height:1.35;margin:2px 0;color:${col[l]}">${ic[l]} ${t}</div>`).join('')+c.querySelector('.hint').outerHTML;const tb=el.querySelector('table');if(tb)tb.innerHTML=stairQty(s).rows.map(r=>`<tr><td>${r.d}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}};
   const nv=id=>{const v=parseFloat(($(id)||{value:''}).value.replace(',','.'));return isNaN(v)?null:v};
@@ -6447,7 +6452,7 @@ function elBar0(){
   if(EL.tool==='sel'&&elAnnSel()){$('gElS').classList.add('show');$('eProp').style.display=EL.gd!=null?'none':'';const t=selTxt!=null&&(S.txts||[]).find(x=>x.id===selTxt);$('hElS').textContent=EL.gd!=null?'┆ Guida':t?TXK[t.k].join(' '):'📐 Quota';setTimeout(barOvf,0);return}$('eProp').style.display='';
   if(EL.tool!=='sel'){$('gElD').classList.add('show');const n=EL.dp&&EL.dp.pts?EL.dp.pts.length:0;
     $('hElD').textContent=EL.tool==='pst'?(CLIP&&CLIP.k==='pl'?'📋 Tocca dove incollare':'📋 Tocca dove incollare: l\'altezza da terra resta uguale'):EL.tool==='mis'?(EL.dp&&EL.dp.m&&EL.dp.m.length===1?'📏 Tocca il secondo punto: distanza tra i due · le misure non restano nel disegno':'📏 Tocca un punto: distanze dai bordi della zona · poi un secondo punto per la distanza tra i due'):EL.tool==='smu'?'◺ Tocca lo spigolo da smussare · '+smLbl():EL.tool==='off'?'⫽ Tocca dentro l\'area':EL.tool==='div'?(EL.sel==null?'✂ Tocca l\'area da dividere':n?'✂ Tocca il secondo punto: l\'area si divide lungo la linea':'✂ Tocca il primo punto della linea che divide l\'area'):EL.tool==='fig'?`${FIGI[EL.dp.ft]} ${FIGH[EL.dp.ft][EL.dp.f.length]}`:EL.tool==='op'?`${OPT[EL.oty||'bat'].ic} ${OPMD?OPMD.n:OPT[EL.oty||'bat'].n} · tocca la parete dove metterla, oppure ⌨ Misure`:EL.tool==='rect'?(EL.mk==='nic'?(EL.dp&&EL.dp.a?'▣ Nicchia · tocca l\'angolo opposto':'▣ Nicchia o foro · tocca il primo angolo, oppure ⌨ Misure'):EL.dp&&EL.dp.a?'▭ Tocca l\'angolo opposto':'▭ Tocca il primo angolo, oppure ⌨ Misure'):(n?`⬠ ${n} punti · tocca il successivo, o il primo per chiudere`:'⬠ Tocca il primo punto');
-    $('eEnd').style.display=EL.tool==='poly'?'':'none';$('eUp').style.display=['poly','rect','fig'].includes(EL.tool)?'':'none';$('eKp').style.display=EL.tool==='mis'||EL.tool==='pst'||EL.tool==='fig'&&!elFigHasKp()||EL.tool==='off'&&EL.sel==null?'none':'';$('eUp').disabled=EL.tool==='fig'?!EL.dp.f.length:EL.tool==='rect'?!(EL.dp&&EL.dp.a):!n;$('eKp').classList.toggle('on',!!KP)}
+    $('eEnd').disabled=EL.tool!=='poly';$('eKp').disabled=EL.tool==='mis'||EL.tool==='pst'||EL.tool==='fig'&&!elFigHasKp()||EL.tool==='off'&&EL.sel==null;$('eUp').disabled=!['poly','rect','fig'].includes(EL.tool)?true:EL.tool==='fig'?!EL.dp.f.length:EL.tool==='rect'?!(EL.dp&&EL.dp.a):!n;$('eKp').classList.toggle('on',!!KP)}
   else if(EL.op!=null&&(S.ops||[]).some(o=>o.id===EL.op)){const op=S.ops.find(o=>o.id===EL.op);$('gElS').classList.add('show');$('hElS').textContent=`${OPT[op.ty].ic} ${opNm(op)} · ${fmt(+op.w)} × ${fmt(+op.h)}${+op.sill?' · davanzale '+fmt(+op.sill):''} · ${STN[op.st]}`}
   else if(EL.sel!=null){const w=S.wa.find(x=>x.id===EL.sel);if(w){$('gElS').classList.add('show');const q=waQty(w,f);if(isNic(w)&&waGrp().length<2){const B=waBox(w);$('hElS').textContent=`${WIC.nic} ${w.name||(q.thr?w.da==='a'?'Foro nell\'area':'Foro passante':'Nicchia')} · ${fmt(B.u1-B.u0)} × ${fmt(B.v1-B.v0)}${q.thr?'':' · prof. '+fmt(q.d)} cm`}else if(waGrp().length>1){const G=waGrp();$('hElS').textContent=`${G.length} aree insieme · ${fm2(G.reduce((s2,x)=>{const fx=faceGeo(x.eid,x.side);return s2+(fx?waQty(x,fx).A:0)},0))} m² · ☰ Proprietà le cambia insieme`}else $('hElS').textContent=`${WIC[w.type]} ${w.name||WTY[w.type]} · ${fm2(q.A)} m²${w.skin?' · '+w.skin.name:''}${w.type==='pit'&&q.A<0.005&&areaUV(w.pts)>1?' · coperta dal rivestimento':''}`}}
   else{$('gEl').classList.add('show');const nm=faceName(f);$('hEl').textContent=`▥ ${nm==='esterno'?'Parete esterna':'Verso '+nm}`}
@@ -6676,7 +6681,7 @@ function updBar(){try{$('xLine').classList.toggle('on',EL?(EL.tool==='poly'||EL.
   const ob=obCur();$('gOb').classList.toggle('show',!!ob);if(ob){$('hOb').textContent=ob.n;$('bBProp').style.display=ob.p?'':'none'}
   $('gNone').classList.toggle('show',tool==='sel'&&!sel.size&&!selA.size&&selOp==null&&!poCur()&&!ob);
   if(!sel.size&&!selA.size)addMode=false;
-  if(tool==='line'){$('hLine').textContent=(areaIntent?'▦ Contorno dell\'area · ':'')+(draw&&draw.cur!=null&&draw.cur===draw.start&&draw.newEdges.length>=3?'Forma chiusa · scegli Muro, Linea o Area':draw&&draw.cur?(canClose()?'Punto successivo · 🧲 sul primo punto chiude · numero arancione = cambia l\'ultimo':'Punto successivo · numero arancione = cambia l\'ultimo tratto'):'Tocca il primo punto');$('bClose').disabled=!canClose();$('bClose').style.display=lastPT==='mouse'?'':'none';{const on=!!(draw&&draw.newEdges&&draw.newEdges.some(id=>edgeById(id)));$('bEnd').style.display=on?'none':'';for(const id of ['bQW','bQL','bQA','bQM'])$(id).style.display=on?'':'none';$('bQA').disabled=!(canClose()||(draw&&draw.cur===draw.start&&draw.newEdges.length>=3));$('bQW').querySelector('span').textContent='Muro '+fmt(last.th)}$('bKp').classList.toggle('on',!!KP&&!editId);$('bUp').disabled=!(draw&&draw.hist&&draw.hist.length)}
+  if(tool==='line'){$('hLine').textContent=(areaIntent?'▦ Contorno dell\'area · ':'')+(draw&&draw.cur!=null&&draw.cur===draw.start&&draw.newEdges.length>=3?'Forma chiusa · scegli Muro, Linea o Area':draw&&draw.cur?(canClose()?'Punto successivo · 🧲 sul primo punto chiude · numero arancione = cambia l\'ultimo':'Punto successivo · numero arancione = cambia l\'ultimo tratto'):'Tocca il primo punto');$('bClose').disabled=!canClose();$('bClose').style.display=lastPT==='mouse'?'':'none';{const on=!!(draw&&draw.newEdges&&draw.newEdges.some(id=>edgeById(id)));$('bEnd').disabled=on;for(const id of ['bQW','bQL','bQA','bQM'])$(id).style.display=on?'':'none';$('bQA').disabled=!(canClose()||(draw&&draw.cur===draw.start&&draw.newEdges.length>=3));$('bQW').querySelector('span').textContent='Muro '+fmt(last.th)}$('bKp').classList.toggle('on',!!KP&&!editId);$('bUp').disabled=!(draw&&draw.hist&&draw.hist.length)}
   if(showSel){const es=S.edges.filter(e=>sel.has(e.id)),nw=es.filter(e=>e.kind==='wall').length;
     $('hSel').textContent=nw===es.length?`${nw} ${nw===1?'muro':'muri'}`:nw?`${nw} muri · ${es.length-nw} linee`:`${es.length} ${es.length===1?'linea':'linee'}`;
     const rm=rooms().find(r=>r.edges.length===sel.size&&r.edges.every(id=>sel.has(id)));
@@ -8390,6 +8395,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.23.1','24/12',[['Barra degli strumenti: Deseleziona, Copia, Incolla e Altro stanno sempre nello stesso posto, qualunque cosa sia selezionata; quando non servono restano in grigio','barra strumenti deseleziona copia incolla posto fisso'],['Proprietà di arredi, luci, testi, quote e scale: in basso sempre Annulla a sinistra e Conferma a destra; Elimina è nell’ultima riga della finestra','proprietà annulla conferma elimina'],['Foglio ortogonale: quando salvi di nuovo un arredo già inserito, il 3D del progetto mostra subito i pezzi aggiornati','arredo foglio salvare 3d aggiornato']]],
  ['1.23','24/12',[['Una sola finestra per le misure: Larghezza, Profondità, Altezza e Quota, sempre in quest’ordine, per aree, muri, linee, porte e finestre. Le caselle che non servono restano grigie; sulla parete ci sono anche le distanze da sinistra, da destra e dal soffitto','misure larghezza profondità altezza quota finestra tastierino'],['Un’area senza altezza è una superficie; scrivi l’altezza e diventa un solido, scrivi la quota e parte da quell’altezza da terra. Sulla parete lo stesso con la profondità','solido superficie area altezza soppalco quota spessore'],['Pallino arancione: sposta il lato, sempre. Pallino bianco: sposta il vertice','pallini lato vertice deformare area'],['Computo: una faccia di muro con Finiture e un’area sopra viene contata una volta sola','computo finiture area metri quadri'],['Tolti i comandi doppi: ogni comando ha un posto solo','comandi doppi menu barra']]],
  ['1.22','23/12',[['Maniglia ⟳ sopra ciò che è selezionato: trascinala e muri, aree, arredi, scale e testi girano a mano, in pianta, nel Foglio e sulla parete. Più elementi insieme girano come un blocco','girare ruotare rotazione maniglia gira ruota angolo'],['Lo scatto dei gradi è quello del pulsante Angolo nella Barra di stato: 90°, 45°, 15° oppure Libero','angolo scatto gradi libero ruotare'],['Tocca l’etichetta di una misura: si apre il tastierino su quella misura. Larghezza e Profondità (Altezza di fronte e di fianco) si scrivono per qualunque figura di linee, muri o aree, anche girata, e per arredi e scale','etichetta misura larghezza altezza rettangolo figura tastierino'],['Linee e muri scelti insieme hanno il pallino arancione a metà lato: sposta quel lato restando parallelo','lato parallelo pallino rettangolo linee'],['Finita una figura non si apre più nessuna finestra: resta scelta e nella barra ci sono In muri, Area e Proprietà','tipo finestra figura linee muri area']]],
  ['1.21.2','23/12',[['Foglio ortogonale: Inquadra (le due frecce nella barra degli strumenti) riporta il disegno al centro e a grandezza giusta in tutte le viste e nel 3D, anche se è fatto di muri e linee','inquadra centra perso disegno foglio zoom'],['Foglio ortogonale: i muri si vedono anche di fronte e di fianco e restano nell\'arredo salvato','foglio muri vetro prospetto arredo salvare'],['Tocca dentro un contorno chiuso di muri, poi Area nella barra: nasce l\'area con quella forma','area locale contorno muri piatto doccia']]],
@@ -9149,16 +9155,16 @@ function kpPOre(){if(!KP)return;const au=KP.auto,sg=KP.selSig,sk=KP.supK,a=KP.ac
 function simTxt(btn,t0){const T=annOf('txts',t0.el).filter(t=>lyV('x',t)),ek=t=>(+t.mm||2.5)+'|'+(t.col||''),L={all:T,st:T.filter(t=>ek(t)===ek(t0)),tx:T.filter(t=>String(t.txt||'').trim()===String(t0.txt||'').trim())};
   const opts=[['all',`Tutti i testi visibili (${L.all.length})`],['st',`Stessa altezza e colore (${L.st.length})`],['tx',`Stessa scritta (${L.tx.length})`],['one','Solo questo']];
   pickOpt(btn,opts,null,v=>{TSEL.clear();if(v!=='one')L[v].forEach(t=>{if(t.id!==t0.id)TSEL.add(t.id)});closePanel(true);poSel('tx',t0.id);render();updBar();if(v!=='one')flash(`${TSEL.size+1} testi selezionati: trascina = sposta tutti, 🗑 li elimina, ☰ li cambia insieme`)})}
-function openTxtMulti(id){const ids=[id,...TSEL],ts=(S.txts||[]).filter(t=>ids.includes(t.id));if(P&&P.mode!=='txt')closePanel(true);P={mode:'txt',id,multi:1};
+function openTxtMulti(id){const ids=[id,...TSEL],ts=(S.txts||[]).filter(t=>ids.includes(t.id));if(P&&P.mode!=='txt')closePanel(true);P={mode:'txt',id,multi:1,...pnlS('txt',id)};
   $('panel').innerHTML=`<div class="hd" id="pHd">A ${ts.length} testi selezionati</div><div class="bd"><span class="lbl">Altezza sul foglio (vale per tutti)</span><div class="seg wrap">${[2.5,3.5,5,7].map(m=>`<button class="b ${ts.every(t=>+t.mm===m)?'on':''}" data-xm="${m}">${fmt(m)} mm</button>`).join('')}</div>
     <span class="lbl">Colore</span>${colGrid('xc',c=>ts.every(t=>(t.col||'')===c),ts.every(t=>(t.col||'')===(ts[0].col||''))?ts[0].col:'')}
-    <button class="b" id="xOne" style="width:100%">Solo il testo toccato</button></div>
-    <div class="ft"><button class="b warn" id="tDelM">🗑 Elimina tutti (${ts.length})</button><button class="b on" id="pOk">OK</button></div>`;
+    <button class="b" id="xOne" style="width:100%">Solo il testo toccato</button><div class="seg pdel"><button class="b warn" id="tDelM">🗑 Elimina tutti (${ts.length})</button></div></div>
+    <div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;render();openTxtMulti(id)};
   $('panel').querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{pushUndo();ts.forEach(t=>t.mm=+b.dataset.xm);changed();re()});
   $('panel').querySelectorAll('[data-xc]').forEach(b=>b.onclick=()=>{pushUndo();ts.forEach(t=>{if(b.dataset.xc)t.col=b.dataset.xc;else delete t.col});changed();re()});
   $('xOne').onclick=()=>{TSEL.clear();P=null;$('panel').style.display='none';render();openTxt(id)};
-  $('pOk').onclick=()=>{P=null;$('panel').style.display='none';render();updBar()};
+  $('pNo').onclick=pnlNo;$('pOk').onclick=()=>{P=null;$('panel').style.display='none';render();updBar()};
   $('tDelM').onclick=()=>{pushUndo();S.txts=S.txts.filter(x=>!ids.includes(x.id));selTxt=null;TSEL.clear();P=null;$('panel').style.display='none';changed();updBar();flash(ids.length+' testi eliminati · ↶ li rimette')}}
 function pmSelOk(){return tool==='sel'&&!CMD&&!EL&&(sel.size||selA.size||poCur()||xsN())&&!(P&&['edit','stair','txt','luce','ar'].includes(P.mode))}
 function pmNodes(E){const ns=new Set();for(const e of S.edges)if(E.has(e.id)){ns.add(e.a);ns.add(e.b)}return ns}
@@ -11160,7 +11166,7 @@ $('xKp').onclick=()=>{if(EL){if(EL.tool==='sel'){flash('Scegli prima cosa disegn
 $('xDel').onclick=()=>{if(SZSEL!=null&&!EL){szDelSel();return}if(xsN()){xsDelete();return}const b=[...document.querySelectorAll('#pal .grp.show .b.warn, #bot .grp.show .b.warn')].find(x=>x.id!=='xDel'&&x.style.display!=='none'&&/Elimina|🗑/.test(x.textContent));if(b){b.click();return}if(EL){flash('Tocca prima cosa eliminare');return}startCmd('elimina')};
 $('xFit').onclick=()=>{const w=zWin();if(w==='el'){$('eFit').click();return}if(w==='sz'){SZ.view=null;szRender();return}fit();render();if(FO)try{fo3dFit()}catch(_){}};
 function bshOpen(btn){const sh=$('bsh');if(sh.classList.contains('show')&&sh.dataset.g===btn.closest('.grp').id){bshClose();return}closeDD();const G=btn.closest('.grp'),full=barMode()==='f';
-  const bs=[...G.querySelectorAll('.b.k')].filter(b=>!b.classList.contains('more')&&(b.classList.contains('alt')||(!full&&b.classList.contains('sec')))&&b.style.display!=='none'&&!b.classList.contains('cuh')&&((last.bcu||{})[G.id]||!((BCDEF[G.id]||{}).h||[]).includes(b.id))&&!['bDel','bADel','bODel','bSDel','eDel'].includes(b.id));
+  const bs=[...G.querySelectorAll('.b.k')].filter(b=>!b.classList.contains('more')&&!b.classList.contains('fx')&&(b.classList.contains('alt')||(!full&&b.classList.contains('sec')))&&b.style.display!=='none'&&!b.classList.contains('cuh')&&((last.bcu||{})[G.id]||!((BCDEF[G.id]||{}).h||[]).includes(b.id))&&!['bDel','bADel','bODel','bSDel','eDel'].includes(b.id));
   sh.dataset.g=G.id;$('bshT').textContent=(($(G.querySelector('.hint')?G.querySelector('.hint').id:'x')||{}).textContent||'Altri comandi')+' · altri comandi';const box=$('bshG');box.innerHTML='';
   const used=new Set();const add=(t,list)=>{if(!list.length)return;const h=document.createElement('div');h.className='sh-t';h.textContent=t;const r=document.createElement('div');r.className='sh-r';
     for(const b of list){used.add(b);const c=document.createElement('button');c.className='b'+(b.classList.contains('on')?' on':'')+(b.classList.contains('warn')?' warn':'');c.innerHTML=b.innerHTML;c.title=b.title||'';c.onclick=ev=>{ev.stopPropagation();bshClose();b.click()};r.appendChild(c)}box.append(h,r)};
@@ -11175,21 +11181,27 @@ for(const id of ['bMoreS','bMoreA','bMoreO'])$(id).onclick=e=>{e.stopPropagation
 /* v0.10.54 (Silvio 12/12): riga in basso e Altro personalizzabili per ogni situazione. Togliere non cancella: il comando resta nel suo menu e nella ricerca ❓.
    last.bcu[gruppo] = {r:[riga], a:[Altro], h:[nascosti]}; chiave = id del pulsante, 'm:id' comando di un menu, 'c:k' comando di Modifica */
 const BCN={gNone:'Niente selezionato',gSel:'Muro / linea',gArea:'Area',gOp:'Porta / finestra',gSt:'Scala',gElS:'Prospetto · selezione'};
-const BCX=new Set(['bDel','bADel','bODel','bSDel','eDel','bOMv','bSMv','bAMv','bWhat','bAProp','bSProp','bOProp','eProp']),BCMAX=5;let BCDEF={},BCG='gNone',BCADD=null;
-function bcuNat(G){return [...G.querySelectorAll('.b.k')].filter(b=>b.id&&!b.classList.contains('more')&&!b.classList.contains('prop')&&!b.classList.contains('cua')&&!BCX.has(b.id))}
+const BCX=new Set(['bDel','bADel','bODel','bSDel','eDel','bOMv','bSMv','bAMv','bWhat','bAProp','bSProp','bOProp','eProp']),BCMAX=4;let BCDEF={},BCG='gNone',BCADD=null;
+/* v1.23.1 (Silvio 24/12: ogni tasto sempre al suo posto): i primi quattro posti dopo Proprietà sono fissi in ogni barra; il tasto che non serve resta lì in grigio */
+const BFX={gNone:['fxDN','fxCN','bPst','bMoreN'],gSel:['bDesel','bCpW','bWPst','bMoreS'],gArea:['bADesel','bACp','bAPst','bMoreA'],gSt:['bSDesel','bSCp','bSPst','bMoreT'],gOb:['bBDesel','bBCp','bBPst','fxMB'],gOp:['bODesel','bOCp','bOPst','bMoreO'],gEl:['fxDE','fxCE','ePst','fxME'],gElS:['eDesel','eCpy','ePstS','bMoreES'],gElD:['eEnd','eNo','eUp','eKp'],gLine:['bEnd']};
+const BFXN=[['✕','Deseleziona'],['⧉','Copia'],['📋','Incolla'],['⋯','Altro']];
+function barFix(){for(const g in BFX){const G=$(g);if(!G)continue;let ref=G.querySelector('.hint');BFX[g].forEach((id,i)=>{let b=$(id);if(!b){b=document.createElement('button');b.className='b k';b.id=id;b.disabled=true;b.innerHTML=`<i>${BFXN[i][0]}</i><span>${BFXN[i][1]}</span>`}
+    b.classList.remove('sec','alt');b.classList.add('fx');if(ref)ref.after(b);else G.prepend(b);ref=b})}}
+function bcuNat(G){return [...G.querySelectorAll('.b.k')].filter(b=>b.id&&!b.classList.contains('fx')&&!b.classList.contains('more')&&!b.classList.contains('prop')&&!b.classList.contains('cua')&&!BCX.has(b.id))}
 function bcuInit(){document.querySelectorAll('#bot .grp [data-qc]').forEach(b=>{if(!b.id)b.id='bQc_'+b.dataset.qc});
   for(const[g,id]of[['gSt','bMoreT'],['gNone','bMoreN'],['gElS','bMoreES']]){const G=$(g);if(!G||$(id))continue;const b=document.createElement('button');b.className='b k more';b.id=id;b.innerHTML='<i>⋯</i><span>Altro</span>';G.appendChild(b);b.onclick=e=>{e.stopPropagation();bshOpen(b)}}
+  barFix();
   for(const g in BCN){const G=$(g);if(!G)continue;const r=[],a=[];for(const b of bcuNat(G)){if(b.classList.contains('alt')){b.classList.remove('alt');b.classList.add('sec')}(b.classList.contains('sec')?a:r).push(b.id)}{const dp=g==='gSel'?['bTrim','bDetach','bMvW','bCut','bQcChiudi','bQc_estendi','bQc_angolo','bQc_spezza','bQc_dividi']:[];BCDEF[g]={r,a:a.filter(x=>!dp.includes(x)),h:a.filter(x=>dp.includes(x))}}bcuApply(g)}}
 function bcuCfg(g){const D=BCDEF[g]||{r:[],a:[],h:[]},c=(last.bcu||{})[g];if(!c)return JSON.parse(JSON.stringify(D));const o={r:[...(c.r||[])],a:[...(c.a||[])],h:[...(c.h||[])]},all=new Set([...o.r,...o.a,...o.h]),cat=new Set(bcuCat().map(x=>x.k));
-  for(const k of['r','a','h'])o[k]=o[k].filter(x=>x.includes(':')?cat.has(x):!!$(x));for(const k of['r','a'])for(const x of D[k])if(!all.has(x))o[k].push(x);return o}
+  for(const k of['r','a','h'])o[k]=o[k].filter(x=>x.includes(':')?cat.has(x):$(x)&&!$(x).classList.contains('fx'));for(const k of['r','a'])for(const x of D[k])if(!all.has(x))o[k].push(x);for(const x of D.h||[])if(!all.has(x))o.h.push(x);while(o.r.length>BCMAX)o.a.unshift(o.r.pop());return o}
 function bcuSet(g,c){last.bcu=last.bcu||{};last.bcu[g]=c;save();bcuApply(g);try{updBar()}catch(e){}}
 function bcuKid(g,k){return 'bcu_'+g+'_'+k.replace(/[^a-z0-9]/gi,'_')}
 function bcuInfo(k){if(k.includes(':'))return bcuCat().find(x=>x.k===k)||{k,ic:'•',n:k};const b=$(k);if(!b)return{k,ic:'•',n:k};const i=b.querySelector('i'),sp=b.querySelector('span');return{k,ic:i?i.textContent.trim():'•',n:sp?sp.textContent.trim():b.textContent.trim()}}
 function bcuRun(k){closeDD();bshClose();if(k.startsWith('c:')){startCmd(k.slice(2));return}const b=$(k.slice(2));if(b)b.click()}
-function bcuApply(g){const G=$(g);if(!G)return;const c=bcuCfg(g),more=G.querySelector('.more');
+function bcuApply(g){const G=$(g);if(!G)return;const c=bcuCfg(g);
   for(const b of bcuNat(G)){b.classList.toggle('cuh',c.h.includes(b.id));b.classList.toggle('sec',c.a.includes(b.id))}
   const want=new Set([...c.r,...c.a].filter(k=>k.includes(':')).map(k=>bcuKid(g,k)));G.querySelectorAll('.cua').forEach(b=>{if(!want.has(b.id))b.remove()});
-  for(const k of[...c.r,...c.a]){let b;if(k.includes(':')){const id=bcuKid(g,k);b=$(id);if(!b){const I=bcuInfo(k);b=document.createElement('button');b.className='b k cua';b.id=id;b.innerHTML=`<i>${I.ic}</i><span>${I.n}</span>`;b.title=I.n;b.onclick=e=>{e.stopPropagation();bcuRun(k)}}b.classList.toggle('sec',c.a.includes(k))}else b=$(k);if(b)G.insertBefore(b,more||null)}
+  for(const k of[...c.r,...c.a]){let b;if(k.includes(':')){const id=bcuKid(g,k);b=$(id);if(!b){const I=bcuInfo(k);b=document.createElement('button');b.className='b k cua';b.id=id;b.innerHTML=`<i>${I.ic}</i><span>${I.n}</span>`;b.title=I.n;b.onclick=e=>{e.stopPropagation();bcuRun(k)}}b.classList.toggle('sec',c.a.includes(k))}else b=$(k);if(b)G.appendChild(b)}
   try{barOvf()}catch(e){}}
 let BCCAT=null;function bcuCat(){if(BCCAT)return BCCAT;const out=[];
   for(const[id,t]of[['menu','File'],['mDis','Inserisci'],['mQ','Annota'],['mVis','Vista'],['m3d','3D'],['mCal','Calcoli'],['mSet','Impostazioni']]){const M=$(id);if(!M)continue;
@@ -11695,7 +11707,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.23',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.23.1',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -11949,20 +11961,20 @@ function dimAt(sx,sy){const polys=geom();let best=null,bd=12;for(const dm of ann
 function simDim(btn,d0){const D=annOf('dims',d0.el).filter(d=>lyV('q',d)),ek=d=>(d.end||'tick')+'|'+(d.col||''),L={all:D,st:D.filter(d=>ek(d)===ek(d0)),dir:D.filter(d=>(d.dir||'al')===(d0.dir||'al'))};
   const opts=[['all',`Tutte le quote visibili (${L.all.length})`],['st',`Stesso colore e fine (${L.st.length})`],['dir',`Stessa direzione: ${QDIR[d0.dir||'al']} (${L.dir.length})`],['one','Solo questa']];
   pickOpt(btn,opts,null,v=>{DSEL.clear();if(v!=='one')L[v].forEach(d=>{if(d.id!==d0.id)DSEL.add(d.id)});selDim=d0.id;render();openDim(d0.id);if(v!=='one')flash(`${DSEL.size+1} quote selezionate: 🗑 le elimina, le Proprietà le cambiano insieme`)})}
-function openDimMulti(id){const ids=[id,...DSEL],ds=(S.dims||[]).filter(d=>ids.includes(d.id));if(P&&P.mode!=='dim')closePanel(true);P={mode:'dim',id};const d0=ds.find(d=>d.id===id)||ds[0];
+function openDimMulti(id){const ids=[id,...DSEL],ds=(S.dims||[]).filter(d=>ids.includes(d.id));if(P&&P.mode!=='dim')closePanel(true);P={mode:'dim',id,...pnlS('dim',id)};const d0=ds.find(d=>d.id===id)||ds[0];
   $('panel').innerHTML=`<div class="hd" id="pHd">📐 ${ds.length} quote selezionate</div><div class="bd"><span class="lbl">Distanza della linea (vale per tutte)</span><div style="display:flex;gap:6px;align-items:center"><input id="dOffM" type="number" inputmode="decimal" placeholder="come sono" style="width:110px;height:36px"> cm <button class="b" id="dOffA">Applica</button></div>
     <span class="lbl">Fine quota</span><div class="seg wrap">${DIMEND.map(([k,n])=>`<button class="b ${ds.every(d=>(d.end||'tick')===k)?'on':''}" data-qe="${k}">${n}</button>`).join('')}</div>
     <span class="lbl">Colore</span>${colGrid('qc',c=>ds.every(d=>(d.col||'')===c),ds.every(d=>(d.col||'')===(ds[0].col||''))?ds[0].col:'')}
-    <button class="b" id="qOne" style="width:100%">Solo la quota toccata</button></div>
-    <div class="ft"><button class="b warn" id="qDel">🗑 Elimina tutte (${ds.length})</button><button class="b on" id="pOk">OK</button></div>`;
+    <button class="b" id="qOne" style="width:100%">Solo la quota toccata</button><div class="seg pdel"><button class="b warn" id="qDel">🗑 Elimina tutte (${ds.length})</button></div></div>
+    <div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;render();openDim(id)};
   $('panel').querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{pushUndo();ds.forEach(d=>d.end=b.dataset.qe);changed();re()});
   $('panel').querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>{pushUndo();ds.forEach(d=>{if(b.dataset.qc)d.col=b.dataset.qc;else delete d.col});changed();re()});
   $('dOffA').onclick=()=>{const v=num($('dOffM').value);if(isNaN(v)){flash('Scrivi la distanza');return}pushUndo();ds.forEach(d=>d.off=v);changed();re()};
   $('qOne').onclick=()=>{DSEL.clear();render();openDim(id)};
-  $('pOk').onclick=()=>{selDim=null;DSEL.clear();closePanel(true);render()};
+  $('pNo').onclick=pnlNo;$('pOk').onclick=()=>{selDim=null;DSEL.clear();closePanel(true);render()};
   $('qDel').onclick=()=>{pushUndo();S.dims=S.dims.filter(x=>!ids.includes(x.id));selDim=null;DSEL.clear();closePanel(true);changed();updBar();flash(ids.length+' quote eliminate · ↶ le rimette')}}
-function openDim(id){if(DSEL.size&&selDim===id){openDimMulti(id);return}const dm=(S.dims||[]).find(x=>x.id===id);if(!dm)return;if(P&&P.mode!=='dim')closePanel(true);P={mode:'dim',id};const G=dimGeo(dm);
+function openDim(id){if(DSEL.size&&selDim===id){openDimMulti(id);return}const dm=(S.dims||[]).find(x=>x.id===id);if(!dm)return;if(P&&P.mode!=='dim')closePanel(true);P={mode:'dim',id,...pnlS('dim',id)};const G=dimGeo(dm);
   const segs=G?G.V.map((v,k)=>`<div style="display:flex;gap:4px;align-items:center;padding:2px 0"><span style="width:22px;opacity:.6">${k+1}</span><input data-dv="${k}" type="number" inputmode="decimal" step="0.1" value="${r1(v)}" style="width:86px;height:36px"> cm
     <button class="b k" data-dm="${k}" data-de="0" title="Sposta l'estremo di inizio">◀</button><button class="b k" data-dm="${k}" data-de="1" title="Sposta l'estremo di fine">▶</button></div>`).join(''):'<div>Quota senza riferimenti</div>';
   $('panel').innerHTML=`<div class="hd" id="pHd">📐 Quota</div><div class="bd"><span class="lbl">Direzione</span><div class="seg wrap">${Object.entries(QDIR).filter(x=>!dm.el||x[0]!=='mu').map(([k,n])=>`<button class="b ${dm.dir===k?'on':''}" data-qdir="${k}">${n}</button>`).join('')}</div>
@@ -11970,13 +11982,13 @@ function openDim(id){if(DSEL.size&&selDim===id){openDimMulti(id);return}const dm
     ${dm.r.length>2?`<div class="seg"><button class="b ${dm.tot?'on':''}" id="dTot">Totale: ${dm.tot?'sì':'no'}</button></div>`:''}<span class="lbl">Distanza della linea</span><div style="display:flex;gap:6px;align-items:center"><input id="dOff" type="number" inputmode="decimal" value="${r1(+dm.off||0)}" style="width:86px;height:36px"> cm</div>
     <span class="lbl">Fine quota</span><div class="seg wrap">${DIMEND.map(([k,n])=>`<button class="b ${(dm.end||'tick')===k?'on':''}" data-qe="${k}">${n}</button>`).join('')}</div>
     <span class="lbl">Colore</span>${colGrid('qc',c=>(dm.col||'')===c,dm.col)}
-    <button class="b" id="qSim" style="width:100%">🟰 Uguali · seleziona le quote simili</button></div>
-    <div class="ft"><button class="b warn" id="qDel">🗑 Elimina</button><button class="b on" id="pOk">OK</button></div>`;
+    <button class="b" id="qSim" style="width:100%">🟰 Uguali · seleziona le quote simili</button><div class="seg pdel"><button class="b warn" id="qDel">🗑 Elimina</button></div></div>
+    <div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;render();openDim(id)};
   $('panel').querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{pushUndo();dm.end=b.dataset.qe;last.dimend=dm.end;save();changed();re()});
   $('panel').querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>{pushUndo();if(b.dataset.qc)dm.col=b.dataset.qc;else delete dm.col;last.dimcol=dm.col||'';save();changed();re()});
   $('qSim').onclick=()=>simDim($('qSim'),dm);
-  $('pOk').onclick=()=>{selDim=null;closePanel(true);render()};$('qDel').onclick=()=>{pushUndo();S.dims=S.dims.filter(x=>x.id!==id);selDim=null;DSEL.clear();closePanel(true);changed()};
+  $('pNo').onclick=pnlNo;$('pOk').onclick=()=>{selDim=null;closePanel(true);render()};$('qDel').onclick=()=>{pushUndo();S.dims=S.dims.filter(x=>x.id!==id);selDim=null;DSEL.clear();closePanel(true);changed()};
   $('panel').querySelectorAll('[data-qdir]').forEach(b=>b.onclick=()=>{pushUndo();dm.dir=b.dataset.qdir;if(dm.dir==='mu')dm.eid=muEid(dm.r);if(dm.dir==='mu'&&!dm.eid){dm.dir='al';flash('Nessun muro vicino: quota allineata ai punti')}changed();re()});
   $('panel').querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{const k=+b.dataset.dm,inp=$('panel').querySelector(`[data-dv="${k}"]`),v=+String(inp.value).replace(',','.');if(!dimSet(id,k,v,b.dataset.de==='1'))flash('Non riesco a spostare quell\'estremo');else flash(`Misura portata a ${fmt(v)} cm`);re()});
   if($('dTot'))$('dTot').onclick=()=>{pushUndo();dm.tot=!dm.tot;changed();re()};
@@ -12055,13 +12067,14 @@ function txtAt(sx,sy){for(const t of annL('txts').reverse()){if(!lyE('x',t))cont
   const r=(+t.rot||0)*Math.PI/180,dx=sx-a.x,dy=sy-a.y,u=dx*Math.cos(r)-dy*Math.sin(r),v=dx*Math.sin(r)+dy*Math.cos(r);if(u>=-6&&u<=B.wpx+6&&v>=-6&&v<=B.hpx+6)return t}return null}
 function newTxt(o){if(!S.txts)S.txts=[];if(!S.tid)S.tid=1;const t={id:S.tid++,rot:0,txt:'',mm:2.5,...(last.txcol?{col:last.txcol}:{}),...annEl(),...o};S.txts.push(t);lyActSet(t);return t}
 function wallAngAt(p){if(ELC)return null;const id=nearWallEid(p);if(id==null)return null;const e=edgeById(id),N=NM(),A=N[e.a],B=N[e.b];let a=-Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI;if(a>90)a-=180;if(a<=-90)a+=180;return Math.round(a*10)/10}
-function openTxt(id,isNew){if(TSEL.size&&selTxt===id&&!isNew){openTxtMulti(id);return}const t=(S.txts||[]).find(x=>x.id===id);if(!t)return;if(P&&P.mode!=='txt')closePanel(true);P={mode:'txt',id,isNew};const [ic,nm]=TXK[t.k];
+function openTxt(id,isNew){if(TSEL.size&&selTxt===id&&!isNew){openTxtMulti(id);return}const t=(S.txts||[]).find(x=>x.id===id);if(!t)return;if(P&&P.mode!=='txt')closePanel(true);P={mode:'txt',id,isNew:isNew||P&&P.mode==='txt'&&P.id===id&&P.isNew,...pnlS('txt',id)};const [ic,nm]=TXK[t.k];
   $('panel').innerHTML=`<div class="hd" id="pHd">${ic} ${nm}</div><div class="bd">${t.k==='n'?`<textarea id="xT" rows="4" style="width:100%;font-size:16px">${esc(t.txt)}</textarea>`:`<input id="xT" value="${esc(t.txt)}" style="width:100%;height:40px;font-size:16px">`}
     <span class="lbl">Altezza sul foglio (scala 1:${txSc(t)}) · ${fmt(txH(t))} cm veri</span><div class="seg wrap">${[2.5,3.5,5,7].map(m=>`<button class="b ${+t.mm===m?'on':''}" data-xm="${m}">${fmt(m)} mm${m===5?' titolo':''}</button>`).join('')}<input id="xMm" type="number" inputmode="decimal" step="0.5" min="0.5" value="${+t.mm||2.5}" style="width:70px;height:36px"> mm</div>
     ${t.k!=='r'?`<span class="lbl">Rotazione</span><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input id="xR" type="number" inputmode="decimal" value="${+t.rot||0}" style="width:80px;height:36px">° ${t.el?'':'<button class="b" id="xWall">∥ muro vicino</button>'}<button class="b" id="x0">0°</button></div>`:''}
     <span class="lbl">Colore</span>${colGrid('xc',c=>(t.col||'')===c,t.col)}
     ${t.k==='n'?`<span class="lbl">Larghezza del riquadro</span><div style="display:flex;gap:6px;align-items:center"><input id="xW" type="number" inputmode="decimal" value="${r1(+t.w||200)}" style="width:80px;height:36px"> cm</div>`:''}</div>
-    <button class="b" id="xSim" style="width:100%;margin-top:8px">🟰 Uguali · seleziona i testi simili</button></div><div class="ft"><button class="b warn" id="tDel">🗑</button><button class="b" id="xMv">✥ Sposta</button><button class="b on" id="pOk">OK</button></div>`;
+    <button class="b" id="xSim" style="width:100%;margin-top:8px">🟰 Uguali · seleziona i testi simili</button><div class="seg pdel"><button class="b" id="xMv">✥ Sposta</button><button class="b warn" id="tDel">🗑 Elimina</button></div></div>
+    <div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{render()};
   if(!P.snap0)P.snap0=JSON.stringify(S);
   $('xT').oninput=()=>{t.txt=$('xT').value;re()};setTimeout(()=>{try{$('xT').focus()}catch(e){}},50);
@@ -12074,7 +12087,7 @@ function openTxt(id,isNew){if(TSEL.size&&selTxt===id&&!isNew){openTxtMulti(id);r
   if($('xW'))$('xW').onchange=()=>{t.w=Math.max(10,+String($('xW').value).replace(',','.')||200);re()};
   $('tDel').onclick=()=>{pushUndo();S.txts=S.txts.filter(x=>x.id!==id);selTxt=null;P.del=1;closePanel(true)};
   $('xMv').onclick=()=>{closePanel(true);startTxt(t.k,t.id)};
-  $('xSim').onclick=()=>simTxt($('xSim'),t);
+  $('xSim').onclick=()=>simTxt($('xSim'),t);$('pNo').onclick=pnlNo;
   $('pOk').onclick=()=>closePanel(true)}
 function closeTxt(){const t=(S.txts||[]).find(x=>x.id===P.id);if(t&&!String(t.txt||'').trim()){S.txts=S.txts.filter(x=>x.id!==t.id)}selTxt=null;
   const now=JSON.stringify(S);if(P.snap0&&P.snap0!==now&&!P.isNew){undo.push(P.snap0);redo=[]}P=null;$('panel').style.display='none';changed()}
@@ -12147,14 +12160,14 @@ function lSym(p,col,dash){const r=Math.max(8,Math.min(16,10*V.sc));g.save();g.st
   const d=r*0.7;g.beginPath();g.moveTo(p.x-d,p.y-d);g.lineTo(p.x+d,p.y+d);g.moveTo(p.x+d,p.y-d);g.lineTo(p.x-d,p.y+d);g.stroke();g.restore()}
 function drawLights(){for(const l of S.lights||[]){if(!lyV('f',l))continue;lyAl('f',l);lSym(toS(l.x,l.y),selL===l.id?'#e8590c':(dark?'#ffd34d':'#b07d00'))}}
 function drawLPrev(){if(!CMD||CMD.k!=='luce'||!cursor)return;lSym(toS(cursor.x,cursor.y),'#0f9d58',true)}
-function openLight(id){const l=(S.lights||[]).find(x=>x.id===id);if(!l)return;const keep=P&&P.mode==='luce'&&P.id===id?P.snap0:null;if(P&&P.mode!=='luce')closePanel(true);P={mode:'luce',id,snap0:keep||JSON.stringify(S)};
+function openLight(id){const l=(S.lights||[]).find(x=>x.id===id);if(!l)return;const keep=P&&P.mode==='luce'&&P.id===id?P.snap0:null;if(P&&P.mode!=='luce')closePanel(true);P={mode:'luce',id,snap0:keep||JSON.stringify(S),...pnlS('luce',id)};
   const Hr=lRoomH(l),sof=!(+l.h>0);
   $('panel').innerHTML=`<div class="hd" id="pHd">💡 Punto luce</div><div class="bd">
     <span class="lbl">Potenza (LED) · circa ${(+l.w||10)*LLM} lumen</span><div class="seg wrap">${LWS.map(w=>`<button class="b ${+l.w===w?'on':''}" data-lw="${w}">${w} W</button>`).join('')}<input id="lW" type="number" inputmode="decimal" min="1" value="${+l.w||10}" style="width:70px;height:36px"> W</div>
     <span class="lbl">Colore della luce</span><div class="seg wrap">${LK.map(([k,n,c])=>`<button class="b ${+l.k===k?'on':''}" data-lk="${k}" style="gap:6px"><i style="width:14px;height:14px;border-radius:50%;background:#${c.toString(16).padStart(6,'0')};border:1px solid #8888;display:inline-block"></i>${n}</button>`).join('')}</div>
     <span class="lbl">Altezza da terra</span><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button class="b ${sof?'on':''}" id="lSof">A soffitto (${fmt(Hr)} cm)</button><input id="lH" type="number" inputmode="decimal" placeholder="cm" value="${sof?'':fmt(+l.h)}" style="width:80px;height:36px"> cm <small>per applique e lampade basse</small></div>
-    <small style="opacity:.75">Nel 3D la luce si accende con 🌙 Notte. Le nuove luci useranno queste scelte.</small></div>
-    <div class="ft"><button class="b warn" id="lDel">🗑</button><button class="b" id="lMv">✥ Sposta</button><button class="b on" id="pOk">OK</button></div>`;
+    <small style="opacity:.75">Nel 3D la luce si accende con 🌙 Notte. Le nuove luci useranno queste scelte.</small><div class="seg pdel"><button class="b" id="lMv">✥ Sposta</button><button class="b warn" id="lDel">🗑 Elimina</button></div></div>
+    <div class="ft"><button class="b" id="pNo">Annulla</button><button class="b on" id="pOk">Conferma</button></div>`;
   $('panel').style.display='flex';dragPanel($('pHd'));const re=()=>{dirty3d=true;save();render();openLight(id)};
   $('panel').querySelectorAll('[data-lw]').forEach(b=>b.onclick=()=>{l.w=+b.dataset.lw;last.lw=l.w;re()});
   $('lW').onchange=()=>{const v=num($('lW').value);if(v>0){l.w=v;last.lw=v;re()}};
@@ -12162,7 +12175,7 @@ function openLight(id){const l=(S.lights||[]).find(x=>x.id===id);if(!l)return;co
   $('lSof').onclick=()=>{delete l.h;re()};
   $('lH').onchange=()=>{const v=num($('lH').value);if(v>0)l.h=v;else delete l.h;re()};
   $('lDel').onclick=()=>{S.lights=S.lights.filter(x=>x.id!==id);selL=null;selAr=null;closePanel(true)};
-  $('lMv').onclick=()=>{closePanel(true);startLuce(l.id)};
+  $('lMv').onclick=()=>{closePanel(true);startLuce(l.id)};$('pNo').onclick=pnlNo;
   $('pOk').onclick=()=>closePanel(true)}
 function closeLight(){const now=JSON.stringify(S);if(P.snap0&&P.snap0!==now){undo.push(P.snap0);redo=[]}P=null;$('panel').style.display='none';changed()}
 function drawPilPrev(){const c=CMD;if(!c||c.k!=='pil'||!cursor)return;const d=pilDef(),pts=d.f==='tondo'?circPts(cursor.x,cursor.y,d.D/2):[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>({x:cursor.x+i*d.L/2,y:cursor.y+j*(d.f==='quad'?d.L:d.W)/2}));
