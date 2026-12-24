@@ -757,7 +757,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.29.2</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.29.3</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1484,7 +1484,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();
     if(a.fx&&a.fx.h){const vh=FO&&foFxVis(a);if(vh){g.fillStyle=dark?'#1b2027':'#ffffff';g.fill()}g.setLineDash(vh?[]:[5,3]);g.strokeStyle=TH.wallE;g.lineWidth=vh?1:1.2;g.stroke();g.setLineDash([]);return}
     const al=a.type==='cso'?.16:a.type==='sop'?.3:a.type==='sol'?.9:a.type==='sla'?.05:.45;
-    if(skMode()!=='off'&&a.skin){const MC=areaCuts(a,RM).length?areaMPTop(a,RM):null;if(MC){g.save();g.beginPath();for(const pl of MC)for(const R0 of pl)R0.forEach(([x,y],i)=>{const t=toS(x,y);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.clip('evenodd')}drawSkinPoly(areaPoly(a,RM),a.skin,a,a.type==='cso'?.35:a.type==='sop'?.7:1);if(MC)g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}
+    if(skMode()!=='off'&&a.skin&&!a.fx){const MC=areaCuts(a,RM).length?areaMPTop(a,RM):null;if(MC){g.save();g.beginPath();for(const pl of MC)for(const R0 of pl)R0.forEach(([x,y],i)=>{const t=toS(x,y);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.clip('evenodd')}drawSkinPoly(areaPoly(a,RM),a.skin,a,a.type==='cso'?.35:a.type==='sop'?.7:1);if(MC)g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}
     else if(isHole(a)){}
     else if(FO&&a.fx&&fxSkin(a,RM)){}
     else{const M=areaCuts(a,RM).length?areaMPTop(a,RM):null;if(M){g.save();g.beginPath();for(const pl of M)for(const R0 of pl)R0.forEach(([x,y],i)=>{const t=toS(x,y);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.fillStyle=hexA(a.color,al);g.fill('evenodd');g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}else{g.fillStyle=hexA(a.color,al);g.fill()}}
@@ -2492,7 +2492,8 @@ function fxFill(p,K2,o){const r=fxBoxOf(K2,o);
   if(tgOn(o)){const q=o.tg.length===1&&tgSil(K2,o,FO.act)||foMsOut(K2,o,FO.act)||tgSil(K2,o,FO.act);if(q)SIL=q.map(v=>({x:r1(v.x),y:r1(v.y)}))}
   if(SIL)p.pts=SIL;else if(EN){const cx=(r.p0+r.p1)/2,cy=(r.q0+r.q1)/2,R=(r.p1-r.p0)/2,pts=[];for(let i=0;i<32;i++){const t=Math.PI*2*i/32;pts.push({x:r1(cx+R*Math.cos(t)),y:r1(cy+R*Math.sin(t))})}p.pts=pts}
   else p.pts=[{x:r1(r.p0),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q1)},{x:r1(r.p0),y:r1(r.q1)}];
-  p.z=r1(r.e0);p.h=r1(Math.max(0.1,r.e1-r.e0));p.name=o.name||'';p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';p.fx={K:K2,id:o.id,o:JSON.stringify(o),r:fxR(p),h:isHole(o)?1:0,s:hpCp(p.pts),v:o.type==='sol'&&!o.rv&&!isHole(o)?1:0};return p}
+  p.z=r1(r.e0);p.h=r1(Math.max(0.1,r.e1-r.e0));p.name=o.name||'';p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';p.fx={K:K2,id:o.id,o:JSON.stringify(o),r:fxR(p),h:isHole(o)?1:0,s:hpCp(p.pts),v:o.type==='sol'&&!o.rv&&!isHole(o)?1:0};
+  p.skin=o.skin?JSON.parse(JSON.stringify(o.skin)):null;if(p.skin&&o.sv===FO.act&&o.so)p.so={...o.so};else delete p.so;p.fx.sk=fxSk(p);return p}
 function fxNew(K2,o,sh){if(!sh.aid)sh.aid=1;return fxFill({id:sh.aid++,type:'sol',layers:[],link:null,vpp:true},K2,o)}
 /* il pezzo vero dopo la modifica del sostituto: ogni asse della vista attiva si allunga/sposta, e con lui l'asse del pezzo che gli corrisponde */
 function fxApply(o,r0,r1_,K2){const A=FO.act,U=K=>({p:foW(K,1,0,0),q:foW(K,0,1,0),e:foW(K,0,0,1)}),uA=U(A),uK=U(K2),d=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z,T={};
@@ -2569,7 +2570,9 @@ function foMsAct(g){const{M}=foMsPlan();if(!M.size)return;const X=p=>p*V.sc+V.ox
       if(F.length<=16)for(const f of F){foMsPath(g,f.M,X,Y);g.strokeStyle=TH.wallE;g.lineWidth=1;g.stroke()}else{foMsPath(g,O,X,Y);g.strokeStyle=TH.wallE;g.lineWidth=1;g.stroke()}g.restore()}catch(e){console.error(e)}}}
 /* il sostituto è stato deformato (un vertice, un lato obliquo), non solo spostato o allungato */
 function fxBent(p){const f=p.fx;if(!f.v||!f.s)return false;if(f.s.length!==p.pts.length)return true;const a=f.r,b=fxR(p),k=(v,x0,x1,y0,y1)=>x1-x0>0.01?y0+(v-x0)*(y1-y0)/(x1-x0):y0;return p.pts.some((q,i)=>Math.abs(q.x-k(f.s[i].x,a.p0,a.p1,b.p0,b.p1))>0.16||Math.abs(q.y-k(f.s[i].y,a.q0,a.q1,b.q0,b.q1))>0.16)}
-const fxSigOf=()=>JSON.stringify(S.areas.filter(a=>a.fx).map(p=>[p.id,p.fx.id,p.pts,p.z,p.h,p.name,p.color,p.mat]));
+const fxSk=p=>p.skin?JSON.stringify([{...p.skin,img:p.skin.img?p.skin.img.length+p.skin.img.slice(-40):0},p.so||{}]):'';
+const fxSigOf=()=>JSON.stringify(S.areas.filter(a=>a.fx).map(p=>[p.id,p.fx.id,p.pts,p.z,p.h,p.name,p.color,p.mat,fxSk(p)]));
+const skOwn=a=>{if(a.sv&&!a.fx){delete a.sv;delete a.so}};
 function fxStrip(sh){if(sh&&Array.isArray(sh.areas)&&sh.areas.some(a=>a.fx))sh.areas=sh.areas.filter(a=>!a.fx)}
 function fxAddAll(sh){for(const K2 of FOK){if(K2===FO.act)continue;for(const o of FO.sh[K2].areas||[]){if(o.fx||(o.pts||[]).length<3)continue;sh.areas.push(fxNew(K2,o,sh))}}}
 function fxStack(fn){const f=arr=>arr.map(j=>{try{const s=JSON.parse(j);if(!Array.isArray(s.areas))return j;fxStrip(s);if(fn)fn(s);return JSON.stringify(s)}catch(_){return j}});const u=f(undo),r=f(redo);undo.length=0;undo.push(...u);redo.length=0;redo.push(...r)}
@@ -2584,7 +2587,7 @@ function fxSync(commit){if(!FO||!FO.fxIds||FO.fxb)return;FO.fxb=1;try{const sig=
   if(sig!==FO.fxSig){FO.fxSig=sig;dirty3d=true;const PX=S.areas.filter(a=>a.fx);
     for(const K2 of FOK){if(K2===FO.act)continue;const sh=FO.sh[K2],prox=new Set(FO.fxIds[K2]||[]),keep=(sh.areas||[]).filter(a=>!prox.has(a.id)),seen=new Set(),out=[];if(!sh.aid)sh.aid=1;
       for(const p of PX){if(p.fx.K!==K2)continue;const o=fxApply(JSON.parse(p.fx.o),p.fx.r,fxR(p),K2);if(fxBent(p))tgSet(K2,o,FO.act,p.pts);if(seen.has(p.fx.id)||keep.some(a=>a.id===p.fx.id))p.fx.id=sh.aid++;o.id=p.fx.id;seen.add(o.id);
-        if(!isHole(o)){o.color=p.color;o.mat=p.mat}o.name=p.name;out.push(o)}
+        if(!isHole(o)){o.color=p.color;o.mat=p.mat}o.name=p.name;if(fxSk(p)!==(p.fx.sk||'')){if(p.skin){o.skin=JSON.parse(JSON.stringify(p.skin));o.so={...(p.so||{})};o.sv=FO.act}else{o.skin=null;delete o.so;delete o.sv}}out.push(o)}
       sh.areas=keep.concat(out);FO.fxIds[K2]=out.map(o=>o.id);try{holePass(sh,1)}catch(e){console.error(e)}}}
   if(commit)fxRefresh()}finally{FO.fxb=0}}
 /* ===== v1.12.1 · IL FORO RESTA ATTACCATO AL PEZZO CHE BUCA (Silvio 20/12): sposti, ruoti, copi o elimini il pezzo e il foro lo segue.
@@ -2922,16 +2925,16 @@ function renderArea(){
   el.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{COLMORE=false;a.color=b.dataset.col;upd();renderArea()});
   if($('aCol')){$('aCol').oninput=()=>{a.color=$('aCol').value;upd()};$('aCol').onchange=()=>renderArea()}
   colXBind(el,c=>{a.color=c;upd();renderArea()},renderArea);
-  $('aSk').onclick=()=>openLib({label:`${ATY[a.type]} · ${aName(a)}`,cur:a.skin,apply:sk2=>{a.skin=sk2;upd();renderArea()}});
+  $('aSk').onclick=()=>openLib({label:`${ATY[a.type]} · ${aName(a)}`,cur:a.skin,apply:sk2=>{skOwn(a);a.skin=sk2;upd();renderArea()}});
   if($('aSkX'))$('aSkX').onclick=()=>{a.skin=null;upd();renderArea()};
   el.querySelectorAll('[data-apo]').forEach(b=>b.onclick=()=>{a.skin.posa=b.dataset.apo;upd();renderArea()});if($('aPo'))$('aPo').onchange=()=>{a.skin.posa=$('aPo').value;upd();renderArea()};
   if($('aDis'))$('aDis').oninput=()=>{a.skin.dis=+$('aDis').value;$('v_adis').textContent=$('aDis').value;upd()};
   if($('aVar'))$('aVar').onclick=()=>{a.skin.seed=(+a.skin.seed||1)+1;upd()};
   if($('aVc')){$('aVc').oninput=()=>{a.skin.vc=+$('aVc').value;$('v_avc').textContent=a.skin.vc+' %';upd()};$('aVcR').onclick=()=>{a.skin.vs=(+a.skin.vs||1)+1;upd()}}
-  if($('aAng'))$('aAng').oninput=()=>{const v=parseFloat($('aAng').value.replace(',','.'));if(!isNaN(v)){a.so={...(a.so||{}),ang:v};upd();refreshQty()}};
+  if($('aAng'))$('aAng').oninput=()=>{const v=parseFloat($('aAng').value.replace(',','.'));if(!isNaN(v)){skOwn(a);a.so={...(a.so||{}),ang:v};upd();refreshQty()}};
   if($('aStart'))$('aStart').onclick=()=>{pick=pick&&pick.k==='start'?null:{k:'start',aid:a.id};renderArea();updBar()};
   if($('aWall'))$('aWall').onclick=()=>{pick=pick&&pick.k==='wall'?null:{k:'wall',aid:a.id};renderArea();updBar()};
-  if($('aRst'))$('aRst').onclick=()=>{a.so={};upd();renderArea()};
+  if($('aRst'))$('aRst').onclick=()=>{skOwn(a);a.so={};upd();renderArea()};
   $('pNo').onclick=()=>closePanel(false);$('pOk').onclick=()=>closePanel(true);
   dragPanel($('pHd'));
   function refreshQty(){const q2=areaQty(a,rooms());const t=el.querySelector('table');if(t)t.innerHTML=q2.rows.map(r=>`<tr><td>${r.d}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('');const au=el.querySelector('.auto');if(au)au.textContent=fmt(fillTh(a))+' auto'}
@@ -3248,7 +3251,11 @@ const skTxId=t=>t.id||(t.id='x'+hsh(JSON.stringify([t.s,t.P||0,t.so||0,t.w||0]))
 function skTxMap(THREE,t){if(t.w&&t.s.kind!=='fin')return wallTileTex(THREE,t.s);const x=areaTex(THREE,{so:t.so},t.P||[],t.s);x.map.repeat.set(x.rep[0],x.rep[1]);x.map.offset.set(x.off[0],x.off[1]);return x.map}
 const skRgh=sk=>sk.kind==='fin'?1-(+sk.glo||0)*0.008:.55;
 function skMat(THREE,mat,t){const m=mat.clone();m.userData={tmp:1};m.map=skTxMap(THREE,t);m.color.set(0xffffff);if(!m.metalness&&!m.transparent)m.roughness=skRgh(t.s);return m}
-function skSolid(THREE,g0,a,P,K,rings){const sk=JSON.parse(JSON.stringify(a.skin)),tile=sk.kind!=='fin',geo=g0.index?g0.toNonIndexed():g0,ps=geo.attributes.position.array,nr=geo.attributes.normal.array,rv=a.rv&&rvFix(a);
+function skFrame(K2,o){if(!o.sv||o.sv===K2||!FO||o.rv||roundInfo(o.pts))return{K:K2,o};let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of o.pts){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
+  const r=foBoxV(o.sv,foBoxW(K2,{p0,p1,q0,q1,e0:+o.z||0,e1:(+o.z||0)+(+o.h||0)}));return{K:o.sv,o:{type:'sol',skin:o.skin,so:o.so,z:r.e0,h:r.e1-r.e0,pts:[{x:r.p0,y:r.q0},{x:r.p1,y:r.q0},{x:r.p1,y:r.q1},{x:r.p0,y:r.q1}]}}}
+function skSolid(THREE,g0,a,P,K,rings,dy){
+  {const F=skFrame(K,a);if(F.K!==K){const M=foMx(THREE,F.K).invert().multiply(foMx(THREE,K)).multiply(new THREE.Matrix4().makeTranslation(0,dy||0,0)),I=M.clone().invert(),g=g0.clone();g.applyMatrix4(M);const L=skSolid(THREE,g,F.o,F.o.pts,F.K);L.forEach(q=>q.geo.applyMatrix4(I));return L}}
+  const sk=JSON.parse(JSON.stringify(a.skin)),tile=sk.kind!=='fin',geo=g0.index?g0.toNonIndexed():g0,ps=geo.attributes.position.array,nr=geo.attributes.normal.array,rv=a.rv&&rvFix(a);
   let so=a.so||{},O={x:0,y:0};if(tile){const l=tileLayout(a,P,sk);O=l.O;so={ang:(l.ang-(sk.posa==='d45'?Math.PI/4:0))*180/Math.PI,ox:l.O.x,oy:l.O.y}}
   const wm=tile?wallTileTex(THREE,sk).userData:{uw:1,uh:1},oy=O.y/100,E=[],cx=rv?rv.ax/100:0,cy=rv?rv.ec/100:0,rr=rv?rv.R/100:0;
   let yb=1e9;for(let i=1;i<ps.length;i+=3)yb=Math.min(yb,ps[i]);
@@ -3264,8 +3271,8 @@ function skSolid(THREE,g0,a,P,K,rings){const sk=JSON.parse(JSON.stringify(a.skin
   const mk=(D,tx)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(D.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(D.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(D.u,2));return{geo:g,tx}};
   const out=[];if(A.p.length)out.push(mk(A,tile?{s:sk,P:P.map(q=>({x:r1(q.x),y:r1(q.y)})),so}:{s:sk,w:1}));if(B.p.length)out.push(mk(B,{s:sk,w:1}));return out}
 /* maglie di un pezzo: con la skin due (facce del disegno e bordi), senza una */
-function skMeshes(THREE,geo,a,P,K,mat,rings){if(!(showSkins&&a.skin&&!selA.has(a.id)))return[new THREE.Mesh(geo,mat)];
-  try{const C=mat.skC||(mat.skC=new Map());return skSolid(THREE,geo,a,P,K,rings).map(q=>{const k=skTxId(q.tx);let m=C.get(k);if(!m)C.set(k,m=skMat(THREE,mat,q.tx));return new THREE.Mesh(q.geo,m)})}catch(e){console.error(e);return[new THREE.Mesh(geo,mat)]}}
+function skMeshes(THREE,geo,a,P,K,mat,rings,dy){if(!(showSkins&&a.skin))return[new THREE.Mesh(geo,mat)];
+  try{const C=mat.skC||(mat.skC=new Map());return skSolid(THREE,geo,a,P,K,rings,dy).map(q=>{const k=skTxId(q.tx);let m=C.get(k);if(!m)C.set(k,m=skMat(THREE,mat,q.tx));return new THREE.Mesh(q.geo,m)})}catch(e){console.error(e);return[new THREE.Mesh(geo,mat)]}}
 /* come skMeshes, per le figure disegnate in piedi: u, v e spessore verso chi guarda */
 function skMeshesV(THREE,geo,sk,so,P,mat){if(!sk||!showSkins)return[new THREE.Mesh(geo,mat)];try{const g2=geo.clone();g2.rotateX(-Math.PI/2);const C=mat.skC||(mat.skC=new Map());return skSolid(THREE,g2,{skin:sk,so},P,'F').map(q=>{q.geo.rotateX(Math.PI/2);const k=skTxId(q.tx);let m=C.get(k);if(!m){C.set(k,m=skMat(THREE,mat,q.tx))}return new THREE.Mesh(q.geo,m)})}catch(e){console.error(e);return[new THREE.Mesh(geo,mat)]}}
 /* skin nelle viste del Foglio ortogonale: il pezzo o del foglio K2 visto dal foglio K. Di faccia ha la sua posa (specchiata se visto da dietro), di lato l'unità ripetuta come nel 3D */
@@ -3278,7 +3285,7 @@ function skPat(x,sk,s2){const real=skMode()==='real',col=skColor(sk)||'#cccccc',
   const p=x.createPattern(c,'repeat');p.uw=uw/c.width;p.uh=uh/c.height;return p}
 function fxSkin(a,RM){const o=(foSh(a.fx.K).areas||[]).find(q=>q.id===a.fx.id);if(!o||!o.skin)return false;return skFill(g,{sc:V.sc,ox:V.ox,oy:V.oy},FO.act,a.fx.K,o,foMsP2(areaCuts(a,RM).length?areaMPTop(a,RM):[pRing(a.pts)],p=>p*V.sc+V.ox,q=>q*V.sc+V.oy),1)}
 /* riempie pt (Path2D) sul disegno x; vw = scala e origine della vista */
-function skFill(x,vw,K,K2,o,pt,al){const sk=o.skin;if(!sk||skMode()==='off')return false;try{
+function skFill(x,vw,K,K2,o,pt,al){const sk=o.skin;if(!sk||skMode()==='off')return false;try{{const F=skFrame(K2,o);K2=F.K;o=F.o}
   const n=foW(K2,0,0,1),e=foV(K,n.x,n.y,n.z).e,par=Math.abs(e)>.5,tile=sk.kind==='tile',U=foW(K2,1,0,0),du=foV(K,U.x,U.y,U.z);
   if(!tile||par&&!o.rv){let P=o.pts,a=o;
     if(!tile){const b=[-vw.ox/vw.sc-9,-vw.oy/vw.sc-9,(x.canvas.width-vw.ox)/vw.sc+9,(x.canvas.height-vw.oy)/vw.sc+9];P=[{x:b[0],y:b[1]},{x:b[2],y:b[1]},{x:b[2],y:b[3]},{x:b[0],y:b[3]}];a={}}
@@ -7295,7 +7302,7 @@ function endPtr(ev,cancel){
   else if(a.k==='kside'){if(KP&&KP.mode==='edit'&&editId!=null){{const e=edgeById(editId),snap=JSON.stringify(S);if(e&&e.kind==='wall'&&wallRefSet([e],()=>a.sd)){undo.push(snap);redo=[];changed()}}kpSideSet(editId,a.sd);KPSL={e:editId,k:KP.side};render();flash(KP.fields[0].label+': '+KP.fields[0].val+' cm')}}
   else if(a.k==='label')kpEdit(a.id);
   else if(a.k==='pick'){const ar=S.areas.find(x=>x.id===pick.aid);
-    if(ar){if(pick.k==='start'){ar.so={...(ar.so||{}),ox:Math.round(cursor.x*10)/10,oy:Math.round(cursor.y*10)/10}}else{const id=hitEdge(a.sx,a.sy,a.touch);if(id!=null){const so2={...(ar.so||{}),wall:id};delete so2.ox;delete so2.oy;ar.so=so2}}}
+    if(ar){skOwn(ar);if(pick.k==='start'){ar.so={...(ar.so||{}),ox:Math.round(cursor.x*10)/10,oy:Math.round(cursor.y*10)/10}}else{const id=hitEdge(a.sx,a.sy,a.touch);if(id!=null){const so2={...(ar.so||{}),wall:id};delete so2.ox;delete so2.oy;ar.so=so2}}}
     pick=null;cursor=null;changed();if(P&&P.mode==='area')renderArea()}
   else if(a.k==='crad'){if(a.started){cursor=null;changed();if(P&&P.mode==='area')renderArea()}}
   else if(a.k==='apt'||a.k==='aside'){if(a.started){cursor=null;changed()}else tapSelect(a.sx,a.sy,a.touch,false)}
@@ -7331,7 +7338,7 @@ function fxEditReal(p,fn){if(!FO||!p.fx)return;const sh=FO.sh[p.fx.K],R=sh&&(sh.
   p.fx.o=JSON.stringify(o);p.fx.h=isHole(o)?1:0;p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';FO.fxSig=null;dirty3d=true;try{fxRefresh()}catch(_){}}
 function holeFill3d(THREE,group,a,P2){const sh=new THREE.Shape(P2.map(q=>new THREE.Vector2(q.x/100,-q.y/100)));const dep=Math.max(+a.h||0,0.1)/100;const geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);
   const gl=isGl(a.mat),mat=new THREE.MeshStandardMaterial({color:new THREE.Color(selA.has(a.id)?'#f4a261':(a.color||SMATC[a.mat]||'#c8b89a')),roughness:gl?.1:.8,metalness:isMe(a.mat)?.6:0,transparent:gl,opacity:gl?glO(a.mat):1,depthWrite:!gl,side:THREE.DoubleSide});mat.userData.tmp=1;
-  for(const m of skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat)){m.position.y=(+a.z||0)/100;m.castShadow=!gl;m.receiveShadow=true;group.add(m)}if(typeof EDG3!=='undefined'&&EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.y=(+a.z||0)/100;group.add(ed)}}
+  for(const m of skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat,null,(+a.z||0)/100)){m.position.y=(+a.z||0)/100;m.castShadow=!gl;m.receiveShadow=true;group.add(m)}if(typeof EDG3!=='undefined'&&EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.y=(+a.z||0)/100;group.add(ed)}}
 function foCsgGeo(TH,K,a,RM,PL){if(!SCCSG)throw new Error('csg');const{Brush,Evaluator,SUBTRACTION}=SCCSG,ev=new Evaluator();ev.attributes=['position','normal'];ev.useGroups=false;
   const prep=g=>{if(g.attributes.uv)g.deleteAttribute('uv');g.clearGroups();if(!g.attributes.normal)g.computeVertexNormals();return g};
   let bases=[];if(a.rv){bases=[rvGeo(TH,a)]}else{const r=aRange(a),dep=Math.max(r[1]-r[0],0.5)/100;
@@ -7602,7 +7609,7 @@ function foSave(quiet){try{fxSync(1)}catch(e){console.error(e)}const L=foAll();i
     /* coordinate three del foglio (p, e, q in metri) → mondo, con l'arredo centrato e appoggiato a quota 0 */
     const put=(arr,X,Y,Z)=>{let wx=X,wy=Y,wz=Z;if(K==='F'){wy=-Z;wz=Y}else if(K==='S'){wx=-Y;wy=-Z;wz=X}else if(K==='D'){wx=Y;wy=-Z;wz=-X}arr.push(wx-cx/100,wy-z0/100,wz-cy/100)};
     /* un pezzo: con la skin porta con sé anche l'immagine */
-    const putG=(geo,a,P,dy,rings)=>{const col=a.color||SMATC[a.mat]||'#c8b89a',am=foArm(a);let L=null;if(a.skin)try{L=skSolid(TH3,geo,a,P,K,rings)}catch(e){console.error(e)}
+    const putG=(geo,a,P,dy,rings)=>{const col=a.color||SMATC[a.mat]||'#c8b89a',am=foArm(a);let L=null;if(a.skin)try{L=skSolid(TH3,geo,a,P,K,rings,dy)}catch(e){console.error(e)}
       if(L)for(const q of L){const g=grp(skColor(a.skin),am,q.tx),p=q.geo.attributes.position.array,u=q.geo.attributes.uv.array;for(let i=0;i<p.length;i+=3)put(g.a,p[i],p[i+1]+dy,p[i+2]);for(let i=0;i<u.length;i++)g.uv.push(u[i]);q.geo.dispose()}
       else{const arr=grp(col,am);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1]+dy,p[i+2])}geo.dispose()};
     const cur=S;S=sh;try{const RM=rooms();
@@ -8685,6 +8692,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.29.3','24/12',[['Foglio ortogonale: la skin messa a un pezzo da qualsiasi vista vale per il pezzo, nel 3D e in tutti i riquadri','skin mattoni piastrelle 3D vista frontale fianco dall’alto']]],
  ['1.29.2','24/12',[['Foglio ortogonale: la skin si vede in tutti i riquadri, anche di fianco e dall’alto','skin mattoni piastrelle viste laterali fianco alto riquadri'],['Foglio ortogonale, vista grande: in cima restano solo gli altri riquadri','ingrandisci riquadro vista grande piccoli']]],
  ['1.29.1','24/12',[['Foglio ortogonale: nel 3D la skin si vede anche sui pezzi con fori o rastremati, e copre pure i fianchi. Resta anche dopo Salva come arredo','skin mattoni piastrelle 3D foro caminetto arredo salvato texture']]],
  ['1.29','24/12',[['Foglio ortogonale: nuovo riquadro Di fianco · da destra, accanto a quello da sinistra e a Di fronte. Ci disegni, sposti, tagli e misuri come negli altri','fianco destro vista laterale destra foglio ortogonale riquadri prospetto'],['Foglio ortogonale, vista grande: le viste piccole in alto stanno sempre nello stesso posto; quella su cui lavori ha il bordo blu','vista grande riquadri posto fisso']]],
@@ -12032,7 +12040,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.29.2',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.29.3',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -12796,7 +12804,7 @@ function build3dFloor(){
     if(a.rv&&a.type==='sol'&&FO){const geo=rvGeo(THREE,a);for(const m of skMeshes(THREE,geo,a,P2,FOCSGK,mat)){m.castShadow=true;m.receiveShadow=true;group.add(m)}if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);group.add(ed)}continue}
     const SLB=dep>0?areaSlabs(a,RM,y0*100,(y0+dep)*100):null,RUNS=SLB?SLB.map(q=>({shs:mpShapesG(THREE,q.M),dep:(q.zt-q.zb)/100,y:q.zb/100,R:q.M.flat()})):[{shs,dep,y:y0,R:a.skin&&a.type==='sol'?areaMP(a,RM).flat():null}];
     for(const RU of RUNS)for(const sh of RU.shs){const dep=RU.dep;let geo;if(dep>0){geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);if(RND)smoothRound(geo)}else{geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2)}
-    for(const m of a.type==='sol'&&dep>0?skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat,RU.R):[new THREE.Mesh(geo,mat)]){m.position.y=RU.y;m.castShadow=dep>0;m.receiveShadow=true;group.add(m)}
+    for(const m of a.type==='sol'&&dep>0?skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat,RU.R,RU.y):[new THREE.Mesh(geo,mat)]){m.position.y=RU.y;m.castShadow=dep>0;m.receiveShadow=true;group.add(m)}
     if(EDG3&&(dep>0||a.type==='cso')){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.y=RU.y;group.add(ed)}}
     if(a.type==='cso'){const Hc=ceilH();for(const c of areaCuts(a,RM)){const hv=c.k==='isola'?(+c.h.z||0)-(+a.z||0):Hc-(+a.z||0);if(Math.abs(hv)<0.5)continue; /* veletta */
       const y1=(+a.z)/100,y2=y1+hv/100,Q=c.Q;for(let k=0;k<Q.length;k++){const p0=Q[k],p1=Q[(k+1)%Q.length],L=Math.hypot(p1.x-p0.x,p1.y-p0.y);if(L<1)continue;

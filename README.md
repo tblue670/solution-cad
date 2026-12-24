@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.29.3**: nel Foglio ortogonale la skin messa a un pezzo da qualsiasi vista arriva al pezzo vero, quindi nel 3D e in tutti i riquadri.
 - **v1.29.2**: nel Foglio ortogonale la skin si vede in tutti i riquadri. Nella vista grande in cima restano solo gli altri riquadri.
 - **v1.29.1**: nel Foglio ortogonale la skin si vede nel 3D anche sui pezzi con fori o rastremati, fianchi compresi, e resta dopo Salva come arredo.
 - **v1.29**: nel Foglio ortogonale c'è anche il riquadro Di fianco · da destra, dove si disegna e si modifica come negli altri. Nella vista grande le viste piccole stanno sempre nello stesso posto.
