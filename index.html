@@ -758,7 +758,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.29</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.29.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -3242,6 +3242,30 @@ function wallTileTex(THREE,sk){
     for(let r=0;r<rows;r++){const off=r*(L+gj)/rows;for(let j=-1;j<=1;j++){const t=tileCanvas(sk,r+j+1);x.drawImage(t,(off+j*(L+gj))*k,r*(W+gj)*k,L*k,W*k)}}
     const t2=new THREE.CanvasTexture(c);t2.wrapS=t2.wrapT=THREE.RepeatWrapping;t2.colorSpace=THREE.SRGBColorSpace;t2.userData={uw:(L+gj)/100,uh:(W+gj)*rows/100};return t2});
 }
+/* skin di un pezzo con spessore. Le facce del disegno (normale lungo lo spessore) hanno la posa vera, le altre l'unità ripetuta coi corsi allineati.
+   geo è nelle coordinate del foglio K (X = p, Y = spessore, Z = q, in metri). skTx = descrizione che si salva anche negli arredi: {s: skin, P, so} oppure {s: skin, w: 1} */
+const skTxId=t=>t.id||(t.id='x'+hsh(JSON.stringify([t.s,t.P||0,t.so||0,t.w||0])));
+function skTxMap(THREE,t){if(t.w&&t.s.kind!=='fin')return wallTileTex(THREE,t.s);const x=areaTex(THREE,{so:t.so},t.P||[],t.s);x.map.repeat.set(x.rep[0],x.rep[1]);x.map.offset.set(x.off[0],x.off[1]);return x.map}
+const skRgh=sk=>sk.kind==='fin'?1-(+sk.glo||0)*0.008:.55;
+function skMat(THREE,mat,t){const m=mat.clone();m.userData={tmp:1};m.map=skTxMap(THREE,t);m.color.set(0xffffff);if(!m.metalness&&!m.transparent)m.roughness=skRgh(t.s);return m}
+function skSolid(THREE,g0,a,P,K,rings){const sk=JSON.parse(JSON.stringify(a.skin)),tile=sk.kind!=='fin',geo=g0.index?g0.toNonIndexed():g0,ps=geo.attributes.position.array,nr=geo.attributes.normal.array,rv=a.rv&&rvFix(a);
+  let so=a.so||{},O={x:0,y:0};if(tile){const l=tileLayout(a,P,sk);O=l.O;so={ang:(l.ang-(sk.posa==='d45'?Math.PI/4:0))*180/Math.PI,ox:l.O.x,oy:l.O.y}}
+  const wm=tile?wallTileTex(THREE,sk).userData:{uw:1,uh:1},oy=O.y/100,E=[],cx=rv?rv.ax/100:0,cy=rv?rv.ec/100:0,rr=rv?rv.R/100:0;
+  let yb=1e9;for(let i=1;i<ps.length;i+=3)yb=Math.min(yb,ps[i]);
+  if(K==='T'&&!rv)for(const R0 of rings||[P.map(q=>[q.x,q.y])]){let c=0;for(let i=0;i<R0.length;i++){const p=R0[i],q=R0[(i+1)%R0.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<1e-6)continue;E.push([p[0]/100,p[1]/100,(q[0]-p[0])/L,(q[1]-p[1])/L,L/100,c]);c+=L/100}}
+  const A={p:[],n:[],u:[]},B={p:[],n:[],u:[]},side=(i,nx,ny,nz)=>{const X=[0,3,6].map(j=>[ps[i+j],ps[i+j+1],ps[i+j+2]]);
+    if(rv&&Math.abs(rv.H?nx:nz)>.7)return X.map(v=>rv.H?[v[1],-v[2]+oy]:[v[0],v[1]]);
+    if(rv){const an=X.map(v=>Math.atan2(v[1]-cy,(rv.H?v[2]:v[0])-cx));for(let k=1;k<3;k++){while(an[k]-an[0]>Math.PI)an[k]-=2*Math.PI;while(an[k]-an[0]<-Math.PI)an[k]+=2*Math.PI}return X.map((v,k)=>[an[k]*rr,rv.H?v[0]:-v[2]+oy])}
+    if(K==='T'){const mx=(X[0][0]+X[1][0]+X[2][0])/3,mz=(X[0][2]+X[1][2]+X[2][2])/3;let e=null,bd=.002;for(const q of E){const t=(mx-q[0])*q[2]+(mz-q[1])*q[3],d=Math.abs((mx-q[0])*q[3]-(mz-q[1])*q[2]);if(t>-.001&&t<q[4]+.001&&d<bd){bd=d;e=q}}
+      if(e)return X.map(v=>[e[5]+(v[0]-e[0])*e[2]+(v[2]-e[1])*e[3],v[1]-yb]);const L=Math.hypot(nx,nz)||1;return X.map(v=>[(-v[0]*nz+v[2]*nx)/L,v[1]-yb])}
+    return Math.abs(nz)>.7?X.map(v=>[v[0],v[1]]):X.map(v=>[v[1],-v[2]+oy])};
+  for(let i=0;i<ps.length;i+=9){const ax=ps[i+3]-ps[i],ay=ps[i+4]-ps[i+1],az=ps[i+5]-ps[i+2],bx=ps[i+6]-ps[i],by=ps[i+7]-ps[i+1],bz=ps[i+8]-ps[i+2];let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const L=Math.hypot(nx,ny,nz);if(L<1e-14)continue;nx/=L;ny/=L;nz/=L;
+    const cap=!rv&&Math.abs(ny)>.6,D=cap?A:B,uv=cap?null:side(i,nx,ny,nz);for(let k=0;k<3;k++){const j=i+k*3;D.p.push(ps[j],ps[j+1],ps[j+2]);D.n.push(nr[j],nr[j+1],nr[j+2]);if(cap)D.u.push(ps[j],-ps[j+2]);else D.u.push(uv[k][0]/wm.uw,uv[k][1]/wm.uh)}}
+  const mk=(D,tx)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(D.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(D.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(D.u,2));return{geo:g,tx}};
+  const out=[];if(A.p.length)out.push(mk(A,tile?{s:sk,P:P.map(q=>({x:r1(q.x),y:r1(q.y)})),so}:{s:sk,w:1}));if(B.p.length)out.push(mk(B,{s:sk,w:1}));return out}
+/* maglie di un pezzo: con la skin due (facce del disegno e bordi), senza una */
+function skMeshes(THREE,geo,a,P,K,mat,rings){if(!(showSkins&&a.skin&&!selA.has(a.id)))return[new THREE.Mesh(geo,mat)];
+  try{const C=mat.skC||(mat.skC=new Map());return skSolid(THREE,geo,a,P,K,rings).map(q=>{const k=skTxId(q.tx);let m=C.get(k);if(!m)C.set(k,m=skMat(THREE,mat,q.tx));return new THREE.Mesh(q.geo,m)})}catch(e){console.error(e);return[new THREE.Mesh(geo,mat)]}}
 /* facce dei muri: lato P (destra del verso a→b) e lato M */
 function wallFaces(){
   const polys=geom(),RM=rooms(),out=[];
@@ -4988,7 +5012,8 @@ function renderAr(){const f=(S.furn||[]).find(x=>x.id===P.id);if(!f){P=null;$('p
 function arDel(){if(selAr==null)return;pushUndo();const f=(S.furn||[]).find(x=>x.id===selAr);S.furn=(S.furn||[]).filter(x=>x.id!==selAr);selAr=null;if(P&&P.mode==='ar'){P=null;$('panel').style.display='none'}if(KP)kpClose();dirty3d=true;changed();updBar();flash((f?arNm(f):'Arredo')+' eliminato')}
 /* ---- 3D: pezzi con materiali (da SimplyCAD), uniti per materiale e riusati per gli oggetti uguali ---- */
 const ARMC=new Map(),ARGEO=new Map(),ARMG=new Map();
-function arMat(THREE,c,m,ds){const key=c+'|'+m+(ds?'|2':'');let r=ARMC.get(key);if(r)return r;const col=new THREE.Color(c);if(m!=='e'&&m!=='g'&&col.r+col.g+col.b>2.7)col.multiplyScalar(0.84);
+function arMat(THREE,c,m,ds,tx){const key=c+'|'+m+(ds?'|2':'')+(tx?'|'+skTxId(tx):'');let r=ARMC.get(key);if(r)return r;
+  if(tx){r=skMat(THREE,arMat(THREE,c,m,ds),tx);r.userData={libShared:1,tx};ARMC.set(key,r);return r}const col=new THREE.Color(c);if(m!=='e'&&m!=='g'&&col.r+col.g+col.b>2.7)col.multiplyScalar(0.84);
   if(m==='g')r=new THREE.MeshStandardMaterial({color:col,roughness:0.05,metalness:0.1,transparent:true,opacity:0.28,depthWrite:false,side:THREE.DoubleSide});
   else if(m==='g2')r=new THREE.MeshStandardMaterial({color:col,roughness:0.08,metalness:0.3});
   else if(m==='e')r=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:0.9,roughness:0.4});
@@ -5012,7 +5037,7 @@ function arGeo(THREE,p){const key=p.k+'|'+[p.w,p.d,p.h,p.r,p.r2,p.l,p.half,p.rr]
   else if(p.k==='s')g=new THREE.SphereGeometry(p.r,24,16,0,Math.PI*2,0,p.half?Math.PI/2:Math.PI);
   else g=new THREE.CylinderGeometry(p.r,p.r,p.l,Math.max(10,Math.min(32,Math.round(p.r*200))));
   ARGEO.set(key,g);return g}
-function arMeshOf(THREE,p){const m=new THREE.Mesh(arGeo(THREE,p),arMat(THREE,p.c,p.m,!!p.half||p.k==='l'||p.k==='mesh'));
+function arMeshOf(THREE,p){const m=new THREE.Mesh(arGeo(THREE,p),arMat(THREE,p.c,p.m,!!p.half||p.k==='l'||p.k==='mesh',p.tx));
   if(p.k==='b'){m.position.set(p.x,p.z+p.h/2,-p.y);if(p.ry)m.rotation.y=p.ry;if(p.rx)m.rotation.x=p.rx}
   else if(p.k==='c'){m.position.set(p.x,p.z+p.h/2,-p.y);if(p.sx||p.sy)m.scale.set(p.sx||1,1,p.sy||1)}
   else if(p.k==='l'){m.position.set(p.x,p.z,-p.y);if(p.sx||p.sy)m.scale.set(p.sx||1,1,p.sy||1)}
@@ -5023,14 +5048,15 @@ function arMeshOf(THREE,p){const m=new THREE.Mesh(arGeo(THREE,p),arMat(THREE,p.c
 function arMerged(THREE,P,key){let r=ARMG.get(key);if(r)return r;const B2=new Map();
   for(const p of P.parts){try{const m=arMeshOf(THREE,p);m.updateMatrix();let gg=m.geometry.clone();gg.applyMatrix4(m.matrix);if(gg.index)gg=gg.toNonIndexed();
     const k=m.material.uuid+'|'+m.castShadow+'|'+(m.renderOrder||0);let b=B2.get(k);if(!b)B2.set(k,b={mat:m.material,cast:m.castShadow,ro:m.renderOrder,list:[]});b.list.push(gg)}catch(_){}}
-  r=[];B2.forEach(b=>{let n=0;b.list.forEach(gg=>n+=gg.attributes.position.count);const Pp=new Float32Array(n*3),N=new Float32Array(n*3);let o=0;
-    b.list.forEach(gg=>{Pp.set(gg.attributes.position.array,o*3);if(gg.attributes.normal)N.set(gg.attributes.normal.array,o*3);o+=gg.attributes.position.count;gg.dispose()});
-    r.push({pos:Pp,nor:N,mat:b.mat,cast:b.cast,ro:b.ro})});ARMG.set(key,r);if(ARMG.size>300)ARMG.delete(ARMG.keys().next().value);return r}
+  r=[];B2.forEach(b=>{let n=0;b.list.forEach(gg=>n+=gg.attributes.position.count);const Pp=new Float32Array(n*3),N=new Float32Array(n*3),U=b.mat.userData.tx?new Float32Array(n*2):null;let o=0;
+    b.list.forEach(gg=>{Pp.set(gg.attributes.position.array,o*3);if(gg.attributes.normal)N.set(gg.attributes.normal.array,o*3);if(U&&gg.attributes.uv)U.set(gg.attributes.uv.array,o*2);o+=gg.attributes.position.count;gg.dispose()});
+    r.push({pos:Pp,nor:N,uv:U,mat:b.mat,cast:b.cast,ro:b.ro})});ARMG.set(key,r);if(ARMG.size>300)ARMG.delete(ARMG.keys().next().value);return r}
 function ar3d(THREE,group,EDG3,mEdge){const P_=P;const selM=new THREE.MeshStandardMaterial({color:0xf4a261,roughness:.6});selM.userData.tmp=1;
   for(const f of S.furn||[]){if(!lyV('f',f))continue;const P=arParts(f),on=selAr===f.id&&!(P_&&P_.mode==='ar'),gr=new THREE.Group();gr.position.set(f.x/100,(+f.z||0)/100,f.y/100);gr.rotation.y=-(f.a||0);
     const inner=new THREE.Group();inner.scale.set(f.W/(P.w*100),f.H/(P.h*100),f.D/(P.d*100));gr.add(inner);
     for(const q of arMerged(THREE,P,f.t+'|'+(P.key||''))){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(q.pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(q.nor,3));
-      const m=new THREE.Mesh(geo,on&&q.mat.opacity===1?selM:q.mat);m.castShadow=q.cast;m.receiveShadow=q.cast;if(q.ro)m.renderOrder=q.ro;inner.add(m)}
+      const tx=q.mat.userData.tx;if(q.uv)geo.setAttribute('uv',new THREE.BufferAttribute(q.uv,2));
+      const m=new THREE.Mesh(geo,on&&q.mat.opacity===1?selM:tx&&!showSkins?arMat(THREE,'#'+(new THREE.Color(skColor(tx.s))).getHexString(),'w',true):q.mat);m.castShadow=q.cast;m.receiveShadow=q.cast;if(q.ro)m.renderOrder=q.ro;inner.add(m)}
     group.add(gr)}}
 /* ---- computo: solo i sanitari, come fornitura e posa ---- */
 function arQty(RM){const out=[];for(const f of S.furn||[]){arSpec(f);if(!ARSAN.has(f.t))continue;out.push({loc:cmpLocOf(f.x,f.y,RM)||'Generale',d:`${arNm(f)} · fornitura e posa`,q:1,u:'pz'})}return out}
@@ -5047,15 +5073,15 @@ const m3b64=ab=>{const u=new Uint8Array(ab);let s='';for(let i=0;i<u.length;i+=0
 const m3ab=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
 let M3DB=null;const m3db=()=>M3DB||(M3DB=new Promise((res,rej)=>{try{const r=indexedDB.open('solutioncad_m3d',1);r.onupgradeneeded=()=>r.result.createObjectStore('m',{keyPath:'key'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
 const m3tx=(mode,fn)=>m3db().then(d=>new Promise((res,rej)=>{const t=d.transaction('m',mode),r=fn(t.objectStore('m'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}));
-function m3Put(m){return m3tx('readwrite',s=>s.put({key:m.key,name:m.name,w:m.w,d:m.d,h:m.h,tris:m.tris,hull:m.hull,groups:m.groups.map(g=>({c:g.c,m:g.m,pos:g.pos}))})).catch(()=>{})}
+function m3Put(m){return m3tx('readwrite',s=>s.put({key:m.key,name:m.name,w:m.w,d:m.d,h:m.h,tris:m.tris,hull:m.hull,groups:m.groups.map(g=>({c:g.c,m:g.m,pos:g.pos,...(g.tx?{tx:g.tx,uv:g.uv}:{})}))})).catch(()=>{})}
 function m3Del(k){return m3tx('readwrite',s=>s.delete(k)).catch(()=>{})}
 function m3Reg(m){ARM3.set(m.key,m);for(const k of [...ARGEO.keys()])if(k.startsWith('mesh|')&&k.includes('|'+m.key+':'))ARGEO.delete(k);try{ARMT.clear()}catch(_){}for(const k of [...ARM3G.keys()])if(k.startsWith(m.key+':'))ARM3G.delete(k);for(const k of [...ARMG.keys()])if(k.startsWith(m.key+'|'))ARMG.delete(k);
-  SCLIB[m.key]={k:m.key,g:'Miei',name:m.name,w:m.w,d:m.d,h:m.h,z:0,m3d:1,parts:m.groups.map((g,i)=>({k:'mesh',ref:m.key,gi:i,x:0,y:0,z:0,w:m.w,d:m.d,h:m.h,c:g.c,m:g.m||'w',p:i?0:1}))}}
+  SCLIB[m.key]={k:m.key,g:'Miei',name:m.name,w:m.w,d:m.d,h:m.h,z:0,m3d:1,parts:m.groups.map((g,i)=>({k:'mesh',ref:m.key,gi:i,x:0,y:0,z:0,w:m.w,d:m.d,h:m.h,c:g.c,m:g.m||'w',p:i?0:1,...(g.tx?{tx:g.tx}:{})}))}}
 window.arHull=ref=>{const m=ARM3.get(ref);return m?m.hull:null};
 window.arMeshGeo=(THREE,ref,gi)=>{const k=ref+':'+gi;let g=ARM3G.get(k);if(g)return g;const m=ARM3.get(ref);g=new THREE.BufferGeometry();const p=m&&m.groups[gi]?m.groups[gi].pos:new Float32Array(0);
-  g.setAttribute('position',new THREE.BufferAttribute(p instanceof Float32Array?p:new Float32Array(p),3));g.computeVertexNormals();g.computeBoundingSphere();g.userData={libShared:1};ARM3G.set(k,g);return g};
-function m3Used(){const o={};for(const f of S.furn||[]){const m=ARM3.get(f.t);if(m&&!o[m.key])o[m.key]={key:m.key,name:m.name,w:m.w,d:m.d,h:m.h,tris:m.tris,hull:m.hull,groups:m.groups.map(g=>({c:g.c,m:g.m,b64:m3b64((g.pos instanceof Float32Array?g.pos:new Float32Array(g.pos)).buffer)}))}}return Object.keys(o).length?o:undefined}
-function m3In(o){if(!o)return;let n=0;for(const m of Object.values(o)){try{if(ARM3.has(m.key))continue;const mm={...m,groups:m.groups.map(g=>({c:g.c,m:g.m,pos:new Float32Array(m3ab(g.b64))}))};m3Reg(mm);m3Put(mm);n++;if(!arMy().some(x=>x.t===mm.key))arMy().push({t:mm.key,nm:mm.name,W:Math.round(mm.w*100),D:Math.round(mm.d*100),H:Math.round(mm.h*100)})}catch(e){}}if(n){save();dirty3d=true}}
+  g.setAttribute('position',new THREE.BufferAttribute(p instanceof Float32Array?p:new Float32Array(p),3));if(m&&m.groups[gi]&&m.groups[gi].uv)g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(m.groups[gi].uv),2));g.computeVertexNormals();g.computeBoundingSphere();g.userData={libShared:1};ARM3G.set(k,g);return g};
+function m3Used(){const o={};for(const f of S.furn||[]){const m=ARM3.get(f.t);if(m&&!o[m.key])o[m.key]={key:m.key,name:m.name,w:m.w,d:m.d,h:m.h,tris:m.tris,hull:m.hull,groups:m.groups.map(g=>({c:g.c,m:g.m,b64:m3b64((g.pos instanceof Float32Array?g.pos:new Float32Array(g.pos)).buffer),...(g.tx?{tx:g.tx,uvb:m3b64(new Float32Array(g.uv).buffer)}:{})}))}}return Object.keys(o).length?o:undefined}
+function m3In(o){if(!o)return;let n=0;for(const m of Object.values(o)){try{if(ARM3.has(m.key))continue;const mm={...m,groups:m.groups.map(g=>({c:g.c,m:g.m,pos:new Float32Array(m3ab(g.b64)),...(g.tx&&g.uvb?{tx:g.tx,uv:new Float32Array(m3ab(g.uvb))}:{})}))};m3Reg(mm);m3Put(mm);n++;if(!arMy().some(x=>x.t===mm.key))arMy().push({t:mm.key,nm:mm.name,W:Math.round(mm.w*100),D:Math.round(mm.d*100),H:Math.round(mm.h*100)})}catch(e){}}if(n){save();dirty3d=true}}
 m3db().then(()=>m3tx('readonly',s=>s.getAll())).then(L=>{(L||[]).forEach(m=>{try{m3Reg(m)}catch(_){}});if((L||[]).length&&(S.furn||[]).some(f=>ARM3.has(f.t))){dirty3d=true;render()}}).catch(()=>{});
 /* lettura dei file */
 const m3hex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
@@ -7281,7 +7307,7 @@ function fxEditReal(p,fn){if(!FO||!p.fx)return;const sh=FO.sh[p.fx.K],R=sh&&(sh.
   p.fx.o=JSON.stringify(o);p.fx.h=isHole(o)?1:0;p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';FO.fxSig=null;dirty3d=true;try{fxRefresh()}catch(_){}}
 function holeFill3d(THREE,group,a,P2){const sh=new THREE.Shape(P2.map(q=>new THREE.Vector2(q.x/100,-q.y/100)));const dep=Math.max(+a.h||0,0.1)/100;const geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);
   const gl=isGl(a.mat),mat=new THREE.MeshStandardMaterial({color:new THREE.Color(selA.has(a.id)?'#f4a261':(a.color||SMATC[a.mat]||'#c8b89a')),roughness:gl?.1:.8,metalness:isMe(a.mat)?.6:0,transparent:gl,opacity:gl?glO(a.mat):1,depthWrite:!gl,side:THREE.DoubleSide});mat.userData.tmp=1;
-  const m=new THREE.Mesh(geo,mat);m.position.y=(+a.z||0)/100;m.castShadow=!gl;m.receiveShadow=true;group.add(m);if(typeof EDG3!=='undefined'&&EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.copy(m.position);group.add(ed)}}
+  for(const m of skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat)){m.position.y=(+a.z||0)/100;m.castShadow=!gl;m.receiveShadow=true;group.add(m)}if(typeof EDG3!=='undefined'&&EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.y=(+a.z||0)/100;group.add(ed)}}
 function foCsgGeo(TH,K,a,RM,PL){if(!SCCSG)throw new Error('csg');const{Brush,Evaluator,SUBTRACTION}=SCCSG,ev=new Evaluator();ev.attributes=['position','normal'];ev.useGroups=false;
   const prep=g=>{if(g.attributes.uv)g.deleteAttribute('uv');g.clearGroups();if(!g.attributes.normal)g.computeVertexNormals();return g};
   let bases=[];if(a.rv){bases=[rvGeo(TH,a)]}else{const r=aRange(a),dep=Math.max(r[1]-r[0],0.5)/100;
@@ -7546,26 +7572,30 @@ function foSmonta(f){if(!f)return;if(FO.act!=='T'){flash('Smonta l\'arredo nel r
 const foArm=a=>a.arm||({vet:'g',vsa:'g',pol:'g',acc:'m',all:'m',ram:'m',ott:'m',spe:'m',mar:'c',gre:'c',pla:'st',imb:'f',tes:'f'})[a.mat]||'w';
 function foSave(quiet){try{fxSync(1)}catch(e){console.error(e)}const L=foAll();if(!L.length){if(!quiet)flash('Il foglio è vuoto: disegna i pezzi dell\'arredo');return}
   if(!(T&&T.THREE)){if(!quiet)flash('Aspetta che il 3D sia pronto, poi salva di nuovo');return}
-  const b=foBox(L),x0=b.x0,x1=b.x1,y0=b.y0,y1=b.y1,z0=b.z0,z1=b.z1,cx=(x0+x1)/2,cy=(y0+y1)/2,G=new Map(),hp=[],grp=(c,m)=>{const k=c+'|'+(m||'w');let a=G.get(k);if(!a)G.set(k,a={c,m:m||'w',a:[]});return a.a};
+  const b=foBox(L),x0=b.x0,x1=b.x1,y0=b.y0,y1=b.y1,z0=b.z0,z1=b.z1,cx=(x0+x1)/2,cy=(y0+y1)/2,G=new Map(),hp=[],grp=(c,m,tx)=>{const k=c+'|'+(m||'w')+(tx?'|'+skTxId(tx):'');let a=G.get(k);if(!a)G.set(k,a={c,m:m||'w',a:[],...(tx?{tx,uv:[]}:{})});return tx?a:a.a};
   const TH3=T.THREE,MK=new Map(),CP=SCCSG?foCsgPlan():null;ARMC.forEach((v,k)=>MK.set(v,k.split('|')));
   for(const K of FOK){const sh=foSh(K),A=(sh.areas||[]).filter(a=>(!isHole(a)||(a.fill&&a.type==='sol'))&&!a.fx&&(a.pts||[]).length>2),F=sh.furn||[];
     /* coordinate three del foglio (p, e, q in metri) → mondo, con l'arredo centrato e appoggiato a quota 0 */
     const put=(arr,X,Y,Z)=>{let wx=X,wy=Y,wz=Z;if(K==='F'){wy=-Z;wz=Y}else if(K==='S'){wx=-Y;wy=-Z;wz=X}else if(K==='D'){wx=Y;wy=-Z;wz=-X}arr.push(wx-cx/100,wy-z0/100,wz-cy/100)};
+    /* un pezzo: con la skin porta con sé anche l'immagine */
+    const putG=(geo,a,P,dy,rings)=>{const col=a.color||SMATC[a.mat]||'#c8b89a',am=foArm(a);let L=null;if(a.skin)try{L=skSolid(TH3,geo,a,P,K,rings)}catch(e){console.error(e)}
+      if(L)for(const q of L){const g=grp(skColor(a.skin),am,q.tx),p=q.geo.attributes.position.array,u=q.geo.attributes.uv.array;for(let i=0;i<p.length;i+=3)put(g.a,p[i],p[i+1]+dy,p[i+2]);for(let i=0;i<u.length;i++)g.uv.push(u[i]);q.geo.dispose()}
+      else{const arr=grp(col,am);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1]+dy,p[i+2])}geo.dispose()};
     const cur=S;S=sh;try{const RM=rooms();
-      for(const a of A){if(isHole(a)){const arr=grp(a.color||SMATC[a.mat]||'#c8b89a',foArm(a)),P2=areaPoly(a,RM);let geo=new TH3.ExtrudeGeometry(new TH3.Shape(P2.map(q=>new TH3.Vector2(q.x/100,-q.y/100))),{depth:Math.max(+a.h||0,0.1)/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array,dy=(+a.z||0)/100;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1]+dy,p[i+2]);geo.dispose();continue}
-        {const PL=CP&&CP.get(K+':'+a.id);if(PL){try{const arr=grp(a.color||'#c8b89a',foArm(a));for(let geo of foCsgGeo(TH3,K,a,RM,PL)){if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1],p[i+2]);geo.dispose()}continue}catch(e){console.error(e)}}}
-      if(a.rv&&a.type==='sol'&&K!=='T'){const arr=grp(a.color||'#c8b89a',foArm(a));let geo=rvGeo(TH3,a);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1],p[i+2]);geo.dispose();continue}const r=aRange(a),arr=grp(a.color||'#c8b89a',foArm(a));let SL;if(a.type==='lib')SL=[{zb:+a.z||0,zt:(+a.z||0)+0.2,M:areaMP(a,RM)}];else SL=areaSlabs(a,RM,r[0],r[1])||[{zb:r[0],zt:r[1],M:areaMP(a,RM)}];
-        for(const sl of SL)for(const shp of mpShapes(TH3,sl.M)){let geo=new TH3.ExtrudeGeometry(shp,{depth:Math.max(0.001,(sl.zt-sl.zb)/100),bevelEnabled:false});geo.rotateX(-Math.PI/2);if(geo.index)geo=geo.toNonIndexed();
-          const p=geo.attributes.position.array,dy=sl.zb/100;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1]+dy,p[i+2]);geo.dispose()}}}finally{S=cur}
+      for(const a of A){if(isHole(a)){const P2=areaPoly(a,RM);let geo=new TH3.ExtrudeGeometry(new TH3.Shape(P2.map(q=>new TH3.Vector2(q.x/100,-q.y/100))),{depth:Math.max(+a.h||0,0.1)/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);putG(geo,a,P2,(+a.z||0)/100);continue}
+        {const PL=CP&&CP.get(K+':'+a.id);if(PL){try{for(const geo of foCsgGeo(TH3,K,a,RM,PL))putG(geo,a,areaPoly(a,RM),0);continue}catch(e){console.error(e)}}}
+      if(a.rv&&a.type==='sol'&&K!=='T'){putG(rvGeo(TH3,a),a,areaPoly(a,RM),0);continue}const r=aRange(a);let SL;if(a.type==='lib')SL=[{zb:+a.z||0,zt:(+a.z||0)+0.2,M:areaMP(a,RM)}];else SL=areaSlabs(a,RM,r[0],r[1])||[{zb:r[0],zt:r[1],M:areaMP(a,RM)}];
+        for(const sl of SL)for(const shp of mpShapes(TH3,sl.M)){let geo=new TH3.ExtrudeGeometry(shp,{depth:Math.max(0.001,(sl.zt-sl.zb)/100),bevelEnabled:false});geo.rotateX(-Math.PI/2);putG(geo,a,areaPoly(a,RM),sl.zb/100,sl.M.flat())}}}finally{S=cur}
     {const cur=S;S=sh;try{const G2=geom();for(const e of sh.edges||[]){if(e.kind!=='wall'||!G2[e.id])continue;const arr=grp(foWCol(e),foArm({mat:e.mat}));
       for(const pc of wallHoleCut(wallPieces(e,G2[e.id]))){let geo=new TH3.ExtrudeGeometry(new TH3.Shape(pc.poly.map(q=>new TH3.Vector2(q.x/100,-q.y/100))),{depth:Math.max(0.001,(pc.y1-pc.y0)/100),bevelEnabled:false});geo.rotateX(-Math.PI/2);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1]+pc.y0/100,p[i+2]);geo.dispose()}}}finally{S=cur}}
     for(const f of F){const P=arParts(f),su=f.W/(P.w*100),sv=f.H/(P.h*100),sw=f.D/(P.d*100),th=-(f.a||0),c=Math.cos(th),s=Math.sin(th),fz=(+f.z||0);
-      for(const q of arMerged(TH3,P,f.t+'|'+(P.key||''))){const ck=MK.get(q.mat)||['#'+q.mat.color.getHexString(),'w'],arr=grp(ck[0],ck[1]),p=q.pos;
+      for(const q of arMerged(TH3,P,f.t+'|'+(P.key||''))){const ck=MK.get(q.mat)||['#'+q.mat.color.getHexString(),'w'],tx=q.mat.userData.tx,gt=grp(ck[0],ck[1],tx),arr=tx?gt.a:gt,p=q.pos;if(tx)for(let i=0;i<q.uv.length;i++)gt.uv.push(q.uv[i]);
+        
         for(let i=0;i<p.length;i+=3){const lx=p[i]*su,ly=p[i+1]*sv,lz=p[i+2]*sw,wx=lx*c+lz*s,wz=-lx*s+lz*c;put(arr,wx+f.x/100,ly+fz/100,wz+f.y/100)}}}}
   for(const o of L){if(o.K==='T')for(const q of o.pts)hp.push([(q.x-cx)/100,-(q.y-cy)/100]);else for(const[x,y]of[[o.x0,o.y0],[o.x1,o.y0],[o.x1,o.y1],[o.x0,o.y1]])hp.push([(x-cx)/100,-(y-cy)/100])}
   const t=foT(),reuse=!quiet&&t.foKey&&ARM3.has(t.foKey)&&arMy().some(m=>m.t===t.foKey),key=reuse?t.foKey:'m3d_'+Date.now().toString(36);
   const nDis=arMy().filter(m=>/^Arredo disegnato/.test(m.nm||'')).length+1,nm=quiet?('Bozza del foglio '+new Date().toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):((($('foNm')||{}).value||'').trim()||t.foNm||('Arredo disegnato '+nDis));
-  const m={key,name:nm,w:Math.max(0.01,(x1-x0)/100),d:Math.max(0.01,(y1-y0)/100),h:Math.max(0.01,(z1-z0)/100),tris:0,hull:m3Hull(hp),groups:[...G.values()].map(g=>({c:g.c,m:g.m,pos:new Float32Array(g.a)}))};
+  const m={key,name:nm,w:Math.max(0.01,(x1-x0)/100),d:Math.max(0.01,(y1-y0)/100),h:Math.max(0.01,(z1-z0)/100),tris:0,hull:m3Hull(hp),groups:[...G.values()].map(g=>({c:g.c,m:g.m,pos:new Float32Array(g.a),...(g.tx?{tx:g.tx,uv:new Float32Array(g.uv)}:{})}))};
   m3Reg(m);m3Put(m);
   /* i pezzi da riaprire: ogni foglio spostato perché l'arredo stia al centro e appoggi a terra */
   const D3={T:[-cx,-cy,-z0],F:[-cx,z0,-cy],S:[-cy,z0,cx],D:[cy,z0,-cx]},src={foLib:{}};
@@ -8631,6 +8661,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.29.1','24/12',[['Foglio ortogonale: nel 3D la skin si vede anche sui pezzi con fori o rastremati, e copre pure i fianchi. Resta anche dopo Salva come arredo','skin mattoni piastrelle 3D foro caminetto arredo salvato texture']]],
  ['1.29','24/12',[['Foglio ortogonale: nuovo riquadro Di fianco · da destra, accanto a quello da sinistra e a Di fronte. Ci disegni, sposti, tagli e misuri come negli altri','fianco destro vista laterale destra foglio ortogonale riquadri prospetto'],['Foglio ortogonale, vista grande: le viste piccole in alto stanno sempre nello stesso posto; quella su cui lavori ha il bordo blu','vista grande riquadri posto fisso']]],
  ['1.28.1','24/12',[['Foglio ortogonale: nei pezzi rastremati i lati storti di pochi millimetri si raddrizzano da soli e non lasciano più una linea sottile sul pezzo. Trascinando un vertice di lato, il bordo resta dritto','linea sottile spigolo storto raddrizzare rastremare vertice']]],
  ['1.28','24/12',[['Foglio ortogonale: un pezzo si rastrema da ogni vista. Di fronte o di fianco trascini un vertice (pallino bianco) e il pezzo viene tagliato inclinato, nelle viste e nel 3D: cappe, gambe, schienali inclinati','rastremare assottigliare punta cappa camino inclinato vertice foglio ortogonale smusso'],['La maniglia verde per spostare un’area sta al centro e non copre più i vertici. Dopo uno spostamento i pallini si trascinano subito','pallino verde maniglia sposta centro vertice'],['Foglio ortogonale: un taglio obliquo fatto con Sottrai sul bordo di un pezzo si vede giusto anche nelle altre viste','sottrai taglio obliquo viste']]],
@@ -11976,7 +12007,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.29',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.29.1',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -12725,7 +12756,7 @@ function build3dFloor(){
     const col=selA.has(a.id)?0xf4a261:new THREE.Color(a.color);
     const csoM=last.cso||'sotto',tr=a.type==='cso'&&csoM==='trasp';
     const mat=new THREE.MeshStandardMaterial({color:col,roughness:.85,side:a.type==='cso'&&csoM==='sotto'?THREE.BackSide:THREE.DoubleSide,transparent:tr,opacity:tr?.4:1,depthWrite:!tr});mat.userData.tmp=1;if(a.type==='cso'&&!tr)mat.emissive=new THREE.Color(col).multiplyScalar(S.l3m==='n'?.02:.55); /* da sotto il sole non arriva: senza questo il colore sembrerebbe scurissimo */
-    if(showSkins&&a.skin&&!selA.has(a.id)){try{const tx=areaTex(THREE,a,P2,a.skin);tx.map.repeat.set(tx.rep[0],tx.rep[1]);tx.map.offset.set(tx.off[0],tx.off[1]);mat.map=tx.map;mat.color.set(0xffffff);mat.roughness=a.skin.kind==='fin'?1-(+a.skin.glo||0)*0.008:.55;mat.needsUpdate=true}catch(err){}}
+    if(showSkins&&a.skin&&a.type!=='sol'&&!selA.has(a.id)){try{const tx=areaTex(THREE,a,P2,a.skin);tx.map.repeat.set(tx.rep[0],tx.rep[1]);tx.map.offset.set(tx.off[0],tx.off[1]);mat.map=tx.map;mat.color.set(0xffffff);mat.roughness=a.skin.kind==='fin'?1-(+a.skin.glo||0)*0.008:.55;mat.needsUpdate=true}catch(err){}}
     let y0=0.005,dep=0;if(['pav','lib'].includes(a.type)){mat.polygonOffset=true;mat.polygonOffsetFactor=-2;mat.polygonOffsetUnits=-2}
     const tot=a.layers.reduce((s,l)=>s+(l.fill?0:+l.th||0),0);
     if(a.type==='ria'){y0=0;dep=Math.max(+a.z,1)/100}
@@ -12736,12 +12767,12 @@ function build3dFloor(){
     else if(a.type==='lib'&&+a.z)y0=(+a.z)/100+0.005;
     if(a.type==='sol'&&isGl(a.mat)){mat.transparent=true;mat.opacity=glO(a.mat);mat.depthWrite=false}else if(a.type==='sol'&&['spe','ram','ott'].includes(a.mat)){mat.metalness=a.mat==='spe'?.35:.6;mat.roughness=a.mat==='spe'?.05:.45}
     const RND=(a.fig&&['cer','semi'].includes(a.fig.t))||!!roundInfo(P2);
-    if(!FO&&tgOn(a)&&!SCCSG)csgLoad();if((FO&&FOCSGM||!FO&&SCCSG&&tgOn(a))&&a.type==='sol'){const PL=FO?FOCSGM.get(FOCSGK+':'+a.id):{L:[]};if(PL){let ok=0;try{for(const geo of foCsgGeo(THREE,FO?FOCSGK:'T',a,RM,PL)){const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;group.add(m);if(EDG3)group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge));ok=1}}catch(e){console.error(e)}if(ok)continue}}
-    if(a.rv&&a.type==='sol'&&FO){const geo=rvGeo(THREE,a),m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;group.add(m);if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);group.add(ed)}continue}
-    const SLB=dep>0?areaSlabs(a,RM,y0*100,(y0+dep)*100):null,RUNS=SLB?SLB.map(q=>({shs:mpShapesG(THREE,q.M),dep:(q.zt-q.zb)/100,y:q.zb/100})):[{shs,dep,y:y0}];
+    if(!FO&&tgOn(a)&&!SCCSG)csgLoad();if((FO&&FOCSGM||!FO&&SCCSG&&tgOn(a))&&a.type==='sol'){const PL=FO?FOCSGM.get(FOCSGK+':'+a.id):{L:[]};if(PL){let ok=0;try{for(const geo of foCsgGeo(THREE,FO?FOCSGK:'T',a,RM,PL)){for(const m of skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat)){m.castShadow=true;m.receiveShadow=true;group.add(m)}if(EDG3)group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge));ok=1}}catch(e){console.error(e)}if(ok)continue}}
+    if(a.rv&&a.type==='sol'&&FO){const geo=rvGeo(THREE,a);for(const m of skMeshes(THREE,geo,a,P2,FOCSGK,mat)){m.castShadow=true;m.receiveShadow=true;group.add(m)}if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);group.add(ed)}continue}
+    const SLB=dep>0?areaSlabs(a,RM,y0*100,(y0+dep)*100):null,RUNS=SLB?SLB.map(q=>({shs:mpShapesG(THREE,q.M),dep:(q.zt-q.zb)/100,y:q.zb/100,R:q.M.flat()})):[{shs,dep,y:y0,R:a.skin&&a.type==='sol'?areaMP(a,RM).flat():null}];
     for(const RU of RUNS)for(const sh of RU.shs){const dep=RU.dep;let geo;if(dep>0){geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);if(RND)smoothRound(geo)}else{geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2)}
-    const m=new THREE.Mesh(geo,mat);m.position.y=RU.y;m.castShadow=dep>0;m.receiveShadow=true;group.add(m);
-    if(EDG3&&(dep>0||a.type==='cso')){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.copy(m.position);group.add(ed)}}
+    for(const m of a.type==='sol'&&dep>0?skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat,RU.R):[new THREE.Mesh(geo,mat)]){m.position.y=RU.y;m.castShadow=dep>0;m.receiveShadow=true;group.add(m)}
+    if(EDG3&&(dep>0||a.type==='cso')){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.y=RU.y;group.add(ed)}}
     if(a.type==='cso'){const Hc=ceilH();for(const c of areaCuts(a,RM)){const hv=c.k==='isola'?(+c.h.z||0)-(+a.z||0):Hc-(+a.z||0);if(Math.abs(hv)<0.5)continue; /* veletta */
       const y1=(+a.z)/100,y2=y1+hv/100,Q=c.Q;for(let k=0;k<Q.length;k++){const p0=Q[k],p1=Q[(k+1)%Q.length],L=Math.hypot(p1.x-p0.x,p1.y-p0.y);if(L<1)continue;
         const gm=new THREE.PlaneGeometry(L/100,Math.abs(hv)/100);const vm=new THREE.Mesh(gm,mat.side===THREE.BackSide?(mat._v||(mat._v=Object.assign(mat.clone(),{side:THREE.DoubleSide}))):mat);vm.position.set((p0.x+p1.x)/200,(y1+y2)/2,(p0.y+p1.y)/200);vm.rotation.y=-Math.atan2(p1.y-p0.y,p1.x-p0.x);group.add(vm)}}}
