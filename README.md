@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.31**: Solo vista. Ripremendo Disegna o Seleziona si spengono e il dito muove solo la vista.
 - **v1.30.1**: skin da foto con quattro angoli da trascinare, raddrizzata anche se la piastrella è in diagonale.
 - **v1.30**: elenco dei materiali più ricco (ghisa, ferro, bronzo, refrattario e altri) e «Nuovo materiale…» per crearne di propri, validi in tutti i progetti.
 - **v1.29.3**: nel Foglio ortogonale la skin messa a un pezzo da qualsiasi vista arriva al pezzo vero, quindi nel 3D e in tutti i riquadri.
