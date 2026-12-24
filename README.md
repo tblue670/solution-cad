@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.28.1**: nei pezzi rastremati i lati storti di pochi millimetri si raddrizzano da soli; trascinando un vertice di lato il bordo resta dritto.
 - **v1.28**: nel Foglio ortogonale un pezzo si rastrema da ogni vista trascinando i vertici, e il taglio inclinato si vede in tutte le viste e nel 3D. La maniglia verde delle aree sta al centro e non copre più i vertici.
 - **v1.27.1**: con oggetti appoggiati uno sull'altro il tocco prende quello sopra, un altro tocco quello sotto.
 - **v1.27**: Sposta col verso toccato: scrivi i centimetri e tocchi da che parte. Parallela per qualunque oggetto: con Dentro e Fuori spenti la copia va di fianco, con lo spazio libero scritto. Copia non apre più il tastierino.

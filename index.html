@@ -753,7 +753,7 @@ body.fobig .foQ .foL,body.fobig-v #v3 .foL3{font-size:9.5px}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.28</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.28.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2514,13 +2514,20 @@ function tgSet(K2,o,A,pts){const d=tgDir(K2,A),L=(o.tg||[]).filter(t=>!tgSame(t.
   if(!full)L.push({a,P:P2});if(L.length)o.tg=L;else delete o.tg}
 /* la figura del pezzo cambia (divisa, tagliata) ma la sagoma resta dov'era */
 function tgKeep(o,old){if(!o.tg||!old)return;o.tg=o.tg.map(t=>({a:t.a,P:tgPut(o,t.a,tgAbs(old,t))}))}
+/* v1.28.1: un lato storto di pochi millimetri (max 0,5 cm e 3°) lascia uno spigolo sottile che non si può scegliere: si raddrizza */
+function tgFlat(P){const n=P.length;if(n<3||n>12)return P;const Q=P.map(q=>({x:q.x,y:q.y})),C={x:0,y:0};for(const k of['x','y'])C[k]=(Math.min(...Q.map(q=>q[k]))+Math.max(...Q.map(q=>q[k])))/2;
+  for(const[k,j]of[['y','x'],['x','y']])for(let r=0;r<2;r++)for(let i=0;i<n;i++){const a=Q[i],b=Q[(i+1)%n],d=Math.abs(a[k]-b[k]);if(d<1e-6||d>0.5||d>Math.abs(a[j]-b[j])*0.0525)continue;const v=Math.abs(a[k]-C[k])>=Math.abs(b[k]-C[k])?a[k]:b[k];a[k]=v;b[k]=v}
+  return Q}
+function tgFlatO(o){if(!tgOn(o))return;const L=o.tg.map(t=>({a:t.a,Q:tgFlat(tgAbs(o,t))}));o.pts=tgFlat(o.pts).map(q=>({x:r1(q.x),y:r1(q.y)}));
+  o.tg=L.map(t=>{const X=tgAx(o,t.a),e=v=>Math.abs(v)<0.003?0:Math.abs(v-1)<0.003?1:v;return{a:t.a,P:tgPut(o,t.a,t.Q).map(([u,w])=>[Math.abs(e(u)-u)*X.ul<0.51?e(u):u,Math.abs(e(w)-w)*X.el<0.51?e(w):w])}})}
+const tgFlatAll=()=>{for(const K of FOK)for(const o of(foSh(K)||{}).areas||[])if(o.tg&&!o.fx)try{tgFlatO(o)}catch(e){console.error(e)}};
 const tgRot=(o,gr)=>{if(o.tg)o.tg=o.tg.map(t=>({a:t.a+gr,P:t.P}))};
 const tgFlip=(o,fi)=>{if(o.tg)o.tg=o.tg.map(t=>({a:2*fi-t.a,P:t.P}))};
 /* ciò che la sagoma toglie, come poligoni [asse, quota] che sporgono fuori dal pezzo: nessuna faccia in comune col solido */
 function tgCuts(o,t){const X=tgAx(o,t.a),M=8,x0=X.u0,x1=X.u0+X.ul,y0=X.e0,y1=X.e0+X.el,Q=tgAbs(o,t),q=(a,b,c,d)=>pRing([{x:a,y:b},{x:c,y:b},{x:c,y:d},{x:a,y:d}]),at=(a,b)=>Math.abs(a-b)<0.06,S1=[pRing(Q)];
   Q.forEach((a,i)=>{const b=Q[(i+1)%Q.length],u0=Math.min(a.x,b.x),u1=Math.max(a.x,b.x),v0=Math.min(a.y,b.y),v1=Math.max(a.y,b.y);
-    if(at(a.x,b.x)&&v1-v0>0.05){if(at(a.x,x0))S1.push(q(x0-2*M,v0,x0+0.07,v1));if(at(a.x,x1))S1.push(q(x1-0.07,v0,x1+2*M,v1))}
-    if(at(a.y,b.y)&&u1-u0>0.05){if(at(a.y,y0))S1.push(q(u0,y0-2*M,u1,y0+0.07));if(at(a.y,y1))S1.push(q(u0,y1-0.07,u1,y1+2*M))}});
+    if(at(a.x,b.x)&&v1-v0>0.05){if(at(a.x,x0))S1.push(q(x0-2*M,v0,x0+0.005,v1));if(at(a.x,x1))S1.push(q(x1-0.005,v0,x1+2*M,v1))}
+    if(at(a.y,b.y)&&u1-u0>0.05){if(at(a.y,y0))S1.push(q(u0,y0-2*M,u1,y0+0.005));if(at(a.y,y1))S1.push(q(u0,y1-0.005,u1,y1+2*M))}});
   return pcDiff([q(x0-M,y0-M,x1+M,y1+M)],S1).filter(pl=>ringA(pl[0])>0.02)}
 function tgGeos(TH,o){const out=[];for(const t of o.tg||[]){const X=tgAx(o,t.a);let v0=1e9,v1=-1e9;for(const v of o.pts){const k=-v.x*X.n+v.y*X.c;v0=Math.min(v0,k);v1=Math.max(v1,k)}
     const m=new TH.Matrix4();m.set(X.c,0,-X.n,0,0,1,0,0,X.n,0,X.c,0,0,0,0,1);
@@ -2544,7 +2551,7 @@ function foMsV(K,o,PL,A){const c=foMsTri(K,o,PL);if(c.V[A])return c.V[A];const G
   if(!c.o){const ar=({t})=>{const[a,b,q]=t,u=b.map((v,i)=>v-a[i]),w=q.map((v,i)=>v-a[i]);return Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])};c.t.forEach(q=>q.a=ar(q));c.t.sort((a,b)=>b.a-a.a);c.o=1}
   for(const{t,n,a}of c.t){let g=G.find(g=>D(g.n,n)>(a<2?0.5:0.9998)&&t.every(w=>Math.abs(D(g.n,w)-g.d)<0.06));if(!g){if(a<0.05)continue;G.push(g={n,d:D(n,t[0]),e:-1e9,L:[]})}
     if(foV(A,...g.n).e<0.01)continue;const Q=t.map(w=>foV(A,...w)),m={p:(Q[0].p+Q[1].p+Q[2].p)/3,q:(Q[0].q+Q[1].q+Q[2].q)/3},R0=Q.map(q=>{const x=q.p-m.p,y=q.q-m.q,l=Math.hypot(x,y)||1;return[r(q.p+x/l*0.03),r(q.q+y/l*0.03)]});if(ringA(R0)<0.0005)continue;R0.push(R0[0]);g.e=Math.max(g.e,...Q.map(q=>q.e));g.L.push([R0])}
-  const F=G.filter(g=>g.L.length).map(g=>({e:g.e,M:PCL.union(...g.L)})).sort((a,b)=>a.e-b.e),O=F.length?PCL.union(...F.map(f=>f.M)):[];return c.V[A]={F,O}}
+  const F=G.filter(g=>g.L.length).map(g=>({e:g.e,M:PCL.union(...g.L).filter(pl=>{const r=pl[0];let l=0;for(let i=1;i<r.length;i++)l+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);return ringA(r)>l*0.05})})).filter(f=>f.M.length).sort((a,b)=>a.e-b.e),O=F.length?PCL.union(...F.map(f=>f.M)):[];return c.V[A]={F,O}}
 const foMsPath=(x,M,X,Y)=>{x.beginPath();for(const pl of M)for(const R0 of pl){R0.forEach(([p,q],i)=>i?x.lineTo(X(p),Y(q)):x.moveTo(X(p),Y(q)));x.closePath()}};
 /* contorno unico, senza vertici inutili: per il pezzo toccato da un'altra vista */
 function foMsOut(K,o,A){try{if(!SCCSG||!(T&&T.THREE))return null;const O=foMsV(K,o,{L:[],raw:1},A).O.filter(pl=>ringA(pl[0])>0.5);if(O.length!==1)return null;let P=O[0][0].slice(0,-1).map(([x,y])=>({x,y}));
@@ -2561,10 +2568,10 @@ const fxSigOf=()=>JSON.stringify(S.areas.filter(a=>a.fx).map(p=>[p.id,p.fx.id,p.
 function fxStrip(sh){if(sh&&Array.isArray(sh.areas)&&sh.areas.some(a=>a.fx))sh.areas=sh.areas.filter(a=>!a.fx)}
 function fxAddAll(sh){for(const K2 of FOK){if(K2===FO.act)continue;for(const o of FO.sh[K2].areas||[]){if(o.fx||(o.pts||[]).length<3)continue;sh.areas.push(fxNew(K2,o,sh))}}}
 function fxStack(fn){const f=arr=>arr.map(j=>{try{const s=JSON.parse(j);if(!Array.isArray(s.areas))return j;fxStrip(s);if(fn)fn(s);return JSON.stringify(s)}catch(_){return j}});const u=f(undo),r=f(redo);undo.length=0;undo.push(...u);redo.length=0;redo.push(...r)}
-function fxInit(){if(!FO)return;fxStrip(S);FO.fxIds={};for(const K2 of FOK)if(K2!==FO.act)FO.fxIds[K2]=(FO.sh[K2].areas||[]).filter(o=>(o.pts||[]).length>2).map(o=>o.id);
+function fxInit(){if(!FO)return;fxStrip(S);tgFlatAll();FO.fxIds={};for(const K2 of FOK)if(K2!==FO.act)FO.fxIds[K2]=(FO.sh[K2].areas||[]).filter(o=>(o.pts||[]).length>2).map(o=>o.id);
   fxAddAll(S);fxStack(fxAddAll);FO.fxSig=fxSigOf()}
 function fxLeave(){if(!FO||!FO.fxIds)return;try{fxSync(1)}catch(e){console.error(e)}fxStrip(S);fxStack(null);FO.fxIds=null;for(const id of[...selA])if(!S.areas.some(a=>a.id===id))selA.delete(id)}
-function fxRefresh(){const A=FO.act,have=new Set();
+function fxRefresh(){tgFlatAll();const A=FO.act,have=new Set();
   S.areas=S.areas.filter(p=>{if(!p.fx)return true;const sh=FO.sh[p.fx.K],o=(sh.areas||[]).find(a=>a.id===p.fx.id),k=p.fx.K+':'+p.fx.id;if(!o||have.has(k)||(o.pts||[]).length<3)return false;have.add(k);fxFill(p,p.fx.K,o);return true});
   for(const K2 of FOK){if(K2===A)continue;for(const o of FO.sh[K2].areas||[]){if((o.pts||[]).length<3||have.has(K2+':'+o.id))continue;S.areas.push(fxNew(K2,o,S))}FO.fxIds[K2]=(FO.sh[K2].areas||[]).filter(o=>(o.pts||[]).length>2).map(o=>o.id)}
   for(const id of[...selA])if(!S.areas.some(a=>a.id===id))selA.delete(id);FO.fxSig=fxSigOf()}
@@ -7166,7 +7173,7 @@ function cvMove(ev){
     if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<5)return;
     const a=S.areas.find(x=>x.id===act.id);if(!a)return;
     if(!act.started){pushUndo();act.started=true;a.pts=areaPoly(a).map(q=>({x:q.x,y:q.y}));a.link=null;delete a.fig}
-    act.v0=act.v0||{...a.pts[act.i]};FDDR=fdIs(a)?{id:a.id,v:act.v0}:null;try{setCursor(sx-(act.hx||0),sy-(act.hy||0),act.touch,null,true)}finally{FDDR=null}{const T={x:Math.round(cursor.x*10)/10,y:Math.round(cursor.y*10)/10};a.pts[act.i]=T}dirty3d=true;render();
+    act.v0=act.v0||{...a.pts[act.i]};FDDR=fdIs(a)?{id:a.id,v:act.v0}:null;try{setCursor(sx-(act.hx||0),sy-(act.hy||0),act.touch,null,true)}finally{FDDR=null}{const T={x:Math.round(cursor.x*10)/10,y:Math.round(cursor.y*10)/10};if(FO){const n=a.pts.length,N2=[a.pts[(act.i+n-1)%n],a.pts[(act.i+1)%n]],k=Math.abs(T.x-act.v0.x)>=Math.abs(T.y-act.v0.y)?'y':'x';if(Math.abs(T[k]-act.v0[k])*V.sc<12&&N2.some(q=>Math.abs(q[k]-act.v0[k])<0.05))T[k]=act.v0[k]}a.pts[act.i]=T}dirty3d=true;render();
   }
   else if(act.k==='kside'){if(Math.hypot(sx-act.sx,sy-act.sy)>=12)act={k:'pmv',touch:act.touch,sx:act.sx,sy:act.sy,started:false}}
   else if(act.k==='pmv'){if(!act.started&&Math.hypot(sx-act.sx,sy-act.sy)<7)return;
@@ -8619,6 +8626,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.28.1','24/12',[['Foglio ortogonale: nei pezzi rastremati i lati storti di pochi millimetri si raddrizzano da soli e non lasciano più una linea sottile sul pezzo. Trascinando un vertice di lato, il bordo resta dritto','linea sottile spigolo storto raddrizzare rastremare vertice']]],
  ['1.28','24/12',[['Foglio ortogonale: un pezzo si rastrema da ogni vista. Di fronte o di fianco trascini un vertice (pallino bianco) e il pezzo viene tagliato inclinato, nelle viste e nel 3D: cappe, gambe, schienali inclinati','rastremare assottigliare punta cappa camino inclinato vertice foglio ortogonale smusso'],['La maniglia verde per spostare un’area sta al centro e non copre più i vertici. Dopo uno spostamento i pallini si trascinano subito','pallino verde maniglia sposta centro vertice'],['Foglio ortogonale: un taglio obliquo fatto con Sottrai sul bordo di un pezzo si vede giusto anche nelle altre viste','sottrai taglio obliquo viste']]],
  ['1.27.1','24/12',[['Oggetti appoggiati uno sull’altro: il tocco prende quello che sta sopra (il televisore sul mobiletto), anche se è sottile. Un altro tocco nello stesso punto prende quello sotto','selezionare oggetto sopra sotto televisore mobile arredo sovrapposti']]],
  ['1.27','24/12',[['Sposta: scrivi i centimetri e tocca il verso, col dito o col mouse; l’oggetto va da quella parte. Tocchi un altro verso e cambia, OK conferma. Il verso segue lo scatto del pulsante Angolo nella barra in basso','sposta copia verso direzione centimetri tastierino angolo distanza'],['Copia memorizza e basta, senza aprire il tastierino: poi Incolla e tocchi dove metterlo. Per le copie a distanza esatta c’è ⧉ nel tastierino','copia incolla tastierino'],['Parallela vale per qualunque oggetto: aree, figure, arredi, porte, finestre, scale, luci e nicchie. Con Dentro e Fuori spenti la copia va di fianco, uguale, con lo spazio libero scritto: tocchi il verso per scegliere il lato','parallela di fianco copia distanza spazio libero offset']]],
@@ -11962,7 +11970,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.28',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.28.1',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
