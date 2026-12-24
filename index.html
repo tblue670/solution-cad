@@ -716,12 +716,11 @@ body.fo #v3 .foL3{top:auto;bottom:6px}
 body.fo.fobig #main{grid-template-rows:40px minmax(0,21fr) minmax(0,79fr)}
 body.fo.fobig #plan,body.fo.fobig .foQ,body.fo.fobig #v3{border:0!important;border-bottom:1px solid var(--bd)!important}
 body.fobig-v #plan{grid-column:1/-1!important;grid-row:3!important}
-body.fobig-v #foQS{grid-column:1/13}body.fobig-v #foQF{grid-column:13/25}body.fobig-v #foQD{grid-column:25/37}body.fobig-v #foQT{grid-column:37/49;grid-row:2}body.fobig-v #v3{grid-column:49/61;grid-row:2}
 body.fo.fobig-v .foQ{border-right:1px solid var(--bd)!important}
-body.fo.fobig-v.foa-S #foQS,body.fo.fobig-v.foa-F #foQF,body.fo.fobig-v.foa-D #foQD,body.fo.fobig-v.foa-T #foQT{display:block!important}
-body.fobig-v.foa-S #foQS::after,body.fobig-v.foa-F #foQF::after,body.fobig-v.foa-D #foQD::after,body.fobig-v.foa-T #foQT::after{content:'';position:absolute;inset:0;border:2px solid rgba(43,111,214,.55);pointer-events:none;z-index:2}
-body.fobig-v.foa-S #foQS .foL,body.fobig-v.foa-F #foQF .foL,body.fobig-v.foa-D #foQD .foL,body.fobig-v.foa-T #foQT .foL{color:#2b6fd6}
-body.fobig-v.foa-S #foQS .foBg,body.fobig-v.foa-F #foQF .foBg,body.fobig-v.foa-D #foQD .foBg,body.fobig-v.foa-T #foQT .foBg{display:none}
+body.fobig-v.foa-S #foQF{grid-column:1/16;grid-row:2}body.fobig-v.foa-S #foQD{grid-column:16/31;grid-row:2}body.fobig-v.foa-S #foQT{grid-column:31/46;grid-row:2}body.fobig-v.foa-S #v3{grid-column:46/61;grid-row:2}
+body.fobig-v.foa-F #foQS{grid-column:1/16;grid-row:2}body.fobig-v.foa-F #foQD{grid-column:16/31;grid-row:2}body.fobig-v.foa-F #foQT{grid-column:31/46;grid-row:2}body.fobig-v.foa-F #v3{grid-column:46/61;grid-row:2}
+body.fobig-v.foa-D #foQS{grid-column:1/16;grid-row:2}body.fobig-v.foa-D #foQF{grid-column:16/31;grid-row:2}body.fobig-v.foa-D #foQT{grid-column:31/46;grid-row:2}body.fobig-v.foa-D #v3{grid-column:46/61;grid-row:2}
+body.fobig-v.foa-T #foQS{grid-column:1/16;grid-row:2}body.fobig-v.foa-T #foQF{grid-column:16/31;grid-row:2}body.fobig-v.foa-T #foQD{grid-column:31/46;grid-row:2}body.fobig-v.foa-T #v3{grid-column:46/61;grid-row:2}
 body.fobig-v #v3 .tools,body.fobig-v #v3 #tourUI{display:none!important}
 body.fobig-v #v3{cursor:pointer}
 body.fobig-3 #v3{grid-column:1/-1;grid-row:3}
@@ -758,7 +757,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.29.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.29.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1487,6 +1486,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
     const al=a.type==='cso'?.16:a.type==='sop'?.3:a.type==='sol'?.9:a.type==='sla'?.05:.45;
     if(skMode()!=='off'&&a.skin){const MC=areaCuts(a,RM).length?areaMPTop(a,RM):null;if(MC){g.save();g.beginPath();for(const pl of MC)for(const R0 of pl)R0.forEach(([x,y],i)=>{const t=toS(x,y);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.clip('evenodd')}drawSkinPoly(areaPoly(a,RM),a.skin,a,a.type==='cso'?.35:a.type==='sop'?.7:1);if(MC)g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}
     else if(isHole(a)){}
+    else if(FO&&a.fx&&fxSkin(a,RM)){}
     else{const M=areaCuts(a,RM).length?areaMPTop(a,RM):null;if(M){g.save();g.beginPath();for(const pl of M)for(const R0 of pl)R0.forEach(([x,y],i)=>{const t=toS(x,y);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.fillStyle=hexA(a.color,al);g.fill('evenodd');g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()}else{g.fillStyle=hexA(a.color,al);g.fill()}}
     if(isHole(a)){g.save();if(a.dm==='all'){g.fillStyle=dark?'rgba(10,12,16,.85)':'rgba(255,255,255,.9)';g.fill()}g.clip();g.strokeStyle='rgba(208,48,48,.55)';g.lineWidth=1;const bx=vHat(p).reduce((m,q)=>({x0:Math.min(m.x0,q.x),x1:Math.max(m.x1,q.x),y0:Math.min(m.y0,q.y),y1:Math.max(m.y1,q.y)}),{x0:1e9,x1:-1e9,y0:1e9,y1:-1e9});
       g.beginPath();g.moveTo(bx.x0,bx.y0);g.lineTo(bx.x1,bx.y1);g.moveTo(bx.x1,bx.y0);g.lineTo(bx.x0,bx.y1);g.stroke();g.restore();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.setLineDash([6,4]);g.strokeStyle='#d03030';g.lineWidth=1.6;g.stroke();g.setLineDash([])}
@@ -3266,6 +3266,30 @@ function skSolid(THREE,g0,a,P,K,rings){const sk=JSON.parse(JSON.stringify(a.skin
 /* maglie di un pezzo: con la skin due (facce del disegno e bordi), senza una */
 function skMeshes(THREE,geo,a,P,K,mat,rings){if(!(showSkins&&a.skin&&!selA.has(a.id)))return[new THREE.Mesh(geo,mat)];
   try{const C=mat.skC||(mat.skC=new Map());return skSolid(THREE,geo,a,P,K,rings).map(q=>{const k=skTxId(q.tx);let m=C.get(k);if(!m)C.set(k,m=skMat(THREE,mat,q.tx));return new THREE.Mesh(q.geo,m)})}catch(e){console.error(e);return[new THREE.Mesh(geo,mat)]}}
+/* come skMeshes, per le figure disegnate in piedi: u, v e spessore verso chi guarda */
+function skMeshesV(THREE,geo,sk,so,P,mat){if(!sk||!showSkins)return[new THREE.Mesh(geo,mat)];try{const g2=geo.clone();g2.rotateX(-Math.PI/2);const C=mat.skC||(mat.skC=new Map());return skSolid(THREE,g2,{skin:sk,so},P,'F').map(q=>{q.geo.rotateX(Math.PI/2);const k=skTxId(q.tx);let m=C.get(k);if(!m){C.set(k,m=skMat(THREE,mat,q.tx))}return new THREE.Mesh(q.geo,m)})}catch(e){console.error(e);return[new THREE.Mesh(geo,mat)]}}
+/* skin nelle viste del Foglio ortogonale: il pezzo o del foglio K2 visto dal foglio K. Di faccia ha la sua posa (specchiata se visto da dietro), di lato l'unità ripetuta come nel 3D */
+const SKPT=new Map();
+function skPat(x,sk,s2){const real=skMode()==='real',col=skColor(sk)||'#cccccc',mn=Math.min(+sk.L,+sk.W)*s2;if(real?mn<3:mn<=4)return col;
+  const dpr=window.devicePixelRatio||1,L=+sk.L,W=+sk.W,gj=(+sk.g||0)/10,rows=sk.posa==='sf13'?3:sk.posa==='sf12'||sk.posa==='correre'?2:1,uw=L+gj,uh=(W+gj)*rows,k=Math.min(Math.pow(2,Math.ceil(Math.log2(s2*dpr)*2)/2),2048/Math.max(uw,uh)),im=real&&sk.img?imgOf(sk.img):null,key=(real?'r':'s')+hsh(JSON.stringify(sk))+'|'+k.toFixed(3);
+  let c=SKPT.get(key);if(!c){c=document.createElement('canvas');c.width=Math.max(2,Math.round(uw*k));c.height=Math.max(2,Math.round(uh*k));const y=c.getContext('2d'),kx=c.width/uw,ky=c.height/uh;y.fillStyle=real?sk.gcol||'#999':col;y.fillRect(0,0,c.width,c.height);y.strokeStyle=skLine(col);y.lineWidth=dpr*Math.min(1,Math.max(.4,mn/30));y.globalAlpha=real?1:.8;
+    for(let r=0;r<rows;r++)for(let j=-1;j<=1;j++){const u=(r*uw/rows+j*uw)*kx,v=r*(W+gj)*ky;if(real)y.drawImage(tileCanvas(sk,r+j+1),u,v,L*kx,W*ky);else y.strokeRect(u,v,L*kx,W*ky)}
+    if(!im||im.complete&&im.naturalWidth){SKPT.set(key,c);if(SKPT.size>40)SKPT.delete(SKPT.keys().next().value)}}
+  const p=x.createPattern(c,'repeat');p.uw=uw/c.width;p.uh=uh/c.height;return p}
+function fxSkin(a,RM){const o=(foSh(a.fx.K).areas||[]).find(q=>q.id===a.fx.id);if(!o||!o.skin)return false;return skFill(g,{sc:V.sc,ox:V.ox,oy:V.oy},FO.act,a.fx.K,o,foMsP2(areaCuts(a,RM).length?areaMPTop(a,RM):[pRing(a.pts)],p=>p*V.sc+V.ox,q=>q*V.sc+V.oy),1)}
+/* riempie pt (Path2D) sul disegno x; vw = scala e origine della vista */
+function skFill(x,vw,K,K2,o,pt,al){const sk=o.skin;if(!sk||skMode()==='off')return false;try{
+  const n=foW(K2,0,0,1),e=foV(K,n.x,n.y,n.z).e,par=Math.abs(e)>.5,tile=sk.kind==='tile',U=foW(K2,1,0,0),du=foV(K,U.x,U.y,U.z);
+  if(!tile||par&&!o.rv){let P=o.pts,a=o;
+    if(!tile){const b=[-vw.ox/vw.sc-9,-vw.oy/vw.sc-9,(x.canvas.width-vw.ox)/vw.sc+9,(x.canvas.height-vw.oy)/vw.sc+9];P=[{x:b[0],y:b[1]},{x:b[2],y:b[1]},{x:b[2],y:b[3]},{x:b[0],y:b[3]}];a={}}
+    else if(e<0){const l=tileLayout(o,o.pts,sk);P=o.pts.map(q=>({x:-q.x,y:q.y}));a={so:{ang:-(l.ang-(sk.posa==='d45'?Math.PI/4:0))*180/Math.PI,ox:-l.O.x,oy:l.O.y}}}
+    const g0=g,v0={...V},l0=LYA;x.save();x.clip(pt,'evenodd');try{g=x;Object.assign(V,V0A,vw);LYA=1;drawSkinPoly(P,sk,a,al)}finally{g=g0;Object.assign(V,v0);LYA=l0}x.restore();return true}
+  const pat=skPat(x,sk,vw.sc);x.save();
+  if(typeof pat!=='string'){let ox=0,oy=0,ax=1,ay=0,bx=0,by=1;
+    if(K2==='T')oy=-(+o.z||0);else if(K!=='T')oy=tileLayout(o,o.pts,sk).O.y;else{ax=du.p;ay=du.q;const E=foV(K,n.x,n.y,n.z);bx=-E.p;by=-E.q}
+    const s=vw.sc;pat.setTransform(new DOMMatrix([ax*pat.uw*s,ay*pat.uw*s,bx*pat.uh*s,by*pat.uh*s,ox*s+vw.ox,oy*s+vw.oy]))}
+  x.globalAlpha*=al;x.fillStyle=pat;x.fill(pt,'evenodd');x.restore();return true}catch(err){console.error(err);return false}}
+const foMsP2=(M,X,Y)=>{const p=new Path2D();foMsPath({beginPath(){},moveTo:(a,b)=>p.moveTo(a,b),lineTo:(a,b)=>p.lineTo(a,b),closePath:()=>p.closePath()},M,X,Y);return p};
 /* facce dei muri: lato P (destra del verso a→b) e lato M */
 function wallFaces(){
   const polys=geom(),RM=rooms(),out=[];
@@ -5342,13 +5366,13 @@ function mdPlan(op,G,quad){const q=mdGet(op.md,G.w,+op.h),s=mdSg(op),n=op.side||
 /* 3D */
 function md3d(THREE,group,op,G,red){const q=mdGet(op.md,G.w,+op.h),n=op.side||1,sg=mdSg(op),zf=n>0?G.dS:G.dO,zr=-(n>0?G.dO:G.dS),t={x:G.u.x*n,y:G.u.y*n},nn={x:G.n.x*n,y:G.n.y*n},y0=+op.sill||0;
   const M4=new THREE.Matrix4().makeBasis(new THREE.Vector3(t.x,0,t.y),new THREE.Vector3(0,1,0),new THREE.Vector3(nn.x,0,nn.y)),mx=op.mx?-1:1,
-    put=(M,z,d,mat,sh)=>{const pt=R=>R.map(([x,y])=>new THREE.Vector2(mx*(x-G.w/2)/100,(y0+y)/100));for(const pl of M){const s=new THREE.Shape(pt(pl[0]));for(const R of pl.slice(1))s.holes.push(new THREE.Path(pt(R)));
+    put=(M,z,d,mat,sh,sk,so,Pk)=>{const pt=R=>R.map(([x,y])=>new THREE.Vector2(mx*(x-G.w/2)/100,(y0+y)/100));for(const pl of M){const s=new THREE.Shape(pt(pl[0]));for(const R of pl.slice(1))s.holes.push(new THREE.Path(pt(R)));
       const geo=new THREE.ExtrudeGeometry(s,{depth:d/100,bevelEnabled:false});if(roundInfo(pl[0].slice(0,-1).map(([x,y])=>({x,y})))){geo.rotateX(-Math.PI/2);smoothRound(geo);geo.rotateX(Math.PI/2)}
-      M4.setPosition((G.c.x+nn.x*z)/100,0,(G.c.y+nn.y*z)/100);const m=new THREE.Mesh(geo,mat);m.applyMatrix4(M4);m.castShadow=sh;m.receiveShadow=true;group.add(m);if(EDG3&&sh){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.applyMatrix4(M4);group.add(ed)}}};
+      M4.setPosition((G.c.x+nn.x*z)/100,0,(G.c.y+nn.y*z)/100);for(const m of skMeshesV(THREE,geo,sk,so,Pk,mat)){m.applyMatrix4(M4);m.castShadow=sh;m.receiveShadow=true;group.add(m)}if(EDG3&&sh){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.applyMatrix4(M4);group.add(ed)}}};
   if(red){put([[q.o]],zr-.2,zf-zr+.4,red,false);return}
   for(const p of q.pc){const gl=isGl(p.mat),me=isMe(p.mat),mat=new THREE.MeshStandardMaterial({color:mdCol(op,p),roughness:gl?.1:me?.45:.65,metalness:me?.6:0,...(gl?{transparent:true,opacity:glO(p.mat),depthWrite:false}:{})});mat.userData.tmp=1;const sk=mdSkin(op,p);
-    if(sk&&showSkins)try{const P2=p.M[0][0].map(([x,y])=>({u:mx*(x-G.w/2),v:y0+y})),tx=areaTex(THREE,waPA(p,P2),P2.map(q=>({x:q.u,y:-q.v})),sk);tx.map.repeat.set(tx.rep[0],tx.rep[1]);tx.map.offset.set(tx.off[0],tx.off[1]);mat.map=tx.map;mat.color.set(0xffffff)}catch(err){}
-    put(p.M,(p.k==='f'?zf+p.z+.05:p.k==='b'?zr-p.z-p.th-.05:(zf+zr)/2+p.z),p.th,mat,!gl)}}
+    const P2=sk?p.M[0][0].map(([x,y])=>({u:mx*(x-G.w/2),v:y0+y})):null;
+    put(p.M,(p.k==='f'?zf+p.z+.05:p.k==='b'?zr-p.z-p.th-.05:(zf+zr)/2+p.z),p.th,mat,!gl,sk,P2&&waPA(p,P2).so,P2&&P2.map(q=>({x:q.u,y:-q.v})))}}
 /* finestra o porta riportata ad aree sulla parete: si cambia col pannello delle aree e si salva di nuovo */
 function mdEdit(op){const G=opGeom(op);if(!op.md||!G||!G.wall)return;const f=['P','M'].map(k=>faceGeo(op.eid,k)).find(f=>f&&(f.n.x*G.n.x+f.n.y*G.n.y)*(op.side||1)>0);if(!f)return;if(P)closePanel(true);if(CMD)endCmd(true);if(!EL||EL.eid!==op.eid||EL.side!==f.side)openElev(op.eid,f.side);pushUndo();if(!S.wa)S.wa=[];if(!S.wid)S.wid=1;
   const q=mdGet(op.md,G.w,+op.h),B=opFaceBox(op,f),T0=G.dS+G.dO,uv=R=>mdOpen(R).map(([x,y])=>({u:r1(B.u0+(op.mx?G.w-x:x)),v:r1((+op.sill||0)+y)})),mk=(type,R,o)=>{const w={id:S.wid++,eid:op.eid,side:f.side,pts:uv(R),type,name:'',color:WDEFC[type],skin:null,dir:'h',st:'bl',th:0,vpp:false,...o};S.wa.push(w);return w},z=p=>p.k==='f'?p.z:p.k==='b'?-T0-p.z-p.th:p.z-T0/2;
@@ -5891,7 +5915,7 @@ const libVol=(w,f,M)=>libSlices(w,f,M).reduce((s,q)=>s+mpArea(q.M)*(q.b-q.a),0)/
 function lib3d(THREE,group,w,f,M,mat,shapes){const z=libZ(w,f),rnd=!!waRnd(w);mat.polygonOffset=false;if(isGl(w.mat)){mat.transparent=true;mat.opacity=glO(w.mat);mat.depthWrite=false;mat.roughness=.1}else if(isMe(w.mat)){mat.metalness=.6;mat.roughness=.45}
   const M4=new THREE.Matrix4().makeBasis(new THREE.Vector3(f.t.x,0,f.t.y),new THREE.Vector3(0,1,0),new THREE.Vector3(f.n.x,0,f.n.y));
   for(const q of libSlices(w,f,M))for(const sh of shapes(q.M)){const d=q.b-q.a,o=z+q.a+(d?.05:.4);let geo;if(d){geo=new THREE.ExtrudeGeometry(sh,{depth:d/100,bevelEnabled:false});if(rnd){geo.rotateX(-Math.PI/2);smoothRound(geo);geo.rotateX(Math.PI/2)}}else geo=new THREE.ShapeGeometry(sh);
-    M4.setPosition((f.A.x+f.n.x*o)/100,0,(f.A.y+f.n.y*o)/100);const m=new THREE.Mesh(geo,mat);m.applyMatrix4(M4);m.castShadow=d>0&&!isGl(w.mat);m.receiveShadow=true;m.userData.wa=w.id;group.add(m);
+    M4.setPosition((f.A.x+f.n.x*o)/100,0,(f.A.y+f.n.y*o)/100);{const P2=d&&w.skin?waClip(w,f):null;for(const m of P2?skMeshesV(THREE,geo,w.skin,waPA(w,P2).so,P2.map(q=>({x:q.u,y:-q.v})),mat):[new THREE.Mesh(geo,mat)]){m.applyMatrix4(M4);m.castShadow=d>0&&!isGl(w.mat);m.receiveShadow=true;m.userData.wa=w.id;group.add(m)}}
     if(EDG3&&d){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.applyMatrix4(M4);group.add(ed)}}}
 /* disegno nel prospetto; E = da parete a schermo */
 const mpDraw=(M,E)=>{g.beginPath();for(const pl of M)for(const R of pl){R.forEach(([u,v],i)=>{const p=E(u,v);i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});g.closePath()}};
@@ -7472,18 +7496,18 @@ function foPaint(x,K,vw,L,ghost,MS){const R=[],ink=dark?'#d4d9df':'#2b2f36',SK=g
   const X=p=>p*vw.sc+vw.ox,Y=q=>q*vw.sc+vw.oy;
   for(const r of R){const PM=MS&&r.o.k==='a'&&MS.get(r.o.K+':'+r.o.o.id);
     if(PM){let D=null;try{D=foMsV(r.o.K,r.o.o,PM,K)}catch(e){console.error(e)}
-      if(D&&D.O.length){x.setLineDash([]);x.lineJoin='round';for(const f of D.F.length>16?[{M:D.O}]:D.F){foMsPath(x,f.M,X,Y);x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;x.fill('evenodd');if(D.F.length<=16){x.strokeStyle=ink;x.lineWidth=0.9;x.stroke()}}
+      if(D&&D.O.length){x.setLineDash([]);x.lineJoin='round';const skd=r.o.o.skin&&skFill(x,vw,K,r.o.K,r.o.o,foMsP2(D.O,X,Y),r.o.g?.5:1);for(const f of D.F.length>16?[{M:D.O}]:D.F){foMsPath(x,f.M,X,Y);x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;if(!skd)x.fill('evenodd');if(D.F.length<=16){x.strokeStyle=ink;x.lineWidth=0.9;x.stroke()}}
         foMsPath(x,D.O,X,Y);x.strokeStyle=ink;x.lineWidth=0.9;x.stroke();if(SK&&SK.has(r.o.K+':'+r.o.o.id)){x.fillStyle='rgba(232,89,12,.16)';x.fill('evenodd');x.strokeStyle='#e8590c';x.lineWidth=2.2;x.stroke()}continue}}
-    x.beginPath();
-    if(r.own&&r.o.ps)for(const Q of r.o.ps){Q.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath()}
-    else if(r.own){r.o.pts.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();if(r.o.rv&&!(r.o.rv.s>0)){const I=r.o.rv;r.o.pts.forEach((v,i)=>{const m=rvMir(I,v);i?x.lineTo(X(m.x),Y(m.y)):x.moveTo(X(m.x),Y(m.y))});x.closePath()}}
-    else if(r.o.rv&&rvVw(r.o.K,r.o.rv,K).end){const I=r.o.rv,c=rvVw(r.o.K,I,K).c;x.arc(X(c.x),Y(c.y),Math.max(0.5,I.R*vw.sc),0,2*Math.PI);if(I.r0>0.5){x.moveTo(X(c.x)+I.r0*vw.sc,Y(c.y));x.arc(X(c.x),Y(c.y),I.r0*vw.sc,2*Math.PI,0,true)}}
-    else if(r.o.rv&&!(r.o.rv.s>0)){for(const pl of rvSilPolys(r.o.K,r.o.rv,K)||[]){pl.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath()}}
-    else if(r.o.rd&&r.o.rd.includes(K))x.ellipse((X(r.p0)+X(r.p1))/2,(Y(r.q0)+Y(r.q1))/2,Math.max(0.5,(X(r.p1)-X(r.p0))/2),Math.max(0.5,(Y(r.q1)-Y(r.q0))/2),0,0,7);
-    else x.rect(X(r.p0),Y(r.q0),Math.max(1,X(r.p1)-X(r.p0)),Math.max(1,Y(r.q1)-Y(r.q0)));
-    if(ghost){x.globalAlpha=r.o.g?0.25:0.38;x.fillStyle=r.o.c;x.fill();x.globalAlpha=1;x.strokeStyle=dark?'#8b95a3':'#7b8594';x.lineWidth=0.8;x.setLineDash([4,3]);x.stroke();x.setLineDash([])}
-    else{x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;x.globalAlpha=r.o.g?1:0.96;x.fill();x.globalAlpha=1;x.strokeStyle=ink;x.lineWidth=0.9;x.stroke();
-      if(SK&&(r.o.k==='a'&&SK.has(r.o.K+':'+r.o.o.id)||r.o.k==='w'&&r.o.K===FO.act&&r.o.ids.some(i=>sel.has(i)))){x.fillStyle='rgba(232,89,12,.16)';x.fill();x.strokeStyle='#e8590c';x.lineWidth=2.2;x.stroke()}}}
+    const pt=new Path2D();
+    if(r.own&&r.o.ps)for(const Q of r.o.ps){Q.forEach((v,i)=>i?pt.lineTo(X(v.x),Y(v.y)):pt.moveTo(X(v.x),Y(v.y)));pt.closePath()}
+    else if(r.own){r.o.pts.forEach((v,i)=>i?pt.lineTo(X(v.x),Y(v.y)):pt.moveTo(X(v.x),Y(v.y)));pt.closePath();if(r.o.rv&&!(r.o.rv.s>0)){const I=r.o.rv;r.o.pts.forEach((v,i)=>{const m=rvMir(I,v);i?pt.lineTo(X(m.x),Y(m.y)):pt.moveTo(X(m.x),Y(m.y))});pt.closePath()}}
+    else if(r.o.rv&&rvVw(r.o.K,r.o.rv,K).end){const I=r.o.rv,c=rvVw(r.o.K,I,K).c;pt.arc(X(c.x),Y(c.y),Math.max(0.5,I.R*vw.sc),0,2*Math.PI);if(I.r0>0.5){pt.moveTo(X(c.x)+I.r0*vw.sc,Y(c.y));pt.arc(X(c.x),Y(c.y),I.r0*vw.sc,2*Math.PI,0,true)}}
+    else if(r.o.rv&&!(r.o.rv.s>0)){for(const pl of rvSilPolys(r.o.K,r.o.rv,K)||[]){pl.forEach((v,i)=>i?pt.lineTo(X(v.x),Y(v.y)):pt.moveTo(X(v.x),Y(v.y)));pt.closePath()}}
+    else if(r.o.rd&&r.o.rd.includes(K))pt.ellipse((X(r.p0)+X(r.p1))/2,(Y(r.q0)+Y(r.q1))/2,Math.max(0.5,(X(r.p1)-X(r.p0))/2),Math.max(0.5,(Y(r.q1)-Y(r.q0))/2),0,0,7);
+    else pt.rect(X(r.p0),Y(r.q0),Math.max(1,X(r.p1)-X(r.p0)),Math.max(1,Y(r.q1)-Y(r.q0)));
+    if(ghost){x.globalAlpha=r.o.g?0.25:0.38;x.fillStyle=r.o.c;x.fill(pt);x.globalAlpha=1;x.strokeStyle=dark?'#8b95a3':'#7b8594';x.lineWidth=0.8;x.setLineDash([4,3]);x.stroke(pt);x.setLineDash([])}
+    else{x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;x.globalAlpha=r.o.g?1:0.96;if(!(r.o.k==='a'&&r.o.o.skin&&skFill(x,vw,K,r.o.K,r.o.o,pt,r.o.g?.5:1)))x.fill(pt);x.globalAlpha=1;x.strokeStyle=ink;x.lineWidth=0.9;x.stroke(pt);
+      if(SK&&(r.o.k==='a'&&SK.has(r.o.K+':'+r.o.o.id)||r.o.k==='w'&&r.o.K===FO.act&&r.o.ids.some(i=>sel.has(i)))){x.fillStyle='rgba(232,89,12,.16)';x.fill(pt);x.strokeStyle='#e8590c';x.lineWidth=2.2;x.stroke(pt)}}}
   for(const o of RVG){const I=o.rv,MP=o.pts.map(v=>rvMir(I,v));if(!(I.s>0)){x.beginPath();MP.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();x.fillStyle=hexA(o.c,.9);x.fill();x.save();x.clip();let b0=1e9,b1=-1e9,c0=1e9,c1=-1e9;for(const v of MP){const px=X(v.x),py=Y(v.y);b0=Math.min(b0,px);b1=Math.max(b1,px);c0=Math.min(c0,py);c1=Math.max(c1,py)}x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=1;x.beginPath();for(let k=b0-(c1-c0);k<b1;k+=7){x.moveTo(k,c1);x.lineTo(k+(c1-c0),c0)}x.stroke();x.restore();x.beginPath();MP.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath();x.strokeStyle=TH.wallE;x.lineWidth=1.6;x.setLineDash([]);x.stroke()}
     x.beginPath();const h0=I.q0-(I.s>0?I.n*I.s:0);if(I.H){x.moveTo(X(h0)-14,Y(I.ax));x.lineTo(X(I.q1)+14,Y(I.ax))}else{x.moveTo(X(I.ax),Y(h0)-14);x.lineTo(X(I.ax),Y(I.q1)+14)}x.strokeStyle='#2b6fd6';x.lineWidth=1;x.setLineDash([10,3,2,3]);x.stroke();x.setLineDash([])}}
 /* v1.12.3 · fori nei riquadri non attivi: nel loro foglio pieni di bianco, visti da un altro foglio come linee nascoste tratteggiate */
@@ -7536,7 +7560,7 @@ function foGhost(g){if(!FO||PRT)return;try{const r=$('plan').getBoundingClientRe
 /* dopo ogni disegno: le due viste non attive */
 function foDraw(){if(!FO)return;const r=$('plan').getBoundingClientRect();
   if(Math.abs((FO.pw||0)-r.width)>0.5||Math.abs((FO.ph||0)-r.height)>0.5){FO.pw=r.width;FO.ph=r.height;if(r.width>2){foVApply();requestAnimationFrame(render)}}else foSync();
-  const L=foAll();let MS={M:new Map(),HX:new Set()};try{MS=foMsPlan()}catch(e){console.error(e)}for(const K of FOK){if(K===FO.act&&FO.big!=='v')continue;const cv2=$('foC'+K);if(!cv2)continue;const q=cv2.parentNode.getBoundingClientRect(),dpr=devicePixelRatio||1;if(q.width<2||q.height<2)continue;
+  const L=foAll();let MS={M:new Map(),HX:new Set()};try{MS=foMsPlan()}catch(e){console.error(e)}for(const K of FOK){if(K===FO.act)continue;const cv2=$('foC'+K);if(!cv2)continue;const q=cv2.parentNode.getBoundingClientRect(),dpr=devicePixelRatio||1;if(q.width<2||q.height<2)continue;
     const W=Math.round(q.width*dpr),H=Math.round(q.height*dpr);if(cv2.width!==W||cv2.height!==H){cv2.width=W;cv2.height=H}const x=cv2.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,q.width,q.height);
     const vw=foVOf(K,q.width,q.height,1);foGround(x,K,vw,q.width);foPaint(x,K,vw,L,false,MS.M);try{const H=foHoleItems().filter(h=>h.K===K||!h.o||h.cv||!MS.HX.has(h.K+':'+h.o.id));foPaintHoles(x,K,vw,H,L);foHoleOver(x,K,vw,L,H)}catch(e){console.error(e)}
     const s=foSh(K),NN={};for(const n of s.nodes||[])NN[n.id]=n;x.save();x.strokeStyle=dark?'#d4d9df':'#2b2f36';x.lineWidth=1.2;x.beginPath();
@@ -8661,6 +8685,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.29.2','24/12',[['Foglio ortogonale: la skin si vede in tutti i riquadri, anche di fianco e dall’alto','skin mattoni piastrelle viste laterali fianco alto riquadri'],['Foglio ortogonale, vista grande: in cima restano solo gli altri riquadri','ingrandisci riquadro vista grande piccoli']]],
  ['1.29.1','24/12',[['Foglio ortogonale: nel 3D la skin si vede anche sui pezzi con fori o rastremati, e copre pure i fianchi. Resta anche dopo Salva come arredo','skin mattoni piastrelle 3D foro caminetto arredo salvato texture']]],
  ['1.29','24/12',[['Foglio ortogonale: nuovo riquadro Di fianco · da destra, accanto a quello da sinistra e a Di fronte. Ci disegni, sposti, tagli e misuri come negli altri','fianco destro vista laterale destra foglio ortogonale riquadri prospetto'],['Foglio ortogonale, vista grande: le viste piccole in alto stanno sempre nello stesso posto; quella su cui lavori ha il bordo blu','vista grande riquadri posto fisso']]],
  ['1.28.1','24/12',[['Foglio ortogonale: nei pezzi rastremati i lati storti di pochi millimetri si raddrizzano da soli e non lasciano più una linea sottile sul pezzo. Trascinando un vertice di lato, il bordo resta dritto','linea sottile spigolo storto raddrizzare rastremare vertice']]],
@@ -12007,7 +12032,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.29.1',S,CI:calImgsFor(S),M3:m3Used()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.29.2',S,CI:calImgsFor(S),M3:m3Used()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=FH?FH.name:'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -12799,7 +12824,7 @@ function build3dFloor(){
     if(w.type==='lib'){lib3d(THREE,group,w,f,M,mat,mpShapes);continue}
     const lift=(th>0?0.1:(['dec','alt'].includes(w.type)?Math.max(0,...(S.wa||[]).filter(o=>o.eid===w.eid&&o.side===w.side&&['riv','zoc'].includes(o.type)).map(o=>+o.th||0))+0.6:0.35));
     const mk=(shapes,off,ext)=>{const M4=new THREE.Matrix4().makeBasis(new THREE.Vector3(f.t.x,0,f.t.y),new THREE.Vector3(0,1,0),new THREE.Vector3(f.n.x,0,f.n.y));M4.setPosition((f.A.x+f.n.x*off)/100,0,(f.A.y+f.n.y*off)/100);
-      for(const sh of shapes){const geo=ext>0?new THREE.ExtrudeGeometry(sh,{depth:ext/100,bevelEnabled:false}):new THREE.ShapeGeometry(sh);const m=new THREE.Mesh(geo,mat);m.applyMatrix4(M4);m.castShadow=ext>0;m.receiveShadow=true;m.userData.wa=w.id;group.add(m)}};
+      for(const sh of shapes){const geo=ext>0?new THREE.ExtrudeGeometry(sh,{depth:ext/100,bevelEnabled:false}):new THREE.ShapeGeometry(sh);const P2=ext>0&&w.skin?waClip(w,f):null;for(const m of P2?skMeshesV(THREE,geo,w.skin,waPA(w,P2).so,P2.map(q=>({x:q.u,y:-q.v})),mat):[new THREE.Mesh(geo,mat)]){m.applyMatrix4(M4);m.castShadow=ext>0;m.receiveShadow=true;m.userData.wa=w.id;group.add(m)}}};
     {let Mr=M;if(w.type!=='cp')for(const o of S.wa||[]){if(o.type!=='cp'||o.eid!==w.eid||o.side!==w.side||!Mr.length)continue;const Q=waClip(o,f);if(Q.length<3)continue;
        const I=pcInt(Mr,toPC(Q));if(I.length)mk(mpShapes(I),lift+cpTh(o),th);Mr=pcDiff(Mr,[toPC(Q)])} /* v0.10.6.4: sulla controparete la finitura sta sul suo filo */
      if(Mr.length)mk(mpShapes(Mr),lift,th)}
