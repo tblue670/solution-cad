@@ -768,7 +768,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.35.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.36</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1065,10 +1065,10 @@ let UNDOIN=0;
 function pushUndo(){cbKey();undo.push(JSON.stringify(S));if(undo.length>150)undo.shift();redo=[];DRH=[]}
 function doUndo(){/* v0.10.72.1 (Silvio): con un comando acceso ↶ Annulla fa come l'Annulla del comando: passo in corso → lo toglie; se no → toglie l'ultima azione fatta (anche prima del comando) */
   if(CMD&&!draw&&!EMV&&!PMV&&!(EL&&EL.dp)&&!UNDOIN){UNDOIN=1;try{cmdBack()}finally{UNDOIN=0}return}
-  if(EMV){const M=EMV;EMV=null;if(!M.pushed||!emvNz(M)){for(const id of M.ids){const w=(S.wa||[]).find(x=>x.id===id);if(w)w.pts=M.P0[id].map(q=>({u:q.u,v:q.v}))}if(M.pushed)emvXset(M,{u:0,v:0});if(M.pushed&&undo.length===M.ul){undo.pop();if(KP&&KP.mode==='wab')kpClose();renderElev();return}}}if(PMV){const z=!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y&&!PMV.det;if(KP&&KP.pmv){KP.onX=null;kpClose()}PMV=null;if(z)undo.pop();setTimeout(pfabUpd,0)}if(EL&&EL.dp&&EL.dp.a){EL.dp=null;renderElev();updBar();return}if(EL&&EL.dp&&EL.dp.pts&&EL.dp.pts.length){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null;renderElev();updBar();return}if(CMD&&undo.length<=CMD.undoLen)return;if(draw&&undoPoint())return;const cid=P&&P.mode==='cal'?P.id:null;if(KP)kpClose();if(P&&P.mode!=='print')closePanel(false);if(draw)finishChain(false);if(!undo.length)return;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());sel.clear();selA.clear();changed();if(cid&&calById(cid))openCal(cid)}
+  if(EMV){const M=EMV;EMV=null;if(!M.pushed||!emvNz(M)){for(const id of M.ids){const w=(S.wa||[]).find(x=>x.id===id);if(w)w.pts=M.P0[id].map(q=>({u:q.u,v:q.v}))}if(M.pushed)emvXset(M,{u:0,v:0});if(M.pushed&&undo.length===M.ul){undo.pop();if(KP&&KP.mode==='wab')kpClose();renderElev();return}}}if(PMV){const z=!PMV.De.x&&!PMV.De.y&&!PMV.D.x&&!PMV.D.y&&!PMV.det;if(KP&&KP.pmv){KP.onX=null;kpClose()}PMV=null;if(z)undo.pop();setTimeout(pfabUpd,0)}if(EL&&EL.dp&&EL.dp.a){EL.dp=null;renderElev();updBar();return}if(EL&&EL.dp&&EL.dp.pts&&EL.dp.pts.length){EL.dp.pts.pop();if(!EL.dp.pts.length)EL.dp=null;renderElev();updBar();return}if(CMD&&undo.length<=CMD.undoLen)return;if(draw&&undoPoint())return;const cid=P&&P.mode==='cal'?P.id:null;if(KP)kpClose();if(P&&P.mode!=='print')closePanel(false);if(draw)finishChain(false);if(!undo.length){if(FO)foStep(0);return}redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());sel.clear();selA.clear();changed();if(cid&&calById(cid))openCal(cid)}
 function redoPoint(){if(!DRH.length)return false;const r=DRH[DRH.length-1];if(!draw&&(r.u==null||tool!=='line'))return false;DRH.pop();
   if(!draw){undo.push(r.u);draw={start:null,cur:null,newEdges:[],hist:[],own:[]}}draw.hist.push(r.h);S=JSON.parse(r.s);draw.start=r.start;draw.cur=r.cur;draw.newEdges=r.ne;draw.own=r.own;cursor=null;changed();return true}
-function doRedo(){if(redoPoint())return;if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());sel.clear();changed()}
+function doRedo(){if(redoPoint())return;if(FO&&foFind(1)){foStep(1);return}if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());sel.clear();changed()}
 /* v0.10.30 · un'area legata a un locale che non esiste più (diviso da un tramezzo o da una linea) passa ai locali nati dentro di lei:
    la prima resta, per le altre nasce una copia con gli stessi strati e finiture. Se non c'è nessun locale dentro resta libera dove era. */
 function relinkAreas(){if(draw||(P&&P.mode==='new'))return;if(!S.aid)S.aid=1;
@@ -1092,7 +1092,7 @@ function relinkAreas(){if(draw||(P&&P.mode==='new'))return;if(!S.aid)S.aid=1;
 function lySep(){if(!S||!S.edges||!S.lay)return 0;const inc={};for(const e of S.edges){(inc[e.a]=inc[e.a]||[]).push(e);if(e.b!==e.a)(inc[e.b]=inc[e.b]||[]).push(e)}
   const N=NM();let n=0;for(const id in inc){const es=inc[id];let lk=0,ok=0;for(const e of es){if(lyE('e',e))ok++;else if(e.imp)lk++}if(!lk||!ok||!N[id])continue;
     const k=addNode(N[id].x,N[id].y);for(const e of es)if(!e.imp||lyE('e',e)){if(String(e.a)===id)e.a=k;if(String(e.b)===id)e.b=k}n++}return n}
-function changed(){if(ELC)return elOut(changed);if(!FO&&!S.pid)S.pid=pidNew();try{phoRenum()}catch(e){}if(FO&&FO.fxIds)try{fxSync(1)}catch(e){console.error(e)}try{holePass(S,!!FO)}catch(e){console.error(e)}if(FO)try{foHxPass()}catch(e){console.error(e)}try{lySep()}catch(err){}flInit();try{relinkAreas()}catch(e){}flBtn();if(SZ.open)setTimeout(szRender,0);if(PRM&&P&&P.mode==='print'&&!SHV.drag)setTimeout(()=>{if(PRM){shRender();renderPrint()}},0);if(!S.areas)S.areas=[];if(selSt!=null&&!(S.stairs||[]).some(x=>x.id===selSt))selSt=null;fixOps();fixWA();try{annFix()}catch(e){console.error(e)}if(!S.aid)S.aid=1;try{if(!FO)fdSync()}catch(e){console.error(e)}try{if(!FO)mwSync()}catch(e){console.error(e)}for(const id of [...sel])if(!edgeById(id))sel.delete(id);for(const id of [...selA])if(!S.areas.find(a=>a.id===id))selA.delete(id);dirty3d=true;save();render();updBar();if(EL)renderElev()}
+function changed(){if(ELC)return elOut(changed);if(FO)for(const K of FOK)gmFix(foSh(K),K);if(!FO&&!S.pid)S.pid=pidNew();try{phoRenum()}catch(e){}if(FO&&FO.fxIds)try{fxSync(1)}catch(e){console.error(e)}try{holePass(S,!!FO)}catch(e){console.error(e)}if(FO)try{foHxPass()}catch(e){console.error(e)}try{lySep()}catch(err){}flInit();try{relinkAreas()}catch(e){}flBtn();if(SZ.open)setTimeout(szRender,0);if(PRM&&P&&P.mode==='print'&&!SHV.drag)setTimeout(()=>{if(PRM){shRender();renderPrint()}},0);if(!S.areas)S.areas=[];if(selSt!=null&&!(S.stairs||[]).some(x=>x.id===selSt))selSt=null;fixOps();fixWA();try{annFix()}catch(e){console.error(e)}if(!S.aid)S.aid=1;try{if(!FO)fdSync()}catch(e){console.error(e)}try{if(!FO)mwSync()}catch(e){console.error(e)}for(const id of [...sel])if(!edgeById(id))sel.delete(id);for(const id of [...selA])if(!S.areas.find(a=>a.id===id))selA.delete(id);dirty3d=true;save();render();updBar();if(EL)renderElev()}
 
 /* v0.10.9.3 · stacca un estremo dagli altri muri: nodo nuovo nello stesso punto (keep = muri che restano insieme) */
 function detachEnd(e,end,keep){const nid=e[end],oth=S.edges.filter(x=>x!==e&&!(keep&&keep.has(x.id))&&(x.a===nid||x.b===nid));if(!oth.length)return false;const n=NM()[nid],nn=addNode(n.x,n.y);
@@ -2492,7 +2492,7 @@ const pRing=Q=>{const r=Q.map(q=>[q.x,q.y]);r.push(r[0]);return[r]};
 const ceilH=()=>{let m=0;for(const e of S.edges)if(e.kind==='wall')m=Math.max(m,+e.h||0);return m||270};
 function areaCuts(a,RM){const out=[];if(isHole(a))return out;const[z0,z1]=aRange(a),P=areaPoly(a,RM);if(P.length<3)return out;const Aa=Math.abs(shoe(P));
   for(const h of S.areas||[]){if(h===a)continue;const Q=areaPoly(h,RM);if(Q.length<3)continue;
-    if(isHole(h)){const[h0,h1]=holeRange(h);if(FO&&a.id>h.id&&h0<z1-0.01&&h1>z0+0.01&&mpArea(pcDiff([pRing(P)],[pRing(Q)]))<Aa*.02)continue;if(h0<z1-0.01&&h1>z0+0.01)out.push({h,Q,k:'foro',r:[h0,h1]})}
+    if(isHole(h)){const[h0,h1]=holeRange(h);if(FO&&h0<z1-0.01&&h1>z0+0.01&&mpArea(pcDiff([pRing(P)],[pRing(Q)]))<Aa*.05)continue;if(h0<z1-0.01&&h1>z0+0.01)out.push({h,Q,k:'foro',r:[h0,h1]})}
     else if(a.type==='cso'&&h.type==='cso'&&Math.abs((+h.z||0)-(+a.z||0))>0.5&&Math.abs(shoe(Q))<Aa)out.push({h,Q,k:'isola'})
     /* v0.10.9.5 · stesso tipo e stessa quota: l'area messa dopo copre quella sotto (es. pavimento diverso in una parte del locale) */
     else if(h.type===a.type&&a.type!=='sol'&&h.id>a.id&&Math.abs((+h.z||0)-(+a.z||0))<=0.5)out.push({h,Q,k:'copre'})}
@@ -2539,10 +2539,11 @@ function fxR(p){let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of p.pts){p0=Math.
 function fxFill(p,K2,o){const r=fxBoxOf(K2,o);
   let SIL=null,EN=false;if(r.I){EN=!!rvVw(K2,r.I,FO.act).end;if(!EN&&!(r.I.s>0)){const L=rvSilPolys(K2,r.I,FO.act);if(L&&L.length===1)SIL=L[0].map(v=>({x:r1(v.x),y:r1(v.y)}))}}
   if(tgOn(o)){const q=o.tg.length===1&&tgSil(K2,o,FO.act)||foMsOut(K2,o,FO.act)||tgSil(K2,o,FO.act);if(q)SIL=q.map(v=>({x:r1(v.x),y:r1(v.y)}))}
-  const OP=foOpp(K2,FO.act)&&!o.rv&&(o.pts||[]).length>2;if(OP&&!SIL)SIL=foMirX(hpCp(o.pts));
+  if(gmOn(o)){const q=gmSil(K2,o,FO.act);if(q&&q.length>2)SIL=q}
+  const OP=foOpp(K2,FO.act)&&!o.rv&&!o.gm&&(o.pts||[]).length>2;if(OP&&!SIL)SIL=foMirX(hpCp(o.pts));
   if(SIL)p.pts=SIL;else if(EN){const cx=(r.p0+r.p1)/2,cy=(r.q0+r.q1)/2,R=(r.p1-r.p0)/2,pts=[];for(let i=0;i<32;i++){const t=Math.PI*2*i/32;pts.push({x:r1(cx+R*Math.cos(t)),y:r1(cy+R*Math.sin(t))})}p.pts=pts}
   else p.pts=[{x:r1(r.p0),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q1)},{x:r1(r.p0),y:r1(r.q1)}];
-  p.z=r1(r.e0);p.h=r1(Math.max(0.1,r.e1-r.e0));p.name=o.name||'';p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';p.fx={K:K2,id:o.id,o:JSON.stringify(o),r:fxR(p),h:isHole(o)?1:0,s:hpCp(p.pts),v:OP||o.type==='sol'&&!o.rv&&!isHole(o)?1:0};
+  p.z=r1(r.e0);p.h=r1(Math.max(0.1,r.e1-r.e0));p.name=o.name||'';p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';p.fx={K:K2,id:o.id,o:JSON.stringify(o),r:fxR(p),h:isHole(o)?1:0,s:hpCp(p.pts),v:OP||o.type==='sol'&&!o.rv&&!o.gm&&!isHole(o)?1:0};
   p.skin=o.skin?JSON.parse(JSON.stringify(o.skin)):null;if(p.skin&&o.sv===FO.act&&o.so)p.so={...o.so};else delete p.so;p.fx.sk=fxSk(p);return p}
 function fxNew(K2,o,sh){if(!sh.aid)sh.aid=1;return fxFill({id:sh.aid++,type:'sol',layers:[],link:null,vpp:true},K2,o)}
 /* il pezzo vero dopo la modifica del sostituto: ogni asse della vista attiva si allunga/sposta, e con lui l'asse del pezzo che gli corrisponde */
@@ -2590,24 +2591,84 @@ function tgGeos(TH,o){const out=[];for(const t of o.tg||[]){const X=tgAx(o,t.a);
     for(const pl of tgCuts(o,t)){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new TH.Vector2(x/100,y/100)),sh=new TH.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new TH.Path(rg(R0)));
       const g=new TH.ExtrudeGeometry(sh,{depth:(v1-v0+16)/100,bevelEnabled:false});g.translate(0,0,(v0-8)/100);g.applyMatrix4(m);out.push(g)}}
   return out}
+/* ===== v1.36 · GIRARE DA OGNI VISTA (Silvio 25/12: «poter ruotare in tutte le finestre»). Il pezzo girato in una vista passa nel foglio di quella vista: se resta una figura
+   con uno spessore si riscrive così (pts + sagome a.tg); se no diventa un solido a facce, a.gm={k,V,I,r,z,h,cx}: V = vertici [p,q,e] nel foglio, I = triangoli, r z h = contorno
+   e profondità di quando è nato. Il contorno a.pts resta la sua sagoma: spostamenti, misure, rotazioni e specchi di pts, z, h valgono anche per le facce (gmXf). cx = convesso ===== */
+const gmOn=o=>!!(o&&o.gm&&o.type==='sol'&&(o.pts||[]).length>2);
+/* dal solido com'è nato al pezzo com'è ora; cut = il contorno non è più lo stesso (diviso, smussato) */
+function gmXf(o){const G=o.gm,r=G.r,P=o.pts,sz=(+o.h||0.1)/(G.h||0.1),Z=e=>(+o.z||0)+(e-G.z)*sz;if(r.length!==P.length)return{f:(p,q)=>[p,q],Z,d:1,cut:1};
+  const a=hpCen(r),b=hpCen(P);let xx=0,xy=0,yy=0,ux=0,uy=0,vx=0,vy=0;r.forEach((v,i)=>{const x=v.x-a.x,y=v.y-a.y,u=P[i].x-b.x,w=P[i].y-b.y;xx+=x*x;xy+=x*y;yy+=y*y;ux+=u*x;uy+=u*y;vx+=w*x;vy+=w*y});
+  const D=xx*yy-xy*xy;if(Math.abs(D)<1e-9)return{f:(p,q)=>[p+b.x-a.x,q+b.y-a.y],Z,d:1};const m=(ux*yy-uy*xy)/D,n=(uy*xx-ux*xy)/D,k=(vx*yy-vy*xy)/D,l=(vy*xx-vx*xy)/D;
+  return{f:(p,q)=>[b.x+m*(p-a.x)+n*(q-a.y),b.y+k*(p-a.x)+l*(q-a.y)],Z,d:m*l-n*k}}
+/* triangoli del pezzo nel suo foglio, in cm */
+function gmTri(o){const X=gmXf(o),V=o.gm.V,W=[],I=o.gm.I,out=[];for(let i=0;i<V.length;i+=3){const[p,q]=X.f(V[i],V[i+1]);W.push([p,q,X.Z(V[i+2])])}
+  for(let i=0;i<I.length;i+=3)out.push(X.d<0?[W[I[i]],W[I[i+2]],W[I[i+1]]]:[W[I[i]],W[I[i+1]],W[I[i+2]]]);return out}
+function gmGeo(TH,o){const L=gmTri(o),pos=[],nor=[],M=new Map(),N=L.map(([a,b,c])=>{const u=[b[0]-a[0],b[2]-a[2],b[1]-a[1]],w=[c[0]-a[0],c[2]-a[2],c[1]-a[1]],n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n)||1;return{n:n.map(v=>v/l),l}}),key=v=>v.map(x=>Math.round(x*50)).join();
+  L.forEach((t,i)=>t.forEach(v=>{const k=key(v);let a=M.get(k);if(!a)M.set(k,a=[]);a.push(N[i])}));
+  L.forEach((t,i)=>t.forEach(v=>{pos.push(v[0]/100,v[2]/100,v[1]/100);const n=N[i].n,s=[0,0,0];for(const m of M.get(key(v)))if(m.n[0]*n[0]+m.n[1]*n[1]+m.n[2]*n[2]>.86)for(let j=0;j<3;j++)s[j]+=m.n[j]*m.l;const l=Math.hypot(...s);nor.push(...(l>1e-9?s.map(x=>x/l):n))}));
+  const g=new TH.BufferGeometry();g.setAttribute('position',new TH.Float32BufferAttribute(pos,3));g.setAttribute('normal',new TH.Float32BufferAttribute(nor,3));return g}
+const gmVol=o=>Math.abs(gmTri(o).reduce((s,[a,b,c])=>s+a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]),0))/6e6;
+/* volume di un solido in m³; A = area della figura in m² */
+function solVol(a,A){const o=a.fx?(FO&&foCvReal(a)||a):a;return gmOn(o)?gmVol(o):a.rv?rvVol(a,A):A*(+a.h||0)/100}
+/* contorno del pezzo del foglio K visto da A */
+function gmSil(K,o,A){const q=o.gm.cx?null:foMsOut(K,o,A);if(q)return q;const P=[];for(const t of gmTri(o))for(const v of t){const w=foW(K,v[0],v[1],v[2]),k=foV(A,w.x,w.y,w.z);P.push({x:r1(k.p),y:r1(k.q)})}return gmHull(P)}
+function gmHull(P){const M=new Map(P.map(v=>[v.x+','+v.y,v])),H=rgHull([...M.values()]),out=H.slice();for(let i=0;i<out.length&&out.length>4;){const a=out[(i+out.length-1)%out.length],b=out[i],c=out[(i+1)%out.length],l=Math.hypot(c.x-a.x,c.y-a.y);if(l>.01&&Math.abs((c.x-a.x)*(b.y-a.y)-(c.y-a.y)*(b.x-a.x))/l<0.05)out.splice(i,1);else i++}return out}
+/* unione di tanti triangoli: se il calcolo si inceppa su punti quasi uguali riprova con una griglia più larga, poi li somma uno a uno */
+function gmUnion(L){if(!L.length)return[];try{return PCL.union(...L)}catch(_){}for(const g of[.02,.05]){try{const Q=L.map(M=>M.map(R0=>R0.map(p=>p.map(v=>Math.round(v/g)*g)))).filter(M=>ringA(M[0])>1e-6);return PCL.union(...Q)}catch(_){}}
+  let U=[];for(const M of L)try{U=U.length?PCL.union(U,M):[M]}catch(_){}return U}
+/* solido a facce nel foglio A del pezzo o del foglio K, coi suoi cavi e le sue sagome */
+function gmMake(K,o,A,n){if(!SCCSG||!(T&&T.THREE))return null;const it=foItemsK(K).find(i=>i.k==='a'&&i.o===o)||null,L=it?foCvItems().filter(h=>h.o===o):[],cur=S,V=[],I=[],M=new Map();let GG;S=foSh(K);try{GG=foCsgGeo(T.THREE,K,o,null,{L,raw:1,it})}finally{S=cur}
+  for(let G of GG){if(G.index)G=G.toNonIndexed();const p=G.attributes.position.array;for(let i=0;i<p.length;i+=9){const t=[];for(let j=0;j<9;j+=3){const w=foW(K,p[i+j]*100,p[i+j+2]*100,p[i+j+1]*100),v=foV(A,w.x,w.y,w.z),c=[v.p,v.q,v.e].map(x=>Math.round(x*1000)/1000+0),k=c.join();let q=M.get(k);if(q==null){q=V.length/3;V.push(...c);M.set(k,q)}t.push(q)}
+      if(t[0]!==t[1]&&t[1]!==t[2]&&t[0]!==t[2])I.push(...t)}G.dispose()}
+  if(I.length<12)return null;let e0=1e9,e1=-1e9;for(let i=2;i<V.length;i+=3){e0=Math.min(e0,V[i]);e1=Math.max(e1,V[i])}
+  let cx=1;if(!(gmOn(o)&&o.gm.cx&&!L.length&&o.gm.r.length===o.pts.length))for(let i=0;i<I.length&&cx;i+=3){const g=j=>[0,1,2].map(q=>V[I[i+j]*3+q]),a=g(0),b=g(1),c=g(2),u=b.map((v,j)=>v-a[j]),w=c.map((v,j)=>v-a[j]),m=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...m);if(l<.2||l/Math.max(Math.hypot(...u),Math.hypot(...w),Math.hypot(...u.map((v,j)=>v-w[j])))<.3)continue;let s=0;
+    for(let j=0;j<V.length;j+=3){const d=((V[j]-a[0])*m[0]+(V[j+1]-a[1])*m[1]+(V[j+2]-a[2])*m[2])/l;if(Math.abs(d)<.06)continue;if(s&&Math.sign(d)!==s){cx=0;break}s=Math.sign(d)}}
+  const P=[];for(let i=0;i<V.length;i+=3)P.push({x:r1(V[i]),y:r1(V[i+1])});
+  n.z=r1(e0);n.h=r1(Math.max(.1,e1-e0));n.pts=gmHull(P);n.gm={k:hkNew(),V,I,z:e0,h:Math.max(.1,e1-e0),cx};const hq=()=>n.gm.r=hpCp(n.pts);hq();if(!cx){const q=foMsOut(A,n,A);if(q){n.pts=q.map(v=>({x:r1(v.x),y:r1(v.y)}));n.gm.k=hkNew();hq()}}return n}
+/* un solido a facce diviso o smussato: le facce si tagliano sul contorno nuovo */
+function gmFix(sh,K){for(const o of(sh||{}).areas||[])if(!o.fx&&gmOn(o)&&o.gm.r.length!==o.pts.length)try{const n={id:o.id},P=hpCp(o.pts);if(gmMake(K,o,K,n)){o.gm=n.gm;o.pts=n.pts;o.z=n.z;o.h=n.h}else o.pts=P}catch(e){console.error(e)}}
+/* il pezzo (o il foro) o del foglio K riscritto nel foglio attivo; null = non si può */
+function foTurnO(K,o,id,ly){const A=FO.act,n=JSON.parse(JSON.stringify(o)),it=foBoxW(K,(()=>{let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of o.pts){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}const z=o.type==='sol'?[+o.z||0,(+o.z||0)+(+o.h||.1)]:o.type==='lib'?[+o.z||0,(+o.z||0)+.1]:aRange(o);return{p0,p1,q0,q1,e0:z[0],e1:z[1]}})()),b=foBoxV(A,it);
+  for(const k of['tg','rv','sp','cv','gm','fig','link','hs','hx','hy','hq','hk','ly','dm','dv','mw'])delete n[k];if(o.sv!==A)delete n.so;delete n.sv;if(ly!=null)n.ly=ly;n.id=id;n.type='sol';n.layers=[];n.link=null;
+  const B4=o.pts.every(v=>(Math.abs(v.x-it.p0)<.06||Math.abs(v.x-it.p1)<.06)&&(Math.abs(v.y-it.q0)<.06||Math.abs(v.y-it.q1)<.06))&&o.pts.length===4,opp=foOpp(K,A);
+  if(!o.gm&&!o.rv&&!(+o.sp>0)&&!o.cv&&(isHole(o)?B4||opp:o.pts.length<=12&&(o.tg||[]).every(t=>tgSame(t.a,0)||tgSame(t.a,90)))){
+    n.z=r1(b.e0);n.h=r1(Math.max(.1,b.e1-b.e0));n.pts=(opp?foMirX(hpCp(o.pts)):tgOn(o)&&tgSil(K,o,A)||[{x:b.p0,y:b.q0},{x:b.p1,y:b.q0},{x:b.p1,y:b.q1},{x:b.p0,y:b.q1}]).map(v=>({x:r1(v.x),y:r1(v.y)}));
+    if(!isHole(o))for(const X of['T','F','S']){if(X===A||foOpp(X,A))continue;const P=X===K?o.pts:foOpp(X,K)?foMirX(o.pts):tgOn(o)?tgSil(K,o,X):null;if(P)tgSet(A,n,X,P)}return n}
+  return gmMake(K,o,A,n)}
+/* prima di girare: i pezzi scelti, se disegnati in un'altra vista, passano in questa, e coi pezzi anche i loro fori. Torna i fori da girare insieme, o null */
+function foTurnSel(){if(!FO)return[];const A=FO.act,PI=foAll(),out=[],J=[],HO=new Set(),real=(K,id)=>(foSh(K).areas||[]).find(x=>!x.fx&&x.id===id),fxo=p=>real(p.fx.K,p.fx.id)||JSON.parse(p.fx.o);
+  for(const p of S.areas){if(!selA.has(p.id))continue;const K=p.fx?p.fx.K:A,o=p.fx?fxo(p):p,k=K+':'+o.id;if(p.fx)J.push({p,K,o});if(isHole(o))continue;
+    for(const h of S.areas){if(selA.has(h.id)||HO.has(h.id))continue;const hK=h.fx?h.fx.K:A,ho=h.fx?h.fx.h&&fxo(h):isHole(h)&&h;if(!ho||!(ho.hs?hK===K&&ho.hs.id===o.id:ho.hx&&ho.hx.k===k))continue;HO.add(h.id);
+      let c=ho;if(h.fx){const it=PI.find(i=>i.K===K&&i.o===o);c=JSON.parse(JSON.stringify(ho));if(it){const r=foBoxV(hK,it);let z=[+c.z||0,(+c.z||0)+(+c.h||0)];if(c.type!=='sol')try{z=holeRange(c)}catch(_){}z=[Math.max(z[0],r.e0-.2),Math.min(z[1],r.e1+.2)];const f=c.fill?0:.2;if(Math.abs(z[0]-r.e0)<.05)z[0]-=f;if(Math.abs(z[1]-r.e1)<.05)z[1]+=f;c.type='sol';c.z=r1(z[0]);c.h=r1(z[1]-z[0])}J.push({p:h,K:hK,o:c})}out.push({h:h.id,p:p.id})}}
+  const N=new Map();for(const{p,K,o}of J){let n=null;try{n=foTurnO(K,o,p.id,p.ly)}catch(e){console.error(e)}if(!n){csgLoad();flash('Il 3D non è ancora pronto: riprova tra poco');return null}N.set(p.id,n)}
+  if(N.size)S.areas=S.areas.map(a=>N.get(a.id)||a);const by=id=>S.areas.find(a=>a.id===id);
+  for(const{h,p}of out){const o=by(h),t=by(p);if(!t.hk)t.hk=hkNew();delete o.hx;delete o.hy;o.hs={id:t.id,k:t.hk,P:hpCp(t.pts),z:+t.z||0};o.hq=hqSig(o)}
+  if(N.size)dirty3d=true;return out}
+/* facce da segnare con la linea: tutte se sono poche, altrimenti solo quelle piane grandi (la testa di un cilindro) */
+const foMsF=D=>D.F.length<=16?D.F:D.F.filter(f=>{const a=f.a!=null?f.a:(f.a=f.M.reduce((s,pl)=>s+ringA(pl[0]),0)),t=D.a||(D.a=D.O.reduce((s,pl)=>s+ringA(pl[0]),0));return a>t*.25||a>t*.03&&f.M.some(pl=>pl[0].length>9)});
+/* vista di un solido convesso: contorno e facce senza unire i triangoli uno a uno */
+function gmMsV(c,A){if(!c.G){c.G=[];const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),ar=({t})=>{const a=D(t[0],t[1]),b=D(t[1],t[2]),q=D(t[2],t[0]),s=(a+b+q)/2,m=Math.max(a,b,q);return{a:Math.sqrt(Math.max(0,s*(s-a)*(s-b)*(s-q))),m}};for(const q of c.t){const r=ar(q);q.a=r.a;q.th=2*r.a/(r.m||1)}
+    for(const{t,n,th}of c.t.slice().sort((x,y)=>y.a-x.a)){let g=c.G.find(g=>g.n[0]*n[0]+g.n[1]*n[1]+g.n[2]*n[2]>(th<.5?.5:.9998)&&t.every(w=>Math.abs(g.n[0]*w[0]+g.n[1]*w[1]+g.n[2]*w[2]-g.d)<.06));if(!g)c.G.push(g={n,d:n[0]*t[0][0]+n[1]*t[0][1]+n[2]*t[0][2],w:[]});g.w.push(...t)}}
+  const pj=w=>{const v=foV(A,...w);return{x:Math.round(v.p*200)/200,y:Math.round(v.q*200)/200,e:v.e}},H=L=>[pRing(gmHull(L))],F=[];for(const g of c.G){if(foV(A,...g.n).e<.01)continue;const L=g.w.map(pj),M=H(L);if(M[0][0].length<4||ringA(M[0][0])<.02)continue;F.push({e:Math.max(...L.map(v=>v.e)),M})}
+  return{F:F.sort((a,b)=>a.e-b.e),O:H(c.t.flatMap(q=>q.t.map(pj)))}}
 /* ---- disegno vero nelle viste: le facce del solido rivolte verso chi guarda ---- */
 const FMC=new Map();
 const foObl=h=>{const P=h.pts||[];if(h.cv||P.length<3||P.length>12||!P.some((a,i)=>{const b=P[(i+1)%P.length];return Math.abs(a.x-b.x)>0.3&&Math.abs(a.y-b.y)>0.3}))return false;return true};
 /* pezzi da disegnare così: rastremati, o tagliati sul bordo da un foro obliquo di un'altra vista */
 function foMsPlan(){const M=new Map(),HX=new Set();if(!FO||!SCCSG||!(T&&T.THREE))return{M,HX};
-  if(!FOK.some(K=>(foSh(K).areas||[]).some(a=>!a.fx&&(tgOn(a)||isHole(a)&&foObl(a)))))return{M,HX};
-  for(const[k,p]of foCsgPlan()){const O=p.L.filter(h=>h.K!==p.it.K&&foObl(h)&&(()=>{const b=foBoxV(h.K,p.it);return h.p0<b.p0+0.1||h.p1>b.p1-0.1||h.q0<b.q0+0.1||h.q1>b.q1-0.1})());if(O.length||tgOn(p.it.o)){M.set(k,p);O.forEach(h=>HX.add(h.K+':'+h.o.id))}}
+  if(!FOK.some(K=>(foSh(K).areas||[]).some(a=>!a.fx&&(tgOn(a)||gmOn(a)||isHole(a)&&foObl(a)))))return{M,HX};
+  for(const[k,p]of foCsgPlan()){const O=p.L.filter(h=>h.K!==p.it.K&&foObl(h)&&(()=>{const b=foBoxV(h.K,p.it);return h.p0<b.p0+0.1||h.p1>b.p1-0.1||h.q0<b.q0+0.1||h.q1>b.q1-0.1})());if(O.length||tgOn(p.it.o)||gmOn(p.it.o)){M.set(k,p);O.forEach(h=>HX.add(h.K+':'+h.o.id))}}
   return{M,HX}}
-function foMsTri(K,o,PL){const key=K+':'+o.id+(PL.raw?'r':''),sg=JSON.stringify([o.pts,o.z,o.h,o.tg,PL.raw?0:PL.L.map(h=>[h.K,h.pts,h.e0,h.e1])]);let c=FMC.get(key);if(c&&c.sg===sg)return c;
+function foMsTri(K,o,PL){const key=K+':'+o.id+(PL.raw?'r':''),sg=JSON.stringify([o.pts,o.z,o.h,o.tg,o.gm?o.gm.k:0,PL.raw?0:PL.L.map(h=>[h.K,h.pts,h.e0,h.e1,h.o&&h.o.gm&&!h.cv?h.o.gm.k:0])]);let c=FMC.get(key);if(c&&c.sg===sg)return c;
   c={sg,t:[],V:{}};const cur=S;S=foSh(K);try{for(let G of foCsgGeo(T.THREE,K,o,PL.raw?null:rooms(),PL)){if(G.index)G=G.toNonIndexed();const p=G.attributes.position.array;for(let i=0;i<p.length;i+=9){const t=[];for(let j=0;j<9;j+=3){const w=foW(K,p[i+j]*100,p[i+j+2]*100,p[i+j+1]*100);t.push([w.x,w.y,w.z])}
       const a=[p[i+3]-p[i],p[i+4]-p[i+1],p[i+5]-p[i+2]],b=[p[i+6]-p[i],p[i+7]-p[i+1],p[i+8]-p[i+2]],n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.hypot(...n);if(l<1e-9)continue;const w=foW(K,n[0]/l,n[2]/l,n[1]/l);c.t.push({t,n:[w.x,w.y,w.z]})}G.dispose()}}finally{S=cur}
   if(FMC.size>80)FMC.clear();FMC.set(key,c);return c}
-function foMsV(K,o,PL,A){const c=foMsTri(K,o,PL);if(c.V[A])return c.V[A];const G=[],r=v=>Math.round(v*200)/200,D=(n,w)=>n[0]*w[0]+n[1]*w[1]+n[2]*w[2];
+function foMsV(K,o,PL,A){const c=foMsTri(K,o,PL);if(c.V[A])return c.V[A];if(gmOn(o)&&o.gm.cx&&o.gm.r.length===o.pts.length&&(PL.raw||!PL.L.length))return c.V[A]=gmMsV(c,A);const G=[],r=v=>Math.round(v*200)/200,D=(n,w)=>n[0]*w[0]+n[1]*w[1]+n[2]*w[2];
   /* facce piane: i triangoli dal più grande, ognuno nel piano che lo contiene; ogni triangolo appena gonfiato chiude le fessure tra uno e l'altro */
   if(!c.o){const ar=({t})=>{const[a,b,q]=t,u=b.map((v,i)=>v-a[i]),w=q.map((v,i)=>v-a[i]);return Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])};c.t.forEach(q=>q.a=ar(q));c.t.sort((a,b)=>b.a-a.a);c.o=1}
   for(const{t,n,a}of c.t){let g=G.find(g=>D(g.n,n)>(a<2?0.5:0.9998)&&t.every(w=>Math.abs(D(g.n,w)-g.d)<0.06));if(!g){if(a<0.05)continue;G.push(g={n,d:D(n,t[0]),e:-1e9,L:[]})}
     if(foV(A,...g.n).e<0.01)continue;const Q=t.map(w=>foV(A,...w)),m={p:(Q[0].p+Q[1].p+Q[2].p)/3,q:(Q[0].q+Q[1].q+Q[2].q)/3},R0=Q.map(q=>{const x=q.p-m.p,y=q.q-m.q,l=Math.hypot(x,y)||1;return[r(q.p+x/l*0.03),r(q.q+y/l*0.03)]});if(ringA(R0)<0.0005)continue;R0.push(R0[0]);g.e=Math.max(g.e,...Q.map(q=>q.e));g.L.push([R0])}
-  const F=G.filter(g=>g.L.length).map(g=>({e:g.e,M:PCL.union(...g.L).filter(pl=>{const r=pl[0];let l=0;for(let i=1;i<r.length;i++)l+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);return ringA(r)>l*0.05})})).filter(f=>f.M.length).sort((a,b)=>a.e-b.e),O=F.length?PCL.union(...F.map(f=>f.M)):[];return c.V[A]={F,O}}
+  const F=G.filter(g=>g.L.length).map(g=>({e:g.e,M:gmUnion(g.L).filter(pl=>{const r=pl[0];let l=0;for(let i=1;i<r.length;i++)l+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);return ringA(r)>l*0.05})})).filter(f=>f.M.length).sort((a,b)=>a.e-b.e),O=gmUnion(F.flatMap(f=>f.M));return c.V[A]={F,O}}
 const foMsPath=(x,M,X,Y)=>{x.beginPath();for(const pl of M)for(const R0 of pl){R0.forEach(([p,q],i)=>i?x.lineTo(X(p),Y(q)):x.moveTo(X(p),Y(q)));x.closePath()}};
 /* contorno unico, senza vertici inutili: per il pezzo toccato da un'altra vista */
 function foMsOut(K,o,A){try{if(!SCCSG||!(T&&T.THREE))return null;const O=foMsV(K,o,{L:[],raw:1},A).O.filter(pl=>ringA(pl[0])>0.5);if(O.length!==1)return null;let P=O[0][0].slice(0,-1).map(([x,y])=>({x,y}));
@@ -2617,7 +2678,7 @@ function foMsOut(K,o,A){try{if(!SCCSG||!(T&&T.THREE))return null;const O=foMsV(K
 function foMsAct(g){const{M}=foMsPlan();if(!M.size)return;const X=p=>p*V.sc+V.ox,Y=q=>q*V.sc+V.oy,A=FO.act;
   for(const[k,p]of M){try{const o=p.it.o,a=(S.areas||[]).find(a=>p.it.K===A?a===o:a.fx&&a.fx.K===p.it.K&&a.fx.id===o.id);if(!a||!lyV('a',a))continue;const{F,O}=foMsV(p.it.K,o,p,A);if(!O.length)continue;g.save();g.setLineDash([]);
       if(p.it.K!==A){const D=pcDiff([pRing(a.pts)],O.concat((S.areas||[]).filter(h=>!h.fx&&isHole(h)&&h.pts.length>2).map(h=>pRing(h.pts)))).filter(pl=>ringA(pl[0])>0.5);if(D.length){foMsPath(g,D,X,Y);g.fillStyle=dark?'#1b2027':'#ffffff';g.fill('evenodd');if(selA.has(a.id)){g.strokeStyle='#e8590c';g.lineWidth=1;g.setLineDash([4,3]);g.stroke();g.setLineDash([])}}}
-      if(F.length<=16)for(const f of F){foMsPath(g,f.M,X,Y);g.strokeStyle=TH.wallE;g.lineWidth=1;g.stroke()}else{foMsPath(g,O,X,Y);g.strokeStyle=TH.wallE;g.lineWidth=1;g.stroke()}g.restore()}catch(e){console.error(e)}}}
+      if(F.length<=16)for(const f of F){foMsPath(g,f.M,X,Y);g.strokeStyle=TH.wallE;g.lineWidth=1;g.stroke()}else for(const M of[O,...foMsF({F,O}).map(f=>f.M)]){foMsPath(g,M,X,Y);g.strokeStyle=TH.wallE;g.lineWidth=1;g.stroke()}g.restore()}catch(e){console.error(e)}}}
 /* il sostituto è stato deformato (un vertice, un lato obliquo), non solo spostato o allungato */
 function fxBent(p){const f=p.fx;if(!f.v||!f.s)return false;if(f.s.length!==p.pts.length)return true;const a=f.r,b=fxR(p),k=(v,x0,x1,y0,y1)=>x1-x0>0.01?y0+(v-x0)*(y1-y0)/(x1-x0):y0;return p.pts.some((q,i)=>Math.abs(q.x-k(f.s[i].x,a.p0,a.p1,b.p0,b.p1))>0.16||Math.abs(q.y-k(f.s[i].y,a.q0,a.q1,b.q0,b.q1))>0.16)}
 const fxSk=p=>p.skin?JSON.stringify([{...p.skin,img:p.skin.img?p.skin.img.length+p.skin.img.slice(-40):0},p.so||{}]):'';
@@ -2625,10 +2686,9 @@ const fxSigOf=()=>JSON.stringify(S.areas.filter(a=>a.fx).map(p=>[p.id,p.fx.id,p.
 const skOwn=a=>{if(a.sv&&!a.fx){delete a.sv;delete a.so}};
 function fxStrip(sh){if(sh&&Array.isArray(sh.areas)&&sh.areas.some(a=>a.fx))sh.areas=sh.areas.filter(a=>!a.fx)}
 function fxAddAll(sh){for(const K2 of FOK){if(K2===FO.act)continue;for(const o of FO.sh[K2].areas||[]){if(o.fx||(o.pts||[]).length<3)continue;sh.areas.push(fxNew(K2,o,sh))}}}
-function fxStack(fn){const f=arr=>arr.map(j=>{try{const s=JSON.parse(j);if(!Array.isArray(s.areas))return j;fxStrip(s);if(fn)fn(s);return JSON.stringify(s)}catch(_){return j}});const u=f(undo),r=f(redo);undo.length=0;undo.push(...u);redo.length=0;redo.push(...r)}
 function fxInit(){if(!FO)return;fxStrip(S);tgFlatAll();FO.fxIds={};for(const K2 of FOK)if(K2!==FO.act)FO.fxIds[K2]=(FO.sh[K2].areas||[]).filter(o=>(o.pts||[]).length>2).map(o=>o.id);
-  fxAddAll(S);fxStack(fxAddAll);FO.fxSig=fxSigOf()}
-function fxLeave(){if(!FO||!FO.fxIds)return;try{fxSync(1)}catch(e){console.error(e)}fxStrip(S);fxStack(null);FO.fxIds=null;for(const id of[...selA])if(!S.areas.some(a=>a.id===id))selA.delete(id)}
+  fxAddAll(S);FO.fxSig=fxSigOf()}
+function fxLeave(){if(!FO||!FO.fxIds)return;try{fxSync(1)}catch(e){console.error(e)}fxStrip(S);FO.fxIds=null;for(const id of[...selA])if(!S.areas.some(a=>a.id===id))selA.delete(id)}
 function fxRefresh(){tgFlatAll();const A=FO.act,have=new Set();
   S.areas=S.areas.filter(p=>{if(!p.fx)return true;const sh=FO.sh[p.fx.K],o=(sh.areas||[]).find(a=>a.id===p.fx.id),k=p.fx.K+':'+p.fx.id;if(!o||have.has(k)||(o.pts||[]).length<3)return false;have.add(k);fxFill(p,p.fx.K,o);return true});
   for(const K2 of FOK){if(K2===A)continue;for(const o of FO.sh[K2].areas||[]){if((o.pts||[]).length<3||have.has(K2+':'+o.id))continue;S.areas.push(fxNew(K2,o,S))}FO.fxIds[K2]=(FO.sh[K2].areas||[]).filter(o=>(o.pts||[]).length>2).map(o=>o.id)}
@@ -2803,8 +2863,8 @@ function areaQty(a,RM){if(fdIs(a))return fdQty(a);
   {const cs=areaCuts(a,RM);if(cs.length){const M=pcDiff([pRing(P)],cs.map(c=>pRing(c.Q)));A=mpArea(M)/10000;per=mpPer(M)/100;
     if(a.type==='cso'){const Hc=ceilH();for(const c of cs){if(c.k==='copre')continue;const pl=c.Q.reduce((s2,q,i)=>s2+Math.hypot(c.Q[(i+1)%c.Q.length].x-q.x,c.Q[(i+1)%c.Q.length].y-q.y),0)/100;
       const hv=c.k==='isola'?Math.abs((+c.h.z||0)-(+a.z||0)):Math.max(0,Hc-(+a.z||0));if(hv>0.5)rows.push({d:`Veletta ${c.k==='isola'?'dell\'isola '+aName(c.h):'sul bordo del foro '+aName(c.h)} · h ${fmt(r1(hv))} cm`,q:pl*hv/100,u:'m²'})}}}}
-  if(a.type==='sol'&&a.mat!=='-'){const h=+a.h||0,V=a.rv?rvVol(a,A):A*h/100,mt=a.mat||'ca';
-    rows.push({d:`${SMATN[mt]||SMAT[mt]||mt} · ${a.rv?'pezzo ruotato':'spessore '+fmt(h)+' cm'}`,q:V,u:'m³'});
+  if(a.type==='sol'&&a.mat!=='-'){const h=+a.h||0,V=solVol(a,A),mt=a.mat||'ca';
+    rows.push({d:`${SMATN[mt]||SMAT[mt]||mt} · ${a.rv?'pezzo ruotato':gmOn(foRealO(a))?'pezzo inclinato':'spessore '+fmt(h)+' cm'}`,q:V,u:'m³'});
     if(mt==='ca')rows.push({d:'Casseforme (facce laterali, da ridurre se contro muro)',q:per*h/100,u:'m²'});}
   for(const l of a.layers){if(l.opt&&!(+l.th>0))continue;
     if(l.u==='m3'){const th=l.fill?fillTh(a):+l.th;rows.push({d:`${l.n} · ${l.m} (${fmt(th)} cm)`,q:A*th/100,u:'m³'})}
@@ -2835,7 +2895,7 @@ let LYA=1;function lyAl(k,o){const l=lyL(k,o);LYA=l&&l.op!=null?Math.max(.1,Math
 const lyV=(k,o)=>{const l=lyL(k,o);return !l||!!l.vis};
 const lyE=(k,o)=>{const l=lyL(k,o);return !l||(!!l.vis&&!l.frz)};
 const lyMurV=()=>{const l=(S.lay||[]).find(x=>x.id==='mur');return !l||!!l.vis};
-function areasAt(w){const RM=rooms();return(S.areas||[]).filter(a=>lyE('a',a)&&pip(w.x,w.y,areaPoly(a,RM))).sort((a,b)=>FO?(isHole(a)-isHole(b))||S.areas.indexOf(b)-S.areas.indexOf(a):(aUpTop(b)-aUpTop(a))||(AORD.indexOf(a.type)-AORD.indexOf(b.type)))}
+function areasAt(w){const RM=rooms();return(S.areas||[]).filter(a=>lyE('a',a)&&pip(w.x,w.y,areaPoly(a,RM))).sort((a,b)=>FO?S.areas.indexOf(b)-S.areas.indexOf(a):(aUpTop(b)-aUpTop(a))||(AORD.indexOf(a.type)-AORD.indexOf(b.type)))}
 function aUpTop(a){if(a.type==='fal')return -2;if(a.type==='tsu')return 1e6;if(!(a.type==='sol'||a.type==='lib')||isHole(a)||!((+a.z||0)>0))return-1;return(+a.z||0)+(a.type==='sol'?(+a.h||0):0)}
 function arsAt(w){const o=[];for(const f of S.furn||[]){if(!lyE('f',f))continue;const c=Math.cos(-(f.a||0)),s=Math.sin(-(f.a||0)),dx=w.x-f.x,dy=w.y-f.y,u=dx*c-dy*s,v=dx*s+dy*c;if(Math.abs(u)<=f.W/2&&Math.abs(v)<=f.D/2)o.push(f)}return o.sort((a,b)=>((+b.z||0)+(+b.H||0))-((+a.z||0)+(+a.H||0)))}
 function hiAreaOver(w){const A=areasAt(w)[0];if(!A)return null;const t=aUpTop(A);if(t<0)return null;const F=arsAt(w)[0];return!F||t>=(+F.z||0)+(+F.H||0)?A:null}
@@ -2908,8 +2968,8 @@ function renderArea(){
     else if(Rr)h+=`<div class="row"><div><span class="lbl">Larghezza (cm)</span><input class="num" id="aRL" inputmode="decimal" value="${fmt(r1(Rr.L))}"></div><div><span class="lbl">${LB('Profondità','Prof.')} (cm)</span><input class="num" id="aRW" inputmode="decimal" value="${fmt(r1(Rr.W))}"></div></div>`;
     else if(!AF&&a.type!=='fal'){const F=(whFields()||[]).filter(f=>(f.k==='w'||f.k==='h')&&!kpOff(f));if(F.length>1)h+=`<div class="row">${F.map(f=>`<div><span class="lbl">${f.label.replace(/ cm$/,' (cm)')}</span><input class="num" data-wh="${f.k}" inputmode="decimal" value="${f.val}"></div>`).join('')}</div>`}}
   if(a.type==='sol'||a.type==='lib'){const SO=a.type==='sol',FS=FO&&FO.act!=='T',cvV=SO&&!a.rv?(a.fx?foCvOf(a):+a.sp||0):0,
-      cvI=SO&&!a.rv?`<div class="cvc"><span class="lbl">Cavo</span><button class="b ${cvV>0||CVOPEN===a.id?'on':''}" id="aCvB" title="Cavo, parete"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="18" height="14" rx="1"/><rect x="5" y="4.5" width="10" height="7" stroke-dasharray="2 1.5"/></svg></button></div>`:'';
-    if(FS&&SO&&!isHole(a)&&!a.fx)h+=`<span class="lbl">Forma</span><div class="seg"><button class="b ${a.rv?'':'on'}" data-arv="0">Estrusa</button><button class="b ${a.rv?'on':''}" data-arv="1">Ruotata</button></div>`;
+      cvI=SO&&!a.rv&&!gmOn(foRealO(a))?`<div class="cvc"><span class="lbl">Cavo</span><button class="b ${cvV>0||CVOPEN===a.id?'on':''}" id="aCvB" title="Cavo, parete"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="18" height="14" rx="1"/><rect x="5" y="4.5" width="10" height="7" stroke-dasharray="2 1.5"/></svg></button></div>`:'';
+    if(FS&&SO&&!isHole(a)&&!a.fx&&!a.gm)h+=`<span class="lbl">Forma</span><div class="seg"><button class="b ${a.rv?'':'on'}" data-arv="0">Estrusa</button><button class="b ${a.rv?'on':''}" data-arv="1">Ruotata</button></div>`;
     if(a.rv&&SO){const I=rvInfo(a);h+=`<span class="lbl">Asse</span><div class="seg"><button class="b ${I.H?'':'on'}" data-rvo="v">Verticale</button><button class="b ${I.H?'on':''}" data-rvo="h">Orizzontale</button></div><div class="seg"><button class="b ${RVPK===a.id?'on':''}" id="aRvPk" style="width:100%">Tocca l'asse nel disegno</button></div><div class="row"><div><span class="lbl">Giri</span><input class="num" id="aRvN" inputmode="decimal" value="${fmt(+a.rv.n||1)}"></div><div><span class="lbl">Salita/giro (cm)</span><input class="num" id="aRvS" inputmode="decimal" value="${fmt(+a.rv.s||0)}"></div></div><div class="row"><div><span class="lbl">Diametro (cm)</span><input class="num" id="aFD" inputmode="decimal" value="${fmt(r1(2*I.R))}"></div><div><span class="lbl">Altezza (cm)</span><input class="num" id="aFA" inputmode="decimal" value="${fmt(r1(I.q1-I.q0))}"></div></div><div class="row"><div><span class="lbl">Dall'asse (cm)</span><input class="num" id="aRvD" inputmode="decimal" value="${fmt(+a.rv.d||0)}"></div><div class="hint" style="font-size:12px;align-self:end">${I.r0>0.5?'foro Ø '+fmt(r1(2*I.r0))+' cm':'0 = pieno'}${I.s>0?' · alta '+fmt(r1(I.q1-I.q0+I.n*I.s))+' cm':''}</div></div>`}
     else if(FO){const B=foWH(a),K=FO.act,fl=(t,id,v)=>`<div><span class="lbl">${t} (cm)</span><input class="num" id="${id}" inputmode="decimal" value="${fmt(r1(v))}"></div>`,
       W=fl('Larghezza',foLat(K)?'aFZ':'aFW',foLat(K)?(+a.h||0):B.w),D=fl(LB('Profondità','Prof.'),K==='T'?'aFH':K==='F'?'aFZ':'aFW',K==='T'?B.h:K==='F'?(+a.h||0):B.w),
@@ -2920,7 +2980,7 @@ function renderArea(){
     else if(!SO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">Altezza 0 = superficie</div>`;
     {const RX=aRealX(a),HO=isHole(RX)&&SO,FL=HO&&RX.fill;const mv=HO?(FL?(a.mat||'ca'):'-'):a.mat==='-'?'-':(a.mat||'ca');h+=`<span class="lbl">Materiale</span><select id="aMat"><option value="-" ${mv==='-'?'selected':''}>Niente</option>${matList(mv)}</select>`;if(HO)h+=`<div class="hint" style="font-size:12px;margin-top:-4px">${FL?'Il vuoto lasciato dalla sottrazione è riempito con questo materiale':'Niente = la sottrazione lascia il buco'}</div>`}
     if(!FO&&!a.link&&fdOnRoof(areaPoly(a)))h+=`<span class="lbl">Appoggiata a</span><div class="seg"><button class="b on" data-app="p">Pavimento</button><button class="b" data-app="t">Tetto</button></div>`;
-    h+=SO?`<div><span class="lbl">${a.rv?'Profilo':'Base'}${ng>1?' (questa)':''}</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m · volume ${fq(a.rv?rvVol(a,q.A):q.A*(+a.h||0)/100,'m³')} m³</span></div>`:`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`}
+    h+=SO?`<div><span class="lbl">${a.rv?'Profilo':'Base'}${ng>1?' (questa)':''}</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m · volume ${fq(solVol(a,q.A),'m³')} m³</span></div>`:`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`}
   else if(zl)h+=`<div class="row"><div><span class="lbl">${zl}</span><input class="num" id="aZ" inputmode="decimal" value="${fmt(+a.z)}"></div><div><span class="lbl">Superficie</span><b style="font-size:18px">${fm2(q.A)} m²</b></div></div>`;
   else h+=`<div><span class="lbl">Superficie</span> <b style="font-size:18px">${fm2(q.A)} m²</b> <span class="hint">· perimetro ${fm2(q.per)} m</span></div>`;
   if(ng>1)h+=`<div><span class="lbl">Superficie di tutte le ${ng}</span> <b style="font-size:16px">${fm2(q.A+AG.reduce((s2,x)=>s2+areaQty(x,RM).A,0))} m²</b></div>`;
@@ -3832,7 +3892,7 @@ function applyTf(tf,copy,flip,rotDeg,src){
 }
 function doTf(cur){
   const c=CMD,tf=tfOf(c,cur);if(!tf)return;
-  pushUndo();
+  pushUndo();if(FO&&(c.k==='ruota'||c.k==='specchia')&&S.areas.some(a=>a.fx&&selA.has(a.id))&&!foTurnSel()){undo.pop();return}
   if(c.k==='copia'){applyTf(tf,true,false,0,c.src);c.copies++;changed();showCbox();return}
   const rot=c.k==='ruota'?(c.angle!=null?c.angle:-Math.atan2(cur.y-c.center.y,cur.x-c.center.x)*180/Math.PI):0;
   const copy=c.k==='specchia'?c.keep:!!c.copy;
@@ -3929,7 +3989,7 @@ function clipInsert(D){const C=cbPl(),NX=cbCx(),sp=C.cx.k===NX.k,df=C.cx.v!==NX.
   for(const w of C.wa){const n=cbC(w);n.id=nid('wid',S.wa);n.eid=em.get(w.eid);n.k=null;n.wx=null;cbLy(C,n);S.wa.push(n);wm.set(w.id,n.id)}
   for(const o of C.op){const n={...cbC(o),id:nid('oid',S.ops),eid:em.get(o.eid),x:null};cbLy(C,n);S.ops.push(n);om.set(o.id,n.id)}
   for(const[k,L]of C.an)for(const o of L){const c=annMap(o,em,om,wm);if(!c)continue;delete c.el.f;c.id=nid({dims:'did',txts:'tid',guides:'gid'}[k],S[k]);S[k].push(c)}
-  const newA=[];for(const x of sp?C.ar:C.ar.concat(C.hA)){let n=cbC(x.a),own=0;if(!sp&&n.fx){/* pezzo di un altro foglio: nel suo foglio torna com'è, altrove vale la sua sagoma */if(FO&&x.K===FO.act&&x.o){n=cbC(x.o);own=1;const a=hpCen(x.P),b=hpCen(n.pts);n.pts=n.pts.map(q=>mv({x:q.x+a.x-b.x,y:q.y+a.y-b.y}))}else{n.z=r1((+n.z||0)+dz);n.pts=x.P.map(mv)}delete n.fx}else{n.pts=x.P.map(mv);if(dz&&n.type==='sol')n.z=r1((+n.z||0)+dz)}
+  const newA=[];for(const x of sp?C.ar:C.ar.concat(C.hA)){let n=cbC(x.a),own=0;if(!sp&&n.fx){/* pezzo di un altro foglio: nel suo foglio torna com'è, altrove vale la sua sagoma */if(FO&&x.K===FO.act&&x.o){n=cbC(x.o);own=1;const a=hpCen(x.P),b=hpCen(n.pts);n.pts=n.pts.map(q=>mv({x:q.x+a.x-b.x,y:q.y+a.y-b.y}))}else{const G=x.o&&x.o.gm&&FO?gmMake(x.K,x.o,FO.act,{}):null,z=+n.z||0;if(G){const a=hpCen(x.P),b=hpCen(G.pts);n.gm=G.gm;n.h=G.h;n.pts=G.pts.map(q=>mv({x:q.x+a.x-b.x,y:q.y+a.y-b.y}))}else n.pts=x.P.map(mv);n.z=r1(z+dz)}delete n.fx}else{n.pts=x.P.map(mv);if(dz&&n.type==='sol')n.z=r1((+n.z||0)+dz)}
     n.id=S.aid++;cbLy(C,n);if(!sp){delete n.hs;if(!own)delete n.hk}if(FO&&n.type!=='sol'){const h=isHole(n);delete n.op;n.link=null;foNewArea(n);if(h){n.op='-';delete n.dm}}n.link=x.keep&&!FO?x.a.link.map(i=>em.get(i)).sort((a,b)=>a-b):null;if(n.so){if(n.so.ox!=null){n.so.ox=r1(n.so.ox+D.x);n.so.oy=r1(n.so.oy+D.y)}if(n.so.wall!=null){if(em.has(n.so.wall))n.so.wall=em.get(n.so.wall);else if(!sm)n.so.wall=null}}S.areas.push(n);newA.push(n);am.set(x.a.id,n.id)}
   mwRemap(S.edges.filter(e=>[...em.values()].includes(e.id)),newA,am,em);for(const a of newA)if(a.on&&![...am.values()].includes(a.on)&&(!sp||!S.areas.some(x=>x.id===a.on)))a.on=0;
   const X={st:new Set(),tx:new Set(),li:new Set(),ar:new Set(),dm:new Set(),gd:new Set(),op:new Set()},OB={ar:['arid','furn'],st:['sid','stairs'],tx:['tid','txts'],li:['lid','lights']};
@@ -5482,7 +5542,7 @@ let SWC=null;
 const mdOpen=R=>{const L=R.length>1&&R[0][0]===R[R.length-1][0]&&R[0][1]===R[R.length-1][1]?R.slice(0,-1):R;return L.map(([x,y])=>[r1(x),r1(y)])};
 /* pezzi del foglio visti di fronte (se di fronte non c'è niente vale il riquadro disegnato) */
 function swFoItems(){const has=K=>(foSh(K).areas||[]).some(a=>!isHole(a)&&!a.fx&&!a.rv&&(a.pts||[]).length>2),K=['F','T','S','D'].find(has),out=[];let miss=0;for(const k of FOK){miss+=(foSh(k).furn||[]).length+(foSh(k).areas||[]).filter(a=>!a.fx&&a.rv&&!isHole(a)).length;if(k===K||!K)continue;
-    for(const a of foSh(k).areas||[]){if(isHole(a)||a.fx||a.rv||(a.pts||[]).length<3)continue;if(tgOn(a)){miss++;continue}const B=rectInfo(a.pts)&&mdBox(a.pts.map(q=>[q.x,q.y])),al=B&&a.pts.every(q=>Math.min(Math.abs(q.x-B.x0),Math.abs(q.x-B.x1))<.1&&Math.min(Math.abs(q.y-B.y0),Math.abs(q.y-B.y1))<.1);
+    for(const a of foSh(k).areas||[]){if(isHole(a)||a.fx||a.rv||(a.pts||[]).length<3)continue;if(tgOn(a)||gmOn(a)){miss++;continue}const B=rectInfo(a.pts)&&mdBox(a.pts.map(q=>[q.x,q.y])),al=B&&a.pts.every(q=>Math.min(Math.abs(q.x-B.x0),Math.abs(q.x-B.x1))<.1&&Math.min(Math.abs(q.y-B.y0),Math.abs(q.y-B.y1))<.1);
       if(K!=='F'||!al){miss++;continue}const r=aRange(a),d=Math.max(.2,r[1]-r[0]),[x0,x1,v0,v1,e0,e1]=k==='T'?[B.x0,B.x1,r[0],r[0]+d,B.y0,B.y1]:k==='D'?[r[0],r[0]+d,-B.y1,-B.y0,-B.x1,-B.x0]:[-r[0]-d,-r[0],-B.y1,-B.y0,B.x0,B.x1];out.push({M:[[[[x0,v0],[x1,v0],[x1,v1],[x0,v1]]]],zb:e0,zt:e1,mat:a.mat,color:a.color||SMATC[a.mat]||'#c8b89a',sk:a.skin})}}
   if(K){const cur=S;S=foSh(K);try{const RM=rooms();for(const a of S.areas){if(a.fx||a.rv||(a.pts||[]).length<3)continue;if(isHole(a)){if(a.fill&&a.type==='sol')out.push({M:[pRing(areaPoly(a,RM))].map(pl=>pl.map(R=>R.map(([x,y])=>[x,-y]))),zb:+a.z||0,zt:(+a.z||0)+Math.max(+a.h||0,.2),mat:a.mat,color:a.color||SMATC[a.mat]||'#c8b89a',sk:a.skin});continue}const r=aRange(a),z1=Math.max(r[1],r[0]+.2);
     for(const sl of(a.type==='lib'?null:areaSlabs(a,RM,r[0],r[1]))||[{zb:r[0],zt:z1,M:areaMP(a,RM)}])if(sl.M.length)out.push({M:sl.M.map(pl=>pl.map(R=>R.map(([x,y])=>[x,-y]))),zb:sl.zb,zt:Math.max(sl.zt,sl.zb+.2),mat:a.mat,color:a.color||SMATC[a.mat]||'#c8b89a',sk:a.skin})}}finally{S=cur}}
@@ -6957,7 +7017,7 @@ function obCur(){if(tool!=='sel'||EL||CMD||sel.size||selA.size||selOp!=null)retu
 function updBar(){const lk=visOn();try{$('xLine').classList.toggle('on',EL?(EL.tool==='poly'||EL.tool==='rect'):tool==='line');$('xSel').classList.toggle('on',!lk&&(EL?EL.tool==='sel':tool==='sel'))}catch(e){}setTimeout(panelFollow,0);if($('bScaleT'))$('bScaleT').textContent='1:'+(+S.scala||100);
   $('tLine').classList.toggle('on',tool==='line');$('tSel').classList.toggle('on',tool==='sel'&&!lk);setTimeout(barOvf,0);
   $('bOrtho').classList.toggle('on',angM()>0);$('bRul').classList.toggle('on',rulOn());$('bOrtho').querySelector('span').textContent=angM()?angM()+'°':'Libero';
-  $('bUndo').disabled=!undo.length;$('bRedo').disabled=!redo.length;
+  $('bUndo').disabled=!undo.length&&!foFind(0);$('bRedo').disabled=!redo.length&&!foFind(1);
   ['vPlan','vSplit','v3d'].forEach(id=>$(id).classList.toggle('on',{vPlan:'plan',vSplit:'split',v3d:'3d'}[id]===viewMode));
   const showA=tool==='sel'&&selA.size>0&&!sel.size;
   const showOp=tool==='sel'&&selOp!=null;$('gOp').classList.toggle('show',showOp);
@@ -7012,7 +7072,7 @@ function rgWhat(){const el=!!EL,G=[],P=[],B=[],seg=(L,o)=>L.forEach((p,i)=>{if(i
   const N=NM(),M={nd:[],ar:[],st:[],fu:[],li:[],tx:[],dm:[],gd:[],wa:[]},cp=o=>JSON.parse(JSON.stringify(o));
   if(sel.size){const ns=pmNodes(sel),pl=geom();if(S.edges.some(e=>sel.has(e.id)&&e.imp))return null;if(!last.lenFree&&S.edges.some(e=>!sel.has(e.id)&&(ns.has(e.a)||ns.has(e.b))))return null;
     for(const id of ns){const n=N[id];if(!n)return null;M.nd.push({id,x:n.x,y:n.y});P.push(n)}for(const e of S.edges)if(sel.has(e.id)){G.push([N[e.a],N[e.b]]);if(e.kind==='wall'&&pl[e.id])B.push(...pl[e.id])}}
-  for(const a of S.areas||[]){if(!selA.has(a.id))continue;if(a.fx)return null;if(a.type==='fal'&&!last.lenFree&&fdShared((S.areas||[]).filter(x=>selA.has(x.id)&&x.type==='fal')).length)return null;
+  for(const a of S.areas||[]){if(!selA.has(a.id))continue;if(a.fx&&!FO)return null;if(a.type==='fal'&&!last.lenFree&&fdShared((S.areas||[]).filter(x=>selA.has(x.id)&&x.type==='fal')).length)return null;
     const Q=areaPoly(a).map(q=>({x:q.x,y:q.y}));if(Q.length<3)continue;M.ar.push({id:a.id,p:Q,tg:a.tg?cp(a.tg):null,so:a.so?cp(a.so):null,keep:!!(a.link&&a.link.every(id=>sel.has(id)))});P.push(...Q);seg(Q)}
   const add=(k,o)=>{if(k==='st'){M.st.push(cp(o));const L=stairWorldPolys(o).flatMap(q=>q.pts);P.push(...L);dir=o.rot||0}
     else if(k==='ar'){M.fu.push(cp(o));P.push(...arCorners(o));dir=o.a||0}
@@ -7055,7 +7115,8 @@ function vgKeep(){last.va=V.a;save()}
 const rgDeg=d=>{let k=-d*180/Math.PI;k=((k%360)+540)%360-180;if(k<=-179.95)k=180;return Math.round(k*10)/10||0};
 const rgHit=(h,sx,sy,t)=>!!h&&Math.hypot(h.x-sx,h.y-sy)<(t?24:15);
 function rgSnap(d,M){const st=angM(),D=(d+M.dir)*180/Math.PI,b=M.dir*180/Math.PI,k=Math.round(D/(st||1))*(st||1);let r;if(st===90||st===45||st===15&&!last.nosnap&&Math.abs(D-k)<4)r=k-b;else r=Math.round(d*180/Math.PI);return r*Math.PI/180}
-function rgStart(a){if(EL){if(EMV)emvEnd(true)}else if(PMV)pmEnd();let M=rgWhat();if(!M)return false;pushUndo();
+function rgStart(a){if(EL){if(EMV)emvEnd(true)}else if(PMV)pmEnd();let M=rgWhat();if(!M)return false;pushUndo();let HO=[];
+  if(FO&&!M.el&&M.ar.length){HO=foTurnSel();if(!HO){undo.pop();return false}M=rgWhat()||M;for(const{h}of HO){const o=S.areas.find(x=>x.id===h);if(o)M.ar.push({id:h,p:hpCp(o.pts),tg:null,so:null,ho:1})}}
   if(!M.el){if(last.lenFree&&sel.size){const E=new Set(sel),dn=new Set();for(const id of E){const e=edgeById(id);if(e)for(const s of['a','b']){const n=e[s];if(!dn.has(n)){dn.add(n);detachEnd(e,s,E)}}}M=rgWhat()||M}
     if(last.lenFree){const L=M.ar.map(x=>S.areas.find(q=>q.id===x.id)).filter(q=>q&&q.type==='fal');if(L.length&&fdShared(L).length){const t=fdTok();L.forEach(q=>q.sc=t)}}
     for(const x of M.ar){const q=S.areas.find(z=>z.id===x.id);if(q&&!x.keep&&q.link){q.link=null;delete q.fig}}}
@@ -7069,6 +7130,7 @@ function rgApply(M,d){const c=Math.cos(d),s=Math.sin(d),C=M.C,gr=d*180/Math.PI;l
     for(const w of M.wa){const o=by(S.wa,w);if(o)o.pts=w.p.map(T).map(q=>({u:r1(Math.max(0,Math.min(L,q.x))),v:r1(Math.max(0,Math.min(H,-q.y)))}))}}
   const N=NM();for(const n of M.nd){const q=R(n);if(N[n.id]){N[n.id].x=q.x;N[n.id].y=q.y}}
   for(const a of M.ar){const o=by(S.areas,a);if(!o)continue;if(!a.keep)o.pts=a.p.map(R);if(a.tg){o.tg=a.tg;tgRot(o,gr)}if(a.so){const so={...a.so,ang:(+a.so.ang||0)+gr};if(so.ox!=null){const q=R({x:so.ox,y:so.oy});so.ox=q.x;so.oy=q.y}o.so=so}}
+  for(const a of M.ar){const o=a.ho&&by(S.areas,a),t=o&&o.hs&&S.areas.find(x=>x.id===o.hs.id);if(t){o.hs.P=hpCp(t.pts);o.hq=hqSig(o)}}
   for(const f of M.fu){const o=by(S.furn,f);if(o){Object.assign(o,R(f));o.a=f.a||0;arRot(o,gr)}}
   for(const f of M.st){const o=by(S.stairs,f);if(o){Object.assign(o,R(f));o.rot=((f.rot||0)+d)%(2*Math.PI);if(d)delete o.anc;else if(f.anc!=null)o.anc=f.anc}}
   for(const f of M.li){const o=by(S.lights,f);if(o)Object.assign(o,R(f))}
@@ -7420,27 +7482,39 @@ let SCCSG=null,FOCSGM=null,FOCSGK='T';
 function csgLoad(){if(SCCSG||csgLoad.p)return;csgLoad.p=import('three-bvh-csg').then(m=>{SCCSG=m;dirty3d=true;try{if(FO)render()}catch(_){}}).catch(e=>{console.warn('CSG non disponibile',e);setTimeout(()=>{csgLoad.p=null},60000)})}
 const foOv=(a,b,t)=>a.x0<b.x1-t&&a.x1>b.x0+t&&a.y0<b.y1-t&&a.y1>b.y0+t&&a.z0<b.z1-t&&a.z1>b.z0+t;
 /* pezzo → fori da sottrarre con i solidi: chiave «foglio:id» */
+/* v1.36 (Silvio 25/12: i tronchi messi nella bocca del camino sparivano): un foro non toglie il pezzo che gli sta dentro. h foro, it pezzo; false se è il pezzo che il foro buca */
+function foInP(h,it){if(h.cv||!h.o||it.k==='w')return false;const o=h.o,k=it.K+':'+it.o.id;if(it.k==='a'&&(o.hs?h.K===it.K&&o.hs.id===it.o.id:o.hx&&o.hx.k===k))return false;
+  const b=foBoxV(h.K,it),w=(b.p1-b.p0)*.05+.05,u=(b.q1-b.q0)*.05+.05;if(b.p0<h.p0-w||b.p1>h.p1+w||b.q0<h.q0-u||b.q1>h.q1+u)return false;
+  let P=null;if(it.k==='a'&&!it.rv)P=it.K===h.K?it.pts:foOpp(it.K,h.K)?foMirX(it.pts):gmOn(it.o)?gmSil(it.K,it.o,h.K):null;if(!P)P=[{x:b.p0,y:b.q0},{x:b.p1,y:b.q0},{x:b.p1,y:b.q1},{x:b.p0,y:b.q1}];
+  try{return mpArea(pcDiff([pRing(P)],[pRing(h.pts)]))<Math.abs(shoe(P))*.05}catch(_){return false}}
+/* il pezzo nel foro si vede in questa vista: guardi lungo il foro e il pezzo sta sopra il suo fondo */
+const foInV=(K,h,it)=>(h.K===K||foOpp(h.K,K))&&foInP(h,it)&&foBoxV(K,it).e1>foBoxV(K,h).e0+.05;
 function foCsgPlan(){const M=new Map();if(!FO)return M;const HI=foHoleItems().filter(h=>h.cv!==2),PI=foAll().filter(it=>it.k==='a'&&it.o.type==='sol');
-  for(const it of PI){const L=HI.filter(h=>h.cv===1?h.o===it.o:foOv(h,it,0.05));if(!tgOn(it.o)&&!L.some(h=>h.cv===1||h.K!==it.K||it.rv))continue;M.set(it.K+':'+it.o.id,{it,L})}return M}
+  for(const it of PI){const L=HI.filter(h=>h.cv===1?h.o===it.o:foOv(h,it,0.05)&&!foInP(h,it));if(!tgOn(it.o)&&!L.some(h=>h.cv===1||h.K!==it.K||it.rv)&&!gmOn(it.o))continue;M.set(it.K+':'+it.o.id,{it,L})}return M}
 function foMx(TH,K){const m=new TH.Matrix4();if(K!=='T')m.set(...FOMX[K]);return m}
 /* geometria del pezzo a (foglio K, coordinate three del foglio) meno i suoi fori */
+const foRealO=a=>a&&a.fx&&FO&&foCvReal(a)||a;
 function aRealX(a){if(a&&a.fx&&a.fx.o){try{return JSON.parse(a.fx.o)}catch(_){}}return a}
 function aHoleX(a){return a&&a.fx?!!a.fx.h:isHole(a)}
 function fxEditReal(p,fn){if(!FO||!p.fx)return;const sh=FO.sh[p.fx.K],R=sh&&(sh.areas||[]).find(x=>x.id===p.fx.id);let o=null;try{o=JSON.parse(p.fx.o)}catch(_){}if(!o)return;pushUndo();fn(o);if(R)fn(R);
   p.fx.o=JSON.stringify(o);p.fx.h=isHole(o)?1:0;p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';FO.fxSig=null;dirty3d=true;try{fxRefresh()}catch(_){}}
-function holeFill3d(THREE,group,a,P2){const sh=new THREE.Shape(P2.map(q=>new THREE.Vector2(q.x/100,-q.y/100)));const dep=Math.max(+a.h||0,0.1)/100;const geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);
+function holeFill3d(THREE,group,a,P2){const sh=new THREE.Shape(P2.map(q=>new THREE.Vector2(q.x/100,-q.y/100)));const dep=Math.max(+a.h||0,0.1)/100;const GA=gmOn(a),geo=GA?gmGeo(THREE,a):new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});if(GA)geo.translate(0,-(+a.z||0)/100,0);else geo.rotateX(-Math.PI/2);
   const gl=isGl(a.mat),mat=new THREE.MeshStandardMaterial({color:new THREE.Color(selA.has(a.id)?'#f4a261':(a.color||SMATC[a.mat]||'#c8b89a')),roughness:gl?.1:.8,metalness:isMe(a.mat)?.6:0,transparent:gl,opacity:gl?glO(a.mat):1,depthWrite:!gl,side:THREE.DoubleSide});mat.userData.tmp=1;
   for(const m of skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat,null,(+a.z||0)/100)){m.position.y=(+a.z||0)/100;m.castShadow=!gl;m.receiveShadow=true;group.add(m)}if(typeof EDG3!=='undefined'&&EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.y=(+a.z||0)/100;group.add(ed)}}
 function foCsgGeo(TH,K,a,RM,PL){if(!SCCSG)throw new Error('csg');const{Brush,Evaluator,SUBTRACTION}=SCCSG,ev=new Evaluator();ev.attributes=['position','normal'];ev.useGroups=false;
   const prep=g=>{if(g.attributes.uv)g.deleteAttribute('uv');g.clearGroups();if(!g.attributes.normal)g.computeVertexNormals();return g};
-  let bases=[];if(a.rv){bases=[rvGeo(TH,a)]}else{const r=aRange(a),dep=Math.max(r[1]-r[0],0.5)/100;
-    for(const pl of PL.raw?[pRing(a.pts)]:areaMP(a,RM)){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new TH.Vector2(x/100,-y/100));const sh=new TH.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new TH.Path(rg(R0)));
+  let bases=[];if(gmOn(a)){bases=[gmGeo(TH,a)]}else if(a.rv){bases=[rvGeo(TH,a)]}else{const r=aRange(a),dep=Math.max(r[1]-r[0],0.5)/100;
+    const SK=!PL.raw&&PL.L.some(h=>h.K===K&&!h.cv&&(gmOn(h.o)||h.e0>r[0]+.05||h.e1<r[1]-.05)),SQ=SK&&+a.sp>0?offPoly(a.pts,+a.sp):null;
+    for(const pl of SK?(SQ?pcDiff([pRing(a.pts)],[pRing(SQ)]):[pRing(a.pts)]):PL.raw?[pRing(a.pts)]:areaMP(a,RM)){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new TH.Vector2(x/100,-y/100));const sh=new TH.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new TH.Path(rg(R0)));
       const g=new TH.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,r[0]/100,0);bases.push(g)}}
   const inv=foMx(TH,K).invert(),it=PL.it,HB=[];
   for(const h of PL.L){if((h.pts||[]).length<3)continue;const pb=foBoxV(h.K,it);let e0=h.e0,e1=h.e1;if(e1>=pb.e1-0.05)e1=Math.max(e1,pb.e1)+1;if(e0<=pb.e0+0.05)e0=Math.min(e0,pb.e0)-1;if(!(e1-e0>0.05))continue;
-    const g=new TH.ExtrudeGeometry(new TH.Shape(h.pts.map(v=>new TH.Vector2(v.x/100,-v.y/100))),{depth:(e1-e0)/100,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,e0/100,0);
+    const GH=!h.cv&&gmOn(h.o),g=GH?gmGeo(TH,h.o):new TH.ExtrudeGeometry(new TH.Shape(h.pts.map(v=>new TH.Vector2(v.x/100,-v.y/100))),{depth:(e1-e0)/100,bevelEnabled:false});if(!GH){g.rotateX(-Math.PI/2);g.translate(0,e0/100,0)}
     g.applyMatrix4(inv.clone().multiply(foMx(TH,h.K)));HB.push(new Brush(prep(g)))}
   if(tgOn(a))for(const g of tgGeos(TH,a))HB.push(new Brush(prep(g)));
+  if(gmOn(a)&&a.gm.r.length!==a.pts.length){/* tagliato sul contorno nuovo */const q=(R0)=>R0.slice(0,-1).map(([x,y])=>new TH.Vector2(x/100,-y/100)),r=aRange(a);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const v of a.gm.r.concat(a.pts)){x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}
+    for(const pl of pcDiff([pRing([{x:x0-5,y:y0-5},{x:x1+5,y:y0-5},{x:x1+5,y:y1+5},{x:x0-5,y:y1+5}])],[pRing(a.pts)])){const sh=new TH.Shape(q(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new TH.Path(q(R0)));const g=new TH.ExtrudeGeometry(sh,{depth:(r[1]-r[0]+10)/100,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,(r[0]-5)/100,0);HB.push(new Brush(prep(g)))}}
+  if(gmOn(a)&&!HB.length)return bases;
   for(const b of HB)b.updateMatrixWorld();
   const out=[];for(const g of bases){let r=new Brush(prep(g));r.updateMatrixWorld();for(const b of HB){r=ev.evaluate(r,b,SUBTRACTION)}const G=r.geometry;G.computeVertexNormals();out.push(G)}
   for(const b of HB)b.geometry.dispose();return out}
@@ -7455,7 +7529,7 @@ function foHxPass(){if(!FO||FO.hxb)return;FO.hxb=1;let ch=0;try{const PI=foAll()
       if(best)h.hx={k:best.K+':'+best.o.id,b:bx(best)}}}}
   if(ch){dirty3d=true;if(FO.fxIds)fxRefresh()}}finally{FO.hxb=0}}
 function foSel3d(){const {THREE}=T;for(const a of S.areas||[]){if(!selA.has(a.id))continue;let K=FO.act,o=a;if(a.fx){K=a.fx.K;o=(foSh(K).areas||[]).find(x=>x.id===a.fx.id);if(!o)continue}
-  let geo;if(o.rv&&o.type==='sol'){try{geo=rvGeo(THREE,o)}catch(_){continue}}else if(tgOn(o)&&SCCSG){try{geo=foCsgGeo(THREE,K,o,null,{L:[],raw:1})[0]}catch(_){continue}}else{const P=o.pts||[];if(P.length<3)continue;const r=aRange(o),z1=Math.max(r[1],r[0]+2);
+  let geo;if(o.rv&&o.type==='sol'){try{geo=rvGeo(THREE,o)}catch(_){continue}}else if((tgOn(o)||gmOn(o))&&SCCSG){try{geo=foCsgGeo(THREE,K,o,null,{L:[],raw:1})[0]}catch(_){continue}}else{const P=o.pts||[];if(P.length<3)continue;const r=aRange(o),z1=Math.max(r[1],r[0]+2);
     geo=new THREE.ExtrudeGeometry(new THREE.Shape(P.map(q=>new THREE.Vector2(q.x/100,-q.y/100))),{depth:(z1-r[0])/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);geo.translate(0,r[0]/100,0)}
   const g=new THREE.Group();if(K!=='T'){g.matrixAutoUpdate=false;g.matrix.set(...FOMX[K])}const m=new THREE.Mesh(geo,T.selM);m.renderOrder=5;g.add(m);
   const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),T.selE);ed.renderOrder=6;g.add(ed);T.selG.add(g);g.updateMatrixWorld(true)}}
@@ -7480,6 +7554,7 @@ function clip3d(hit,rc){const{THREE}=T,fy=(T.flY||0)/100,c=CMD,end=()=>{T.need=1
 function foSdP(x,y,P){let d=1e9;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy,t=l<1e-9?0:Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/l));d=Math.min(d,Math.hypot(a.x+dx*t-x,a.y+dy*t-y))}return pip(x,y,P)?-d:d}
 function foSd(it,X,Y,Z){const v=foV(it.K,X,Y,Z),I=it.rv;
   if(I){if(I.s>0)return Math.max(it.x0-X,X-it.x1,it.y0-Y,Y-it.y1,it.z0-Z,Z-it.z1);const h=I.H?v.p:v.q,r=Math.hypot((I.H?v.q:v.p)-I.ax,v.e-I.ec),g=I.L?-1:1;return foSdP(I.H?h:I.ax+g*r,I.H?I.ax+g*r:h,I.P)}
+  if(it.k==='a'&&gmOn(it.o))return Math.max(...['T','F','S'].map(A=>{const k=foV(A,X,Y,Z);return foSdP(k.p,k.q,(it.sl||(it.sl={}))[A]||(it.sl[A]=gmSil(it.K,it.o,A)))}));
   let d=Math.max(it.ps?Math.min(...it.ps.map(P=>foSdP(v.p,v.q,P))):foSdP(v.p,v.q,it.pts),it.e0-v.e,v.e-it.e1);
   if(it.k==='a'&&tgOn(it.o))for(const t of it.o.tg){const A=tgAx(it.o,t.a);d=Math.max(d,foSdP(v.p*A.c+v.q*A.n,v.e,tgAbs(it.o,t)))}return d}
 function foPick3d(hit){const none=()=>{if(!addMode&&(sel.size||selA.size||selAr!=null))deselAll();T.need=1;sel3dUpd()};if(!hit){none();return}
@@ -7531,7 +7606,17 @@ function foHome(fn){if(!FO)return fn();const cur=S,pk=foPack();S=Object.assign({
 const foPcs=()=>JSON.stringify(FOK.filter(K=>{const s=foSh(K);return K!=='D'||(s.areas||[]).some(a=>!a.fx)||(s.furn||[]).length||(s.edges||[]).length}).map(K=>{const s=foSh(K);return{a:(s.areas||[]).filter(a=>!a.fx),f:s.furn||[],e:s.edges||[]}}));
 const foHas=()=>FOK.some(K=>{const s=foSh(K);return(s.areas||[]).some(a=>!isHole(a)&&!a.fx)||(s.furn||[]).length>0||(s.edges||[]).length>0});
 const foDirty=()=>foHas()&&foPcs()!==foT().foSv;
-function foUndoPush(K){if(K===FO.act){pushUndo();return}const u=FO.un[K];u.undo.push(JSON.stringify(FO.sh[K]));if(u.undo.length>150)u.undo.shift();u.redo=[]}
+/* v1.36 · UN SOLO ANNULLA PER TUTTO IL FOGLIO (Silvio 25/12): prima ogni riquadro aveva il suo, e cambiando riquadro Annulla non tornava indietro. FO.H = soste nei riquadri, in ordine
+   di tempo: {K,undo,redo}, oppure {full,…} = tutti i fogli insieme (foglio svuotato). Si annulla l'ultima sosta che ha qualcosa; si ripete la prima, se dopo di lei è tutto annullato */
+function foStow(){if(undo.length||redo.length)FO.H.push({K:FO.act,undo,redo});undo=[];redo=[];let n=0;for(let i=FO.H.length-1;i>=0;i--){n+=FO.H[i].undo.length+FO.H[i].redo.length;if(n>200){FO.H.splice(0,i);break}}}
+const foAllJ=()=>{const o={};for(const K of FOK){const s=foSh(K);o[K]=Object.assign({},s,{areas:(s.areas||[]).filter(a=>!a.fx)})}return JSON.stringify(o)};
+function foFullPush(){foStow();FO.H.push({full:1,undo:[foAllJ()],redo:[]})}
+function foFind(r){if(!FO)return null;const H=FO.H;if(!r){if(undo.length)return null;for(let i=H.length-1;i>=0;i--)if(H[i].undo.length)return H[i];return null}
+  let v=null;if(undo.length)return null;for(let i=H.length-1;i>=0;i--){if(H[i].redo.length)v=H[i];if(H[i].undo.length)break}return v}
+function foStep(r){const v=foFind(r);if(!v)return false;const K0=FO.act,cu=undo,cr=redo,H=FO.H,A=r?v.redo:v.undo,B=r?v.undo:v.redo;FO.H=[];
+  if(v.full){B.push(foAllJ());const o=JSON.parse(A.pop());for(const K of FOK)FO.sh[K]=o[K];S=FO.sh[K0];FO.fxIds=null;fxInit();foLibReg();$('foNm').value=foT().foNm||'';sel.clear();selA.clear();changed()}
+  else{foAct(v.K,1);B.push(JSON.stringify(S));S=JSON.parse(A.pop());sel.clear();selA.clear();undo=[];redo=[];changed();foAct(K0,1)}
+  FO.H=H;undo=cu;redo=cr;FO.fxSig=null;dirty3d=true;fxRefresh();render();updBar();flash((r?'Ripetuto':'Annullato')+(v.full?'':' nel riquadro '+FON[v.K].toLowerCase()));return true}
 /* v1.13.2 · vista grande: FO.big = 'v' (la vista attiva) | '3d' | null (quattro riquadri), ricordata in last.foBig */
 function foBigSet(m){if(!FO)return;if(FO.big!=='3d')foSync();FO.big=m||null;last.foBig=FO.big;foBody();save();
   requestAnimationFrame(()=>{if(!FO)return;dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{if(!FO)return;if(FO.c.sc===FO.fs)foFit();foVApply();render();try{resize3d();fo3dFit()}catch(_){}})})}
@@ -7540,12 +7625,12 @@ function foEnter(src){cutGo();
   closeDD();if(EL)closeElev();if(CMD)endCmd(true);if(draw)finishChain(false);if(KP)kpClose();if(P)closePanel(true);if(ARLIB)closeLib();deselAll();
   if(!FO){const H=S,T0=foFix(H.foS),F0=foFix(T0.foF),S0=foFix(T0.foSd),D0=foFix(T0.foDx);delete T0.foF;delete T0.foSd;delete T0.foDx;delete H.foS;
     FO={home:H,undo,redo,V:{...V},vm:viewMode,cam:T?{p:T.cam.position.clone(),t:T.ctl.target.clone()}:null,fid:null,act:'T',sh:{T:T0,F:F0,S:S0,D:D0},
-      un:{T:{undo:[],redo:[]},F:{undo:[],redo:[]},S:{undo:[],redo:[]},D:{undo:[],redo:[]}},c:{sc:V.sc||1,x:0,y:0,z:45}};
-    Object.assign(V,V0A);S=T0;undo=FO.un.T.undo;redo=FO.un.T.redo;foLibReg();
+      H:[],c:{sc:V.sc||1,x:0,y:0,z:45}};
+    Object.assign(V,V0A);S=T0;undo=[];redo=[];foLibReg();
     document.body.classList.add('fo');foBody();viewMode='split';$('plan').style.display='block';$('v3').style.display='block';try{splApply()}catch(_){}}
   else if(FO.act!=='T')foAct('T',1);
   if(src&&src.ar){if(foDirty()){try{foSave(true)}catch(e){console.error(e)}}
-    for(const K of FOK){foUndoPush(K);const s=foSh(K);s.areas=[];s.furn=[];s.nodes=[];s.edges=[]}
+    foFullPush();for(const K of FOK){const s=foSh(K);s.areas=[];s.furn=[];s.nodes=[];s.edges=[]}
     const t=foT();t.foLib={};t.foKey=null;t.foSv=null;FO.fid=src.fid!=null?src.fid:null;FO.f0=src.fid!=null?{x:src.ar.x,y:src.ar.y,a:src.ar.a||0,z:+src.ar.z||0}:null;t.foFid=FO.fid;t.foF0=FO.f0;
     const my=arMy().find(m=>m.t===src.ar.t&&m.src);if(my)t.foKey=src.ar.t;t.foNm=arNm(src.ar);
     foPlace(src.ar,{x:0,y:0,a:0,z:0},{fs:1});t.foSv=foPcs()}
@@ -7562,8 +7647,8 @@ function foAct(K,quiet){if(!FO||FO.act===K)return;cutGo();
   const ft=CMD&&CMD.k==='fig'?CMD.ft:null,ln=!CMD&&tool==='line';
   if(EL)closeElev();if(CMD)endCmd(true);if(draw)finishChain(false);if(KP)kpClose();if(P)closePanel(true);if(ARLIB)closeLib();
   TSEL.clear();sel.clear();selA.clear();selOp=null;selSt=null;selCp=null;selDim=null;selTxt=null;selL=null;selAr=null;
-  fxLeave();foSync();FO.sh[FO.act]=S;FO.un[FO.act]={undo,redo};
-  FO.act=K;S=FO.sh[K];undo=FO.un[K].undo;redo=FO.un[K].redo;foBody();fxInit();
+  fxLeave();foSync();FO.sh[FO.act]=S;foStow();
+  FO.act=K;S=FO.sh[K];foBody();fxInit();
   const r=$('plan').getBoundingClientRect();FO.pw=r.width;FO.ph=r.height;foVApply();FO.lock=1;try{dispatchEvent(new Event('resize'))}finally{FO.lock=0}foVApply();dirty3d=true;render();updBar();
   if(!quiet&&ft)startFig(ft);else if(!quiet&&ln)setTool('line');
   requestAnimationFrame(()=>{if(!FO)return;if(FO.big==='v'&&FO.c.sc===FO.fs)foFit();foVApply();render()})}
@@ -7593,7 +7678,7 @@ function foItemsK(K){const s=foSh(K),out=[];
    foFrP = profili del pezzo che ne danno la profondità nella vista K (il suo contorno, o una sagoma a.tg, visti di lato); foFr = quanto sporge verso chi guarda nel punto (p,q) */
 const foOpp=(a,b)=>a==='S'&&b==='D'||a==='D'&&b==='S',foMirX=P=>P.map(v=>({...v,x:-v.x}));
 function foFrP(it,K){const C=it.fr||(it.fr={});if(C[K])return C[K];const L=C[K]=[];if(it.rv||it.rd||it.k==='w'||it.k==='f'&&it.K==='T'&&K==='T')return L;
-  for(const A of['T','F','S']){if(A===K||foOpp(A,K))continue;let P=null;if(it.K===A)P=it.pts;else if(foOpp(it.K,A))P=foMirX(it.pts);else if(it.k==='a'&&tgOn(it.o))P=tgSil(it.K,it.o,A);if(!P||P.length<3)continue;
+  for(const A of['T','F','S']){if(A===K||foOpp(A,K))continue;let P=null;if(it.K===A)P=it.pts;else if(foOpp(it.K,A))P=foMirX(it.pts);else if(it.k==='a'&&gmOn(it.o))P=gmSil(it.K,it.o,A);else if(it.k==='a'&&tgOn(it.o))P=tgSil(it.K,it.o,A);if(!P||P.length<3)continue;
     let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const v of P){x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}
     if(P.every(v=>(Math.abs(v.x-x0)<0.3||Math.abs(v.x-x1)<0.3)&&(Math.abs(v.y-y0)<0.3||Math.abs(v.y-y1)<0.3))&&P.length<5)continue;
     const w=foW(A,0,0,1),t=Math.abs(foV(K,w.x,w.y,w.z).p)>0.5?'q':'p';L.push({t,R:P.map(v=>{const w=foW(A,v.x,v.y,0),k=foV(K,w.x,w.y,w.z);return[k[t],k.e]})})}
@@ -7629,7 +7714,7 @@ function foPaint(x,K,vw,L,ghost,MS){const R=[],ink=dark?'#d4d9df':'#2b2f36',SK=g
   const X=p=>p*vw.sc+vw.ox,Y=q=>q*vw.sc+vw.oy;
   for(const r of R){const PM=MS&&r.o.k==='a'&&MS.get(r.o.K+':'+r.o.o.id);
     if(PM){let D=null;try{D=foMsV(r.o.K,r.o.o,PM,K)}catch(e){console.error(e)}
-      if(D&&D.O.length){x.setLineDash([]);x.lineJoin='round';const skd=r.o.o.skin&&skFill(x,vw,K,r.o.K,r.o.o,foMsP2(D.O,X,Y),r.o.g?.5:1);for(const f of D.F.length>16?[{M:D.O}]:D.F){foMsPath(x,f.M,X,Y);x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;if(!skd)x.fill('evenodd');if(D.F.length<=16){x.strokeStyle=ink;x.lineWidth=0.9;x.stroke()}}
+      if(D&&D.O.length){x.setLineDash([]);x.lineJoin='round';const skd=r.o.o.skin&&skFill(x,vw,K,r.o.K,r.o.o,foMsP2(D.O,X,Y),r.o.g?.5:1);for(const f of D.F.length>16?[{M:D.O},...foMsF(D)]:D.F){foMsPath(x,f.M,X,Y);x.fillStyle=r.o.g?'rgba(150,200,225,.35)':r.o.c;if(!skd)x.fill('evenodd');if(D.F.length<=16||f.M!==D.O){x.strokeStyle=ink;x.lineWidth=0.9;x.stroke()}}
         foMsPath(x,D.O,X,Y);x.strokeStyle=ink;x.lineWidth=0.9;x.stroke();if(SK&&SK.has(r.o.K+':'+r.o.o.id)){x.fillStyle='rgba(232,89,12,.16)';x.fill('evenodd');x.strokeStyle='#e8590c';x.lineWidth=2.2;x.stroke()}continue}}
     const pt=new Path2D();
     if(r.own&&r.o.ps)for(const Q of r.o.ps){Q.forEach((v,i)=>i?pt.lineTo(X(v.x),Y(v.y)):pt.moveTo(X(v.x),Y(v.y)));pt.closePath()}
@@ -7665,16 +7750,16 @@ function foHoleItems(){const out=foCvItems();for(const K of FOK){const s=foSh(K)
 /* v1.12.4 · un foro si vede (vuoto, linea piena) se nessun pezzo sovrapposto sta più avanti di lui in questa vista; altrimenti è nascosto (tratteggio) */
 function foBoxV(K,o){const a=foV(K,o.x0,o.y0,o.z0),b=foV(K,o.x1,o.y1,o.z1);return{p0:Math.min(a.p,b.p),p1:Math.max(a.p,b.p),q0:Math.min(a.q,b.q),q1:Math.max(a.q,b.q),e0:Math.min(a.e,b.e),e1:Math.max(a.e,b.e)}}
 function foHVis(K,h,L){const r=foBoxV(K,h);r.vis=true;
-  for(const o of L){if(o.k==='w')continue;const c=foBoxV(K,o);if(c.p1<=r.p0+0.5||c.p0>=r.p1-0.5||c.q1<=r.q0+0.5||c.q0>=r.q1-0.5)continue;if(c.e1>r.e1+0.5&&(!foFrP(o,K).length||foFrCmp(o,c,{rv:1},r,K)>0.5)){r.vis=false;break}}
+  for(const o of L){if(o.k==='w'||foInV(K,h,o))continue;const c=foBoxV(K,o);if(c.p1<=r.p0+0.5||c.p0>=r.p1-0.5||c.q1<=r.q0+0.5||c.q0>=r.q1-0.5)continue;if(c.e1>r.e1+0.5&&(!foFrP(o,K).length||foFrCmp(o,c,{rv:1},r,K)>0.5)){r.vis=false;break}}
   return r}
 function foFxVis(a){try{if(foMsPlan().HX.has(a.fx.K+':'+a.fx.id))return false;const h=foHoleItems().find(o=>o.K===a.fx.K&&o.o.id===a.fx.id);return h?foHVis(FO.act,h,foAll()).vis:false}catch(_){return false}}
 function foPaintHoles(x,K,vw,H,L){const X=p=>p*vw.sc+vw.ox,Y=q=>q*vw.sc+vw.oy,ink=dark?'#d4d9df':'#2b2f36';x.save();
-  for(const o of H){const r=foHVis(K,o,L);x.beginPath();if(o.K===K||foOpp(o.K,K)){(o.K===K?o.pts:foMirX(o.pts)).forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath()}else x.rect(X(r.p0),Y(r.q0),Math.max(1,X(r.p1)-X(r.p0)),Math.max(1,Y(r.q1)-Y(r.q0)));
+  for(const o of H){const r=foHVis(K,o,L);x.beginPath();if(o.K===K||foOpp(o.K,K)){(o.K===K?o.pts:foMirX(o.pts)).forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath()}else if(!o.cv&&gmOn(o.o)){gmSil(o.K,o.o,K).forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath()}else x.rect(X(r.p0),Y(r.q0),Math.max(1,X(r.p1)-X(r.p0)),Math.max(1,Y(r.q1)-Y(r.q0)));
     if(r.vis){x.fillStyle=dark?'#1b2027':'#ffffff';x.fill();x.setLineDash([]);x.lineWidth=0.9}else{x.setLineDash([5,3]);x.lineWidth=1}
     x.strokeStyle=ink;x.stroke()}x.setLineDash([]);x.restore()}
 /* dopo i fori vuoti, i pezzi che stanno più avanti (sopra il foro) si ridisegnano */
-function foHoleOver(x,K,vw,L,H){const vs=H.map(h=>foHVis(K,h,L)).filter(r=>r.vis);if(!vs.length)return;const top=Math.max(...vs.map(r=>r.e1));
-  const U=L.filter(o=>foBoxV(K,o).e0>=top-0.5);if(U.length)foPaint(x,K,vw,U,false)}
+function foHoleOver(x,K,vw,L,H){const HV=H.filter(h=>foHVis(K,h,L).vis),vs=HV.map(h=>foBoxV(K,h));if(!vs.length)return;const top=Math.max(...vs.map(r=>r.e1));
+  const U=L.filter(o=>foBoxV(K,o).e0>=top-0.5||HV.some(h=>foInV(K,h,o)));if(U.length)foPaint(x,K,vw,U,false)}
 /* fori di un foglio riportati in un altro, per il 3D: il profilo viene tagliato a fette lungo la profondità di quel foglio,
    ogni fetta diventa un parallelepipedo da sottrarre (esatto per rettangoli, a gradini fitti per cerchi e lati obliqui) */
 function foXHoles(K){const out=[];let id=9e8;
@@ -7699,7 +7784,8 @@ function foDraw(){if(!FO)return;const r=$('plan').getBoundingClientRect();
     const vw=foVOf(K,q.width,q.height,1);foGround(x,K,vw,q.width);foPaint(x,K,vw,L,false,MS.M);try{const H=foHoleItems().filter(h=>h.K===K||!h.o||h.cv||!MS.HX.has(h.K+':'+h.o.id));foPaintHoles(x,K,vw,H,L);foHoleOver(x,K,vw,L,H)}catch(e){console.error(e)}
     const s=foSh(K),NN={};for(const n of s.nodes||[])NN[n.id]=n;x.save();x.strokeStyle=dark?'#d4d9df':'#2b2f36';x.lineWidth=1.2;x.beginPath();
     for(const e of s.edges||[]){const a=NN[e.a],b=NN[e.b];if(e.kind==='wall'||!a||!b)continue;x.moveTo(a.x*vw.sc+vw.ox,a.y*vw.sc+vw.oy);x.lineTo(b.x*vw.sc+vw.ox,b.y*vw.sc+vw.oy)}x.stroke();x.restore()}}
-function foSort(){const A=S.areas||[],k=a=>(a.fx&&a.fx.h?1e6:0)+aRange(a)[1];for(let i=1;i<A.length;i++)if(k(A[i-1])>k(A[i])){A.sort((a,b)=>k(a)-k(b));break}
+function foSort(){const A=S.areas||[],IN=new Set();{const HI=foHoleItems().filter(h=>!h.cv),PI=HI.length?foAll().filter(it=>it.k==='a'):[];for(const h of HI){const q=PI.filter(it=>foInV(FO.act,h,it));if(q.length&&foHVis(FO.act,h,PI).vis)for(const it of q)IN.add(it.K+':'+it.o.id)}}
+  const k=a=>(a.fx&&a.fx.h?1e6:IN.size&&IN.has(a.fx?a.fx.K+':'+a.fx.id:FO.act+':'+a.id)?2e6:0)+aRange(a)[1];for(let i=1;i<A.length;i++)if(k(A[i-1])>k(A[i])){A.sort((a,b)=>k(a)-k(b));break}
   const M=new Map(foAll().filter(it=>it.k==='a').map(it=>[it.K+':'+it.o.id,it])),K=FO.act,L=foFrOrd(A.map(a=>{const it=isHole(a)?null:M.get(a.fx?a.fx.K+':'+a.fx.id:K+':'+a.id)||null;return{it,B:(a.pts||[]).length?fxR(a):{p0:0,p1:0,q0:0,q1:0},a}}),K);if(L.some((r,i)=>r.a!==A[i]))L.forEach((r,i)=>A[i]=r.a)}
 /* ---- l'arredo f (catalogo, importato o disegnato) messo nel foglio con la posizione X: i pezzi dritti diventano aree con spessore,
    i cilindri sdraiati del catalogo diventano cerchi di fronte o di fianco (op.fs), il resto un blocco ---- */
@@ -7741,7 +7827,7 @@ function foSave(quiet){try{fxSync(1)}catch(e){console.error(e)}const L=foAll();i
       if(L)for(const q of L){const g=grp(skColor(a.skin),am,q.tx),p=q.geo.attributes.position.array,u=q.geo.attributes.uv.array;for(let i=0;i<p.length;i+=3)put(g.a,p[i],p[i+1]+dy,p[i+2]);for(let i=0;i<u.length;i++)g.uv.push(u[i]);q.geo.dispose()}
       else{const arr=grp(col,am);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position.array;for(let i=0;i<p.length;i+=3)put(arr,p[i],p[i+1]+dy,p[i+2])}geo.dispose()};
     const cur=S;S=sh;try{const RM=rooms();
-      for(const a of A){if(isHole(a)){const P2=areaPoly(a,RM);let geo=new TH3.ExtrudeGeometry(new TH3.Shape(P2.map(q=>new TH3.Vector2(q.x/100,-q.y/100))),{depth:Math.max(+a.h||0,0.1)/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);putG(geo,a,P2,(+a.z||0)/100);continue}
+      for(const a of A){if(isHole(a)){const P2=areaPoly(a,RM);if(gmOn(a)){putG(gmGeo(TH3,a),a,P2,0);continue}let geo=new TH3.ExtrudeGeometry(new TH3.Shape(P2.map(q=>new TH3.Vector2(q.x/100,-q.y/100))),{depth:Math.max(+a.h||0,0.1)/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);putG(geo,a,P2,(+a.z||0)/100);continue}
         {const PL=CP&&CP.get(K+':'+a.id);if(PL){try{for(const geo of foCsgGeo(TH3,K,a,RM,PL))putG(geo,a,areaPoly(a,RM),0);continue}catch(e){console.error(e)}}}
       if(a.rv&&a.type==='sol'&&K!=='T'){putG(rvGeo(TH3,a),a,areaPoly(a,RM),0);continue}const r=aRange(a);let SL;if(a.type==='lib')SL=[{zb:+a.z||0,zt:(+a.z||0)+0.2,M:areaMP(a,RM)}];else SL=areaSlabs(a,RM,r[0],r[1])||[{zb:r[0],zt:r[1],M:areaMP(a,RM)}];
         for(const sl of SL)for(const shp of mpShapes(TH3,sl.M)){let geo=new TH3.ExtrudeGeometry(shp,{depth:Math.max(0.001,(sl.zt-sl.zb)/100),bevelEnabled:false});geo.rotateX(-Math.PI/2);putG(geo,a,areaPoly(a,RM),sl.zb/100,sl.M.flat())}}}finally{S=cur}
@@ -7801,7 +7887,7 @@ function foInit(){for(const K of FOK){const c=$('foC'+K);if(!c)continue;c.addEve
   $('vFo').onclick=()=>{closeDD();if(FO)return;foEnter()};$('foX').onclick=()=>foExit();$('foSv').onclick=()=>foSave();$('foSvK').onclick=()=>swOpen();
   $('foNm').onchange=()=>{foT().foNm=$('foNm').value.trim();save()};
   $('foNew').onclick=()=>{if(!foHas()){flash('Il foglio è già vuoto');return}const B=$('foNew');if(Date.now()-(FO.newArm||0)>4000){FO.newArm=Date.now();B.textContent='Tocca ancora: svuoto';B.classList.add('arm');setTimeout(()=>{B.textContent='Nuovo';B.classList.remove('arm')},4000);return}FO.newArm=0;B.textContent='Nuovo';B.classList.remove('arm');bkPut('prima di svuotare il foglio');let bz=0;if(foDirty()){try{foSave(true);bz=1}catch(e){console.error(e)}}
-    for(const K of FOK){foUndoPush(K);const s=foSh(K);s.areas=[];s.furn=[];s.nodes=[];s.edges=[]}const t=foT();t.foLib={};t.foKey=null;t.foSv=null;t.foNm='';$('foNm').value='';FO.fid=null;FO.f0=null;t.foFid=null;t.foF0=null;fxInit();
+    foFullPush();for(const K of FOK){const s=foSh(K);s.areas=[];s.furn=[];s.nodes=[];s.edges=[]}const t=foT();t.foLib={};t.foKey=null;t.foSv=null;t.foNm='';$('foNm').value='';FO.fid=null;FO.f0=null;t.foFid=null;t.foF0=null;fxInit();
     deselAll();dirty3d=true;changed();foFit();fo3dFit();flash('Foglio vuoto'+(bz?' · la bozza è in ★ Miei':''))};
   /* i comandi che lavorano sul progetto chiudono prima il foglio */
   document.addEventListener('click',e=>{if(FO&&e.target&&e.target.closest&&e.target.closest('#bNew,#bOpen,#bBk,#bDp,#bSv,#bCalIn,#bCalSet,#bPrint,#bDcf,#bVer,#bScm,#bAmet,#bComp,#bQe,#bPrv,#bAbc,#dElev,#vSecL'))foExit()},true);
@@ -7909,7 +7995,7 @@ function hndDraw(H,g){g.save();g.setLineDash([]);if(H.of){g.strokeStyle='rgba(23
 /* doppio tocco fuori dalla figura = riquadro */
 const dblOut=(h,Sp,sx,sy,L)=>h&&L&&Date.now()-L.t<350&&Math.hypot(sx-L.x,sy-L.y)<30&&!ptIn(sx,sy,Sp)?null:h;
 /* pianta */
-const hndA=(a,Sp)=>{const H=hndl(Sp);if(!a.fx||a.fx.v)return H;const L=H.filter(h=>h.k!=='v');L.of=H.of;return L};
+const hndA=(a,Sp)=>{const H=hndl(Sp);if(a.gm||a.fx&&!a.fx.v&&Sp.length>8){const X=Sp.map(p=>p.x),Y=Sp.map(p=>p.y),m=Math.max(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y))*.2,L=H.filter(h=>h.k==='m'&&dist(Sp[h.i],Sp[(h.i+1)%Sp.length])>m);L.of=H.of;return L}if(!a.fx||a.fx.v)return H;const L=H.filter(h=>h.k!=='v');L.of=H.of;return L};
 function aHand(a,sx,sy,touch){const Sp=areaPoly(a).map(q=>toS(q.x,q.y));if(Sp.length<3)return null;const free=a.fig||(!a.link&&roundInfo(a.pts));return dblOut(hndAt(free?[]:hndA(a,Sp),Sp,sx,sy,touch),Sp,sx,sy,LTAP)}
 /* aree e figure appena fuori dal dito: tutte se lì non c'è altro, altrimenti solo quelle piccole */
 const nearSm=(Sp,sx,sy,touch,sm)=>{const X=Sp.map(p=>p.x),Y=Sp.map(p=>p.y);return(!sm||Math.min(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y))<60)&&!ptIn(sx,sy,Sp)&&ptEdge(sx,sy,Sp)<(touch?14:5)};
@@ -8822,6 +8908,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.36','25/12',[['Foglio ortogonale: il simbolo per girare c’è in ogni riquadro, anche per i pezzi disegnati in un’altra vista. Il pezzo si inclina, e i suoi fori lo seguono','girare ruotare inclinare maniglia foglio ortogonale vista pezzo'],['Foglio ortogonale: un pezzo messo dentro una parte sottratta (la bocca di un camino, una nicchia) resta intero e si vede','foro bocca camino sparito pezzo dentro sottrai'],['Foglio ortogonale: Annulla e Ripeti valgono per tutto il foglio, anche dopo aver cambiato riquadro','annulla ripeti indietro riquadro']]],
  ['1.35.1','25/12',[['Foglio ortogonale: con la manina accesa si scelgono i pezzi toccandoli nel 3D; un secondo tocco apre le Proprietà','manina selezione seleziona 3d foglio pezzo']]],
  ['1.35','25/12',[['Proprietà dell’arredo: elenco completo dei materiali, con ghisa, inox, corten, marmo e gli altri, più I miei materiali e Nuovo materiale','arredo mobile materiale materiali miei nuovo ghisa inox marmo vetro']]],
  ['1.34.3','25/12',[['In pianta un arredo con parti di vetro si vede come gli altri, non più trasparente','arredo vetro pianta trasparente vetrina']]],
@@ -12297,7 +12384,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.35.1',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.36',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=asOk()?FH.name+(AS.t?' · '+new Date(AS.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''):'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){await pjReady();const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -13172,7 +13259,7 @@ function build3dFloor(){
     else if(a.type==='lib'&&+a.z)y0=(+a.z)/100+0.005;
     if(a.type==='sol'&&isGl(a.mat)){mat.transparent=true;mat.opacity=glO(a.mat);mat.depthWrite=false}else if(a.type==='sol'&&isMe(a.mat)&&!['acc','all'].includes(a.mat)){mat.metalness=a.mat==='spe'?.35:.6;mat.roughness=a.mat==='spe'?.05:.45}
     const RND=(a.fig&&['cer','semi'].includes(a.fig.t))||!!roundInfo(P2);
-    if(!FO&&tgOn(a)&&!SCCSG)csgLoad();if((FO&&FOCSGM||!FO&&SCCSG&&tgOn(a))&&a.type==='sol'){const PL=FO?FOCSGM.get(FOCSGK+':'+a.id):{L:[]};if(PL){let ok=0;try{for(const geo of foCsgGeo(THREE,FO?FOCSGK:'T',a,RM,PL)){for(const m of skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat)){m.castShadow=true;m.receiveShadow=true;group.add(m)}if(EDG3)group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge));ok=1}}catch(e){console.error(e)}if(ok)continue}}
+    if(!FO&&(tgOn(a)||gmOn(a))&&!SCCSG)csgLoad();if((FO&&FOCSGM||!FO&&SCCSG&&(tgOn(a)||gmOn(a)))&&a.type==='sol'){const PL=FO?FOCSGM.get(FOCSGK+':'+a.id):{L:[]};if(PL){let ok=0;try{for(const geo of foCsgGeo(THREE,FO?FOCSGK:'T',a,RM,PL)){for(const m of skMeshes(THREE,geo,a,P2,FO?FOCSGK:'T',mat)){m.castShadow=true;m.receiveShadow=true;group.add(m)}if(EDG3)group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge));ok=1}}catch(e){console.error(e)}if(ok)continue}}
     if(a.rv&&a.type==='sol'&&FO){const geo=rvGeo(THREE,a);for(const m of skMeshes(THREE,geo,a,P2,FOCSGK,mat)){m.castShadow=true;m.receiveShadow=true;group.add(m)}if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);group.add(ed)}continue}
     const SLB=dep>0?areaSlabs(a,RM,y0*100,(y0+dep)*100):null,RUNS=SLB?SLB.map(q=>({shs:mpShapesG(THREE,q.M),dep:(q.zt-q.zb)/100,y:q.zb/100,R:q.M.flat()})):[{shs,dep,y:y0,R:a.skin&&a.type==='sol'?areaMP(a,RM).flat():null}];
     for(const RU of RUNS)for(const sh of RU.shs){const dep=RU.dep;let geo;if(dep>0){geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);if(RND)smoothRound(geo)}else{geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2)}
