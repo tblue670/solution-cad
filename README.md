@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.39**: prospetto della parete: Ruota, Specchia, Scala, Smusso e Seleziona tutto lavorano sulla parete senza uscire. Foglio ortogonale: la figura a metà non si perde toccando un altro riquadro.
 - **v1.38**: gli arredi vicini alla parete si vedono nel prospetto e nelle tavole; Vista › Mostra › Arredi nei prospetti.
 - **v1.37**: prospetto della parete: si girano a mano anche porte, finestre, vani, contropareti e scritte.
 - **v1.36.1**: Foglio ortogonale: i comandi di modifica valgono in ogni riquadro, su ogni tipo di pezzo.

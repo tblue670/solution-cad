@@ -768,7 +768,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.38</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.39</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -3614,9 +3614,11 @@ const CMDL=[
 let CMD=null,lastOff=50,lastSm=[20,20],cbPos=null;
 const r1=v=>Math.round(v*10)/10;
 const CKEY={paste:'Ctrl+V',cut:'Ctrl+X',sposta:'M',copia:'C',ruota:'R',offset:'O',taglia:'T',estendi:'E'};
+/* comandi che lavorano su linee e muri della pianta: nel prospetto restano in elenco, spenti */
+const ELNO=['taglia','estendi','chiudi','angolo','spezza','dividi','unisci','paral','collega','ricmuri','stacca','serie'];
 function openMM(anchor){const m=$('mmenu');
-  m.innerHTML=`<div class="mg">Selezione</div><button class="b" data-cmd="tutto"><span class="ic">⬚</span><span>Seleziona tutto</span><span class="ky">Ctrl+A</span></button><button class="b" data-act="desel" ${(sel.size||selA.size||selOp!=null)?'':'disabled'}><span class="ic">✕</span><span>Deseleziona</span><span class="ky">Esc</span></button>`+
-    [...new Set(CMDL.filter(c=>c.g!=='Selezione'&&!c.hid).map(c=>c.g))].map(gr=>`<div class="mg">${gr==='Linee e muri'?'Geometria di linee e muri':gr}</div>`+CMDL.filter(c=>c.g===gr&&!c.hid).map(c=>`<button class="b" data-cmd="${c.k}"><span class="ic">${c.ic}</span><span>${c.n}<small>${c.d}</small></span>${CKEY[c.k]?`<span class="ky">${CKEY[c.k]}</span>`:''}</button>`).join('')).join('');
+  m.innerHTML=`<div class="mg">Selezione</div><button class="b" data-cmd="tutto"><span class="ic">⬚</span><span>Seleziona tutto</span><span class="ky">Ctrl+A</span></button><button class="b" data-act="desel" ${(EL?EL.tool==='sel'&&elXsN(elXsNow()):sel.size||selA.size||selOp!=null)?'':'disabled'}><span class="ic">✕</span><span>Deseleziona</span><span class="ky">Esc</span></button>`+
+    [...new Set(CMDL.filter(c=>c.g!=='Selezione'&&!c.hid).map(c=>c.g))].map(gr=>`<div class="mg">${gr==='Linee e muri'?'Geometria di linee e muri':gr}</div>`+CMDL.filter(c=>c.g===gr&&!c.hid).map(c=>`<button class="b" data-cmd="${c.k}"${EL&&ELNO.includes(c.k)?' style="opacity:.45"':''}><span class="ic">${c.ic}</span><span>${c.n}<small>${EL&&ELNO.includes(c.k)?'solo in pianta':c.d}</small></span>${CKEY[c.k]?`<span class="ky">${CKEY[c.k]}</span>`:''}</button>`).join('')).join('');
   m.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{m.classList.remove('show');const a=b.dataset.act;if(a==='undo')doUndo();else if(a==='redo')doRedo();else $('dDesel').click()});
   const r=anchor.getBoundingClientRect();m.classList.add('show');const mh=m.offsetHeight;
   m.style.left=Math.max(6,Math.min(innerWidth-m.offsetWidth-6,r.left))+'px';m.style.top=(r.top>innerHeight/2?Math.max(58,r.top-mh-6):r.bottom+6)+'px';
@@ -3643,6 +3645,9 @@ function startCmd(k){
   if(k==='piani'){setTimeout(()=>flMenu($('bMod'),1),0);return}
   if(k==='elimina'&&elXs()){elXsDel();return}
   if(k==='elimina'&&elAnnSel()){elAnnDel();return}
+  if(EL){if(k==='ruota'||k==='specchia'||k==='scala'){wxStart(k);return}if(k==='smusso'){elSmuStart();return}if(k==='tutto'){wxAll();return}
+    if(k==='elimina'){if(EL.op!=null||EL.sel!=null)$('eDel').click();else flash('Tocca prima cosa eliminare');return}
+    if(ELNO.includes(k)){flash('«'+CMDL.find(c=>c.k===k).n+'» lavora sui muri e sulle linee in pianta');return}}
   if(k==='elimina'&&xsN()){xsDelete();return}
   if(k==='elimina'&&selCp!=null&&!sel.size&&!selA.size){const id=selCp;if(P&&P.mode==='wa'){P=null;$('panel').style.display='none'}pushUndo();S.wa=(S.wa||[]).filter(w=>w.id!==id);selCp=null;dirty3d=true;changed();updBar();flash('Controparete eliminata');return}
   /* v0.10.41 (Silvio 09/12): il cestino elimina anche la quota o il testo selezionati */
@@ -3695,7 +3700,7 @@ function cmdText(){const c=CMD;if(c.k==='guida')return gText(c);if(c.k==='quota'
   if(c.k==='scala'&&c.step==='base')t='Tocca il punto fisso della scala';
   return t}
 /* v0.10.41 (Silvio 09/12): Annulla nel riquadro del comando toglie solo quello che stai facendo, il comando resta acceso; Fine lo chiude */
-const CMDKEEP=['hg','gs','gNew','gPick','k','gm','ic','n','qm','qd','ft','ty','st','copy','keep','perp','chain','ns','copies','snap','undoLen','init','mv'];
+const CMDKEEP=['wX','wM','hg','gs','gNew','gPick','k','gm','ic','n','qm','qd','ft','ty','st','copy','keep','perp','chain','ns','copies','snap','undoLen','init','mv'];
 /* v0.10.41 (Silvio 09/12) · GUIDE: linee di riferimento infinite (S.guides {id,a,t}), tratteggiate, agganciabili, mai in stampa né nel computo.
    ∥ da un muro (dalla sua faccia, verso dove tocchi) o da una linea; ↔ / ↕ da un punto. Distanza col cursore (stacchi il dito) o col ⌨. */
 const GMN={par:'∥ Parallela',h:'↔ Orizzontale',v:'↕ Verticale'};
@@ -3862,7 +3867,7 @@ function endCmd(ok){
       if(G){const A=c.pts[0],B=c.pts[n-1],m={x:(A.x+B.x)/2,y:(A.y+B.y)/2},RMq=rooms(),inR=o=>c.el?Math.hypot(m.x+G.n.x*o-elFace().L/2,m.y+G.n.y*o+elFace().H/2)>Math.hypot(m.x-G.n.x*o-elFace().L/2,m.y-G.n.y*o+elFace().H/2):RMq.some(r=>pip(m.x+G.n.x*o,m.y+G.n.y*o,r.net));dm.off=inR(40)?40:inR(-40)?-40:40;pushUndo();newDim(dm);flash('Quota messa a 40 cm dai punti: toccala per cambiare la distanza')}}
     CMD=null;cursor=null;$('cbox').style.display='none';changed();return}
   if(!ok||(CMD.k==='incolla'&&!CMD.copies)){S=JSON.parse(CMD.snap);undo.length=Math.min(undo.length,CMD.undoLen??undo.length)}
-  CMD=null;cursor=null;$('cbox').style.display='none';changed();
+  const wX=CMD.wX;CMD=null;cursor=null;$('cbox').style.display='none';changed();if(wX)wxBack(wX);
 }
 /* trasformazioni */
 function tfOf(c,cur){
@@ -3909,6 +3914,7 @@ function applyTf(tf,copy,flip,rotDeg,src){
   mergeNear(new Set(Object.values(map)));return{e:new Set(Object.values(emap)),a:new Set(newA)};
 }
 function doTf(cur){
+  if(CMD&&CMD.wX){wxDo(cur);return}
   const c=CMD,tf=tfOf(c,cur);if(!tf)return;
   pushUndo();let HO=null;if(FO&&(c.k==='ruota'||c.k==='specchia')&&!(HO=foTurnSel(selA,c.k==='ruota'))){undo.pop();return}
   if(c.k==='copia'){applyTf(tf,true,false,0,c.src);c.copies++;changed();showCbox();return}
@@ -4436,7 +4442,7 @@ function drawCmdPreview(){
   if((c.k==='sposta'||c.k==='copia')&&c.base&&KP&&KP.mode==='cmd'){const d=num(KP.fields[0].val),an=num(KP.fields[1].val)||0;if(d>0){const a=-an*Math.PI/180,D={x:c.base.x+Math.cos(a)*d,y:c.base.y+Math.sin(a)*d};tf=tfOf(c,D);
     {const p0=pt(c.base),p1=pt(D),ang=Math.atan2(p1.y-p0.y,p1.x-p0.x);g.save();g.setLineDash([]);g.lineWidth=2.5;g.beginPath();g.moveTo(p0.x,p0.y);g.lineTo(p1.x,p1.y);g.lineTo(p1.x-12*Math.cos(ang-0.45),p1.y-12*Math.sin(ang-0.45));g.moveTo(p1.x,p1.y);g.lineTo(p1.x-12*Math.cos(ang+0.45),p1.y-12*Math.sin(ang+0.45));g.stroke();g.restore();label((p0.x+p1.x)/2,(p0.y+p1.y)/2-16,fmt(d)+' cm','#0f9d58')}}}
   const src=c.src||{e:sel,a:selA};
-  const ghost=tf2=>{for(const e of S.edges){if(!src.e.has(e.id))continue;const A=pt(tf2(N[e.a])),B=pt(tf2(N[e.b]));g.lineWidth=e.kind==='wall'?Math.max(2,e.th*V.sc*0.5):2;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
+  const ghost=tf2=>{if(c.wX){wxGhost(c,tf2);return}for(const e of S.edges){if(!src.e.has(e.id))continue;const A=pt(tf2(N[e.a])),B=pt(tf2(N[e.b]));g.lineWidth=e.kind==='wall'?Math.max(2,e.th*V.sc*0.5):2;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}
     g.lineWidth=1.5;for(const a of (S.areas||[])){if(!src.a.has(a.id))continue;const P2=areaPoly(a).map(q=>pt(tf2(q)));g.beginPath();P2.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.stroke()}};
   if(tf)ghost(tf);
   if(c.k==='serie'&&KP&&KP.mode==='cmd'){const nc=Math.round(num(KP.fields[0].val))||1,nr=Math.round(num(KP.fields[1].val))||1,dx=num(KP.fields[2].val)||0,dy=num(KP.fields[3].val)||0;
@@ -6325,7 +6331,7 @@ function elGuideAt(sx,sy){const w=toW(sx,sy);let b=null,bd=12/V.sc;for(const q o
 /* ---- disegno dentro drawElev ---- */
 function elAnnDraw(){if(!ELC)return;drawDims();drawQSel();lyRst();drawTxts();lyRst();if(PRT)return;drawGLines();const gq=EL&&EL.gd!=null&&annL('guides').find(q=>q.id===EL.gd);
   if(gq){const R=4000/V.sc,A=toS(gq.a.x-gq.t.x*R,gq.a.y-gq.t.y*R),B=toS(gq.a.x+gq.t.x*R,gq.a.y+gq.t.y*R);g.save();g.strokeStyle='#e8590c';g.lineWidth=2.5;g.setLineDash([7,5]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();g.restore()}}
-function elAnnPrev(){if(PRT||!ELC||!CMD||!CMD.el)return;drawQPrev();drawXPrev()}
+function elAnnPrev(){if(PRT||!ELC||!CMD||!CMD.el)return;if(CMD.wX){wxGhost(CMD,null);drawCmdPreview();return}drawQPrev();drawXPrev()}
 /* ---- dito sulla parete ---- */
 function elCmdDown(sx,sy,touch){eact={k:'cmd',touch,sx,sy};elIn(()=>{if(CMD.k==='guida')gDown(sx,sy,touch);cmdCursor(sx,sy,touch)});renderElev()}
 function elAnnGrab(sx,sy,touch){return elIn(()=>{const w0=toW(sx,sy);
@@ -7145,13 +7151,15 @@ function rgDir(G){let T=0,b=null;for(const s of G){const l=dist(s[0],s[1]);T+=l;
   let k=0;for(const s of G){const a=Math.atan2(s[1].y-s[0].y,s[1].x-s[0].x)-b.a;if(Math.abs(Math.sin(2*a))<.035)k+=dist(s[0],s[1])}return k>T*.75?b.a:0}
 /* ingombro di una scritta sulla parete, anche già girata */
 function rgTxP(t,P,G){P.push({x:t.x,y:t.y});if(t.k==='r'){if(t.tip)P.push({x:t.tip.x,y:t.tip.y});return}if(t.k==='f')return;elIn(()=>{const b=txBox(t),w=b.wpx/V.sc,h=b.hpx/V.sc,r=-(+t.rot||0)*Math.PI/180,q=[[0,0],[w,0],[w,h],[0,h]].map(([u,v])=>({x:t.x+u*Math.cos(r)-v*Math.sin(r),y:t.y+u*Math.sin(r)+v*Math.cos(r)}));P.push(...q);G.push([q[0],q[1]],[q[1],q[2]],[q[2],q[3]],[q[3],q[0]])})}
+/* oggetti di una parete da trasformare: W aree, O porte e finestre, TX scritte, X gruppo con quote e guide */
+function rgWall(f,W,O,TX,X){const G=[],P=[],seg=L=>L.forEach((p,i)=>G.push([p,L[(i+1)%L.length]]));for(const w of W){const Q=w.pts.map(q=>({x:q.u,y:-q.v}));P.push(...Q);seg(Q)}
+    const c=o=>JSON.parse(JSON.stringify(o)),by=(L,s)=>(L||[]).filter(o=>s.has(o.id)).map(c),M={el:1,f,wa:waWith(W).map(w=>({id:w.id,p:w.pts.map(q=>({x:q.u,y:-q.v}))})),nd:[],op:O.map(o=>({id:o.id,o:c(o),p:opPoly(o,f).map(q=>({x:q.u,y:-q.v}))})),ar:[],st:[],fu:[],li:[],tb:{},tx:TX.map(c),dm:X?by(S.dims,X.dm):[],gd:X?by(S.guides,X.gd):[]};
+    for(const o of M.op){P.push(...o.p);seg(o.p)}M.tx.forEach(t=>{const n=P.length;rgTxP(t,P,G);if(t.k!=='r'&&t.k!=='f'){const a=P[n+1],b=P[n+2],c=P[n+3];M.tb[t.id]={w:dist(a,b),h:dist(b,c)}}});if(M.dm.length)elIn(()=>{M.dq={};for(const d of M.dm){const G=dimGeo(d);if(G)M.dq[d.id]=G.Q[0]}});return rgOut(M,P,P,G,null)}
 /* che cosa si gira: null = niente maniglia */
 function rgWhat(){const el=!!EL,G=[],P=[],B=[],seg=(L,o)=>L.forEach((p,i)=>{if(i<L.length-1||!o)G.push([p,L[(i+1)%L.length]])});let dir=null,solo=0;
   if(el){const f=elFace();if(!f||EL.tool!=='sel'||CMD||PRT||P0k())return null;const X=elXs();if(EMV&&(EMV.copy||EMV.lock))return null;
     const W=(X?(S.wa||[]).filter(w=>X.wa.has(w.id)):EL.op==null?waGrp():[]).filter(w=>w.eid===f.e.id&&w.side===f.side),O=(S.ops||[]).filter(o=>o.eid===f.e.id&&(X?X.op.has(o.id):o.id===EL.op)),TX=(S.txts||[]).filter(t=>X?X.tx.has(t.id):selTxt!=null&&EL.op==null&&EL.sel==null&&(t.id===selTxt||TSEL.has(t.id)));if(!W.length&&!O.length&&!TX.length||W.some(w=>w.tk)||W.length===1&&!X&&waRnd(W[0])&&!cutsOn(W[0]).length||!W.length&&!O.length&&TX.length===1&&TX[0].k==='r')return null;
-    for(const w of W){const Q=w.pts.map(q=>({x:q.u,y:-q.v}));P.push(...Q);seg(Q)}
-    const c=o=>JSON.parse(JSON.stringify(o)),by=(L,s)=>(L||[]).filter(o=>s.has(o.id)).map(c),M={el:1,f,wa:waWith(W).map(w=>({id:w.id,p:w.pts.map(q=>({x:q.u,y:-q.v}))})),nd:[],op:O.map(o=>({id:o.id,o:c(o),p:opPoly(o,f).map(q=>({x:q.u,y:-q.v}))})),ar:[],st:[],fu:[],li:[],tx:TX.map(c),dm:X?by(S.dims,X.dm):[],gd:X?by(S.guides,X.gd):[]};
-    for(const o of M.op){P.push(...o.p);seg(o.p)}M.tx.forEach(t=>rgTxP(t,P,G));return rgOut(M,P,P,G,null)}
+    return rgWall(f,W,O,TX,X)}
   if(!pmSelOk()||PRT||VO||RTF||P0k()||PMV&&(PMV.copy||PMV.lock))return null;
   const N=NM(),M={nd:[],ar:[],st:[],fu:[],li:[],tx:[],dm:[],gd:[],wa:[]},cp=o=>JSON.parse(JSON.stringify(o));
   if(sel.size){const ns=pmNodes(sel),pl=geom();if(S.edges.some(e=>sel.has(e.id)&&e.imp))return null;if(!last.lenFree&&S.edges.some(e=>!sel.has(e.id)&&(ns.has(e.a)||ns.has(e.b))))return null;
@@ -7171,6 +7179,49 @@ function rgWhat(){const el=!!EL,G=[],P=[],B=[],seg=(L,o)=>L.forEach((p,i)=>{if(i
   return rgOut(M,P,B.length?P.concat(B):P,G,solo===1&&!sel.size&&!selA.size?dir:null)}
 const P0k=()=>!!(P&&P.snap);
 function rgOut(M,P,B,G,dir){if(!P.length)return null;M.C=rgCen(P);M.B=B;M.dir=dir==null?rgDir(G):dir;return M}
+/* ===== v1.39 · RUOTA, SPECCHIA, SCALA SULLA PARETE: stessi passi della pianta, senza uscire dal prospetto.
+   CMD.wX = oggetti scelti, CMD.wM = misure di partenza. M.X = comando con un punto preciso: niente accostamenti, se esce dalla parete non si fa. M.F = specchio, M.K = scala ===== */
+const WXN={ruota:'girare',specchia:'specchiare',scala:'scalare'},wxLive=X=>{const A={wa:S.wa,op:S.ops,dm:S.dims,tx:S.txts,gd:S.guides};for(const k of XK)for(const id of X[k])if(!(A[k]||[]).some(o=>o.id===id))X[k].delete(id);return X};
+function wxM(X){const f=elFace();if(!f)return null;const W=(S.wa||[]).filter(w=>X.wa.has(w.id)&&w.eid===f.e.id&&w.side===f.side),O=(S.ops||[]).filter(o=>X.op.has(o.id)&&o.eid===f.e.id),TX=(S.txts||[]).filter(t=>X.tx.has(t.id));if(!W.length&&!O.length&&!TX.length||W.some(w=>w.tk))return null;
+  const M=rgWall(f,W,O,TX,X);if(M){M.X=1}return M}
+function wxStart(k){const c0=CMDL.find(x=>x.k===k);if(EL.tool!=='sel'){EL.tool='sel';EL.dp=null}if(EMV)emvEnd(true);const X=elXsNow(),M=wxM(X);
+  if(!M){flash((S.wa||[]).some(w=>X.wa.has(w.id)&&w.tk)?'Segue il disegno in pianta: si modifica da lì':'Seleziona prima cosa '+WXN[k]);return}
+  if(P)closePanel(true);if(KP)kpClose();const el={e:EL.eid,s:EL.side};elAnnOff();EL.xs=null;tool='sel';
+  CMD={k,ic:c0.ic,n:c0.n,snap:JSON.stringify(S),undoLen:undo.length,step:firstStep(k),keep:true,chain:false,copies:0,wX:X,wM:M};elCmd(el);showCbox();render();renderElev();updBar()}
+/* finito il comando gli oggetti restano scelti */
+function wxBack(X){if(!EL||EL.eid!==X.eid||EL.side!==X.side)return;EL.tool='sel';elXsSet(wxLive(X))}
+function wxAll(){const f=elFace();if(!f)return;if(EMV)emvEnd(true);elAnnOff();const e={e:f.e.id,s:f.side},ids=L=>new Set(L.map(o=>o.id)),X={eid:EL.eid,side:EL.side,wa:ids((S.wa||[]).filter(w=>w.eid===e.e&&w.side===e.s&&!w.tk)),op:ids(opRects(f,true).map(h=>h.op).filter(opVis)),dm:ids(annOf('dims',e).filter(o=>lyV('q',o))),tx:ids(annOf('txts',e).filter(o=>lyE('x',o))),gd:ids(annOf('guides',e))};EL.tool='sel';EL.dp=null;elXsSet(X);const n=elXsN(X);flash(n?'Selezione: '+elXsTx(X):'Niente da selezionare su questa parete')}
+/* una porta o finestra normale specchiata sopra o sotto resta diritta */
+const wxUp=(o,gr)=>!o.gr&&!o.md&&Math.abs(Math.abs(grN(gr))-180)<.05;
+/* specchio destra-sinistra di porta o finestra: o = quella nel disegno, c = copia di partenza */
+function opMir(o,c){if(c.gr?c.gr.md:c.md)o.mx=c.mx=c.mx?0:1;o.hinge=c.hinge=c.hinge?0:1;if(c.gr)c.gr.a=grN(-c.gr.a);if(c.ty==='sc'&&c.fx){const n=+c.na||1;let b=0;for(let i=0;i<n;i++)if(scFx(c,i))b|=1<<(n-1-i);o.fx=c.fx=b}}
+/* il risultato sta nella parete? v = quanto scende la porta per restare a terra */
+function wxFit(M,T,d){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,v=0,low=0;const L=M.f.L,H=M.f.H,gr=(d||0)*180/Math.PI;for(const w of[...M.wa,...M.op]){let b=1e9;for(const q of w.p){const z=T(q);x0=Math.min(x0,z.x);x1=Math.max(x1,z.x);y0=Math.min(y0,-z.y);y1=Math.max(y1,-z.y);b=Math.min(b,-z.y)}
+    if(w.o&&!opMovesV(w.o)&&(Math.abs(grN(gr))<.05||M.F&&wxUp(w.o,gr))&&Math.abs(b-(+w.o.sill||0))>.5)low=1}
+  if(x1<x0)return{v:0};if(M.op.length===1&&!M.wa.length&&!opMovesV(M.op[0].o)&&(+M.op[0].o.sill||0)<.5){v=-y0;low=0}
+  const out=x0<-.5||x1>L+.5||y0+v<-.5||y1+v>H+.5;return{v,out:out||low,err:x1-x0>L+.5||y1-y0>H+.5?'Non ci sta nella parete':out?'Uscirebbe dalla parete':low?'Le porte restano a terra: scegli un altro punto':''}}
+/* scritta specchiata: resta leggibile e dentro lo stesso posto */
+function wxTxt(M,o,f,T,c,s){const b=M.tb[f.id],r=-(+f.rot||0)*Math.PI/180,m=T({x:f.x+b.w/2*Math.cos(r)-b.h/2*Math.sin(r),y:f.y+b.w/2*Math.sin(r)+b.h/2*Math.cos(r)});let ux=Math.cos(r)*(M.F?-1:1),uy=Math.sin(r),a=-Math.atan2(ux*s+uy*c,ux*c-uy*s)*180/Math.PI;a=grN(a);if(a>90.05)a-=180;else if(a<=-89.95)a+=180;
+  o.rot=Math.round(a*10)/10||0;const q=-o.rot*Math.PI/180;o.x=r1(m.x-b.w/2*Math.cos(q)+b.h/2*Math.sin(q));o.y=r1(m.y-b.w/2*Math.sin(q)-b.h/2*Math.cos(q))}
+/* quota: i punti liberi si trasformano, quelli agganciati seguono l'oggetto; la linea resta dalla sua parte */
+function wxDim(M,o,f,T,d){const g=grN((d||0)*180/Math.PI),h=M.F&&Math.abs(g)<.05,u=M.F&&Math.abs(Math.abs(g)-180)<.05,ax=h||u||!M.F&&Math.abs(g)<.05,mine=z=>z&&M.op.some(w=>w.id===z.o);
+  o.r=f.r.map(r=>{const n={...r};delete n.cx;delete n.cy;if(r.ef==null){if(r.x!=null&&r.f==null&&r.o==null&&r.n==null){const q=T(r);n.x=r1(q.x);n.y=r1(q.y)}return n}const a=typeof r.U==='number',b=typeof r.W==='number';if(a&&b||ax){const q=T({x:a?r.U:0,y:b?-r.W:0});if(a)n.U=r1(q.x);if(b)n.W=r1(-q.y)}if(h&&mine(r.U))n.U={...r.U,j:-r.U.j};if(u&&mine(r.W))n.W={...r.W,j:-r.W.j};for(const k of['U','W']){const z=r[k],w=z&&z.w!=null&&z.i!=null&&M.wa.find(x=>x.id===z.w),e=w&&S.wa.find(x=>x.id===z.w);if(e&&w.p[z.i]){const q=T(w.p[z.i]);n[k]={...z,i:e.pts.reduce((b,p,i)=>Math.hypot(p.u-q.x,p.v+q.y)<Math.hypot(e.pts[b].u-q.x,e.pts[b].v+q.y)-.01?i:b,0)}}}return n});
+  if(!ax&&o.r.every(r=>r.ef==null)){const H=f.dir==='h'||f.dir==='v'?(f.dir==='v'?90:0)+g:null;if(H!=null){if(Math.abs(H%90)<.05)o.dir=Math.abs(H%180)<.05?'h':'v';else{const a=f.r[0],b=f.r[f.r.length-1];if(Math.abs(f.dir==='h'?a.y-b.y:a.x-b.x)<.5)o.dir='al'}}}
+  const q0=M.dq[f.id],G=q0&&elIn(()=>dimGeo({...o,off:0}));if(G){const q=T(q0);o.off=r1(q.x*G.n.x+q.y*G.n.y-G.s0)}}
+/* copia sul posto degli oggetti scelti */
+function wxDup(X){const f=elFace(),W=waWith((S.wa||[]).filter(w=>X.wa.has(w.id))),wm=new Map();for(const w of W){const n=JSON.parse(JSON.stringify(w));n.id=S.wid++;n.k=null;S.wa.push(n);wm.set(w.id,n.id)}
+  const Y=emvXcopy({eid:X.eid,side:X.side,X:emvXget(X,f),ids:W.map(w=>w.id),dn:{}},{u:0,v:0},wm);Y.wa=new Set([...X.wa].filter(i=>wm.has(i)).map(i=>wm.get(i)));return Y}
+function wxPar(c,cur){if(c.k==='ruota'){if(!c.center)return null;const d=c.angle!=null?-c.angle*Math.PI/180:cur?Math.atan2(cur.y-c.center.y,cur.x-c.center.x):null;return d==null?null:{C:c.center,d}}
+  if(c.k==='specchia'){const q=c.p2||cur;if(!c.p1||!q||Math.hypot(q.x-c.p1.x,q.y-c.p1.y)<1)return null;return{C:c.p1,F:1,d:2*Math.atan2(q.y-c.p1.y,q.x-c.p1.x)-Math.PI}}
+  return c.base&&c.factor>0?{C:c.base,K:c.factor,d:0}:null}
+function wxDo(cur){const c=CMD,A=wxPar(c,cur);if(!A){if(c.k==='specchia'){c.p2=null;c.step='p2';showCbox()}return}const cp=c.k==='specchia'?c.keep:!!c.copy;pushUndo();const X=cp?wxDup(wxLive(c.wX)):wxLive(c.wX),M=wxM(X);let ok=false;
+  if(M){Object.assign(M,A);if(Math.abs(grN(M.d*180/Math.PI))<.05)M.d=0;ok=rgApply(M,M.d)}
+  if(!ok){S=JSON.parse(undo.pop());dirty3d=true;cursor=null;if(c.k==='ruota'){delete c.angle;c.step='ang'}else if(c.k==='specchia'){c.p2=null;c.step='p2'}else{c.base=null;c.factor=null;c.step='base'}flash(M&&M.err||'Non ci sta nella parete');showCbox();render();renderElev();return}
+  c.wX=X;c.done=true;dirty3d=true;endCmd(true);updBar();flash({ruota:'Girato',specchia:'Specchiato',scala:'Scalato'}[c.k]+(cp?' in copia':''))}
+/* anteprima: arancione = scelti, verde = risultato, rosso = non ci sta */
+function wxGhost(c,T){const M=c.wM;if(!M)return;const w=T?(()=>{const A=wxPar(c.k==='scala'&&KP?{...c,factor:num(KP.fields[0].val)}:c.k==='ruota'&&KP&&!isNaN(num(KP.fields[0].val))?{...c,angle:num(KP.fields[0].val)}:c,cursor)||{};return wxFit({...M,F:A.F},T,A.d)})():{v:0},t=T||(q=>q);g.save();g.setLineDash(T?[7,5]:[]);g.strokeStyle=!T?'#e8590c':w.out?'#d03030':'#0f9d58';g.lineWidth=2.5;
+  const dr=Q=>{g.beginPath();Q.forEach((q,i)=>{const z=t(q),p=toS(z.x,z.y-w.v);i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)});g.closePath();g.stroke()};for(const o of[...M.wa,...M.op])dr(o.p);
+  for(const f of M.tx){const b=M.tb[f.id];if(!b){const z=t(f),p=toS(z.x,z.y);g.beginPath();g.arc(p.x,p.y,9,0,7);g.stroke();continue}const r=-(+f.rot||0)*Math.PI/180;dr([[0,0],[b.w,0],[b.w,b.h],[0,b.h]].map(([u,v])=>({x:f.x+u*Math.cos(r)-v*Math.sin(r),y:f.y+u*Math.sin(r)+v*Math.cos(r)})))}g.restore()}
 /* maniglia sopra l'ingombro, a schermo; si sposta di lato se lì c'è già una misura, resta sempre dentro la vista */
 function rgPlace(M,W,H,lb){const X=1e9,b={x0:X,x1:-X,y0:X,y1:-X},s=q=>M.el?eS(q.x,-q.y):toS(q.x,q.y);for(const q of M.B){const p=s(q);b.x0=Math.min(b.x0,p.x);b.x1=Math.max(b.x1,p.x);b.y0=Math.min(b.y0,p.y);b.y1=Math.max(b.y1,p.y)}
   if(b.x1<0||b.x0>W||b.y1<0||b.y0>H)return null;const o=(M.fu.length||M.st.length?0:hOff(b.x1-b.x0,b.y1-b.y0))+(lastPT==='mouse'?30:42),C=s(M.C);let y=b.y0-o;if(y<22)y=b.y1+o<H-22?b.y1+o:22;
@@ -7207,21 +7258,21 @@ function rgStart(a){if(EL){if(EMV)emvEnd(true)}else if(PMV)pmEnd();let M=rgWhat(
   a.M=M;a.d=0;a.started=true;a.C=M.el?eS(M.C.x,-M.C.y):toS(M.C.x,M.C.y);a.h0=Math.atan2(a.at.y-a.C.y,a.at.x-a.C.x);a.a0=Math.atan2(a.sy-a.C.y,a.sx-a.C.x);a.R=Math.max(44,dist(a.at,a.C));return true}
 function rgDrag(a,sx,sy){if(!a.started){if(Math.hypot(sx-a.sx,sy-a.sy)<5)return;if(!rgStart(a)){a.k='no';return}}
   const l=Math.hypot(sx-a.C.x,sy-a.C.y);if(l<14)return;a.R=Math.max(44,l);const d=rgSnap(Math.atan2(sy-a.C.y,sx-a.C.x)-a.a0,a.M);if(rgApply(a.M,d)){a.d=d;a.no=0}else a.no=1;dirty3d=true;if(EL)renderElev();else render()}
-function rgApply(M,d){const c=Math.cos(d),s=Math.sin(d),C=M.C,gr=d*180/Math.PI;let mx=0,my=0;const T=q=>({x:C.x+(q.x-C.x)*c-(q.y-C.y)*s+mx,y:C.y+(q.x-C.x)*s+(q.y-C.y)*c+my}),R=q=>{const z=T(q);return{x:r1(z.x),y:r1(z.y)}},by=(L,o)=>(L||[]).find(x=>x.id===o.id);
-  if(M.el){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const w of[...M.wa,...M.op])for(const q of w.p){const z=T(q);x0=Math.min(x0,z.x);x1=Math.max(x1,z.x);y0=Math.min(y0,-z.y);y1=Math.max(y1,-z.y)}
+function rgApply(M,d){const c=Math.cos(d),s=Math.sin(d),C=M.C,gr=d*180/Math.PI;const K=M.K||1,F=M.F?-1:1;let mx=0,my=0;const T0=q=>{const x=(q.x-C.x)*K*F,y=(q.y-C.y)*K;return{x:C.x+x*c-y*s,y:C.y+x*s+y*c}},T=q=>{const z=T0(q);return{x:z.x+mx,y:z.y+my}},R=q=>{const z=T(q);return{x:r1(z.x),y:r1(z.y)}},by=(L,o)=>(L||[]).find(x=>x.id===o.id);
+  if(M.el){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;if(M.X){const w=wxFit(M,T0,d);if(w.out){M.err=w.err;return false}}for(const w of[...M.wa,...M.op])for(const q of w.p){const z=T(q);x0=Math.min(x0,z.x);x1=Math.max(x1,z.x);y0=Math.min(y0,-z.y);y1=Math.max(y1,-z.y)}
     /* non esce dalla parete: si accosta al bordo, e se non ci sta resta com'è */
     const L=M.f.L,H=M.f.H;if(x1-x0>L+.5||y1-y0>H+.5)return false;mx=x0<0?-x0:x1>L?L-x1:0;let v=y0<0?-y0:y1>H?H-y1:0;/* una porta da sola resta appoggiata dov'era */if(M.op.length===1&&!M.wa.length&&M.op[0].o.sill<.5&&!M.op[0].o.gr&&!opMovesV(M.op[0].o))v=-y0;my=-v;const G0=M.op.length?opGeom(M.op[0].o):null,dr=G0&&(M.f.t.x*G0.u.x+M.f.t.y*G0.u.y)<0?1:-1;
-    for(const w of M.op){const o=by(S.ops,w);if(!o)continue;opTurn(o,w.o,gr*dr);const Q=w.p.map(T);opSetU0(o,M.f,Math.min(...Q.map(q=>q.x)));o.sill=d||w.o.gr||opMovesV(o)?r1(Math.max(0,Math.min(...Q.map(q=>-q.y)))):+w.o.sill||0;if(!opMovesV(o))o.sill=0}
-    for(const w of M.wa){const o=by(S.wa,w);if(o)o.pts=w.p.map(T).map(q=>({u:r1(Math.max(0,Math.min(L,q.x))),v:r1(Math.max(0,Math.min(H,-q.y)))}))}}
+    for(const w of M.op){const o=by(S.ops,w);if(!o)continue;let g1=gr*dr,c0=w.o;if(M.X){c0=JSON.parse(JSON.stringify(w.o));if(K!==1){c0.w=r1(c0.w*K);c0.h=r1(c0.h*K);if(c0.gr){c0.gr.w=r1(c0.gr.w*K);c0.gr.h=r1(c0.gr.h*K)}}if(M.F){if(wxUp(w.o,gr))g1=0;else opMir(o,c0)}}opTurn(o,c0,g1);const Q=w.p.map(T);opSetU0(o,M.f,Math.min(...Q.map(q=>q.x)));o.sill=d||w.o.gr||opMovesV(o)?r1(Math.max(0,Math.min(...Q.map(q=>-q.y)))):+w.o.sill||0;if(!opMovesV(o))o.sill=0}
+    for(const w of M.wa){const o=by(S.wa,w);if(o){o.pts=w.p.map(T).map(q=>({u:r1(Math.max(0,Math.min(L,q.x))),v:r1(Math.max(0,Math.min(H,-q.y)))}));if(M.X&&isNic(o)&&nicRectQ(o))o.pts=rectPts(waBox(o))}}}
   const N=NM();for(const n of M.nd){const q=R(n);if(N[n.id]){N[n.id].x=q.x;N[n.id].y=q.y}}
   for(const a of M.ar){const o=by(S.areas,a);if(!o)continue;if(!a.keep)o.pts=a.p.map(R);if(a.tg){o.tg=a.tg;tgRot(o,gr)}if(a.so){const so={...a.so,ang:(+a.so.ang||0)+gr};if(so.ox!=null){const q=R({x:so.ox,y:so.oy});so.ox=q.x;so.oy=q.y}o.so=so}}
   for(const a of M.ar){const o=a.ho&&by(S.areas,a),t=o&&o.hs&&S.areas.find(x=>x.id===o.hs.id);if(t){o.hs.P=hpCp(t.pts);o.hq=hqSig(o)}}
   for(const f of M.fu){const o=by(S.furn,f);if(o){Object.assign(o,R(f));o.a=f.a||0;arRot(o,gr)}}
   for(const f of M.st){const o=by(S.stairs,f);if(o){Object.assign(o,R(f));o.rot=((f.rot||0)+d)%(2*Math.PI);if(d)delete o.anc;else if(f.anc!=null)o.anc=f.anc}}
   for(const f of M.li){const o=by(S.lights,f);if(o)Object.assign(o,R(f))}
-  for(const f of M.tx){const o=by(S.txts,f);if(!o)continue;Object.assign(o,R(f));if(f.tip)o.tip=R(f.tip);if(f.k!=='r'&&!(f.k==='f'&&f.rot==null&&M.nd.length+M.ar.length+M.st.length+M.fu.length+M.li.length+M.tx.length>1))o.rot=Math.round((((+f.rot||0)-gr)%360)*10)/10}
-  for(const f of M.dm){const o=by(S.dims,f);if(o)o.r=f.r.map(r=>r.ef==null&&r.f==null&&r.o==null&&r.n==null&&r.x!=null?{...r,...R(r)}:typeof r.U==='number'&&typeof r.W==='number'?(q=>({...r,U:q.x,W:-q.y}))(R({x:r.U,y:-r.W})):{...r})}
-  for(const f of M.gd){const o=by(S.guides,f);if(!o)continue;o.a={...f.a,...R(f.a)};if(f.m)o.m={...f.m,...R(f.m)};if(f.t)o.t={...f.t,x:f.t.x*c-f.t.y*s,y:f.t.x*s+f.t.y*c}}
+  for(const f of M.tx){const o=by(S.txts,f);if(!o)continue;if(M.X&&M.tb[f.id]&&(M.F||K!==1)){wxTxt(M,o,f,T,c,s);continue}Object.assign(o,R(f));if(f.tip)o.tip=R(f.tip);if(f.k!=='r'&&!(f.k==='f'&&f.rot==null&&M.nd.length+M.ar.length+M.st.length+M.fu.length+M.li.length+M.tx.length>1))o.rot=Math.round((((+f.rot||0)-gr)%360)*10)/10}
+  for(const f of M.dm){const o=by(S.dims,f);if(o&&M.el&&(M.F||K!==1||f.r.every(r=>r.ef==null))){wxDim(M,o,f,T,d);continue}if(o)o.r=f.r.map(r=>r.ef==null&&r.f==null&&r.o==null&&r.n==null&&r.x!=null?{...r,...R(r)}:typeof r.U==='number'&&typeof r.W==='number'?(q=>({...r,U:q.x,W:-q.y}))(R({x:r.U,y:-r.W})):{...r})}
+  for(const f of M.gd){const o=by(S.guides,f);if(!o)continue;o.a={...f.a,...R(f.a)};if(f.m)o.m={...f.m,...R(f.m)};if(f.t)o.t={...f.t,x:F*f.t.x*c-f.t.y*s,y:F*f.t.x*s+f.t.y*c}}
   return true}
 function rgEnd(a,cancel){if(!a.started)return;const back=()=>{S=JSON.parse(undo.pop());dirty3d=true;save();if(EL)renderElev();else render();updBar()},g0=rgDeg(a.d);if(cancel||!g0){back();if(!cancel&&a.no)flash('Girata non ci sta nella parete');return}
   if(!a.M.el){for(const x of a.M.ar){const o=S.areas.find(q=>q.id===x.id);if(o&&o.rv)try{rvFix(o)}catch(e){}}if(a.M.nd.length)mergeNear(new Set(a.M.nd.map(n=>n.id)))}
@@ -7961,8 +8012,10 @@ function foFit(){if(!FO)return;const b=foBoxFit()||{x0:-50,x1:50,y0:-30,y1:30,z0
   FO.c={sc,x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2,z:(b.z0+b.z1)/2};FO.pw=r.width;FO.ph=r.height;foVApply();render()}
 function fo3dFit(){if(!FO||!T)return;const b=foBoxFit()||{x0:-50,x1:50,y0:-30,y1:30,z0:0,z1:90},cx=(b.x0+b.x1)/200,cy=(b.y0+b.y1)/200,cz=(b.z0+b.z1)/200,R=Math.max(0.5,(b.x1-b.x0)/100,(b.y1-b.y0)/100,(b.z1-b.z0)/100)*1.25;
   T.auto=false;T.ctl.target.set(cx,cz,cy);T.cam.position.set(cx+R*0.95,cz+R*0.8,cy+R*1.45);T.ctl.update();T.need=1}
-function foInit(){for(const K of FOK){const c=$('foC'+K);if(!c)continue;c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('pointerdown',e=>{e.preventDefault();foAct(K);if(FO&&FO.big==='3d')foBigSet('v')})}
-  document.querySelectorAll('.foBg[data-fobg]').forEach(bt=>{bt.addEventListener('pointerdown',e=>{e.stopPropagation()});bt.onclick=e=>{e.stopPropagation();if(!FO)return;foAct(bt.dataset.fobg);foBigSet('v')}});
+/* figura o comando con punti già messi: il tocco in un altro riquadro non li toglie */
+function foBusy(K){if(!FO||K===FO.act)return false;const c=CMD;if(!(draw||c&&(c.f&&c.f.length||c.pts&&c.pts.length||c.p1||c.base||c.center||c.ref!=null)))return false;flash(draw&&draw.newEdges.length?'Figura a metà: finiscila con Muro, Linea o Area, oppure Annulla':draw||c.k==='fig'?'Figura a metà: premi Fine o Annulla, poi cambia riquadro':'«'+c.n+'» a metà: premi Fine o Annulla, poi cambia riquadro');return true}
+function foInit(){for(const K of FOK){const c=$('foC'+K);if(!c)continue;c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('pointerdown',e=>{e.preventDefault();if(foBusy(K))return;foAct(K);if(FO&&FO.big==='3d')foBigSet('v')})}
+  document.querySelectorAll('.foBg[data-fobg]').forEach(bt=>{bt.addEventListener('pointerdown',e=>{e.stopPropagation()});bt.onclick=e=>{e.stopPropagation();if(!FO||foBusy(bt.dataset.fobg))return;foAct(bt.dataset.fobg);foBigSet('v')}});
   {const bp=$('foBgP');bp.addEventListener('pointerdown',e=>e.stopPropagation(),true);bp.onclick=e=>{e.stopPropagation();if(FO)foBigSet(FO.big==='v'?null:'v')}}
   /* tocco sulla vista piccola: diventa grande (il 3D piccolo e la vista attiva piccola non si usano finché sono piccoli) */
   const swallow=(el,ok,go)=>{let d=null;el.addEventListener('pointerdown',e=>{if(!ok())return;e.stopPropagation();e.preventDefault();d={x:e.clientX,y:e.clientY}},true);
@@ -8993,6 +9046,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.39','25/12',[['Prospetto della parete: Ruota, Specchia, Scala, Smusso e Seleziona tutto del menu Modifica lavorano direttamente sulla parete, con porte, finestre, aree, nicchie, contropareti e scritte','ruota specchia scala smusso seleziona tutto modifica prospetto parete porta finestra nicchia'],['Foglio ortogonale: toccando un altro riquadro con una figura a metà, i punti già messi restano','foglio ortogonale riquadro figura punti']]],
  ['1.38','25/12',[['Arredi nei prospetti: si vedono quelli vicini alla parete, a schermo e nelle tavole. Mentre lavori sul muro diventano trasparenti. Vista › Mostra › Arredi nei prospetti per nasconderli','arredi mobili prospetto parete vista mostra nascondi']]],
  ['1.37','25/12',[['Prospetto della parete: la maniglia per girare c’è anche su porte, finestre, vani, contropareti e scritte, da soli o in gruppo. Il foro nel muro, il 3D e il computo seguono','girare ruotare inclinare maniglia porta finestra vano controparete testo prospetto parete']]],
  ['1.36.1','25/12',[['Foglio ortogonale: Dividi, Specchia, Ruota, Scala, Larghezza e Incolla danno lo stesso risultato in ogni riquadro, anche sui pezzi torniti, forati o inclinati','dividi specchia ruota scala larghezza incolla riquadro foglio ortogonale']]],
@@ -12474,7 +12528,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.38',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.39',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=asOk()?FH.name+(AS.t?' · '+new Date(AS.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''):'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){await pjReady();const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
