@@ -768,7 +768,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.34</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.34.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2650,16 +2650,24 @@ function hpRigid(P0,P1){if(!P0||!P1||P0.length!==P1.length||P0.length<2)return n
   return v=>({x:r1(c1.x+(v.x-c0.x)*c-(v.y-c0.y)*s),y:r1(c1.y+(v.x-c0.x)*s+(v.y-c0.y)*c)})}
 function hpRange(a){if(a.type==='sol')return[+a.z||0,(+a.z||0)+(+a.h||0)];try{return aRange(a)}catch(_){return[0,1]}}
 const hpCp=P=>P.map(v=>({x:v.x,y:v.y}));
-function holePass(sh,inFo){const A=sh.areas||[];if(!A.some(a=>isHole(a)))return;if(!sh.aid)sh.aid=1;
+/* v1.34.1 (Silvio 25/12): il foro sceglie il suo pezzo solo quando è il foro a cambiare (disegnato, spostato, deformato) o quando perde il suo; un pezzo che gli passa
+   sopra non se lo prende. Fra più pezzi vince quello coperto di più dal foro; a pari misura quello che ha già, poi il più piccolo. a.hq = foro com'era all'ultima scelta */
+const hqSig=o=>JSON.stringify([o.pts.map(v=>[v.x,v.y]),+o.z||0,+o.h||0]);
+function hkPick(o,A,K,cur){const c=hpCen(o.pts),[z0,z1]=hpRange(o),bb=P=>{let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of P){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}return{p0,p1,q0,q1}},B=bb(o.pts),L=[],
+    ov=b=>Math.max(0,Math.min(B.p1,b.p1)-Math.max(B.p0,b.p0))*Math.max(0,Math.min(B.q1,b.q1)-Math.max(B.q0,b.q0));
+  for(const h of A){if(isHole(h)||h.fx||h.link||(h.pts||[]).length<3||!hpIn(c,h.pts))continue;const[h0,h1]=hpRange(h);if(h0>z1+0.01||h1<z0-0.01)continue;L.push({h,k:h.id,v:ov(bb(h.pts)),ar:Math.abs(shoe(h.pts))})}
+  if(FO&&K)try{const hb=foHBox(K,o);for(const it of foAll()){if(it.k!=='a'||it.o.type!=='sol'||it.K===K||!foOv(hb,it,0.05))continue;const b=foBoxV(K,it);if(c.x<b.p0||c.x>b.p1||c.y<b.q0||c.y>b.q1)continue;L.push({it,k:it.K+':'+it.o.id,v:ov(b),ar:(b.p1-b.p0)*(b.q1-b.q0)})}}catch(e){console.error(e)}
+  if(!L.length)return null;const m=Math.max(...L.map(q=>q.v))*.98,G=L.filter(q=>q.v>=m);return G.find(q=>q.k===cur)||G.sort((a,b)=>a.ar-b.ar)[0]}
+function holePass(sh,inFo){const A=sh.areas||[],HK=inFo&&FO?FOK.find(k=>foSh(k)===sh):null;if(!A.some(a=>isHole(a)))return;if(!sh.aid)sh.aid=1;
   const hostOk=a=>!isHole(a)&&!a.fx&&!a.link&&(a.pts||[]).length>2,byId=new Map(A.map(a=>[a.id,a])),dead=new Set();
-  for(const o of A){if(!isHole(o)||o.fx||(o.pts||[]).length<3)continue;
-    if(o.hs){const h=byId.get(o.hs.id);if(!h||!hostOk(h)){if(inFo&&!h)dead.add(o.id);else delete o.hs;continue}
+  for(const o of A){if(!isHole(o)||o.fx||(o.pts||[]).length<3)continue;let mv=o.hq!==hqSig(o);
+    if(o.hs){const h=byId.get(o.hs.id);if(!h||!hostOk(h)){if(inFo&&!h)dead.add(o.id);else{delete o.hs;delete o.hq}continue}
       if(JSON.stringify(h.pts)!==JSON.stringify(o.hs.P)){const f=hpRigid(o.hs.P,h.pts);if(f){o.pts=o.pts.map(f);if(h.type==='sol'&&o.type==='sol')o.z=r1((+o.z||0)+(+h.z||0)-(+o.hs.z||0))}o.hs.P=hpCp(h.pts)}
       else if(h.type==='sol'&&o.type==='sol'&&Math.abs((+h.z||0)-(+o.hs.z||0))>0.01)o.z=r1((+o.z||0)+(+h.z||0)-(+o.hs.z||0));
       o.hs.z=+h.z||0;if(!h.hk)h.hk=o.hs.k||hkNew();o.hs.k=h.hk;
-      if(!hpIn(hpCen(o.pts),h.pts))delete o.hs}
-    if(!o.hs){const c=hpCen(o.pts),[z0,z1]=hpRange(o);let best=null,ba=1e18;for(const h of A){if(!hostOk(h)||!hpIn(c,h.pts))continue;const[h0,h1]=hpRange(h);if(h0>z1+0.01||h1<z0-0.01)continue;const ar=Math.abs(shoe(h.pts));if(ar<ba){ba=ar;best=h}}
-      if(best){if(!best.hk)best.hk=hkNew();o.hs={id:best.id,k:best.hk,P:hpCp(best.pts),z:+best.z||0}}}}
+      if(!hpIn(hpCen(o.pts),h.pts)){delete o.hs;mv=true}}
+    if(mv){const b=hkPick(o,A,HK,o.hs?o.hs.id:o.hx?o.hx.k:null);if(!b||!b.h)delete o.hs;else if(!o.hs||o.hs.id!==b.h.id){const h=b.h;if(!h.hk)h.hk=hkNew();o.hs={id:h.id,k:h.hk,P:hpCp(h.pts),z:+h.z||0}}}
+    o.hq=hqSig(o)}
   /* copie del pezzo (stessa chiave): ricevono una copia dei suoi fori, o si prendono quelli copiati insieme */
   const G={};for(const h of A)if(h.hk&&hostOk(h))(G[h.hk]=G[h.hk]||[]).push(h);
   for(const k in G){const L=G[k];if(L.length<2)continue;const HO=A.filter(o=>isHole(o)&&o.hs&&o.hs.k===k&&!dead.has(o.id)),orig=L.find(h=>HO.some(o=>o.hs.id===h.id))||L[0],mine=HO.filter(o=>o.hs.id===orig.id);
@@ -7431,11 +7439,11 @@ function foCsgGeo(TH,K,a,RM,PL){if(!SCCSG)throw new Error('csg');const{Brush,Eva
 /* il foro disegnato in un'altra vista resta attaccato al pezzo che buca: se il pezzo si sposta, il foro lo segue (h.hx = {k pezzo, b suo ingombro}) */
 function foHBox(K,h){let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of h.pts){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}let e0=+h.z||0,e1=e0+(+h.h||0);if(h.type!=='sol'){try{[e0,e1]=holeRange(h)}catch(_){}}return foBoxW(K,{p0,p1,q0,q1,e0,e1})}
 function foHxPass(){if(!FO||FO.hxb)return;FO.hxb=1;let ch=0;try{const PI=foAll().filter(it=>it.k==='a'&&it.o.type==='sol'),BK=new Map(PI.map(it=>[it.K+':'+it.o.id,it])),bx=it=>[it.x0,it.y0,it.z0,it.x1,it.y1,it.z1];
-  for(const K of FOK){const sh=foSh(K);for(const h of sh.areas||[]){if(!isHole(h)||h.fx||(h.pts||[]).length<3)continue;if(h.hs){delete h.hx;continue}
+  for(const K of FOK){const sh=foSh(K);for(const h of sh.areas||[]){if(!isHole(h)||h.fx||(h.pts||[]).length<3)continue;if(h.hs){delete h.hx;delete h.hy;continue}const g0=hqSig(h);if(h.hx&&h.hy==null)h.hy=g0;
     if(h.hx){const it=BK.get(h.hx.k);if(!it){delete h.hx}else{const B=bx(it),O=h.hx.b||B,same=[0,1,2].every(i=>Math.abs((B[i+3]-B[i])-(O[i+3]-O[i]))<0.05),d=[B[0]-O[0],B[1]-O[1],B[2]-O[2]];
-        if(same&&Math.hypot(...d)>0.01){const v=foV(K,d[0],d[1],d[2]);h.pts=h.pts.map(q=>({x:r1(q.x+v.p),y:r1(q.y+v.q)}));h.z=r1((+h.z||0)+v.e);ch=1}
-        h.hx.b=B;if(!foOv(foHBox(K,h),it,0.05))delete h.hx}}
-    if(!h.hx){const hb=foHBox(K,h);let best=null,bv=1e30;for(const it of PI){if(it.K===K||!foOv(hb,it,0.05))continue;const v=(it.x1-it.x0)*(it.y1-it.y0)*(it.z1-it.z0);if(v<bv){bv=v;best=it}}
+        if(same&&Math.hypot(...d)>0.01){const v=foV(K,d[0],d[1],d[2]);h.pts=h.pts.map(q=>({x:r1(q.x+v.p),y:r1(q.y+v.q)}));h.z=r1((+h.z||0)+v.e);h.hq=h.hy=hqSig(h);ch=1}
+        h.hx.b=B;if(!foOv(foHBox(K,h),it,0.05)){delete h.hx;delete h.hy}}}
+    if(!h.hx&&h.hy!==hqSig(h)){h.hy=hqSig(h);const pk=hkPick(h,[],K);if(pk){h.hx={k:pk.k,b:bx(pk.it)};continue}const hb=foHBox(K,h);let best=null,bv=1e30;for(const it of PI){if(it.K===K||!foOv(hb,it,0.05))continue;const v=(it.x1-it.x0)*(it.y1-it.y0)*(it.z1-it.z0);if(v<bv){bv=v;best=it}}
       if(best)h.hx={k:best.K+':'+best.o.id,b:bx(best)}}}}
   if(ch){dirty3d=true;if(FO.fxIds)fxRefresh()}}finally{FO.hxb=0}}
 function foSel3d(){const {THREE}=T;for(const a of S.areas||[]){if(!selA.has(a.id))continue;let K=FO.act,o=a;if(a.fx){K=a.fx.K;o=(foSh(K).areas||[]).find(x=>x.id===a.fx.id);if(!o)continue}
@@ -8770,6 +8778,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.34.1','25/12',[['Foglio ortogonale: un foro resta del pezzo in cui l’hai fatto. Un altro pezzo che gli passa sopra non se lo porta più dietro','foro']]],
  ['1.34','25/12',[['Salvataggio automatico: scegli il file una volta sola, poi ogni modifica si salva da sola','salva salvare salvataggio automatico file'],['Tavole delle foto: in Tavole e stampa, tutte le foto numerate con didascalia e locale, pronte per il PDF','foto tavole didascalie stampa documentazione fotografica'],['Il segno delle foto è magenta pieno: si distingue da arredi e muri','foto segno colore']]],
  ['1.33','24/12',[['Foto di cantiere: Annota, Foto, tocchi un punto della pianta o della parete e scatti. Resta un segno numerato: lo ritocchi e rivedi le foto. Si salvano nel file del progetto','foto fotografia cantiere rilievo scatta']]],
  ['1.32','24/12',[['Aiuto: ogni comando ha lo schema disegnato, passo per passo, e ogni impostazione la sua spiegazione','aiuto schemi figure come si usa'],['Aiuto: il tasto che apre la piantina di esercizio si chiama Pianta di prova','pianta di prova esempio']]],
@@ -12240,7 +12249,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.34',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.34.1',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=asOk()?FH.name+(AS.t?' · '+new Date(AS.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''):'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){await pjReady();const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
