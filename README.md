@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.34.2**: Foglio ortogonale: pomoli e maniglie sui pezzi inclinati si vedono da ogni vista; profilo vero anche dal fianco opposto.
 - **v1.34.1**: Un foro resta del pezzo in cui è stato fatto, anche se un altro pezzo gli passa sopra.
 - **v1.34**: Salvataggio automatico nel file del progetto; tavole delle foto numerate con didascalia; segno delle foto più evidente.
 - **v1.33**: Foto di cantiere sul disegno, in pianta e sulle pareti, salvate nel file del progetto.

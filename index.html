@@ -768,7 +768,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.34.1</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.34.2</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -1515,7 +1515,7 @@ function render0(){DIRC=[];try{sbUpd()}catch(_){}
       if(!a.fig&&!rnd&&selA.size===1)hndDraw(hndA(a,p),g);else if(!a.fig&&!rnd)for(const q of p){g.fillStyle=TH.nodeF;g.strokeStyle='#e8590c';g.lineWidth=1.5;g.beginPath();g.arc(q.x,q.y,5,0,7);g.fill();g.stroke()}}
   };const AUP=a=>!isHx(a)&&(a.type==='sol'||a.type==='lib')&&(+a.z||0)>0&&(S.furn||[]).length>0&&!PRT;
   const ADF=[];for(const a of [...AR].filter(a=>lyV('a',a)&&!fdIs(a)).sort((x,y)=>(isHx(x)-isHx(y))||(AORD.indexOf(x.type)-AORD.indexOf(y.type)))){if(AUP(a)){ADF.push(a);continue}dA(a)}
-  drawStairs();lyRst();drawFurn(ADF.map(a=>({t:(+a.z||0)+(a.type==='sol'?(+a.h||0):0),d:()=>{dA(a);lyRst()}})));lyRst();if(FO)foCvAct(g);pmCopyGhost();
+  drawStairs();lyRst();let t9=-1e9;drawFurn(ADF.map(a=>({t:t9=Math.max(FO?t9:-1e9,(+a.z||0)+(a.type==='sol'?(+a.h||0):0)),d:()=>{dA(a);lyRst()}})));lyRst();if(FO)foCvAct(g);pmCopyGhost();
   /* v0.10.6.4: contropareti in pianta (tratteggio fitto; tratteggiate se non partono da terra) */
   if((S.wa||[]).some(x=>x.type==='cp'))for(const c of cpFoot()){if(!lyV('wa',c.w))continue;lyAl('wa',c.w);const Q=c.pts.map(q=>toS(q.x,q.y));g.save();g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();
     g.fillStyle=dark?'rgba(216,211,196,.35)':'rgba(216,211,196,.85)';g.fill();g.clip();g.strokeStyle=dark?'rgba(255,255,255,.45)':'rgba(60,60,60,.55)';g.lineWidth=0.8;
@@ -2539,9 +2539,10 @@ function fxR(p){let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of p.pts){p0=Math.
 function fxFill(p,K2,o){const r=fxBoxOf(K2,o);
   let SIL=null,EN=false;if(r.I){EN=!!rvVw(K2,r.I,FO.act).end;if(!EN&&!(r.I.s>0)){const L=rvSilPolys(K2,r.I,FO.act);if(L&&L.length===1)SIL=L[0].map(v=>({x:r1(v.x),y:r1(v.y)}))}}
   if(tgOn(o)){const q=o.tg.length===1&&tgSil(K2,o,FO.act)||foMsOut(K2,o,FO.act)||tgSil(K2,o,FO.act);if(q)SIL=q.map(v=>({x:r1(v.x),y:r1(v.y)}))}
+  const OP=foOpp(K2,FO.act)&&!o.rv&&(o.pts||[]).length>2;if(OP&&!SIL)SIL=foMirX(hpCp(o.pts));
   if(SIL)p.pts=SIL;else if(EN){const cx=(r.p0+r.p1)/2,cy=(r.q0+r.q1)/2,R=(r.p1-r.p0)/2,pts=[];for(let i=0;i<32;i++){const t=Math.PI*2*i/32;pts.push({x:r1(cx+R*Math.cos(t)),y:r1(cy+R*Math.sin(t))})}p.pts=pts}
   else p.pts=[{x:r1(r.p0),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q0)},{x:r1(r.p1),y:r1(r.q1)},{x:r1(r.p0),y:r1(r.q1)}];
-  p.z=r1(r.e0);p.h=r1(Math.max(0.1,r.e1-r.e0));p.name=o.name||'';p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';p.fx={K:K2,id:o.id,o:JSON.stringify(o),r:fxR(p),h:isHole(o)?1:0,s:hpCp(p.pts),v:o.type==='sol'&&!o.rv&&!isHole(o)?1:0};
+  p.z=r1(r.e0);p.h=r1(Math.max(0.1,r.e1-r.e0));p.name=o.name||'';p.color=isHole(o)?FXH:(o.color||'#c8b89a');p.mat=o.mat||'leg';p.fx={K:K2,id:o.id,o:JSON.stringify(o),r:fxR(p),h:isHole(o)?1:0,s:hpCp(p.pts),v:OP||o.type==='sol'&&!o.rv&&!isHole(o)?1:0};
   p.skin=o.skin?JSON.parse(JSON.stringify(o.skin)):null;if(p.skin&&o.sv===FO.act&&o.so)p.so={...o.so};else delete p.so;p.fx.sk=fxSk(p);return p}
 function fxNew(K2,o,sh){if(!sh.aid)sh.aid=1;return fxFill({id:sh.aid++,type:'sol',layers:[],link:null,vpp:true},K2,o)}
 /* il pezzo vero dopo la modifica del sostituto: ogni asse della vista attiva si allunga/sposta, e con lui l'asse del pezzo che gli corrisponde */
@@ -2635,7 +2636,7 @@ function fxRefresh(){tgFlatAll();const A=FO.act,have=new Set();
 function fxSync(commit){if(!FO||!FO.fxIds||FO.fxb)return;FO.fxb=1;try{const sig=fxSigOf();
   if(sig!==FO.fxSig){FO.fxSig=sig;dirty3d=true;const PX=S.areas.filter(a=>a.fx);
     for(const K2 of FOK){if(K2===FO.act)continue;const sh=FO.sh[K2],prox=new Set(FO.fxIds[K2]||[]),keep=(sh.areas||[]).filter(a=>!prox.has(a.id)),seen=new Set(),out=[];if(!sh.aid)sh.aid=1;
-      for(const p of PX){if(p.fx.K!==K2)continue;const o=fxApply(JSON.parse(p.fx.o),p.fx.r,fxR(p),K2);if(fxBent(p))tgSet(K2,o,FO.act,p.pts);if(seen.has(p.fx.id)||keep.some(a=>a.id===p.fx.id))p.fx.id=sh.aid++;o.id=p.fx.id;seen.add(o.id);
+      for(const p of PX){if(p.fx.K!==K2)continue;const o=fxApply(JSON.parse(p.fx.o),p.fx.r,fxR(p),K2);if(fxBent(p)){if(foOpp(K2,FO.act)){const old=JSON.parse(JSON.stringify(o));o.pts=foMirX(hpCp(p.pts));if(tgOn(o))tgKeep(o,old)}else tgSet(K2,o,FO.act,p.pts)}if(seen.has(p.fx.id)||keep.some(a=>a.id===p.fx.id))p.fx.id=sh.aid++;o.id=p.fx.id;seen.add(o.id);
         if(!isHole(o)){o.color=p.color;o.mat=p.mat}o.name=p.name;if(fxSk(p)!==(p.fx.sk||'')){if(p.skin){o.skin=JSON.parse(JSON.stringify(p.skin));o.so={...(p.so||{})};o.sv=FO.act}else{o.skin=null;delete o.so;delete o.sv}}out.push(o)}
       sh.areas=keep.concat(out);FO.fxIds[K2]=out.map(o=>o.id);try{holePass(sh,1)}catch(e){console.error(e)}}}
   if(commit)fxRefresh()}finally{FO.fxb=0}}
@@ -2834,7 +2835,7 @@ let LYA=1;function lyAl(k,o){const l=lyL(k,o);LYA=l&&l.op!=null?Math.max(.1,Math
 const lyV=(k,o)=>{const l=lyL(k,o);return !l||!!l.vis};
 const lyE=(k,o)=>{const l=lyL(k,o);return !l||(!!l.vis&&!l.frz)};
 const lyMurV=()=>{const l=(S.lay||[]).find(x=>x.id==='mur');return !l||!!l.vis};
-function areasAt(w){const RM=rooms();return(S.areas||[]).filter(a=>lyE('a',a)&&pip(w.x,w.y,areaPoly(a,RM))).sort((a,b)=>(aUpTop(b)-aUpTop(a))||(AORD.indexOf(a.type)-AORD.indexOf(b.type)))}
+function areasAt(w){const RM=rooms();return(S.areas||[]).filter(a=>lyE('a',a)&&pip(w.x,w.y,areaPoly(a,RM))).sort((a,b)=>FO?(isHole(a)-isHole(b))||S.areas.indexOf(b)-S.areas.indexOf(a):(aUpTop(b)-aUpTop(a))||(AORD.indexOf(a.type)-AORD.indexOf(b.type)))}
 function aUpTop(a){if(a.type==='fal')return -2;if(a.type==='tsu')return 1e6;if(!(a.type==='sol'||a.type==='lib')||isHole(a)||!((+a.z||0)>0))return-1;return(+a.z||0)+(a.type==='sol'?(+a.h||0):0)}
 function arsAt(w){const o=[];for(const f of S.furn||[]){if(!lyE('f',f))continue;const c=Math.cos(-(f.a||0)),s=Math.sin(-(f.a||0)),dx=w.x-f.x,dy=w.y-f.y,u=dx*c-dy*s,v=dx*s+dy*c;if(Math.abs(u)<=f.W/2&&Math.abs(v)<=f.D/2)o.push(f)}return o.sort((a,b)=>((+b.z||0)+(+b.H||0))-((+a.z||0)+(+a.H||0)))}
 function hiAreaOver(w){const A=areasAt(w)[0];if(!A)return null;const t=aUpTop(A);if(t<0)return null;const F=arsAt(w)[0];return!F||t>=(+F.z||0)+(+F.H||0)?A:null}
@@ -7565,6 +7566,24 @@ function foItemsK(K){const s=foSh(K),out=[];
   for(const w of foWalls(K)){let p0=1e9,p1=-1e9,q0=1e9,q1=-1e9;for(const v of w.ps.flat()){p0=Math.min(p0,v.x);p1=Math.max(p1,v.x);q0=Math.min(q0,v.y);q1=Math.max(q1,v.y)}
     out.push(foBoxW(K,{k:'w',o:w.e,K,pts:w.ps[0],ps:w.ps,ids:w.ids,p0,p1,q0,q1,e0:0,e1:+w.e.h||1,c:foWCol(w.e),g:isGl(w.e.mat)}))}
   return out}
+/* v1.34.2 · CHI STA DAVANTI (Silvio 25/12: il pomolo sulla ribalta inclinata spariva di fronte): un pezzo inclinato non è una scatola piena.
+   foFrP = profili del pezzo che ne danno la profondità nella vista K (il suo contorno, o una sagoma a.tg, visti di lato); foFr = quanto sporge verso chi guarda nel punto (p,q) */
+const foOpp=(a,b)=>a==='S'&&b==='D'||a==='D'&&b==='S',foMirX=P=>P.map(v=>({...v,x:-v.x}));
+function foFrP(it,K){const C=it.fr||(it.fr={});if(C[K])return C[K];const L=C[K]=[];if(it.rv||it.rd||it.k==='w'||it.k==='f'&&it.K==='T'&&K==='T')return L;
+  for(const A of['T','F','S']){if(A===K||foOpp(A,K))continue;let P=null;if(it.K===A)P=it.pts;else if(foOpp(it.K,A))P=foMirX(it.pts);else if(it.k==='a'&&tgOn(it.o))P=tgSil(it.K,it.o,A);if(!P||P.length<3)continue;
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const v of P){x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}
+    if(P.every(v=>(Math.abs(v.x-x0)<0.3||Math.abs(v.x-x1)<0.3)&&(Math.abs(v.y-y0)<0.3||Math.abs(v.y-y1)<0.3))&&P.length<5)continue;
+    const w=foW(A,0,0,1),t=Math.abs(foV(K,w.x,w.y,w.z).p)>0.5?'q':'p';L.push({t,R:P.map(v=>{const w=foW(A,v.x,v.y,0),k=foV(K,w.x,w.y,w.z);return[k[t],k.e]})})}
+  return L}
+function foFr(it,K,B,p,q){let e=B.e1;for(const{t,R}of foFrP(it,K)){const v=t==='p'?p:q;let m=-1e9;for(let i=0;i<R.length;i++){const a=R[i],b=R[(i+1)%R.length];if(Math.min(a[0],b[0])>v+0.001||Math.max(a[0],b[0])<v-0.001)continue;const d=b[0]-a[0];m=Math.max(m,Math.abs(d)<0.002?Math.max(a[1],b[1]):a[1]+(v-a[0])/d*(b[1]-a[1]))}e=Math.min(e,m>-1e8?m:B.e0)}return e}
+/* >0 se a sta davanti a b dove si sovrappongono */
+function foFrCmp(a,A,b,B,K){const p0=Math.max(A.p0,B.p0),p1=Math.min(A.p1,B.p1),q0=Math.max(A.q0,B.q0),q1=Math.min(A.q1,B.q1);if(p1-p0<0.02||q1-q0<0.02)return 0;let d=0;for(const i of[.1,.3,.5,.7,.9])for(const j of[.1,.3,.5,.7,.9]){const p=p0+(p1-p0)*i,q=q0+(q1-q0)*j;d+=foFr(a,K,A,p,q)-foFr(b,K,B,p,q)}d/=25;return Math.abs(d)<0.02?0:d}
+/* L = [{it, B}] dal più lontano al più vicino secondo l'ingombro: lo stesso elenco, con i pezzi inclinati al posto giusto. it null = resta dov'è */
+function foFrOrd(L,K){const n=L.length;if(n<2||n>300||!L.some(r=>r.it&&foFrP(r.it,K).length))return L;const E=L.map(()=>[]),D=new Array(n).fill(0),ed=(i,j)=>{E[i].push(j);D[j]++};
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=L[i],b=L[j];if(Math.min(a.B.p1,b.B.p1)-Math.max(a.B.p0,b.B.p0)<0.02||Math.min(a.B.q1,b.B.q1)-Math.max(a.B.q0,b.B.q0)<0.02)continue;
+    if(a.it&&b.it&&(foFrP(a.it,K).length||foFrP(b.it,K).length)&&foFrCmp(a.it,a.B,b.it,b.B,K)>0)ed(j,i);else ed(i,j)}
+  const out=[],done=new Array(n).fill(false);while(out.length<n){let k=-1;for(let i=0;i<n;i++)if(!done[i]&&D[i]<=0){k=i;break}if(k<0)k=done.indexOf(false);done[k]=true;out.push(L[k]);for(const j of E[k])D[j]--}
+  return out}
 const foAll=()=>FOK.flatMap(foItemsK);
 const foWCol=e=>WPL.includes(e.mat)||!SMATC[e.mat]?'#ece7de':SMATC[e.mat];
 /* muri di un foglio, i tratti dello stesso arco insieme */
@@ -7583,7 +7602,7 @@ function foPaint(x,K,vw,L,ghost,MS){const R=[],ink=dark?'#d4d9df':'#2b2f36',SK=g
   const RVG=[];for(const o of L){if(ghost&&(o.K===K||o.k==='a')){if(o.K===K&&o.rv)RVG.push(o);continue}const own=o.K===K;let p0,p1,q0,q1,e0,e1;
     if(own){p0=o.p0;p1=o.p1;q0=o.q0;q1=o.q1;e0=o.e0;e1=o.e1}else{const a=foV(K,o.x0,o.y0,o.z0),b=foV(K,o.x1,o.y1,o.z1);p0=Math.min(a.p,b.p);p1=Math.max(a.p,b.p);q0=Math.min(a.q,b.q);q1=Math.max(a.q,b.q);e0=Math.min(a.e,b.e);e1=Math.max(a.e,b.e)}
     R.push({o,own,p0,p1,q0,q1,e0,e1})}
-  R.sort((a,b)=>(a.e1-b.e1)||(a.e0-b.e0));
+  R.sort((a,b)=>(a.e1-b.e1)||(a.e0-b.e0));if(!ghost){const Z=foFrOrd(R.map(r=>({it:r.o,B:r,r})),K);Z.forEach((z,i)=>R[i]=z.r)}
   const X=p=>p*vw.sc+vw.ox,Y=q=>q*vw.sc+vw.oy;
   for(const r of R){const PM=MS&&r.o.k==='a'&&MS.get(r.o.K+':'+r.o.o.id);
     if(PM){let D=null;try{D=foMsV(r.o.K,r.o.o,PM,K)}catch(e){console.error(e)}
@@ -7594,6 +7613,7 @@ function foPaint(x,K,vw,L,ghost,MS){const R=[],ink=dark?'#d4d9df':'#2b2f36',SK=g
     else if(r.own){r.o.pts.forEach((v,i)=>i?pt.lineTo(X(v.x),Y(v.y)):pt.moveTo(X(v.x),Y(v.y)));pt.closePath();if(r.o.rv&&!(r.o.rv.s>0)){const I=r.o.rv;r.o.pts.forEach((v,i)=>{const m=rvMir(I,v);i?pt.lineTo(X(m.x),Y(m.y)):pt.moveTo(X(m.x),Y(m.y))});pt.closePath()}}
     else if(r.o.rv&&rvVw(r.o.K,r.o.rv,K).end){const I=r.o.rv,c=rvVw(r.o.K,I,K).c;pt.arc(X(c.x),Y(c.y),Math.max(0.5,I.R*vw.sc),0,2*Math.PI);if(I.r0>0.5){pt.moveTo(X(c.x)+I.r0*vw.sc,Y(c.y));pt.arc(X(c.x),Y(c.y),I.r0*vw.sc,2*Math.PI,0,true)}}
     else if(r.o.rv&&!(r.o.rv.s>0)){for(const pl of rvSilPolys(r.o.K,r.o.rv,K)||[]){pl.forEach((v,i)=>i?pt.lineTo(X(v.x),Y(v.y)):pt.moveTo(X(v.x),Y(v.y)));pt.closePath()}}
+    else if(r.o.pts&&(r.o.k==='a'||r.o.k==='f'&&!r.o.rd)&&foOpp(r.o.K,K)){foMirX(r.o.pts).forEach((v,i)=>i?pt.lineTo(X(v.x),Y(v.y)):pt.moveTo(X(v.x),Y(v.y)));pt.closePath()}
     else if(r.o.rd&&r.o.rd.includes(K))pt.ellipse((X(r.p0)+X(r.p1))/2,(Y(r.q0)+Y(r.q1))/2,Math.max(0.5,(X(r.p1)-X(r.p0))/2),Math.max(0.5,(Y(r.q1)-Y(r.q0))/2),0,0,7);
     else pt.rect(X(r.p0),Y(r.q0),Math.max(1,X(r.p1)-X(r.p0)),Math.max(1,Y(r.q1)-Y(r.q0)));
     if(ghost){x.globalAlpha=r.o.g?0.25:0.38;x.fillStyle=r.o.c;x.fill(pt);x.globalAlpha=1;x.strokeStyle=dark?'#8b95a3':'#7b8594';x.lineWidth=0.8;x.setLineDash([4,3]);x.stroke(pt);x.setLineDash([])}
@@ -7622,11 +7642,11 @@ function foHoleItems(){const out=foCvItems();for(const K of FOK){const s=foSh(K)
 /* v1.12.4 · un foro si vede (vuoto, linea piena) se nessun pezzo sovrapposto sta più avanti di lui in questa vista; altrimenti è nascosto (tratteggio) */
 function foBoxV(K,o){const a=foV(K,o.x0,o.y0,o.z0),b=foV(K,o.x1,o.y1,o.z1);return{p0:Math.min(a.p,b.p),p1:Math.max(a.p,b.p),q0:Math.min(a.q,b.q),q1:Math.max(a.q,b.q),e0:Math.min(a.e,b.e),e1:Math.max(a.e,b.e)}}
 function foHVis(K,h,L){const r=foBoxV(K,h);r.vis=true;
-  for(const o of L){if(o.k==='w')continue;const c=foBoxV(K,o);if(c.p1<=r.p0+0.5||c.p0>=r.p1-0.5||c.q1<=r.q0+0.5||c.q0>=r.q1-0.5)continue;if(c.e1>r.e1+0.5){r.vis=false;break}}
+  for(const o of L){if(o.k==='w')continue;const c=foBoxV(K,o);if(c.p1<=r.p0+0.5||c.p0>=r.p1-0.5||c.q1<=r.q0+0.5||c.q0>=r.q1-0.5)continue;if(c.e1>r.e1+0.5&&(!foFrP(o,K).length||foFrCmp(o,c,{rv:1},r,K)>0.5)){r.vis=false;break}}
   return r}
 function foFxVis(a){try{if(foMsPlan().HX.has(a.fx.K+':'+a.fx.id))return false;const h=foHoleItems().find(o=>o.K===a.fx.K&&o.o.id===a.fx.id);return h?foHVis(FO.act,h,foAll()).vis:false}catch(_){return false}}
 function foPaintHoles(x,K,vw,H,L){const X=p=>p*vw.sc+vw.ox,Y=q=>q*vw.sc+vw.oy,ink=dark?'#d4d9df':'#2b2f36';x.save();
-  for(const o of H){const r=foHVis(K,o,L);x.beginPath();if(o.K===K){o.pts.forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath()}else x.rect(X(r.p0),Y(r.q0),Math.max(1,X(r.p1)-X(r.p0)),Math.max(1,Y(r.q1)-Y(r.q0)));
+  for(const o of H){const r=foHVis(K,o,L);x.beginPath();if(o.K===K||foOpp(o.K,K)){(o.K===K?o.pts:foMirX(o.pts)).forEach((v,i)=>i?x.lineTo(X(v.x),Y(v.y)):x.moveTo(X(v.x),Y(v.y)));x.closePath()}else x.rect(X(r.p0),Y(r.q0),Math.max(1,X(r.p1)-X(r.p0)),Math.max(1,Y(r.q1)-Y(r.q0)));
     if(r.vis){x.fillStyle=dark?'#1b2027':'#ffffff';x.fill();x.setLineDash([]);x.lineWidth=0.9}else{x.setLineDash([5,3]);x.lineWidth=1}
     x.strokeStyle=ink;x.stroke()}x.setLineDash([]);x.restore()}
 /* dopo i fori vuoti, i pezzi che stanno più avanti (sopra il foro) si ridisegnano */
@@ -7656,7 +7676,8 @@ function foDraw(){if(!FO)return;const r=$('plan').getBoundingClientRect();
     const vw=foVOf(K,q.width,q.height,1);foGround(x,K,vw,q.width);foPaint(x,K,vw,L,false,MS.M);try{const H=foHoleItems().filter(h=>h.K===K||!h.o||h.cv||!MS.HX.has(h.K+':'+h.o.id));foPaintHoles(x,K,vw,H,L);foHoleOver(x,K,vw,L,H)}catch(e){console.error(e)}
     const s=foSh(K),NN={};for(const n of s.nodes||[])NN[n.id]=n;x.save();x.strokeStyle=dark?'#d4d9df':'#2b2f36';x.lineWidth=1.2;x.beginPath();
     for(const e of s.edges||[]){const a=NN[e.a],b=NN[e.b];if(e.kind==='wall'||!a||!b)continue;x.moveTo(a.x*vw.sc+vw.ox,a.y*vw.sc+vw.oy);x.lineTo(b.x*vw.sc+vw.ox,b.y*vw.sc+vw.oy)}x.stroke();x.restore()}}
-function foSort(){const A=S.areas||[],k=a=>(a.fx&&a.fx.h?1e6:0)+aRange(a)[1];for(let i=1;i<A.length;i++)if(k(A[i-1])>k(A[i])){A.sort((a,b)=>k(a)-k(b));return}}
+function foSort(){const A=S.areas||[],k=a=>(a.fx&&a.fx.h?1e6:0)+aRange(a)[1];for(let i=1;i<A.length;i++)if(k(A[i-1])>k(A[i])){A.sort((a,b)=>k(a)-k(b));break}
+  const M=new Map(foAll().filter(it=>it.k==='a').map(it=>[it.K+':'+it.o.id,it])),K=FO.act,L=foFrOrd(A.map(a=>{const it=isHole(a)?null:M.get(a.fx?a.fx.K+':'+a.fx.id:K+':'+a.id)||null;return{it,B:(a.pts||[]).length?fxR(a):{p0:0,p1:0,q0:0,q1:0},a}}),K);if(L.some((r,i)=>r.a!==A[i]))L.forEach((r,i)=>A[i]=r.a)}
 /* ---- l'arredo f (catalogo, importato o disegnato) messo nel foglio con la posizione X: i pezzi dritti diventano aree con spessore,
    i cilindri sdraiati del catalogo diventano cerchi di fronte o di fianco (op.fs), il resto un blocco ---- */
 function foPlace(f,X,op){const c=Math.cos(X.a||0),s=Math.sin(X.a||0),W2=(u,v)=>({x:r1(X.x+u*c-v*s),y:r1(X.y+u*s+v*c)}),t=foT();
@@ -8778,6 +8799,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.34.2','25/12',[['Foglio ortogonale: maniglie e pomoli su un piano inclinato si vedono da ogni vista','pomolo maniglia ribalta inclinato'],['Foglio ortogonale: un pezzo disegnato di fianco mostra la sua vera forma anche dal fianco opposto, e da lì si può deformare','fianco destro sinistro profilo']]],
  ['1.34.1','25/12',[['Foglio ortogonale: un foro resta del pezzo in cui l’hai fatto. Un altro pezzo che gli passa sopra non se lo porta più dietro','foro']]],
  ['1.34','25/12',[['Salvataggio automatico: scegli il file una volta sola, poi ogni modifica si salva da sola','salva salvare salvataggio automatico file'],['Tavole delle foto: in Tavole e stampa, tutte le foto numerate con didascalia e locale, pronte per il PDF','foto tavole didascalie stampa documentazione fotografica'],['Il segno delle foto è magenta pieno: si distingue da arredi e muri','foto segno colore']]],
  ['1.33','24/12',[['Foto di cantiere: Annota, Foto, tocchi un punto della pianta o della parete e scatti. Resta un segno numerato: lo ritocchi e rivedi le foto. Si salvano nel file del progetto','foto fotografia cantiere rilievo scatta']]],
@@ -12249,7 +12271,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.34.1',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.34.2',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=asOk()?FH.name+(AS.t?' · '+new Date(AS.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''):'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){await pjReady();const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
