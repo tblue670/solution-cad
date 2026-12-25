@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.43**: impianto elettrico: punti in pianta e in parete con la quota, percorso automatico delle linee, tratti da spostare col dito, computo e 3D.
 - **v1.42**: «Copie automatiche» si chiama «Versioni precedenti»; i gradi restano vicino al centro della rotazione.
 - **v1.41**: gradi esatti con la maniglia ⟳: si tocca il numero che resta accanto all'oggetto, o la maniglia stessa, e si scrive l'angolo.
 - **v1.40**: prospetto della parete: con una distanza dal bordo resta fermo il lato opposto appoggiato e cambia la misura. Arredi › Importa legge anche i pacchetti di arredi .json.
