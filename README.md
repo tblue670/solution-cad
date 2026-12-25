@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.36.1**: Foglio ortogonale: i comandi di modifica valgono in ogni riquadro, su ogni tipo di pezzo.
 - **v1.36**: Foglio ortogonale: i pezzi si girano da ogni riquadro, anche se disegnati in un'altra vista; un pezzo dentro una parte sottratta non sparisce; Annulla unico per tutti i riquadri.
 - **v1.35.1**: Foglio ortogonale: selezione dei pezzi toccandoli nel 3D.
 - **v1.35**: Negli arredi l'elenco completo dei materiali, compresi quelli creati da chi usa il programma.
