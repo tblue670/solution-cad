@@ -779,7 +779,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.45</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.46</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -2308,6 +2308,7 @@ function closePanel(ok){COLMORE=false;CVOPEN=null;FDPK=null;
   if(P.mode==='comp'||P.mode==='lay'||P.mode==='dim'){if(P.mode==='dim'){selDim=null;DSEL.clear();setTimeout(render,0)}P=null;$('panel').style.display='none';return}
   if(P.mode==='stair'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
   if(P.mode==='op'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
+  if(P.mode==='tin'){P=null;$('panel').style.display='none';closeLib();render();return}
   if(P.mode==='wfin'){if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';closeLib();changed();return}
   if(P.mode==='wa'){const w=(S.wa||[]).find(x=>x.id===P.id);if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}if(w&&isWH(w)&&!nicThr(w,+((faceGeo(w.eid,w.side)||{e:{}}).e.th)||0))last.ndp=+w.dp||15;if(w&&!isNic(w)){last.wty=w.type;last.wsk=last.wsk||{};last.wsk[w.type]=w.skin?JSON.parse(JSON.stringify(w.skin)):null;if(w.type==='lib'){last.wlm=w.mat;last.wlt=+w.th||0;last.wlc=w.color}}}else S=JSON.parse(P.snap);closeLib();P=null;$('panel').style.display='none';changed();return}
   if(P.mode==='area'){pick=null;closeLib();if(ok){if(P.snap!==JSON.stringify(S)){undo.push(P.snap);redo=[]}}else S=JSON.parse(P.snap);P=null;$('panel').style.display='none';changed();return}
@@ -3097,7 +3098,7 @@ function ltQty(){const N=NM(),g={};
 /* computo di tutte le aree */
 function compBuild(){
   const RM=rooms(),tot={};let h='';
-  if(!(S.areas||[]).length&&!(S.ops||[]).length&&!(S.wa||[]).length&&!S.edges.some(e=>e.lt)&&!S.edges.some(e=>e.fin&&(e.fin.P||e.fin.M)))h+=`<span class="hint">Nessuna area. Seleziona un locale e premi «▦ Crea area», oppure scegli «Aree» in «Tipo».</span>`;
+  if(!(S.areas||[]).length&&!(S.ops||[]).length&&!(S.wa||[]).length&&!S.edges.some(e=>e.lt)&&!S.edges.some(e=>e.fin&&(e.fin.P||e.fin.M))&&!(S.rmi||[]).some(r=>r.cf))h+=`<span class="hint">Nessuna area. Seleziona un locale e premi «▦ Crea area», oppure scegli «Aree» in «Tipo».</span>`;
   let txt='';
   for(const a of S.areas||[]){const q=areaQty(a,RM);
     h+=`<div class="grp2">${AIC[a.type]} ${aName(a)} · ${ATY[a.type]} · ${fm2(q.A)} m²</div><table>${q.rows.map(r=>`<tr><td>${r.d}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}</table>`;
@@ -3108,6 +3109,9 @@ function compBuild(){
     for(const w of Object.values(wf)){const rows=skinQty(w.sk,w.m2,null).map(r=>({...r,d:r.d.replace(/^Skin /,'Rivestimento ').replace(/^Finitura /,'Finitura parete ')}));
       h+=`<table>${rows.map(r=>`<tr><td>${esc(r.d)} · ${w.n} facce</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}</table>`;txt+=rows.map(r=>`  ${r.d}\t${fq(r.q,r.u)} ${r.u}`).join('\n')+'\n';
       for(const r of rows){const k=r.d+'|'+r.u;tot[k]=(tot[k]||0)+r.q}}}
+  const cf={};for(const c of cfRows(RM)){const k=JSON.stringify(c.sk);(cf[k]=cf[k]||{sk:c.sk,A:0,n:0}).A+=c.A;cf[k].n++}
+  if(Object.keys(cf).length){h+=`<div class="grp2">🎨 Finiture dei soffitti</div>`;txt+='\nFINITURE DEI SOFFITTI\n';for(const c of Object.values(cf)){const rows=skinQty(c.sk,c.A,null).map(r=>({...r,d:r.d.replace(/^Finitura /,'Finitura soffitto ')}));
+      h+=`<table>${rows.map(r=>`<tr><td>${esc(r.d)} · ${c.n} ${c.n===1?'locale':'locali'}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')}</table>`;txt+=rows.map(r=>`  ${r.d}\t${fq(r.q,r.u)} ${r.u}`).join('\n')+'\n';for(const r of rows){const k=r.d+'|'+r.u;tot[k]=(tot[k]||0)+r.q}}}
   const wq={};for(const w of S.wa||[]){if(w.tk||w.tg)continue;const f=faceGeo(w.eid,w.side);if(!f)continue;const k=faceName(f,RM);(wq[k]=wq[k]||[]).push({w,q:waQty(w,f)})}
   if(Object.keys(wq).length){h+=`<div class="grp2">▥ Pareti (prospetti)</div>`;txt+='\nPARETI (PROSPETTI)\n';
     for(const[k,L]of Object.entries(wq)){const kk=k==='esterno'?'pareti esterne':'verso '+k;h+=`<div class="hint" style="font-size:12px;margin-top:4px">${esc(kk)}</div><table>${L.map(({w,q})=>q.rows.map(r=>`<tr><td>${esc(r.d)}</td><td class="q">${fq(r.q,r.u)} ${r.u}</td></tr>`).join('')).join('')}</table>`;
@@ -3452,13 +3456,13 @@ function wallFaces(){
     for(const[side,A,B]of[['P',p[0],p[1]],['M',p[3],p[4]]]){const L=Math.hypot(B.x-A.x,B.y-A.y);if(L<1)continue;
       const tx=(B.x-A.x)/L,ty=(B.y-A.y)/L,nx=-ty,ny=tx,mx=(A.x+B.x)/2+nx*4,my=(A.y+B.y)/2+ny*4;
       const rm=RM.filter(r=>pip(mx,my,r.net)).sort((x,y)=>x.area-y.area)[0];
-      const f={e,side,A,B,L,n:{x:nx,y:ny},room:rm?rm.name:'esterno',m2:L*e.h/10000};if(!S.vpp){const hs=faceHoles(f);f.m2-=hs.reduce((s2,h)=>s2+Math.max(0,Math.min(h.b,L)-Math.max(h.a,0))*(h.v1-h.v0),0)/10000}out.push(f)}}
+      const f={e,side,A,B,L,n:{x:nx,y:ny},room:rm?rm.name:'esterno',rm:rm||null,m2:L*e.h/10000};if(!S.vpp){const hs=faceHoles(f);f.m2-=hs.reduce((s2,h)=>s2+Math.max(0,Math.min(h.b,L)-Math.max(h.a,0))*(h.v1-h.v0),0)/10000}out.push(f)}}
   return out;
 }
 
 /* ---------- libreria e editor delle skin ---------- */
 let LIBT=null,LIBTAB='tile',ED=null,PH=null;
-function openLib(target){ARLIB=0;LIBT=target;ED=null;PH=null;LIBTAB=target&&target.cur?target.cur.kind:LIBTAB;renderLib();$('lib').style.display='flex'}
+function openLib(target){ARLIB=0;LIBT=target;ED=null;PH=null;LIBTAB=target&&(target.only||target.cur&&target.cur.kind)||LIBTAB;renderLib();$('lib').style.display='flex'}
 function closeLib(){if(ARLIB&&CMD&&CMD.k==='ar'){CMD=null;cursor=null;$('cbox').style.display='none';setTimeout(render,0)}ARLIB=0;$('lib').style.display='none';LIBT=null;ED=null;PH=null}
 function thumb(sk,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
   if(sk.kind==='fin'){x.fillStyle=x.createPattern(finCanvas(sk),'repeat');x.save();x.scale(.35,.35);x.fillRect(0,0,w/.35,h/.35);x.restore()}
@@ -3471,7 +3475,7 @@ function renderLib(){if(ARLIB)return renderArLib();
   const el=$('lib');let h=`<div class="hd" id="lHd"><span>${ED?(ED.kind==='fin'?'Finitura':'Skin posata'):'Skin e finiture'}</span><button class="x" id="lX">✕</button></div><div class="bd">`;
   if(LIBT)h+=`<span class="hint" style="font-size:12px">Applica a: <b>${LIBT.label}</b></span>`;
   if(!ED){
-    h+=`<div class="seg"><button class="b ${LIBTAB==='tile'?'on':''}" data-tab="tile">▦ Posate</button><button class="b ${LIBTAB==='fin'?'on':''}" data-tab="fin">🎨 Finiture</button></div>`;
+    if(!(LIBT&&LIBT.only))h+=`<div class="seg"><button class="b ${LIBTAB==='tile'?'on':''}" data-tab="tile">▦ Posate</button><button class="b ${LIBTAB==='fin'?'on':''}" data-tab="fin">🎨 Finiture</button></div>`;
     h+=`<div class="seg wrap">${LIBTAB==='tile'?'<button class="b" data-new="foto">📷 Nuova da foto</button><button class="b" data-new="tinta">🎨 Tinta unita</button>':'<button class="b" data-new="fin">➕ Nuova finitura</button>'}<button class="b" id="lImp">📥 Importa</button><button class="b" id="lExp">📤 Esporta</button></div><input type="file" id="lImpF" accept=".simplyskin,.json,application/json" style="display:none">`;
     h+=`<div class="cards">${skAll().filter(s=>s.kind===LIBTAB).map(s=>`<div class="card" data-uid="${s.uid}"><img src="${thumb(s,64,64)}"><div class="nm">${s.mine?'★ ':''}${esc(s.name)}<small>${esc(skDesc(s))}</small></div><div class="ac"><button class="b" data-ed="${s.uid}" title="Modifica">✎</button><button class="b" data-dup="${s.uid}" title="Duplica">⧉</button>${s.mine?`<button class="b warn" data-del="${s.uid}" title="Elimina">🗑</button>`:''}</div></div>`).join('')}</div>`;
   }else{
@@ -8871,6 +8875,7 @@ function rmCard(key){const RM=rooms(),rm=RM.find(r=>rmKey(r)===key);if(!rm)retur
     <span style="opacity:.7">Finestre</span><b>${W.n?`${fmt(Math.round(W.sf*100)/100)} m²`:'nessuna'}</b>
     <span style="opacity:.7;align-self:center">Verifica</span><button class="b" id="rcV" style="justify-self:start;min-height:30px;padding:2px 12px;font-size:${VR.out.length?18:13}px;font-weight:700;color:${!VR.out.length?'#888':VR.ko?'#c0392b':'#138a36'}">${!RDEST[d]?'indica la destinazione':!VR.out.length?'non richiesta':VR.ko?'✘':'✔'}</button></div>
     ${LK.map((l,i)=>`<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px"><span style="flex:1;min-width:0">Collegamento → <b>${esc(l.nm)}</b></span><button class="b ${l.on?'on':''}" data-rcl="${i}" style="min-height:36px;padding:2px 12px">${l.on?'☑':'☐'} Unisci</button></div>`).join('')}
+    <button class="b" id="rcT" style="margin-top:10px;min-height:44px;justify-content:center">🎨 Tinteggia</button>
     <span class="lbl" style="margin-top:10px">Destinazione</span>
     <select id="rcD" style="width:100%;height:42px;font-size:15px"><option value="" ${!d&&!alt?'selected':''}>— non indicata —</option>${opt}<option value="__altro" ${alt?'selected':''}>Altro…</option></select>
     <div id="rcNw" style="${alt||nm?'':'display:none'}"><span class="lbl" style="margin-top:8px">Nome del locale</span><input id="rcN" style="width:100%;height:40px;font-size:15px" value="${esc(nm)}" placeholder="${esc(RDEST[d]?RDEST[d].n:'es. Taverna')}"></div>
@@ -8879,10 +8884,42 @@ function rmCard(key){const RM=rooms(),rm=RM.find(r=>rmKey(r)===key);if(!rm)retur
   el.style.display='flex';dragPanel($('pHd'));
   const put=(dd,nn)=>{const R=rooms().find(r=>rmKey(r)===key);if(!R)return;pushUndo();const x=rmInfo(R,true);if(dd!==undefined)x.d=dd;if(nn!==undefined)x.n=nn;changed()};
   $('rcD').onchange=()=>{const v=$('rcD').value;if(v==='__altro'){$('rcNw').style.display='';put('',undefined);setTimeout(()=>{$('rcN').focus()},0);return}put(v,'');rmCard(key)};
-  $('rcV').onclick=()=>{closePanel(true);openVer()};
+  $('rcV').onclick=()=>{closePanel(true);openVer()};$('rcT').onclick=()=>openTin(key);
   el.querySelectorAll('[data-rcl]').forEach(b=>b.onclick=()=>{const l=LK[+b.dataset.rcl];if(!l)return;pushUndo();l.k.o.un=l.on?'n':'y';const px=rm.cx,py=rm.cy;changed();render();const R3=rooms(),n=R3.find(r=>pip(px,py,r.net));if(n)rmCard(rmKey(n));else closePanel(true)});
   $('rcN').onchange=()=>{put(undefined,$('rcN').value.trim());rmCard(key)};
   $('rcX').onclick=$('pOk').onclick=()=>{const n=$('rcN');if(n&&document.activeElement===n)n.blur();closePanel(true)}}
+/* ===== v1.46 · TINTEGGIA: pareti e soffitto di un locale in una volta. La finitura del soffitto sta in S.rmi[].cf */
+/* pezzi del soffitto: piani (z) o sotto una falda (f); i controsoffitti stanno alla loro quota */
+function rmCeil(rm){if(rmOpen(rm)||!rm.edges.some(id=>{const e=edgeById(id);return e&&e.kind==='wall'}))return[];const Hc=roomH(rm),RM=rooms(),out=[];let M=[pRing(rm.net)];
+  const HS=(S.areas||[]).filter(h=>isHole(h)&&holeRange(h)[0]<Hc&&holeRange(h)[1]>=Hc-.5).map(h=>pRing(areaPoly(h,RM)));if(HS.length)M=pcDiff(M,HS);
+  const C=!FO&&fdHas()?fdCalc():null,add=(m,z)=>{if(!m.length)return;const F=C?fdCeil(m,z):m;if(F.length)out.push({M:F,z,A:mpArea(F)});
+    if(C)for(const f of C.main){let I=fdI(fdI(f.R0,m),fdHP(-f.A,-f.B,z-f.C));for(const o of C.T)if(o.a.rop==='-')I=fdD(I,o.MQ);const A=mpArea(I);if(A>50)out.push({M:I,f,A:A*Math.hypot(1,f.A,f.B)})}};
+  for(const a of(S.areas||[]).filter(a=>a.type==='cso'&&!isHole(a)&&(+a.z||270)<Hc-.5).sort((a,b)=>(+a.z||270)-(+b.z||270))){const Q=areaMP(a,RM);if(!Q||!Q.length)continue;const I=pcInt(M,Q);if(!I.length)continue;add(I,+a.z||270);M=pcDiff(M,Q)}
+  add(M,Hc);return out}
+const rmCeilA=rm=>rmCeil(rm).reduce((s,p)=>s+p.A,0)/10000;
+/* righe di computo dei soffitti finiti: una per locale */
+function cfRows(RM){const o=[];for(const rm of RM){const i=rmInfo(rm);if(!i||!i.cf)continue;const A=rmCeilA(rm);if(A<.005)continue;o.push({rm,sk:i.cf,A,rows:skinQty(i.cf,A,null).map(r=>({...r,d:r.d.replace(/^Finitura /,'Finitura soffitto ')}))})}return o}
+function cf3d(THREE,group,rm){const i=rmInfo(rm);if(!i||!i.cf)return;const sk=i.cf,mat=new THREE.MeshStandardMaterial({map:areaTex(THREE,{},[],sk).map,roughness:1-(+sk.glo||0)*.008,side:THREE.BackSide});mat.userData.tmp=1;mat.emissive=new THREE.Color(sk.base||'#fff').multiplyScalar(S.l3m==='n'?.02:.48);
+  for(const p of rmCeil(rm))for(const pl of p.M){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100)),sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);
+    const v=g.attributes.position;for(let k=0;k<v.count;k++)v.setY(k,((p.f?fdZ(p.f,{x:v.getX(k)*100,y:v.getZ(k)*100}):p.z)-.4)/100);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=true;group.add(m)}}
+/* pareti del locale da tinteggiare: quelle da demolire e quelle piastrellate restano come sono */
+function tinFaces(rm){const k=rmKey(rm),F=wallFaces().filter(f=>f.rm&&rmKey(f.rm)===k&&f.e.st!=='dem');return{L:F.filter(f=>((f.e.fin||{})[f.side]||{}).kind!=='tile'),t:F.filter(f=>((f.e.fin||{})[f.side]||{}).kind==='tile').length}}
+function openTin(key){if(P)closePanel(true);P={mode:'tin',key,w:1,c:1};renderTin()}
+function renderTin(){const rm=rooms().find(r=>rmKey(r)===P.key);if(!rm)return closePanel(true);const el=$('panel'),{L,t}=tinFaces(rm),A=rmCeilA(rm),i=rmInfo(rm)||{},J=x=>JSON.stringify(x||null),w0=L.length?(L[0].e.fin||{})[L[0].side]||null:null,ws=L.every(f=>J((f.e.fin||{})[f.side])===J(w0)),W=L.length&&P.w,C=A>0&&P.c;
+  const cur=(W||C)&&(!W||ws)&&(!W||!C||J(w0)===J(i.cf))?(W?w0:i.cf):null,ck=(k,on,n,m2,sk,same)=>`<button class="b" data-tk="${k}" style="display:flex;align-items:center;gap:10px;height:auto;min-height:52px;padding:5px 10px;text-align:left;justify-content:flex-start">${on?'☑':'☐'}<span style="flex:1;min-width:0"><b>${n}</b> · ${fm2(m2)} m²<small style="display:block;color:var(--mut);white-space:normal">${!same?'Finiture diverse':sk?esc(sk.name):'Nessuna finitura'}</small></span>${sk&&same?`<img src="${thumb(sk,36,36)}" style="width:32px;height:32px;border-radius:6px;border:1px solid var(--bd);flex:none">`:''}</button>`;
+  const y=el.querySelector('.bd'),top=el.style.display!=='none'&&y&&y.dataset.tin?y.scrollTop:0;
+  el.innerHTML=`<div class="hd" id="pHd"><span>🎨 Tinteggia · ${esc(rm.name)}</span><button class="x" id="tnX">✕</button></div><div class="bd" data-tin="1">${L.length?ck('w',P.w,'Pareti',L.reduce((s,f)=>s+finM2(f),0),w0,ws):''}${A>0?ck('c',P.c,'Soffitto',A,i.cf,1):''}
+    ${t?`<span class="hint" style="font-size:12px">${t===1?'Una parete piastrellata resta com\'è.':t+' pareti piastrellate restano come sono.'}</span>`:''}<span class="lbl">Colore</span>
+    <div class="cards">${skAll().filter(s=>s.kind==='fin').map(s=>`<div class="card" data-tu="${s.uid}" style="min-height:52px;${cur&&J({...cur,uid:0})===J({...skCopy(s),uid:0})?'border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)':''}"><img src="${thumb(s,56,56)}" style="width:40px;height:40px"><div class="nm">${s.mine?'★ ':''}${esc(s.name)}<small>${esc(skDesc(s))}</small></div></div>`).join('')}</div></div>
+    <div class="ft">${w0||!ws||i.cf?'<button class="b" id="tnO">Togli</button>':''}<button class="b" id="tnN">Nuovo colore</button><button class="b on" id="pOk">Chiudi</button></div>`;
+  el.style.display='flex';dragPanel($('pHd'));el.querySelector('.bd').scrollTop=top;
+  const put=sk=>{const r=rooms().find(r=>rmKey(r)===P.key);if(!r)return;const F=P.w?tinFaces(r).L:[],c=P.c&&rmCeilA(r)>0;if(!F.length&&!c){flash('Accendi Pareti o Soffitto');return}pushUndo();
+      for(const f of F){f.e.fin=f.e.fin||{};if(sk)f.e.fin[f.side]=skCopy(sk);else delete f.e.fin[f.side]}if(c){const x=rmInfo(r,true);if(sk)x.cf=skCopy(sk);else delete x.cf}dirty3d=true;const p=P;changed();P=p;renderTin()};
+  el.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{P[b.dataset.tk]=P[b.dataset.tk]?0:1;renderTin()});
+  el.querySelectorAll('[data-tu]').forEach(b=>b.onclick=()=>{const s=skAll().find(x=>x.uid===b.dataset.tu);if(s)put(s)});
+  if($('tnO'))$('tnO').onclick=()=>put(null);
+  $('tnN').onclick=()=>{openLib({label:rm.name,only:'fin',apply:put});const b=$('lib').querySelector('[data-new=fin]');if(b)b.click();if(ED){Object.assign(ED,{name:'Nuovo colore',ft:'tinta',base:'#f4f4f0',eff:'#e6e6e0',int:10,glo:10,gra:10});renderLib()}};
+  $('tnX').onclick=$('pOk').onclick=()=>closePanel(true)}
 function rmWin(rm,RM,stato){let sf=0,n=0;const own=new Set(rm.edges);
   for(const o of S.ops||[]){if(!own.has(o.eid))continue;const T=OPT[o.ty];if(!T||T.g!=='fin')continue;if(o.ty==='sc'&&o.mat==='l')continue;
     if(stato==='f'?o.st==='new':o.st==='close')continue;
@@ -9122,6 +9159,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.46','25/12',[['Tinteggia: tocca il nome di un locale, poi Tinteggia, e scegli il colore. Vale insieme per le pareti e il soffitto, con i m² nel computo','tinteggiatura bianco pittura imbiancare pareti soffitto stanza locale finitura'],['3D e tour: prese, interruttori e linee dell\'impianto elettrico si vedono anche sulle pareti con rivestimento o controparete','impianto elettrico piastrelle rivestimento prese interruttori tour']]],
  ['1.45','25/12',[['Impianto elettrico, Percorso automatico: le linee passano anche nel soffitto, in tutti i locali, quando la strada è più corta; ai lampadari arrivano dal soffitto. In mansarda seguono la falda','impianto elettrico soffitto mansarda falda lampadario percorso automatico controsoffitto']]],
  ['1.44','25/12',[['Calcoli › ∑ Computo metrico: con Piantina vedi la pianta sopra l’elenco. Tocchi una voce e si accende il punto del disegno da cui arriva; tocchi un muro o un locale e restano solo le sue voci','computo piantina voce dove selezione locale muro lavorazione']]],
  ['1.43.2','25/12',[['Prospetti: gli arredi alle spalle di chi guarda, o al di là di un muro, non si vedono','prospetto arredi camino dietro spalle altra stanza']]],
@@ -9383,6 +9421,7 @@ function cmpRaw(){const RM=rooms(),out=[];
   for(const f of wallFaces()){const sk=(f.e.fin||{})[f.side];if(!sk)continue;
     const A=finM2(f);if(A<.005)continue;const rows=skinQty(sk,A,null).map(r=>({...r,d:r.d.replace(/^Skin /,'Rivestimento ').replace(/^Finitura /,'Finitura parete ')}));
     put(sk.kind==='tile'?'pav':'int',f.room==='esterno'?'Esterno':f.room,rows,null,[cgFace(f)])}
+  for(const c of cfRows(RM))put('int',c.rm.name,c.rows,null,[cgP(c.rm.net)]);
   for(const w of S.wa||[]){if(w.tk||w.tg)continue;const f=faceGeo(w.eid,w.side);if(!f)continue;const nm=faceName(f,RM),q=waQty(w,f);
     const c0=w.type==='pit'||w.type==='dec'?'int':w.type==='riv'||w.type==='zoc'?'pav':w.type==='cp'?((w.cpm||'cg')==='cg'?'cso':'mur'):w.type==='nic'?'dem':'alt';
     put(c0,nm==='esterno'?'Esterno':nm,q.rows,(d,par)=>/Demoli/.test(d)?'dem':/da finire/.test(d)?'int':c0,(b=>[cgFace(f,b.u0,b.u1)])(waBox(w)))}
@@ -9570,7 +9609,7 @@ function pzProp(v){if(v.par||v.man)return null;const d=v.d,u=v.u;let m;const n=x
   if(/^Controparete in cartongesso/.test(d)&&u==='m²')return{cc:[['25.A58.C10.010',1]]};
   if(/^Rivestimento /.test(d)&&u==='m²')return{cc:[['25.A66.R10.010',1]],need:1};
   if(/^Zoccolino/.test(d)&&u==='ml')return{cc:[['25.A66.Z10.025',1]],need:1};
-  if((/^Pittura · /.test(d)||/^Finitura parete .*Tinta/.test(d))&&u==='m²')return{cc:[['25.A90.B20.010',1]]};
+  if((/^Pittura · /.test(d)||/^Finitura (parete|soffitto) .*Tinta/.test(d))&&u==='m²')return{cc:[['25.A90.B20.010',1]]};
   if(/^Apertura traccia/.test(d)&&u==='ml')return{cc:[['25.A05.I10.050',1]]};
   if(/^Chiusura traccia/.test(d)&&u==='ml')return{cc:[],zero:'compreso nella formazione della traccia (25.A05.I10.050)'};
   if(/^Calcestruzzo armato · pilastro/.test(d)&&u==='m³')return{cc:[['20.A20.C01.010',1],['20.A28.C05.020',1]]};
@@ -12660,7 +12699,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.45',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.46',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=asOk()?FH.name+(AS.t?' · '+new Date(AS.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''):'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){await pjReady();const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -13487,10 +13526,18 @@ function openImp(l){const id=l.id,keep=P&&P.mode==='luce'&&P.id===id?P.snap0:nul
 /* ---- computo e 3D ---- */
 function imRows(put,RM){const P0=(S.lights||[]).filter(l=>l.im),C=imCfg(),sg=imSegs();if(!P0.length&&!sg.length)return;for(const l of P0)put('ele',cmpLocOf(l.x,l.y,RM)||'Esterno',[{d:imN(l)+' · h '+fmt(+l.h)+' cm',q:1,u:'pz'}],null,[cgO(l.x,l.y,l.im.eid)]);for(const l of S.lights||[])if(!l.im)put('ele',cmpLocOf(l.x,l.y,RM)||'Esterno',[{d:'Punto luce a soffitto',q:1,u:'pz'}],null,[cgO(l.x,l.y)]);
   for(const s of sg){const w=s.k!=='c'&&s.k!=='p',m={x:(s.P[0].x+s.P[1].x)/2,y:(s.P[0].y+s.P[1].y)/2};let loc='';if(s.eid!=null){const f=faceGeo(s.eid,s.side);loc=f?faceName(f,RM):'';if(loc==='esterno')loc='Esterno'}else loc=cmpLocOf(m.x,m.y,RM);const gl=[cgL(s.P[0],s.P[1],s.eid)];put('ele',loc,[{d:w?'Linea elettrica sotto traccia a parete':s.k==='c'?'Linea elettrica a soffitto':'Linea elettrica a pavimento',q:s.L/100,u:'ml'}],null,gl);if(w)put('sca',loc,[{d:'Apertura traccia a parete per linea elettrica',q:s.L/100,u:'ml'},{d:'Chiusura traccia a parete per linea elettrica',q:s.L/100,u:'ml'}],null,gl)}}
-function im3d(THREE,group){if(!lyV('im',{}))return;const mt=new THREE.MeshStandardMaterial({color:0xd9480f,roughness:.6}),mw=new THREE.MeshStandardMaterial({color:0xf4f4f2,roughness:.5}),N=NM();mt.userData.tmp=mw.userData.tmp=1;
+/* quanto sporge la parete finita nel punto (u, v): controparete, poi rivestimento o fascia */
+function imFront(f){const L=(S.wa||[]).filter(w=>w.eid===f.e.id&&w.side===f.side&&!w.tk&&!w.tg&&!isNic(w)&&['cp','riv','zoc','dec','alt','lib'].includes(w.type)&&lyV('wa',w)).map(w=>({w,M:waNet(w,f,'3dv'),b:waBox(w)}));
+  const at=(u,v)=>{let c=0,r=0,s=0;for(const{w,M}of L)if(mpIn(M,u,v)){if(w.type==='cp')c=Math.max(c,cpTh(w)+.1);else if(w.type==='lib')s=Math.max(s,libZ(w,f)+waTh(w)+.1);else r=Math.max(r,(+w.th||0)+(w.type==='riv'||w.type==='zoc'?.1:.6))}return Math.max(s,c+r)};at.us=[...new Set(L.flatMap(o=>o.M.flatMap(pl=>pl.flatMap(R=>R.map(q=>q[0])))))];at.vs=[...new Set(L.flatMap(o=>o.M.flatMap(pl=>pl.flatMap(R=>R.map(q=>q[1])))))];return at}
+function im3d(THREE,group){const FR=new Map(),fr=f=>{const k=f.e.id+f.side;if(!FR.has(k))FR.set(k,imFront(f));return FR.get(k)};if(!lyV('im',{}))return;const mt=new THREE.MeshStandardMaterial({color:0xd9480f,roughness:.6}),mw=new THREE.MeshStandardMaterial({color:0xf4f4f2,roughness:.5}),md=new THREE.MeshStandardMaterial({color:0x5b636e,roughness:.6}),N=NM();mt.userData.tmp=mw.userData.tmp=md.userData.tmp=1;
   const bar=(a,b)=>{const p=new THREE.Vector3(a.x/100,a.z/100,a.y/100),q=new THREE.Vector3(b.x/100,b.z/100,b.y/100),d=q.clone().sub(p),L=d.length();if(L<.005)return;const o=new THREE.Mesh(new THREE.BoxGeometry(.02,L+.02,.02),mt);o.position.copy(p.add(q).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());group.add(o)};
-  for(const s of imSegs()){let[a,b]=s.P;if(s.eid!=null){const f=faceGeo(s.eid,s.side);if(f){const m=p=>{const u=Math.max(0,Math.min(f.L,imU(f,p)));return{x:f.A.x+f.t.x*u+f.n.x,y:f.A.y+f.t.y*u+f.n.y,z:p.z}};a=m(a);b=m(b)}}else{const k=s.k==='c'?-2:1;a={...a,z:a.z+k};b={...b,z:b.z+k}}bar(a,b)}
-  for(const l of S.lights||[]){if(!l.im||l.im.eid==null)continue;const f=faceGeo(l.im.eid,l.im.side);if(!f)continue;const q=l.im.ty==='qua',w=q?.4:l.im.ty==='sca'?.15:.12,h=q?.5:l.im.ty==='sca'?.1:.08,o=new THREE.Mesh(new THREE.BoxGeometry(w,h,q?.03:.015),mw);const u=(l.x-f.A.x)*f.t.x+(l.y-f.A.y)*f.t.y;o.position.set((f.A.x+f.t.x*u+f.n.x)/100,l.h/100,(f.A.y+f.t.y*u+f.n.y)/100);o.rotation.y=Math.atan2(f.n.x,f.n.y);group.add(o)}}
+  for(const s of imSegs()){let[a,b]=s.P;if(s.eid!=null){const f=faceGeo(s.eid,s.side);if(f){const at=fr(f),U=p=>Math.max(0,Math.min(f.L,imU(f,p))),ua=U(a),ub=U(b),m=(t,o)=>{const u=ua+(ub-ua)*t;return{x:f.A.x+f.t.x*u+f.n.x*(1+o),y:f.A.y+f.t.y*u+f.n.y*(1+o),z:a.z+(b.z-a.z)*t}},T=[0,1];
+      if(Math.abs(ub-ua)>.5)for(const u of at.us){const t=(u-ua)/(ub-ua);if(t>.001&&t<.999)T.push(t)}if(Math.abs(b.z-a.z)>.5)for(const v of at.vs){const t=(v-a.z)/(b.z-a.z);if(t>.001&&t<.999)T.push(t)}T.sort((x,y)=>x-y);
+      let l=null;for(let i=1;i<T.length;i++){const t=(T[i-1]+T[i])/2,o=at(ua+(ub-ua)*t,a.z+(b.z-a.z)*t);if(l!=null&&Math.abs(l-o)>.2)bar(m(T[i-1],l),m(T[i-1],o));bar(m(T[i-1],o),m(T[i],o));l=o}continue}}else{const k=s.k==='c'?-2:1;a={...a,z:a.z+k};b={...b,z:b.z+k}}bar(a,b)}
+  for(const l of S.lights||[]){if(!l.im||l.im.eid==null)continue;const f=faceGeo(l.im.eid,l.im.side);if(!f)continue;const q=l.im.ty==='qua',w=q?.4:l.im.ty==='sca'?.15:.12,h=q?.5:l.im.ty==='sca'?.1:.08,u=(l.x-f.A.x)*f.t.x+(l.y-f.A.y)*f.t.y,k=fr(f)(u,+l.h),ry=Math.atan2(f.n.x,f.n.y);
+    const bx=(du,dv,bw,bh,bd,off,mm)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),mm);o.position.set((f.A.x+f.t.x*(u+du)+f.n.x*(k+off))/100,(+l.h+dv)/100,(f.A.y+f.t.y*(u+du)+f.n.y*(k+off))/100);o.rotation.y=ry;group.add(o)};
+    bx(0,0,w,h,q?.04:.026,q?2:1.3,mw);bx(0,0,w+.008,h+.008,.008,.4,md);/* bordo e frutti scuri: si leggono anche su muri e piastrelle bianchi */
+    if(l.im.ty==='pre'||l.im.ty==='tv'||l.im.ty==='dat')for(const x of[-2.4,0,2.4])bx(x,0,.008,.008,.004,2.5,md);else if(['int','dev','pul'].includes(l.im.ty))for(const x of[-2,2])bx(x,0,.002,.05,.004,2.5,md);else if(q)bx(0,0,.32,.12,.004,3.9,md)}}
 function newLight(p){if(!S.lights)S.lights=[];if(!S.lid)S.lid=1;const d=lDef(),l={id:S.lid++,x:r1(p.x),y:r1(p.y),w:d.w,k:d.k};S.lights.push(l);lyActSet(l);return l}
 function startLuce(mv){if(EL)closeElev();if(P)closePanel(true);if(KP)kpClose();if(draw)finishChain(false);closeLib();if(CMD)endCmd(true);tool='sel';$('mDis').classList.remove('show');
   CMD={k:'luce',mv:mv||null,ic:'💡',n:mv?'Sposta: punto luce':'Inserisci: punto luce',step:'lp',snap:JSON.stringify(S),undoLen:undo.length,copies:0};showCbox();render();updBar()}
@@ -13797,7 +13844,7 @@ function build3dFloor(){
     if(!S.ceilOff&&rm.edges.some(id=>{const e=edgeById(id);return e&&e.kind==='wall'})&&!rmOpen(rm))
     {const Hc=roomH(rm),HC=(S.areas||[]).filter(h=>isHole(h)&&holeRange(h)[0]<Hc&&holeRange(h)[1]>=Hc-0.5).map(h=>pRing(areaPoly(h)));let MC=HC.length?pcDiff([pRing(rm.net)],HC):[pRing(rm.net)];try{MC=fdCeil(MC,Hc)}catch(e){console.error(e)}
       for(const pl of MC){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));const geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);
-        const m=new THREE.Mesh(geo,T.mCeil);m.position.y=Hc/100;m.receiveShadow=true;group.add(m)}}} /* v0.10.9.10: pavimento a quota 0 (prima 2-3 cm coprivano zoccolini e fasce in basso) */
+        const m=new THREE.Mesh(geo,T.mCeil);m.position.y=Hc/100;m.receiveShadow=true;group.add(m)}if(showSkins)try{cf3d(THREE,group,rm)}catch(e){console.error(e)}}} /* v0.10.9.10: pavimento a quota 0 (prima 2-3 cm coprivano zoccolini e fasce in basso) */
   {const RM=rooms();for(const a of S.areas||[]){if(!lyV('a',a)||a.fx||fdIs(a))continue;const P2=areaPoly(a,RM);if(P2.length>2&&isHole(a)&&a.fill&&a.type==='sol'){try{holeFill3d(THREE,group,a,P2)}catch(e){console.warn(e)}continue}if(P2.length<3||isHole(a))continue;
     const shs=areaMP(a,RM).map(pl=>{const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));return sh});
     const col=selA.has(a.id)?0xf4a261:new THREE.Color(a.color);
