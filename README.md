@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.45**: impianto elettrico, le linee passano anche nel soffitto e in mansarda seguono la falda.
 - **v1.44**: piantina nel Computo metrico: voce e punto del disegno si accendono insieme.
 - **v1.43.2**: nei prospetti non si vedono gli arredi alle spalle di chi guarda né quelli oltre un muro.
 - **v1.43.1**: l'impianto elettrico comincia dal quadro, se manca.
