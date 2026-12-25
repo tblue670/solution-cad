@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.34**: Salvataggio automatico nel file del progetto; tavole delle foto numerate con didascalia; segno delle foto più evidente.
 - **v1.33**: Foto di cantiere sul disegno, in pianta e sulle pareti, salvate nel file del progetto.
 - **v1.32**: Aiuto con lo schema disegnato per tutti i comandi; il tasto «Esempio» si chiama «Pianta di prova».
 - **v1.31**: Solo vista. Ripremendo Disegna o Seleziona si spengono e il dito muove solo la vista.
