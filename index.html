@@ -768,7 +768,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.35</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.35.1</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -7410,7 +7410,7 @@ function endPtr(ev,cancel){
 let HOV=null;
 function hitAny(sx,sy){const w=toW(sx,sy);if(lightAt(sx,sy))return 'l';if(txtAt(sx,sy))return 't';if(dimAt(sx,sy))return 'd';if(opAt(w,9/V.sc)!=null)return 'o';if(stairAt(w))return 's';const e=hitEdge(sx,sy,false);return e!=null?'e':null}
 /* ---- selezione nel 3D (Silvio 19/12): tocco breve = seleziona ciò che c'è in quel punto, come in pianta; trascinare gira la vista ---- */
-function sel3dOn(){return !FO&&!VISTO&&last.sel3d!==false}
+function sel3dOn(){return !VISTO&&last.sel3d!==false}
 function sel3dBtn(){const b=$('b3sel');if(b)b.classList.toggle('on',sel3dOn())}
 function sel3dKey(){return[...sel].join(',')+'|'+[...selA].join(',')+'|'+selOp+'|'+(T&&T.flY||0)+'|'+(dirty3d?1:0)+'|'+(selA.size?JSON.stringify((S.areas||[]).filter(a=>selA.has(a.id)).map(a=>[a.pts,a.z,a.h])):'')+'|'+S.edges.length+'|'+(S.areas||[]).length+'|'+(FO?FO.act:'')}
 const FOMX={D:[0,1,0,0,0,0,-1,0,-1,0,0,0,0,0,0,1],F:[1,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,1],S:[0,-1,0,0,0,0,-1,0,1,0,0,0,0,0,0,1]};
@@ -7476,10 +7476,26 @@ function clip3d(hit,rc){const{THREE}=T,fy=(T.flY||0)/100,c=CMD,end=()=>{T.need=1
   for(const e of S.edges){if(e.kind!=='wall')continue;for(const k of['P','M']){const f=cbFace(e.id,k);if(!f||h<-5||h>f.H+30)continue;const dx=w.x-f.A.x,dy=w.y-f.A.y,u=dx*f.t.x+dy*f.t.y,d=dx*f.n.x+dy*f.n.y;if(u<-3||u>f.L+3||d>25||d<-45)continue;const q=Math.abs(d)+(n.x*f.n.x+n.z*f.n.y>.5?0:Math.abs(n.y)>.7?5:60);if(q<bs){bs=q;b={f,uc:u}}}}
   if(!b||bs>=60){flash(S.floors&&S.floors.length>1?'Tocca un muro del piano attivo':'Tocca un muro');return}
   if(c.clip)clipPick(0,0,true,b);else{const N=NM(),e=b.f.e,A=N[e.a],B=N[e.b],t=proj(w.x,w.y,A,B).t,m=opPaste(c,e.id,{x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t});if(m){CMD=null;cursor=null;$('cbox').style.display='none';selOp=m[0];selOps.clear();if(m.length>1)m.forEach(x=>selOps.add(x));changed();updBar();render();flash('Incollata')}}end()}
+/* v1.35.1 (Silvio 25/12): la manina vale anche nel 3D del Foglio. Il punto toccato sta sulla superficie di un pezzo: foSd = distanza dal pezzo in cm, negativa dentro */
+function foSdP(x,y,P){let d=1e9;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy,t=l<1e-9?0:Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/l));d=Math.min(d,Math.hypot(a.x+dx*t-x,a.y+dy*t-y))}return pip(x,y,P)?-d:d}
+function foSd(it,X,Y,Z){const v=foV(it.K,X,Y,Z),I=it.rv;
+  if(I){if(I.s>0)return Math.max(it.x0-X,X-it.x1,it.y0-Y,Y-it.y1,it.z0-Z,Z-it.z1);const h=I.H?v.p:v.q,r=Math.hypot((I.H?v.q:v.p)-I.ax,v.e-I.ec),g=I.L?-1:1;return foSdP(I.H?h:I.ax+g*r,I.H?I.ax+g*r:h,I.P)}
+  let d=Math.max(it.ps?Math.min(...it.ps.map(P=>foSdP(v.p,v.q,P))):foSdP(v.p,v.q,it.pts),it.e0-v.e,v.e-it.e1);
+  if(it.k==='a'&&tgOn(it.o))for(const t of it.o.tg){const A=tgAx(it.o,t.a);d=Math.max(d,foSdP(v.p*A.c+v.q*A.n,v.e,tgAbs(it.o,t)))}return d}
+function foPick3d(hit){const none=()=>{if(!addMode&&(sel.size||selA.size||selAr!=null))deselAll();T.need=1;sel3dUpd()};if(!hit){none();return}
+  const n=hit.face.normal.clone().transformDirection(hit.object.matrixWorld),p=hit.point,X=p.x*100,Y=p.z*100,Z=p.y*100,g=T.cam.position.clone().sub(p).dot(n)<0?.1:-.1;
+  const L=foAll().map(it=>({it,d:Math.abs(foSd(it,X,Y,Z)),i:foSd(it,X+n.x*g,Y+n.z*g,Z+n.y*g)})),I=L.filter(q=>q.i<0.05);const B=(I.length?I:L.filter(q=>q.d<3)).sort((a,b)=>a.d-b.d)[0];if(!B){none();return}
+  const it=B.it,own=it.K===FO.act,v=foV(FO.act,X,Y,Z),s=toS(v.p,v.q);
+  if(it.k==='a'){const a=own?(S.areas||[]).find(a=>a.id===it.o.id&&!a.fx):(S.areas||[]).find(a=>a.fx&&a.fx.K===it.K&&a.fx.id===it.o.id);if(!a)return;if(selA.size===1&&selA.has(a.id)&&!addMode)openArea(a.id);else tsPick({k:'a',id:a.id},s.x,s.y)}
+  else if(!own){flash('Tocca prima il riquadro «'+FON[it.K].toLowerCase()+'»: questo oggetto si sceglie da lì');return}
+  else if(it.k==='f'){if(selAr===it.o.id&&!addMode)openAr(it.o.id);else tsPick({k:'ar',id:it.o.id},s.x,s.y)}
+  else{if(!addMode)deselAll();for(const i of it.ids)sel.add(i);updBar();render()}
+  T.need=1;sel3dUpd()}
 function sel3dPick(cx,cy){if(!T)return;const{THREE,cam,ren}=T,r=ren.domElement.getBoundingClientRect();const rc=new THREE.Raycaster(),v=new THREE.Vector2((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);rc.setFromCamera(v,cam);
   const inc=clip3dOn(),root=T.root||T.group;let hit=null;for(const h of rc.intersectObject(root,true)){const o=h.object;if(!o.visible||o.isLine||o.isLineSegments||o.isPoints||!h.face)continue;let vis=true;for(let p=o;p;p=p.parent)if(p.visible===false){vis=false;break}if(!vis)continue;
     if(o.material&&o.material.side===THREE.BackSide&&h.face.normal.clone().transformDirection(o.matrixWorld).dot(rc.ray.direction)<0)continue;hit=h;break}
   if(inc){clip3d(hit,rc);return}
+  if(FO){foPick3d(hit);return}
   if(!hit){if(sel.size||selA.size||selOp!=null||selAr!=null||selSt!=null||selL!=null)deselAll();T.need=1;return}
   const nW=hit.face.normal.clone().transformDirection(hit.object.matrixWorld),q=hit.point.clone().addScaledVector(nW,-0.02),w={x:q.x*100,y:q.z*100};
   const s=toS(w.x,w.y),hz=q.y*100-(T.flY||0);{const oid=opAt(w,4,false);const op=oid!=null&&(S.ops||[]).find(o=>o.id===oid);if(op){const z0=+op.sill||0,z1=z0+(+op.h||210);if(hz>=z0-6&&hz<=z1+6){if(selOp===oid&&!addMode)openOp(oid);else tsPick({k:'o',id:oid},s.x,s.y);T.need=1;sel3dUpd();return}}}
@@ -8806,6 +8822,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.35.1','25/12',[['Foglio ortogonale: con la manina accesa si scelgono i pezzi toccandoli nel 3D; un secondo tocco apre le Proprietà','manina selezione seleziona 3d foglio pezzo']]],
  ['1.35','25/12',[['Proprietà dell’arredo: elenco completo dei materiali, con ghisa, inox, corten, marmo e gli altri, più I miei materiali e Nuovo materiale','arredo mobile materiale materiali miei nuovo ghisa inox marmo vetro']]],
  ['1.34.3','25/12',[['In pianta un arredo con parti di vetro si vede come gli altri, non più trasparente','arredo vetro pianta trasparente vetrina']]],
  ['1.34.2','25/12',[['Foglio ortogonale: maniglie e pomoli su un piano inclinato si vedono da ogni vista','pomolo maniglia ribalta inclinato'],['Foglio ortogonale: un pezzo disegnato di fianco mostra la sua vera forma anche dal fianco opposto, e da lì si può deformare','fianco destro sinistro profilo']]],
@@ -11588,7 +11605,7 @@ cv.addEventListener('wheel',ev=>{ev.preventDefault();const f=Math.exp(-ev.deltaY
 $('tLine').onclick=e=>{if(e&&e.isTrusted&&tool==='line'&&!CMD)return visSet();setTool('line')};$('tSel').onclick=e=>{if(e&&e.isTrusted&&tool==='sel'&&!CMD&&!VISTO)return visSet();setTool('sel')};
 $('bUndo').onclick=doUndo;$('bRedo').onclick=doRedo;
 $('elBk').onclick=elBack;$('elBx').onclick=()=>{ELB=null;showElB()};$('vPlan').onclick=()=>setView('plan');$('vSplit').onclick=()=>setView('split');$('v3d').onclick=()=>setView('3d');
-$('bFit').onclick=()=>{fit();fit3d()};$('b3fit').onclick=()=>{zoneOff();fit3d()};$('b3zone').onclick=()=>{zoneOff();fit3d()};$('b3sel').onclick=()=>{const o=sel3dOn();if(VISTO){VISTO=false;updBar();render()}last.sel3d=!o;save();sel3dBtn();flash(sel3dOn()?'Selezione nel 3D accesa: tocca un oggetto per selezionarlo, anche in pianta':'Selezione nel 3D spenta: il tocco muove solo la vista')};$('b3X').onclick=()=>{if(ZONE3)zoneOff();setView('plan')};$('bOSim').onclick=()=>simOp($('bOSim'));$('bSim').onclick=()=>simSel($('bSim'));$('bASim').onclick=()=>simArea($('bASim'));$('bASvAr').onclick=()=>arFromAreas();$('bOZ3').onclick=$('bZ3').onclick=$('bAZ3').onclick=zone3d;
+$('bFit').onclick=()=>{fit();fit3d()};$('b3fit').onclick=()=>{zoneOff();fit3d()};$('b3zone').onclick=()=>{zoneOff();fit3d()};$('b3sel').onclick=()=>{const o=sel3dOn();if(VISTO){VISTO=false;updBar();render()}last.sel3d=!o;save();sel3dBtn();flash(sel3dOn()?'Selezione nel 3D accesa: tocca un '+(FO?'pezzo per selezionarlo in tutti i riquadri':'oggetto per selezionarlo, anche in pianta'):'Selezione nel 3D spenta: il tocco muove solo la vista')};$('b3X').onclick=()=>{if(ZONE3)zoneOff();setView('plan')};$('bOSim').onclick=()=>simOp($('bOSim'));$('bSim').onclick=()=>simSel($('bSim'));$('bASim').onclick=()=>simArea($('bASim'));$('bASvAr').onclick=()=>arFromAreas();$('bOZ3').onclick=$('bZ3').onclick=$('bAZ3').onclick=zone3d;
 $('bOrtho').onclick=()=>pickOpt($('bOrtho'),ANGN,angM(),setAng);
 $('bRul').onclick=()=>{last.ruler=!rulOn();save();updBar();render();flash(rulOn()?'Guide accese: rosso parallela, verde a squadra, azzurro allineato, ◆ punto medio':'Guide spente')};
 /* menu a tendina: File, Disegna, Seleziona, Modifica, 3D */
@@ -12280,7 +12297,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.35',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.35.1',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=asOk()?FH.name+(AS.t?' · '+new Date(AS.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''):'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){await pjReady();const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
