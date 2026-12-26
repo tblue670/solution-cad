@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.47.2**: i tubi a pavimento restano dentro i locali.
 - **v1.47.1**: piantina con numeri e nomi nelle finestre di Calcoli; tendine sempre dentro lo schermo.
 - **v1.47**: impianto acqua e scarichi con attacchi automatici dai sanitari, percorso, diametri e computo.
 - **v1.46.2**: Tinteggia dal menu Inserisci e dalla finestra del pavimento.
