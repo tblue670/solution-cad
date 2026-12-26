@@ -310,6 +310,7 @@ body.bar-m #pal.has{display:block}
 #joy{position:absolute;left:24px;bottom:24px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(0,0,0,.25);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:var(--acc);opacity:.85;pointer-events:none}
 #tourX{position:absolute;left:50%;transform:translateX(-50%);top:10px;pointer-events:auto}#tourHere{position:absolute;left:50%;transform:translateX(-50%);top:58px;pointer-events:auto}
+#tourVis{position:absolute;right:10px;top:10px;pointer-events:auto}#v3vis{display:none;position:absolute;right:8px;top:56px;z-index:6;width:250px;max-height:calc(100% - 66px);overflow-y:auto;background:var(--surf);color:var(--ink);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:8px}#v3vis .vh{display:flex;align-items:center;justify-content:space-between;font-weight:700;padding:0 0 6px 4px}#v3vis .b{min-height:42px;justify-content:flex-start;text-align:left;width:100%;margin-top:4px}#v3vis .vp{display:flex;gap:6px}#v3vis .vp .b{justify-content:center;margin:0;width:auto;flex:1;padding:0 4px;white-space:nowrap}#v3vis .vh .b{width:auto;margin:0;min-height:34px}body.fo #b3vis,body.fo #v3vis{display:none!important}
 #tourUI .thint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#1d232b;background:rgba(255,255,255,.75);border-radius:8px;padding:4px 8px;max-width:60%}
 @media (max-width:1000px){#brTx,#brand small{display:none}}
 @media (max-width:860px){#top{gap:3px;padding-left:8px;padding-right:8px}#top>button{padding-left:7px;padding-right:7px}}
@@ -780,7 +781,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
 <div id="boot" style="position:fixed;inset:0;z-index:100000;background:#1f4e79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s;font-family:system-ui,sans-serif"><svg viewBox="0 0 512 512" width="120" height="120" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><div style="color:#fff;font-size:20px;font-weight:700">Solution CAD</div><div style="color:#cfe0f2;font-size:15px">Caricamento…</div></div>
 <script>/* se qualcosa va storto la schermata d'avvio non deve restare per sempre */window.bootOff=()=>{const s=document.getElementById('boot');if(!s||s.dataset.off)return;s.dataset.off=1;s.style.opacity=0;setTimeout(()=>s.remove(),260)};setTimeout(bootOff,30000);addEventListener('error',e=>{if(!e.filename||/index|solution|html/i.test(e.filename))setTimeout(bootOff,1500)});</script>
 <div id="top">
-  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.47.3</small></span>
+  <span id="brand"><svg id="brIc" role="button" style="cursor:pointer" viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="90" fill="#1f4e79"/><path d="M71 71H441V441H71ZM256 71V276M71 296H186" fill="none" stroke="#fff" stroke-width="22"/><text x="316" y="345" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="108" fill="#ffcc33">SC</text></svg><b id="brTx">Solution CAD</b><small id="brV">v 1.48</small></span>
   <button class="b mn" data-dd="menu" title="File" id="mnFile">📂File</button>
   <button class="b mn" data-dd="mDis" title="Inserisci" id="mnDis">➕Inserisci</button>
   <button class="b mn" id="bMod" title="Comandi di modifica">⚒Modifica</button>
@@ -809,7 +810,7 @@ body.fobig .foQ .foL,body.fobig-3 #plan .foL{right:34px;line-height:1.25}
   <div id="foQF" class="foQ"><canvas id="foCF"></canvas><span class="foL">DI FRONTE</span><button class="foBg" data-fobg="F" title="Vista grande">⛶</button></div><div id="foQS" class="foQ"><canvas id="foCS"></canvas><span class="foL">DI&nbsp;FIANCO · DA&nbsp;SINISTRA</span><button class="foBg" data-fobg="S" title="Vista grande">⛶</button></div><div id="foQD" class="foQ"><canvas id="foCD"></canvas><span class="foL">DI&nbsp;FIANCO · DA&nbsp;DESTRA</span><button class="foBg" data-fobg="D" title="Vista grande">⛶</button></div><div id="foQT" class="foQ"><canvas id="foCT"></canvas><span class="foL">DALL'ALTO</span><button class="foBg" data-fobg="T" title="Vista grande">⛶</button></div>
   <div id="plan"><canvas id="cv"></canvas><button class="b" id="vgR" title="Riporta il foglio dritto" style="display:none">Raddrizza</button><span class="foL foLp" id="foLp">● DALL'ALTO</span><button class="foBg" id="foBgP" title="Vista grande">⛶</button><div id="pfab"><button id="pfKp" title="Misura dello spostamento">⌨</button></div><div id="fab"><button id="fKp" title="Misura e angolo">⌨</button><button class="u" id="fUp" title="Annulla ultimo punto">↶</button><button id="fClose" title="Chiudi la figura sul primo punto">🧲</button></div><div id="lstrip"></div></div>
   <div id="spl" title="Trascina per cambiare le dimensioni di pianta e 3D"><i></i><button id="splSw" title="Scambia di posto le due finestre">⇅</button></div>
-  <div id="v3"><span class="foL foL3">3D</span><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3sel" title="Selezione nel 3D: tocca un oggetto per selezionarlo, anche in pianta">☝</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3max" title="3D a tutto schermo · ritocca per tornare a pianta + 3D">⛶</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div></div>
+  <div id="v3"><span class="foL foL3">3D</span><div class="msg" id="msg3">Caricamento 3D…</div><div class="tools"><label class="lum3" title="Luminosità del 3D">☀<input type="range" id="lum3" min="30" max="250" step="5" value="100"></label><button class="b" id="b3q" title="Qualità del 3D: più bassa = più veloce">⚙ <span id="b3qT"></span> <small id="fps3" style="opacity:.7"></small></button><button class="b" id="b3dn" title="Notte: si accendono i punti luce">🌙 Notte</button><button class="b" id="b3vis" title="Mostra o togli arredi, skin, porte, soffitti e impianti nel 3D">👁 Mostra</button><button class="b" id="b3sel" title="Selezione nel 3D: tocca un oggetto per selezionarlo, anche in pianta">☝</button><button class="b" id="b3tour" title="Tour">🚶</button><button class="b" id="b3zone" style="display:none" title="Torna all'edificio intero">✕ Zona</button><button class="b" id="b3max" title="3D a tutto schermo · ritocca per tornare a pianta + 3D">⛶</button><button class="b" id="b3fit" title="Inquadra tutto l'edificio">⤢</button><button class="b" id="b3X" title="Chiudi il 3D e torna alla pianta">✕</button></div><div id="tourUI"><div id="joy"><div id="knob"></div></div><button class="b" id="tourX">✕ Esci dal tour</button><button class="b" id="tourHere">📍 Parti da qui</button><button class="b" id="tourVis" title="Mostra o togli arredi, skin, porte, soffitti e impianti">👁 Mostra</button><div class="thint">Trascina per guardarti intorno · joystick per camminare · tastiera W A S D e frecce</div></div><div id="v3vis"></div></div>
 </div>
 <div id="swW"><div class="gw"><div class="gh"><span>★ Salva come</span><button class="b" id="swX">✕</button></div><div class="gb" id="swB"></div></div></div>
 <div id="galW"><div class="gw"><div class="gh"><span>★ Galleria serramenti</span><button class="b" id="galX">✕</button></div><div class="gb" id="galB"></div></div></div>
@@ -9204,6 +9205,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    quel comando nell'Aiuto) e, alla prima apertura dopo un aggiornamento, un riquadro piccolo con le novità mai viste (last.nvSeen).
    A OGNI VERSIONE PUBBLICATA aggiungere qui una voce in cima: [versione, data, [[testo, parole da cercare], …]]. ===== */
 const NOVITA=[
+ ['1.48','26/12',[['3D e tour: con Mostra togli arredi, skin, porte e finestre, soffitti, e rendi trasparenti i muri. Solo impianti fa tutto con un tocco','3d mostra nascondi arredi skin pavimenti impianti muri trasparenti tour']]],
  ['1.47.3','26/12',[['Acqua calda affiancata alla fredda, percorsi con meno curve; arrivi vicini mostrati uno accanto all’altro','acqua calda fredda percorso tubi curve arrivo']]],
  ['1.47.2','26/12',[['Acqua e scarichi: i tubi a pavimento restano dentro i locali e non tagliano le rientranze della facciata','acqua scarichi percorso tubi pavimento']]],
  ['1.47.1','26/12',[['Calcoli: in Verifica locali, Superficie commerciale e Analisi metrica una piantina pulita con numero e nome dei locali. Tocchi un locale e si accende la sua riga','piantina locali numeri calcoli verifica superficie'],['Gli elenchi a tendina restano sempre dentro lo schermo e scorrono fino in fondo','tendina destinazione elenco']]],
@@ -10549,6 +10551,7 @@ vSplit:{s:'pianta e 3d affiancati',p:['3D › Pianta + 3D (tasto 2): il 3D si ag
 v3d:{s:'solo 3d tridimensionale',p:['3D › Solo 3D (tasto 3). Un dito ruota, due dita spostano e ingrandiscono.']},
 b3tour:{s:'tour camminare dentro passeggiata',p:['Nel 3D, 🚶 Tour.','Cammini dentro la casa: trascina per guardare intorno, i tasti a schermo per avanzare. «📍 Parti da qui» fissa la partenza.']},
 vTourS:{s:'partenza tour omino',p:['3D › 📍 Partenza del tour.','Tocca dove stare, poi verso dove guardare: compare l\'omino in pianta. «✖ Torna automatica» la toglie.']},
+b3vis:{s:'mostra nascondi togli arredi skin pavimenti rivestimenti porte finestre soffitti tetto muri trasparenti impianti semplice 3d',p:['Nel 3D e nel tour, 👁 Mostra: togli o rimetti arredi, skin, porte e finestre, soffitti e tetto. Senza Muri pieni i muri diventano trasparenti.','Solo impianti lascia muri trasparenti, linee elettriche e tubi; Tutto rimette ogni cosa. La pianta e il progetto non cambiano.']},
 b3dn:{s:'notte luci buio',p:['Nel 3D, 🌙 Notte: il 3D diventa notturno e si accendono i punti luce.']},
 vFl3:{s:'piani 3d mostrare solo piano',p:['3D › ▤ Piani nel 3D: tutti, solo quello attivo, o fino a quello attivo.']},
 bSkV:{s:'skin visibili texture finiture',p:['3D › Skin visibili: sì/no. Spente, pianta e 3D sono più leggeri.']},
@@ -10890,6 +10893,7 @@ bRul:[[['W',20,30,130,20,'r',5],['L',30,70,140,60,'r',0,2],HT(170,64,'parallela'
 bFull:[[...HTAB(20,20,64,80),['S',25,27,54,8,'#4a5260','#4a5260',0,0],['S',25,85,54,8,'#4a5260','#4a5260',0,0],['M',94,60,116,60,'o'],...HTAB(124,20,64,80),['R',134,36,178,84]]],
 bEx:[[['B',60,24,'❓ Aiuto'],['M',60,36,60,52,'m'],['B',74,66,'📄 Pianta di prova','b'],HT(100,100,'↶ Annulla riporta il tuo disegno')],[['A',[23,17,177,17,177,103,23,103],'pav'],['R'],['W',100,14,100,106],['W',100,60,180,60],['D',86,106,-0,0,1],['D',40,106,28,0,-1],...HF_WIN(40),...HF_WIN(120)].filter(q=>!(q[0]==='D'&&!q[3]))],
 b3tour:[[...HBAR(['☝','🚶','⛶','✕'],1)],[['S',10,10,180,100,'#dfe6ee','k',0,4],['Y',[10,110,60,72,140,72,190,110],'k',1.2,'#efe6d4'],['L',60,72,60,28,'k'],['L',140,72,140,28,'k'],['L',60,28,140,28,'k'],['L',60,28,10,10,'k'],['L',140,28,190,10,'k'],['C',32,88,13,'k','rgba(255,255,255,.8)'],['C',32,84,5,'b','#2b6fd6'],['F',130,60],['M',122,60,92,60,'o']]],
+b3vis:[[...HF_ROOM,['Q',40,30,90,60,'arredi'],['B',150,60,'👁 Mostra']],[...HF_ROOM,['L',30,60,170,60,'#1971c2',3],['L',30,68,170,68,'#d6246e',3],['B',100,30,'Solo impianti']]],
 b3dn:[[['S',10,14,84,80,'#dfe6ee','k',0,4],['C',52,44,12,'#e0a800','#ffd34d'],HT(52,82,'Giorno','k'),['S',106,14,84,80,'#1b2129','k',0,4],['C',148,48,24,'none','rgba(255,214,0,.25)'],['C',148,48,6,'#ffd34d','#ffd34d'],HT(148,86,'Notte','#e5e7eb')]],
 bSet:[HM('⚙ Impostazioni',['Cursore','Mano','Barra degli strumenti','Testi e quote','Scala di stampa'],0)],
 zAdd:[[...HF_ROOM,...HSEL(34,36,34,34),['B',126,60,'Aggiungi','b']],[...HF_ROOM,['S',34,36,34,34,'rgba(232,89,12,.12)','o',0,0],['W',100,17,100,103,'o'],['S',124,36,34,34,'rgba(232,89,12,.12)','o',0,0],['F',141,62]],[...HF_ROOM,['S',44,36,30,30,'rgba(232,89,12,.12)','o',0,0],['S',84,36,30,30,'rgba(232,89,12,.12)','o',0,0],['M',118,52,156,52,'o'],['F',98,58],['B',100,90,'⌨ 80 · tutti insieme']],[['B',58,50,'Aggiungi'],HT(58,72,'spento'),['B',142,50,'✕ Deseleziona'],HT(142,72,'ricominci')]],
@@ -12413,6 +12417,17 @@ $('sQE').onclick=()=>pickOpt($('sQE'),DIMEND,last.dimend||'tick',v=>{last.dimend
 $('sQm').onclick=()=>pickOpt($('sQm'),Object.entries(QMN).map(([k,v])=>[k,'Quote: '+v]),last.qm||'int',v=>{last.qm=v;try{qmTxt()}catch(e){}save();render();setUpd()});
 /* luminosità: barra ☀ nella finestra del 3D, come in SimplyCAD; si salva nel progetto */
 function lumK(){const k=+S.l3;return k>0?Math.max(.3,Math.min(2.5,k)):1}
+/* ===== v1.48 · MOSTRA NEL 3D (Silvio 26/12). Vale solo per il 3D e il tour: la pianta e il progetto non cambiano. last.v3h = {voce: 1 tolta, 0 mostrata anche se il livello è spento in pianta}.
+   ar arredi, sk skin e colori, op porte e finestre, so soffitti e tetto, mu muri trasparenti, el elettrico, id acqua e scarichi. ===== */
+const V3V=[['ar','Arredi e sanitari'],['sk','Skin e finiture'],['op','Porte e finestre'],['so','Soffitti e tetto'],['mu','Muri pieni'],['el','Impianto elettrico'],['id','Acqua e scarichi']],v3h=k=>!FO&&!!(last.v3h&&last.v3h[k]);
+const v3Im=sy=>{const h=last.v3h&&last.v3h[sy&&sy!=='el'?'id':'el'];return h===0||h==null&&lyV('im',{sy})},v3On=k=>k==='el'?v3Im('el'):k==='id'?v3Im('id'):!v3h(k);
+function v3Set(o){last.v3h=o&&Object.keys(o).length?o:undefined;save();dirty3d=true;if(T)T.need=1;render();v3Vis(1)}
+function v3Vis(on){const e=$('v3vis');if(!e)return;const cut=V3V.some(([k])=>v3h(k));for(const b of['b3vis','tourVis'])$(b).classList.toggle('on',cut);if(on==null)on=e.style.display!=='block';if(!on){e.style.display='none';return}
+  const H=last.v3h||{},si=['ar','sk','op','so','mu'].every(k=>H[k]===1);
+  e.innerHTML=`<div class="vh"><span>Mostra nel 3D</span><button class="b" id="v3vX" title="Chiudi">✕</button></div><div class="vp"><button class="b ${si?'on':''}" id="v3vI">Solo impianti</button><button class="b ${cut?'':'on'}" id="v3vT">Tutto</button></div>`+V3V.map(([k,t])=>`<button class="b" data-v3="${k}">${v3On(k)?'☑':'☐'} ${t}</button>`).join('');
+  e.style.display='block';$('v3vX').onclick=()=>v3Vis(0);$('v3vT').onclick=()=>v3Set(null);$('v3vI').onclick=()=>v3Set({ar:1,sk:1,op:1,so:1,mu:1,el:0,id:0});
+  e.querySelectorAll('[data-v3]').forEach(b=>b.onclick=()=>{const k=b.dataset.v3;v3Set({...(last.v3h||{}),[k]:v3On(k)?1:0})})}
+$('b3vis').onclick=$('tourVis').onclick=()=>v3Vis();
 /* v0.10.9.17: 🌙 Notte / ☀ Giorno nella finestra del 3D (salvato nel progetto, S.l3m) */
 function dn3d(){if(T)T.need=1;const nt=S.l3m==='n',b=$('b3dn');if(b){b.textContent=nt?'☀ Giorno':'🌙 Notte';b.classList.toggle('on',nt);b.title=nt?'Torna alla luce del giorno':'Notte: si accendono i punti luce'}
   if(!T||!T0)return;const{THREE}=T;T.ren.toneMapping=nt?THREE.ACESFilmicToneMapping:THREE.NoToneMapping;
@@ -12757,7 +12772,7 @@ function renderVimPanel(){if(!P||P.mode!=='vim')return;const v=vimById(P.id);if(
 
 /* pdf.js in cache per aprire i PDF anche senza rete (solo nell'app installata) */
 setTimeout(()=>{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.onLine)for(const u of ['pdf.min.mjs','pdf.worker.min.mjs'])fetch(PDFJS+u).catch(()=>{})},15000);
-const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.47.3',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
+const pjTxt=()=>foHome(()=>JSON.stringify({app:'Solution CAD',ver:'1.48',S,CI:calImgsFor(S),FT:phoFor(S),M3:m3Used(),MT:matUsed()},null,1));
 const pjName=()=>(last.fname||dpBase()||'progetto_solutioncad').replace(/\.json$/i,'')+'.json';
 function saveLbl(){const t=$('bSaveT');if(t)t.textContent=asOk()?FH.name+(AS.t?' · '+new Date(AS.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''):'Ctrl+S';const sh=$('bShare');if(sh){let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'p.json',{type:'application/json'})]})}catch(e){}sh.style.display=ok?'':'none'}}
 async function dlSave(){await pjReady();const txt=pjTxt(),fn=pjName();if(DL){try{await DL.save({filename:fn,data:txt})}catch(e){}flash('Salvato in Download: '+fn);return}
@@ -13672,10 +13687,10 @@ const imEZz=(s,i)=>s.P[i].z+(s.P[i].z<1?0:IMN[s.sy].of[2]);
 function im3d(THREE,group){const FR=new Map(),fr=f=>{const k=f.e.id+f.side;if(!FR.has(k))FR.set(k,imFront(f));return FR.get(k)};const mt=new THREE.MeshStandardMaterial({color:0xd9480f,roughness:.6}),mw=new THREE.MeshStandardMaterial({color:0xf4f4f2,roughness:.5}),md=new THREE.MeshStandardMaterial({color:0x5b636e,roughness:.6}),N=NM();mt.userData.tmp=mw.userData.tmp=md.userData.tmp=1;
   const MT={el:mt},MS=k=>{if(!MT[k]){MT[k]=new THREE.MeshStandardMaterial({color:new THREE.Color(IMN[k].col),roughness:.5});MT[k].userData.tmp=1}return MT[k]};let BM=mt,BT=.02;
   const bar=(a,b)=>{const p=new THREE.Vector3(a.x/100,a.z/100,a.y/100),q=new THREE.Vector3(b.x/100,b.z/100,b.y/100),d=q.clone().sub(p),L=d.length();if(L<.005)return;const o=new THREE.Mesh(new THREE.BoxGeometry(BT,L+BT,BT),BM);o.position.copy(p.add(q).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());group.add(o)};
-  for(const s of imSegs()){if(!lyV('im',s))continue;BM=MS(s.sy);BT=s.sy==='el'?.02:Math.max(.018,(s.dn||20)/1000);let a=imOf(s,0),b=imOf(s,1);if(s.eid!=null){a.z=imEZz(s,0);b.z=imEZz(s,1)}if(s.eid!=null){const f=faceGeo(s.eid,s.side);if(f){const at=fr(f),U=p=>Math.max(0,Math.min(f.L,imU(f,p))),ua=U(a),ub=U(b),m=(t,o)=>{const u=ua+(ub-ua)*t;return{x:f.A.x+f.t.x*u+f.n.x*(1+o),y:f.A.y+f.t.y*u+f.n.y*(1+o),z:a.z+(b.z-a.z)*t}},T=[0,1];
+  for(const s of imSegs()){if(!v3Im(s.sy))continue;BM=MS(s.sy);BT=(s.sy==='el'?.02:Math.max(.018,(s.dn||20)/1000))*(v3h('mu')?1.5:1);let a=imOf(s,0),b=imOf(s,1);if(s.eid!=null){a.z=imEZz(s,0);b.z=imEZz(s,1)}if(s.eid!=null){const f=faceGeo(s.eid,s.side);if(f){const at=fr(f),U=p=>Math.max(0,Math.min(f.L,imU(f,p))),ua=U(a),ub=U(b),m=(t,o)=>{const u=ua+(ub-ua)*t;return{x:f.A.x+f.t.x*u+f.n.x*(1+o),y:f.A.y+f.t.y*u+f.n.y*(1+o),z:a.z+(b.z-a.z)*t}},T=[0,1];
       if(Math.abs(ub-ua)>.5)for(const u of at.us){const t=(u-ua)/(ub-ua);if(t>.001&&t<.999)T.push(t)}if(Math.abs(b.z-a.z)>.5)for(const v of at.vs){const t=(v-a.z)/(b.z-a.z);if(t>.001&&t<.999)T.push(t)}T.sort((x,y)=>x-y);
-      let l=null;for(let i=1;i<T.length;i++){const t=(T[i-1]+T[i])/2,o=at(ua+(ub-ua)*t,a.z+(b.z-a.z)*t);if(l!=null&&Math.abs(l-o)>.2)bar(m(T[i-1],l),m(T[i-1],o));bar(m(T[i-1],o),m(T[i],o));l=o}continue}}else{const k=s.k==='c'?-2:1;a={...a,z:a.z+k};b={...b,z:b.z+k}}bar(a,b)}
-  for(const l of S.lights||[]){if(!l.im||l.im.eid==null||!lyV('im',l))continue;const f=faceGeo(l.im.eid,l.im.side);if(!f)continue;if(imT3(l.im.ty)){id3d(THREE,group,l,f,fr(f),MS,mw,md);continue}const q=l.im.ty==='qua',w=q?.4:l.im.ty==='sca'?.15:.12,h=q?.5:l.im.ty==='sca'?.1:.08,u=(l.x-f.A.x)*f.t.x+(l.y-f.A.y)*f.t.y,k=fr(f)(u,+l.h),ry=Math.atan2(f.n.x,f.n.y);
+      let l=null;for(let i=1;i<T.length;i++){const t=(T[i-1]+T[i])/2,o=at(ua+(ub-ua)*t,a.z+(b.z-a.z)*t);if(l!=null&&Math.abs(l-o)>.2)bar(m(T[i-1],l),m(T[i-1],o));bar(m(T[i-1],o),m(T[i],o));l=o}continue}}else{const k=s.k==='c'?-2:v3h('mu')?4:1;a={...a,z:a.z+k};b={...b,z:b.z+k}}bar(a,b)}
+  for(const l of S.lights||[]){if(!l.im||l.im.eid==null||!v3Im(l.im.sy))continue;const f=faceGeo(l.im.eid,l.im.side);if(!f)continue;if(imT3(l.im.ty)){id3d(THREE,group,l,f,fr(f),MS,mw,md);continue}const q=l.im.ty==='qua',w=q?.4:l.im.ty==='sca'?.15:.12,h=q?.5:l.im.ty==='sca'?.1:.08,u=(l.x-f.A.x)*f.t.x+(l.y-f.A.y)*f.t.y,k=fr(f)(u,+l.h),ry=Math.atan2(f.n.x,f.n.y);
     const bx=(du,dv,bw,bh,bd,off,mm)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),mm);o.position.set((f.A.x+f.t.x*(u+du)+f.n.x*(k+off))/100,(+l.h+dv)/100,(f.A.y+f.t.y*(u+du)+f.n.y*(k+off))/100);o.rotation.y=ry;group.add(o)};
     bx(0,0,w,h,q?.04:.026,q?2:1.3,mw);bx(0,0,w+.008,h+.008,.008,.4,md);/* bordo e frutti scuri: si leggono anche su muri e piastrelle bianchi */
     if(l.im.ty==='pre'||l.im.ty==='tv'||l.im.ty==='dat')for(const x of[-2.4,0,2.4])bx(x,0,.008,.008,.004,2.5,md);else if(['int','dev','pul'].includes(l.im.ty))for(const x of[-2,2])bx(x,0,.002,.05,.004,2.5,md);else if(q)bx(0,0,.32,.12,.004,3.9,md)}}
@@ -13966,7 +13981,8 @@ function splApply(){b3maxUpd();const sp=$('spl');if(!sp)return;const on=viewMode
   sp.addEventListener('dblclick',()=>{if(splPort())delete last.splV;else delete last.splH;save();splApply();render();resize3d()});
   addEventListener('resize',()=>{splApply()});setTimeout(splApply,0)})();
 function resize3d(){if(!T)return;T.need=1;const r=$('v3').getBoundingClientRect();if(r.width<2)return;T.ren.setSize(r.width,r.height);T.cam.aspect=r.width/r.height;T.cam.updateProjectionMatrix();try{T.ren.render(T.scene,T.cam);T.need=0}catch(_){}}
-function build3dFloor(){
+function build3dFloor(){const sk0=showSkins;if(v3h('sk'))showSkins=false;try{build3dFloor0()}finally{showSkins=sk0}}
+function build3dFloor0(){
   if(!T||!dirty3d)return;dirty3d=false;lum3d();
   const{THREE,group}=T;
   {const old=[];group.traverse(o=>{if(o!==group)old.push(o)});for(const o of [...group.children])group.remove(o);const md=new Set();for(const o of old){o.geometry&&o.geometry.dispose();if(o.material&&o.material.userData&&o.material.userData.tmp&&!md.has(o.material)){md.add(o.material);if(o.material._v)o.material._v.dispose();o.material.dispose()}}}
@@ -13982,16 +13998,17 @@ function build3dFloor(){
     for(const pl of M){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));const geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);
     const m=new THREE.Mesh(geo,on?T.mFloorSel:T.mFloor);m.position.y=0.003;m.receiveShadow=true;group.add(m)}
     /* v0.10.9.17: soffitto del locale all'altezza dei suoi muri; si vede solo da sotto (dall'alto resta aperto) */
-    if(!S.ceilOff&&rm.edges.some(id=>{const e=edgeById(id);return e&&e.kind==='wall'})&&!rmOpen(rm))
+    if(!S.ceilOff&&!v3h('so')&&rm.edges.some(id=>{const e=edgeById(id);return e&&e.kind==='wall'})&&!rmOpen(rm))
     {const Hc=roomH(rm),HC=(S.areas||[]).filter(h=>isHole(h)&&holeRange(h)[0]<Hc&&holeRange(h)[1]>=Hc-0.5).map(h=>pRing(areaPoly(h)));let MC=HC.length?pcDiff([pRing(rm.net)],HC):[pRing(rm.net)];try{MC=fdCeil(MC,Hc)}catch(e){console.error(e)}
       for(const pl of MC){const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));const geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);
         const m=new THREE.Mesh(geo,T.mCeil);m.position.y=Hc/100;m.receiveShadow=true;group.add(m)}if(showSkins)try{cf3d(THREE,group,rm)}catch(e){console.error(e)}}} /* v0.10.9.10: pavimento a quota 0 (prima 2-3 cm coprivano zoccolini e fasce in basso) */
-  {const RM=rooms();for(const a of S.areas||[]){if(!lyV('a',a)||a.fx||fdIs(a))continue;const P2=areaPoly(a,RM);if(P2.length>2&&isHole(a)&&a.fill&&a.type==='sol'){try{holeFill3d(THREE,group,a,P2)}catch(e){console.warn(e)}continue}if(P2.length<3||isHole(a))continue;
+  {const RM=rooms();for(const a of S.areas||[]){if(!lyV('a',a)||a.fx||fdIs(a)||a.type==='cso'&&v3h('so'))continue;const P2=areaPoly(a,RM);if(P2.length>2&&isHole(a)&&a.fill&&a.type==='sol'){try{holeFill3d(THREE,group,a,P2)}catch(e){console.warn(e)}continue}if(P2.length<3||isHole(a))continue;
     const shs=areaMP(a,RM).map(pl=>{const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const sh=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))sh.holes.push(new THREE.Path(rg(R0)));return sh});
-    const col=selA.has(a.id)?0xf4a261:new THREE.Color(a.color);
+    const col=selA.has(a.id)?0xf4a261:new THREE.Color(v3h('sk')&&a.type!=='sol'?'#d3dae1':a.color);
     const csoM=last.cso||'sotto',tr=a.type==='cso'&&csoM==='trasp';
     const mat=new THREE.MeshStandardMaterial({color:col,roughness:.85,side:a.type==='cso'&&csoM==='sotto'?THREE.BackSide:THREE.DoubleSide,transparent:tr,opacity:tr?.4:1,depthWrite:!tr});mat.userData.tmp=1;if(a.type==='cso'&&!tr)mat.emissive=new THREE.Color(col).multiplyScalar(S.l3m==='n'?.02:.55); /* da sotto il sole non arriva: senza questo il colore sembrerebbe scurissimo */
     if(showSkins&&a.skin&&a.type!=='sol'&&!selA.has(a.id)){try{const tx=areaTex(THREE,a,P2,a.skin);tx.map.repeat.set(tx.rep[0],tx.rep[1]);tx.map.offset.set(tx.off[0],tx.off[1]);mat.map=tx.map;mat.color.set(0xffffff);mat.roughness=a.skin.kind==='fin'?1-(+a.skin.glo||0)*0.008:.55;mat.needsUpdate=true}catch(err){}}
+    if(a.type==='sol'&&v3h('mu')&&!selA.has(a.id)){mat.transparent=true;mat.opacity=.22;mat.depthWrite=false;mat.color.set(0x8a95a1)}
     let y0=0.005,dep=0;if(['pav','lib'].includes(a.type)){mat.polygonOffset=true;mat.polygonOffsetFactor=-2;mat.polygonOffsetUnits=-2}
     const tot=a.layers.reduce((s,l)=>s+(l.fill?0:+l.th||0),0);
     if(a.type==='ria'){y0=0;dep=Math.max(+a.z,1)/100}
@@ -14015,7 +14032,7 @@ function build3dFloor(){
   for(const s0 of S.stairs||[]){if(!lyV('st',s0))continue;const on=selSt===s0.id,mat=new THREE.MeshStandardMaterial({color:on?0xf4a261:({ca:0xc9c6bf,leg:0xb08458,acc:0x8d96a0})[s0.mat||'ca'],roughness:.8});mat.userData.tmp=1;
     for(const so of stairSolids(s0)){const dep=Math.max(0.5,so.h1-so.h0)/100;const sh=new THREE.Shape(so.pts.map(q=>new THREE.Vector2(q.x/100,-q.y/100)));const geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.rotateX(-Math.PI/2);
       const m=new THREE.Mesh(geo,mat);m.position.y=so.h0/100;m.castShadow=true;m.receiveShadow=true;group.add(m);if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),T.mEdge);ed.position.copy(m.position);group.add(ed)}}}
-  try{ar3d(THREE,group,EDG3,T.mEdge)}catch(err){console.warn(err)}
+  if(!v3h('ar'))try{ar3d(THREE,group,EDG3,T.mEdge)}catch(err){console.warn(err)}
   if(showSkins)for(const f of wallFaces()){const sk=(f.e.fin||{})[f.side];if(!sk)continue;
     const o=0.25,ax=(f.A.x+f.n.x*o)/100,az=(f.A.y+f.n.y*o)/100,bx=(f.B.x+f.n.x*o)/100,bz=(f.B.y+f.n.y*o)/100,H=f.e.h/100,Lm=f.L/100;
     let map,uw=1,uh=1;if(sk.kind==='fin'){map=areaTex(THREE,{},[],sk).map}else{map=wallTileTex(THREE,sk);uw=map.userData.uw;uh=map.userData.uh}
@@ -14023,13 +14040,13 @@ function build3dFloor(){
     for(const rc of faceRects(f.L,f.e.h,faceHoles(f,true))){const a=rc.a/100,b=rc.b/100,v0=rc.v0/100,v1=rc.v1/100;
       pos.push(ax+dx*a,v0,az+dz*a,ax+dx*b,v0,az+dz*b,ax+dx*b,v1,az+dz*b,ax+dx*a,v1,az+dz*a);uv.push(a/uw,v0/uh,b/uw,v0/uh,b/uw,v1/uh,a/uw,v1/uh);idx.push(k,k+1,k+2,k,k+2,k+3);k+=4}
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
-    const mat=new THREE.MeshStandardMaterial({map,roughness:sk.kind==='fin'?1-(+sk.glo||0)*0.008:.5,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});mat.userData.tmp=1;
+    const mat=new THREE.MeshStandardMaterial({map,roughness:sk.kind==='fin'?1-(+sk.glo||0)*0.008:.5,side:THREE.DoubleSide,...(v3h('mu')?{transparent:true,opacity:.18,depthWrite:false}:{}),polygonOffset:true,polygonOffsetFactor:-2});mat.userData.tmp=1;
     const m=new THREE.Mesh(geo,mat);m.receiveShadow=true;group.add(m)}
   const mpShapes=M=>M.map(pl=>{const ring=R=>R.slice(0,R.length>1&&R[0][0]===R[R.length-1][0]&&R[0][1]===R[R.length-1][1]?-1:R.length).map(([u,v])=>new THREE.Vector2(u/100,v/100));
     const sh=new THREE.Shape(ring(pl[0]));for(const R of pl.slice(1))sh.holes.push(new THREE.Path(ring(R)));return sh});
   for(const w of S.wa||[]){if(isNic(w)||!lyV('wa',w))continue;const f=faceGeo(w.eid,w.side,polys);if(!f)continue;const M=waNet(w,f,'3dv'); /* v0.10.5: nel 3D solo la parte visibile */
     const th=w.type==='cp'?cpTh(w):(w.type==='riv'||w.type==='zoc')?Math.max(0,+w.th||0):0;
-    const mat=new THREE.MeshStandardMaterial({color:new THREE.Color(w.color||WDEFC[w.type]),roughness:.85,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});mat.userData.tmp=1;
+    const mat=new THREE.MeshStandardMaterial({color:new THREE.Color(v3h('sk')?'#f0eee9':w.color||WDEFC[w.type]),roughness:.85,side:THREE.DoubleSide,...(v3h('mu')?{transparent:true,opacity:.1,depthWrite:false}:{}),polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});mat.userData.tmp=1;
     if(showSkins&&w.skin){try{const P2=clipAx(clipAx(w.pts,'u',0,f.L),'v',0,f.H),tx=areaTex(THREE,waPA(w,P2),P2.map(q=>({x:q.u,y:-q.v})),w.skin);tx.map.repeat.set(tx.rep[0],tx.rep[1]);tx.map.offset.set(tx.off[0],tx.off[1]);mat.map=tx.map;mat.color.set(0xffffff);mat.roughness=w.skin.kind==='fin'?1-(+w.skin.glo||0)*0.008:.5}catch(err){}}
     if(w.type==='lib'){lib3d(THREE,group,w,f,M,mat,mpShapes);continue}
     const lift=(th>0?0.1:(['dec','alt'].includes(w.type)?Math.max(0,...(S.wa||[]).filter(o=>o.eid===w.eid&&o.side===w.side&&['riv','zoc'].includes(o.type)).map(o=>+o.th||0))+0.6:0.35));
@@ -14040,24 +14057,24 @@ function build3dFloor(){
      if(Mr.length)mk(mpShapes(Mr),lift,th)}
     /* fondo delle nicchie con la stessa finitura */
     const P=waClip(w,f);if(P.length>=3)for(const n of nicRects(f)){if(!n.own||n.thr||n.w.fin===false||nicHidden(n,f,w))continue;const I=pcInt([toPC(P)],nicPC(n));if(I.length)mk(mpShapes(I),-n.d+0.35,0)}}
-  opMeshes(THREE,group);try{sv3d(THREE,group,EDG3,T.mEdge)}catch(err){console.error(err)}const WBLK=new Map(),WMT=new Map(),wMt=(mk,m)=>{if(mk==='sel'||mk==='dem'||!m||WPL.includes(m)||mk==='new'&&!isGl(m))return mk==='sel'?T.mSel:mk==='dem'?T.mDem:mk==='new'?T.mNew:T.mWall;const k=mk+m;if(!WMT.has(k))WMT.set(k,matLook(THREE,m,mk==='new'?'#e07a6e':SMATC[m]));return WMT.get(k)};
+  if(!v3h('op'))opMeshes(THREE,group);try{sv3d(THREE,group,EDG3,T.mEdge)}catch(err){console.error(err)}const WBLK=new Map(),WMT=new Map(),wMt=(mk,m)=>{if(v3h('mu')&&mk!=='sel'){const k='t'+mk;if(!WMT.has(k)){const q=(mk==='dem'?T.mDem:mk==='new'?T.mNew:T.mWall).clone();q.transparent=true;q.opacity=.16;if(mk==='w')q.color.set(dark?0xaab8c8:0x5f7288);q.depthWrite=false;q.userData={tmp:1};WMT.set(k,q)}return WMT.get(k)}if(v3h('sk')&&mk==='w'&&!isGl(m))return T.mWall;if(mk==='sel'||mk==='dem'||!m||WPL.includes(m)||mk==='new'&&!isGl(m))return mk==='sel'?T.mSel:mk==='dem'?T.mDem:mk==='new'?T.mNew:T.mWall;const k=mk+m;if(!WMT.has(k))WMT.set(k,matLook(THREE,m,mk==='new'?'#e07a6e':SMATC[m]));return WMT.get(k)};
   for(const e of S.edges){if(!lyV('e',e))continue;
     if(e.kind==='wall'){const p=polys[e.id];if(!p)continue;
       let wSeg=[];
-      for(const pc of wallHoleCut(wallPieces(e,p)))if(pc.yb||pc.yt){const mk=sel.has(e.id)?'sel':e.st==='dem'?'dem':e.st==='new'?'new':'w',m=new THREE.Mesh(wallSlopeGeo(THREE,pc),wMt(mk,e.mat));m.receiveShadow=true;m.castShadow=!isGl(e.mat);group.add(m);
+      for(const pc of wallHoleCut(wallPieces(e,p)))if(pc.yb||pc.yt){const mk=sel.has(e.id)?'sel':e.st==='dem'?'dem':e.st==='new'?'new':'w',m=new THREE.Mesh(wallSlopeGeo(THREE,pc),wMt(mk,e.mat));m.receiveShadow=true;m.castShadow=!isGl(e.mat)&&!v3h('mu');group.add(m);
         if(EDG3){const ed=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,25),T.mEdge);group.add(ed)}}else for(const sh of pc.mp?pc.mp.map(pl=>{const rg=R0=>R0.slice(0,-1).map(([x,y])=>new THREE.Vector2(x/100,-y/100));const s2=new THREE.Shape(rg(pl[0]));for(const R0 of pl.slice(1))s2.holes.push(new THREE.Path(rg(R0)));return s2}):[new THREE.Shape(pc.poly.map(q=>new THREE.Vector2(q.x/100,-q.y/100)))]){
         const dn=pc.y0<0.5?2:0; /* v0.10.9.11: alla base il muro scende 2 cm sotto il pavimento (la sommità resta alla sua altezza) */
         const geo=new THREE.ExtrudeGeometry(sh,{depth:(pc.y1-pc.y0+dn)/100,bevelEnabled:false});geo.rotateX(-Math.PI/2);
         const mk=sel.has(e.id)?'sel':e.st==='dem'?'dem':e.st==='new'?'new':'w';
-        const m=new THREE.Mesh(geo,wMt(mk,e.mat));m.position.y=(pc.y0-dn)/100;m.receiveShadow=true;m.castShadow=!isGl(e.mat);group.add(m);
+        const m=new THREE.Mesh(geo,wMt(mk,e.mat));m.position.y=(pc.y0-dn)/100;m.receiveShadow=true;m.castShadow=!isGl(e.mat)&&!v3h('mu');group.add(m);
         const bk=e.mat&&!WPL.includes(e.mat)?mk+e.mat:mk;if(!WBLK.has(bk))WBLK.set(bk,[]);WBLK.get(bk).push({y0:pc.y0,y1:pc.y1,mp:pc.mp?pc.mp:[[pc.poly.map(q=>[q.x,q.y])]]})}
     }else{const A=N[e.a],B=N[e.b];if(!A||!B||isSV(e))continue;
       const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(A.x/100,0.03,A.y/100),new THREE.Vector3(B.x/100,0.03,B.y/100)]);
       group.add(new THREE.Line(geo,sel.has(e.id)?T.mLineSel:T.mLine))}
   }
   /* v0.10.9.11 (Silvio): i muri che si toccano sono un blocco unico: gli spigoli si disegnano sul contorno dell'unione, non sui singoli pezzi */
-  if(EDG3)for(const [mk,P] of WBLK){const L=wallBlockEdges(P);if(L.length){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(L,3));group.add(new THREE.LineSegments(g2,T.mEdge))}}
-  try{fd3d(THREE,group)}catch(err){console.error(err)}roof3d(THREE,group);lights3d();merge3d();T.need=1;T.ren.shadowMap.needsUpdate=true;
+  if(EDG3||v3h('mu'))for(const [mk,P] of WBLK){const L=wallBlockEdges(P);if(L.length){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(L,3));group.add(new THREE.LineSegments(g2,T.mEdge))}}
+  if(!v3h('so')){try{fd3d(THREE,group)}catch(err){console.error(err)}roof3d(THREE,group)}lights3d();merge3d();T.need=1;T.ren.shadowMap.needsUpdate=true;
 }
 /* v0.10.9.17 · punti luce nel 3D: la lampadina si vede sempre, la luce si accende con 🌙 Notte (come SimplyCAD) */
 /* v0.10.11: 3D dei piani impilati. Ogni piano si costruisce nel suo gruppo (a quota 0, così merge3d resta giusto) e poi si alza alla sua quota */
