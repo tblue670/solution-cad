@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.46.2**: Tinteggia dal menu Inserisci e dalla finestra del pavimento.
 - **v1.46.1**: le terrazze a tasca nel tetto contano come scoperte.
 - **v1.46**: Tinteggia, pareti e soffitto di un locale in una volta; prese e interruttori visibili sulle piastrelle nel 3D e nel tour.
 - **v1.45**: impianto elettrico, le linee passano anche nel soffitto e in mansarda seguono la falda.
