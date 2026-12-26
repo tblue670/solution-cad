@@ -3,6 +3,7 @@ CAD in un'unica pagina web. Si apre da https://tblue670.github.io/solution-cad/ 
 Da qui «Salva con nome» lascia scegliere la cartella (anche Drive) su Chrome per Android, Chromebook, PC e Mac.
 
 ## Novità recenti
+- **v1.49**: riscaldamento a termosifoni, autonomo o condominiale, con colonne montanti o collettore.
 - **v1.48**: nel 3D e nel tour si tolgono arredi, skin, porte, soffitti e muri pieni; «Solo impianti».
 - **v1.47.3**: acqua calda affiancata alla fredda, percorsi con meno curve.
 - **v1.47.2**: i tubi a pavimento restano dentro i locali.
