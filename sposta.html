@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Trasferimento dei progetti</title></head><body style="font:18px/1.5 system-ui,sans-serif;padding:40px 20px;text-align:center;background:#1f4e79;color:#fff"><p id="m">Trasferimento dei progetti in corso.<br>Lascia aperta questa finestra.</p><script>
+/* manda progetti e impostazioni SOLO al nuovo indirizzo di SimplyCAD Pro 2.0; qui non cancella niente */
+const A='https://simplycad-pro.netlify.app',O=window.opener;if(!O)document.getElementById('m').textContent='Questa pagina si apre da sola quando serve.';else{
+const DB=['solutioncad_bk','solutioncad_m3d','solutioncad_cal','solutioncad_foto'],apri=n=>new Promise((ok,ko)=>{const r=indexedDB.open(n);let nu=false;r.onupgradeneeded=()=>{nu=true;r.transaction.abort()};r.onsuccess=()=>ok(r.result);r.onerror=()=>nu?ok(null):ko(r.error)});
+const Q=q=>new Promise((ok,ko)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)});
+async function lista(){const L=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(solutioncad_|scad_)/.test(k)&&k!=='solutioncad_chiave'&&k!=='solutioncad_v01_big'&&!/^scad_gd_/.test(k))L.push({ls:k})}
+ for(const n of DB){const d=await apri(n);if(!d)continue;for(const s of d.objectStoreNames)for(const k of await Q(d.transaction(s).objectStore(s).getAllKeys())){if(n==='solutioncad_bk'&&s==='k'&&k!=='pj')continue;L.push({db:n,st:s,k})}d.close()}return L}
+const leggi=async x=>{if(x.ls)return{ls:[x.ls,localStorage.getItem(x.ls)]};const d=await apri(x.db);try{return{...x,v:await Q(d.transaction(x.st).objectStore(x.st).get(x.k))}}finally{d.close()}};
+let L=null,i=0;const via=async()=>{try{if(i>=L.length)return O.postMessage({t:'fine',n:L.length},A);const x=await leggi(L[i++]);O.postMessage({t:'pezzo',i,n:L.length,x},A)}catch(e){O.postMessage({t:'errore',e:String(e&&e.message||e)},A)}};
+addEventListener('message',async e=>{if(e.origin!==A||e.source!==O||!e.data)return;if(e.data.t==='manda'&&!L){try{L=await lista();via()}catch(x){O.postMessage({t:'errore',e:String(x&&x.message||x)},A)}}else if(e.data.t==='avanti'&&L&&e.data.i===i)via()});
+O.postMessage({t:'pronto'},A)}
+</script></body></html>

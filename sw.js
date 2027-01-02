@@ -21,6 +21,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url),cdn=u.hostname==='cdn.jsdelivr.net';
   if(u.origin!==location.origin&&!cdn)return;
   if(cdn){e.respondWith(caches.open(C).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}))));return}
+  if(u.pathname.endsWith('/sposta.html'))return; /* pagina del trasferimento dei progetti */
   const nav=r.mode==='navigate',home=keyOf(u,nav),k=home||r.url;
   // controllo versione dalla pagina (cache:'no-store'): sempre dal sito, e la risposta diventa la copia salvata
   if(r.cache==='no-store'){e.respondWith(fromNet(r,k).catch(()=>saved(r,k).then(h=>h||Response.error())));return}
